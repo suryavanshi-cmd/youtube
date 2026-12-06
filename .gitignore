@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+client_secrets*.json
+client_secret*.json
+token*.json
+videos/
+logs/
+*.mp4
+*.mov
+*.mkv
+.DS_Store
