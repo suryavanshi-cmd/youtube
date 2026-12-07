@@ -1,0 +1,68 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from explainer import brief as B
+from explainer import captions, music
+from explainer.paths import ROOT
+from explainer.templates import registry
+from explainer.tts import align_to_text, estimate_words, planned_timing
+
+EXAMPLE = ROOT / "explainers" / "zero-to-ai" / "brief.json"
+
+
+class ExplainerTests(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+
+    def test_example_valid(self):
+        b = B.load(EXAMPLE)
+        self.assertEqual(B.check_channel(b)[0:0], [])
+        self.assertLessEqual(b.planned_seconds(), b.format.max_seconds)
+
+    def test_templates_have_files(self):
+        idx = json.loads((ROOT / "explainer/html/templates/index.json").read_text())
+        for key in registry():
+            eng, name = key.split(":")
+            if eng == "html":
+                self.assertIn(name, idx)
+                self.assertTrue((ROOT / f"explainer/html/templates/{name}.js").exists(), key)
+            else:
+                self.assertTrue((ROOT / f"explainer/blender/templates/{name}.py").exists(), key)
+        self.assertEqual(sorted(idx), sorted(k.split(":")[1] for k in registry() if k.startswith("html:")))
+
+    def test_blender_rejects_devanagari(self):
+        d = json.loads(json.dumps(self.data))
+        d["scenes"][3]["params"]["label"] = "संगणक"
+        with self.assertRaises(Exception):
+            B.Brief.model_validate(d)
+
+    def test_factual_needs_sources(self):
+        d = dict(self.data, sources=[])
+        with self.assertRaises(Exception):
+            B.Brief.model_validate(d)
+
+    def test_word_timing(self):
+        w = estimate_words("फक्त शून्य आणि एक", 2.0)
+        self.assertEqual(len(w), 4)
+        self.assertAlmostEqual(w[-1]["end"], 2.0, places=2)
+        al = align_to_text("एआय, शिकते!", [{"text": "एआय", "start": 0.1, "end": 0.5}], 1.0)
+        self.assertEqual(al[0]["start"], 0.1)
+        self.assertGreater(al[1]["end"], al[1]["start"])
+
+    def test_captions_and_music(self):
+        b = B.load(EXAMPLE)
+        tm = planned_timing(b)
+        for sc, s in zip(tm["scenes"], b.scenes):
+            sc["words"] = estimate_words(s.voiceover, sc["seconds"] - 0.5, 0.15)
+        with tempfile.TemporaryDirectory() as td:
+            ass = captions.build(b, tm, Path(td) / "c.ass").read_text(encoding="utf-8")
+            self.assertIn("Style: Cap,Mukta Bold", ass)
+            self.assertIn("\\kf", ass)
+            wav = music.render(6.0, [2.0, 4.0], Path(td) / "m.wav")
+            self.assertGreater(wav.stat().st_size, 48000 * 4 * 5)
+
+
+if __name__ == "__main__":
+    unittest.main()

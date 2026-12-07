@@ -1,0 +1,128 @@
+"""Scene template catalogue.
+
+Single source of truth the agents read (`python -m explainer templates`).
+Each entry must have an implementation:
+  html:<name>    -> explainer/html/templates/<name>.js   (listed in index.json)
+  blender:<name> -> explainer/blender/templates/<name>.py
+Marathi text is fine in html params. Blender params must be Latin/digits only
+(Blender has no Devanagari shaping); Marathi for blender scenes lives in
+ost/voiceover, which the caption layer renders.
+"""
+from __future__ import annotations
+
+T: dict[str, dict] = {
+    # ------------------------------------------------------------------ html
+    "html:hook_burst": {
+        "use": "Opening hook. Charge ring, spark burst, giant slam text. 3-4s.",
+        "params": {"big": "0 1", "sub": "short line (optional)", "icons": ["robot", "brain"], "color": "#hex (optional)"},
+    },
+    "html:binary_bits": {
+        "use": "Digital basics: square wave -> bits -> byte.",
+        "params": {"bits": "01001101", "label": "8 Bits = 1 Byte", "value": "77 (optional)"},
+    },
+    "html:icon_grid": {
+        "use": "2-9 concepts at once (types, parts, examples).",
+        "params": {"items": [{"icon": "brain", "label": "शिकणे"}], "cols": "2|3 (optional)"},
+    },
+    "html:flow_chain": {
+        "use": "Process / pipeline / data path, 2-5 steps, packets stream.",
+        "params": {"nodes": [{"icon": "database", "label": "SSD"}], "direction": "vertical|horizontal"},
+    },
+    "html:counter_stat": {
+        "use": "One big number that matters (₹, %, population, speed).",
+        "params": {"value": 1400000000, "prefix": "₹", "suffix": "+", "decimals": 0, "label": "...", "sub": "...", "ring": 0.8, "indian": True},
+    },
+    "html:bar_chart": {
+        "use": "Compare 2-7 quantities; highlight the winner.",
+        "params": {"bars": [{"label": "भारत", "value": 42}], "unit": "%", "highlight": 0, "max": 100, "title": "..."},
+    },
+    "html:neural_net": {
+        "use": "ML / deep learning: forward pass, backprop, falling loss.",
+        "params": {"layers": [3, 5, 5, 2], "inputs": ["x1", "x2", "x3"], "outputs": ["मांजर", "कुत्रा"], "backprop": True, "loss": True},
+    },
+    "html:orbit_fusion": {
+        "use": "Many things combine into one (multimodal, ecosystem, ingredients).",
+        "params": {"center": "AI", "items": [{"icon": "text", "label": "Text"}], "fuse_at": 0.55, "outputs": ["..."]},
+    },
+    "html:cycle_loop": {
+        "use": "Repeating cycle / feedback loop (water cycle, agent loop, habit loop).",
+        "params": {"steps": ["Goal", "Plan", "Act", "Verify"], "center": "Agent", "center_icon": "robot", "laps": 1.5},
+    },
+    "html:compare_split": {
+        "use": "Before vs after, myth vs fact, A vs B.",
+        "params": {"left": {"title": "पूर्वी", "icon": "book", "items": ["..."], "good": False},
+                   "right": {"title": "आता", "icon": "robot", "items": ["..."], "good": True}, "vs": "VS"},
+    },
+    "html:timeline": {
+        "use": "History / chronology, up to 10 events (auto-scroll).",
+        "params": {"events": [{"year": "1947", "label": "स्वातंत्र्य", "icon": "flag"}]},
+    },
+    "html:tokens_attention": {
+        "use": "LLMs / language: tokens, attention arcs, next-token probabilities.",
+        "params": {"tokens": ["AI", "डेटा", "मधून"], "focus": 2, "next": [{"tok": "शिकते", "p": 0.71}, {"tok": "धावते", "p": 0.12}]},
+    },
+    "html:code_typing": {
+        "use": "Programming: code types itself, output appears.",
+        "params": {"lines": ["def hello():", "    print('नमस्कार')"], "title": "main.py", "output": "नमस्कार"},
+    },
+    "html:quote_card": {
+        "use": "A key statement / definition / takeaway, word-by-word.",
+        "params": {"text": "...", "highlight": ["शब्द"], "by": "— source"},
+    },
+    "html:list_reveal": {
+        "use": "3-6 numbered points (reasons, tips, steps).",
+        "params": {"title": "३ कारणं", "points": ["...", "...", "..."], "icons": ["bolt", "shield", "clock"]},
+    },
+    "html:image_kenburns": {
+        "use": "A real photo/diagram you own or licensed, slow pan-zoom. Put file in explainers/<id>/assets/.",
+        "params": {"src": "explainers/<id>/assets/photo.jpg", "label": "...", "credit": "Photo: ... (CC BY)", "zoom": [1.0, 1.15], "pan": [-0.03, 0.03]},
+    },
+    "html:outro_cta": {
+        "use": "Last scene: channel + subscribe/follow CTA, loops nicely.",
+        "params": {"channel": "मराठी सेन्स", "line": "अशाच माहितीसाठी फॉलो करा", "button": "SUBSCRIBE", "icon": "bulb"},
+    },
+    # --------------------------------------------------------------- blender
+    "blender:chip_flythrough": {
+        "use": "3D dive over a glowing circuit board to a central chip; pulses race along traces.",
+        "params": {"label": "CPU (Latin/digits only)", "seed": 7, "color": "#00D4FF", "accent": "#FF6B00"},
+    },
+    "blender:neural_net_3d": {
+        "use": "3D neural network: spheres in layers, glowing pulses, slow camera orbit.",
+        "params": {"layers": [4, 6, 6, 3], "seed": 3},
+    },
+    "blender:data_towers": {
+        "use": "3D bar chart: glowing towers rise to values, camera sweeps. Labels Latin/digits.",
+        "params": {"values": [12, 30, 55, 90], "labels": ["2015", "2018", "2021", "2024"], "highlight": 3},
+    },
+    "blender:orbit_core": {
+        "use": "3D glowing core with orbiting satellites and rings; satellites collapse into the core.",
+        "params": {"count": 6, "fuse_at": 0.6, "label": "AI"},
+    },
+    "blender:globe_arcs": {
+        "use": "Wireframe globe with light arcs between cities (internet, trade, travel).",
+        "params": {"arcs": 14, "seed": 5, "focus": [19.07, 72.88]},
+    },
+    "blender:title_3d": {
+        "use": "Extruded 3D title (Latin/digits only, e.g. 'AI', '2047', 'GDP'), dramatic light sweep.",
+        "params": {"text": "AI", "sub": "optional Latin"},
+    },
+}
+
+
+def registry() -> dict[str, dict]:
+    return T
+
+
+def describe(engine: str | None = None) -> str:
+    import json
+
+    out = []
+    for k, v in T.items():
+        if engine and not k.startswith(engine + ":"):
+            continue
+        out.append(f"{k}\n  use:    {v['use']}\n  params: {json.dumps(v['params'], ensure_ascii=False)}")
+    icons = ("chip database cloud gear brain eye mic image text video audio robot user users check cross lock "
+             "shield bolt globe chart code rupee clock book star heart phone search tool leaf drop sun fort flag "
+             "question bulb target network battery wifi")
+    out.append(f"\nhtml icons: {icons}")
+    return "\n".join(out)

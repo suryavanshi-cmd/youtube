@@ -1,0 +1,209 @@
+"""Procedural, royalty-free soundtrack generated in numpy.
+
+Beat grid follows the brief BPM; a riser + impact lands on every scene cut so
+the music "edits" with the video. Moods: pulse (tech/energetic), calm
+(history/culture), epic (big reveals). Output: 48 kHz stereo WAV.
+"""
+from __future__ import annotations
+
+import wave
+from pathlib import Path
+
+import numpy as np
+
+SR = 48000
+NOTE = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+
+
+def midi_hz(m: float) -> float:
+    return 440.0 * 2 ** ((m - 69) / 12)
+
+
+def progression(key: str) -> list[list[int]]:
+    root, mode = key.split()
+    r = 57 + NOTE[root[0]]  # around A3
+    if r > 62:
+        r -= 12
+    if mode == "minor":  # i - VI - III - VII
+        degs = [(0, "m"), (8, "M"), (3, "M"), (10, "M")]
+    else:  # I - V - vi - IV
+        degs = [(0, "M"), (7, "M"), (9, "m"), (5, "M")]
+    out = []
+    for d, q in degs:
+        b = r + d
+        if b > r + 7:
+            b -= 12
+        out.append([b, b + (3 if q == "m" else 4), b + 7])
+    return out
+
+
+class Mix:
+    def __init__(self, seconds: float, seed: int = 7):
+        self.n = int(seconds * SR) + SR
+        self.L = np.zeros(self.n, np.float32)
+        self.R = np.zeros(self.n, np.float32)
+        self.rng = np.random.default_rng(seed)
+
+    def add(self, t: float, sig: np.ndarray, gain: float = 1.0, pan: float = 0.0):
+        i = int(t * SR)
+        if i >= self.n or i < 0:
+            return
+        sig = sig[: self.n - i] * gain
+        self.L[i:i + len(sig)] += sig * np.sqrt(0.5 * (1 - pan))
+        self.R[i:i + len(sig)] += sig * np.sqrt(0.5 * (1 + pan))
+
+
+def env(n: int, a: float, d: float, curve: float = 5.0) -> np.ndarray:
+    t = np.arange(n) / SR
+    att = np.clip(t / max(a, 1e-4), 0, 1)
+    dec = np.exp(-curve * np.clip(t - a, 0, None) / max(d, 1e-4))
+    return (att * dec).astype(np.float32)
+
+
+def tone(f: float, dur: float, harmonics: int = 6, kind: str = "saw", detune: float = 0.0) -> np.ndarray:
+    t = np.arange(int(dur * SR)) / SR
+    out = np.zeros_like(t)
+    for k in range(1, harmonics + 1):
+        if kind == "square" and k % 2 == 0:
+            continue
+        amp = 1 / k
+        out += amp * np.sin(2 * np.pi * f * (1 + detune) * k * t)
+    return (out / 1.6).astype(np.float32)
+
+
+def kick(dur=0.45):
+    t = np.arange(int(dur * SR)) / SR
+    f = 42 + 110 * np.exp(-t * 28)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sin(ph) * np.exp(-t * 7)).astype(np.float32)
+
+
+def noise_hit(rng, dur, hp=True, decay=40.0):
+    x = rng.uniform(-1, 1, int(dur * SR)).astype(np.float32)
+    if hp:
+        x = np.diff(x, prepend=0)  # crude high-pass
+    return x * np.exp(-np.arange(len(x)) / SR * decay).astype(np.float32)
+
+
+def clap(rng, dur=0.25):
+    x = rng.uniform(-1, 1, int(dur * SR)).astype(np.float32)
+    k = np.ones(12, np.float32) / 12
+    x = x - np.convolve(x, k, mode="same")  # band-ish
+    e = np.exp(-np.arange(len(x)) / SR * 22)
+    for o in (0.0, 0.012, 0.024):  # 3 flams
+        e[int(o * SR):] += 0.6 * np.exp(-np.arange(len(x) - int(o * SR)) / SR * 60)
+    return (x * e * 0.5).astype(np.float32)
+
+
+def riser(rng, dur):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    x = rng.uniform(-1, 1, n).astype(np.float32)
+    x = np.diff(x, prepend=0)
+    sweep = np.sin(2 * np.pi * np.cumsum(200 + 2400 * (t / dur) ** 2) / SR) * 0.3
+    return ((x * 0.5 + sweep) * (t / dur) ** 2).astype(np.float32)
+
+
+def impact(rng):
+    n = int(1.6 * SR)
+    t = np.arange(n) / SR
+    sub = np.sin(2 * np.pi * np.cumsum(60 * np.exp(-t * 1.5) + 28) / SR) * np.exp(-t * 2.5)
+    nz = rng.uniform(-1, 1, n) * np.exp(-t * 9) * 0.4
+    nz = np.convolve(nz, np.ones(30) / 30, mode="same")  # low-pass-ish
+    return (sub * 0.9 + nz).astype(np.float32)
+
+
+def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
+           key: str = "A minor", mood: str = "pulse", seed: int = 7) -> Path:
+    m = Mix(total + 1.0, seed)
+    rng = m.rng
+    beat = 60.0 / bpm
+    bar = beat * 4
+    chords = progression(key)
+    end = total - 1.2  # drums drop out for the tail
+    intro = min(boundaries[0] if boundaries else 3.0, 4.0)
+
+    # pads (all moods)
+    nb = int(np.ceil(total / (bar * 2)))
+    for b in range(nb):
+        t0 = b * bar * 2
+        ch = chords[b % 4]
+        dur = min(bar * 2, total + 0.8 - t0)
+        if dur <= 0.1:
+            break
+        for nmid in ch:
+            for det, pan in ((-0.004, -0.5), (0.004, 0.5)):
+                sig = tone(midi_hz(nmid), dur, 5, "saw", det)
+                e = np.minimum(1, np.minimum(np.arange(len(sig)) / (0.4 * SR), (len(sig) - np.arange(len(sig))) / (0.3 * SR)))
+                m.add(t0, sig * e.astype(np.float32), 0.035 if mood != "calm" else 0.05, pan)
+        # bass
+        if mood == "calm":
+            sig = tone(midi_hz(ch[0] - 12), dur, 3, "saw") * env(int(dur * SR), 0.05, dur, 2)
+            m.add(t0, sig, 0.18)
+        elif t0 >= intro - 1e-3 and t0 < end:
+            for e8 in range(int(dur / (beat / 2))):
+                tt = t0 + e8 * beat / 2
+                if tt >= end:
+                    break
+                m.add(tt, tone(midi_hz(ch[0] - 12), beat / 2 * 0.9, 4, "saw") * env(int(beat / 2 * 0.9 * SR), 0.005, 0.25, 3), 0.17)
+        # arp
+        step = beat / 4 if mood == "pulse" else beat / 2
+        if t0 >= (intro if mood == "pulse" else 0) - 1e-3:
+            for k in range(int(dur / step)):
+                tt = t0 + k * step
+                if tt >= end + 0.8:
+                    break
+                note = ch[k % 3] + (12 if (k // 3) % 2 else 24)
+                g = 0.05 if mood == "pulse" else 0.04
+                m.add(tt, tone(midi_hz(note), 0.16, 5, "square") * env(int(0.16 * SR), 0.002, 0.1, 5), g, 0.35 if k % 2 else -0.35)
+
+    # drums
+    nbeats = int(end / beat)
+    for b in range(nbeats):
+        t = b * beat
+        if mood == "calm":
+            if t >= intro and b % 2 == 1:
+                m.add(t, noise_hit(rng, 0.06), 0.05, 0.2)
+            continue
+        if t < intro:
+            if mood == "pulse" and b % 4 == 0 and b > 0:
+                m.add(t, kick(), 0.7)
+            continue
+        if mood == "epic":
+            if b % 2 == 0:
+                m.add(t, kick(0.7), 1.0)
+            if b % 4 == 3:
+                m.add(t, clap(rng), 0.5)
+            continue
+        m.add(t, kick(), 0.85)
+        if b % 2 == 1:
+            m.add(t, clap(rng), 0.45)
+        m.add(t + beat / 2, noise_hit(rng, 0.07), 0.09, 0.3)
+        if total > 20 and t > total * 0.4:
+            m.add(t + beat / 4, noise_hit(rng, 0.05), 0.04, -0.3)
+            m.add(t + 3 * beat / 4, noise_hit(rng, 0.05), 0.04, -0.3)
+
+    # transitions: riser into every cut, impact on it
+    for bt in boundaries:
+        if bt <= 0.5 or bt >= total - 0.2:
+            continue
+        m.add(bt - 0.7, riser(rng, 0.7), 0.16 if mood != "calm" else 0.08)
+        m.add(bt, impact(rng), 0.5 if mood != "calm" else 0.25)
+    m.add(0.0, impact(rng), 0.6)
+    m.add(max(0, total - 2.4), riser(rng, 2.2), 0.22)
+
+    # master: soft clip + normalize + fade out
+    x = np.stack([m.L, m.R], axis=1)[: int((total + 0.05) * SR)]
+    x = np.tanh(x * 1.4) / np.tanh(1.4)
+    peak = np.max(np.abs(x)) or 1
+    x = x / peak * 0.89
+    fo = int(0.6 * SR)
+    x[-fo:] *= np.linspace(1, 0, fo)[:, None]
+    pcm = (x * 32767).astype("<i2")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(out), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+    return out

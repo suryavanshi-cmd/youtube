@@ -1,5 +1,7 @@
 # YouTube Automation
 
+**New:** Marathi explainer video factory (TTS, canvas + Blender scenes, karaoke captions, music) — see [docs/EXPLAINER.md](docs/EXPLAINER.md).
+
 Upload existing videos using Python and YouTube Data API v3. Private by default; explicit approval for publishing.
 
 ## Setup

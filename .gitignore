@@ -13,3 +13,5 @@ logs/
 *.mkv
 .DS_Store
 !.env.example
+build/
+assets/fonts/*.ttf
