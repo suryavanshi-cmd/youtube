@@ -13,3 +13,5 @@ logs/
 *.mkv
 .DS_Store
 !.env.example
+# agent prompts waiting for an answer
+*.prompt.md
