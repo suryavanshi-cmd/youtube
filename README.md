@@ -1,30 +1,88 @@
-# YouTube Automation
+# YouTube Automation: content studio agents
 
-Upload existing videos using Python and YouTube Data API v3. Private by default; explicit approval for publishing.
+A local-first studio that turns researched, original ideas into vertical
+(1080x1920) shorts for YouTube and Instagram, one small agent per job, with
+rights, QC and human-review gates before anything is published.
 
-## Setup
-1. Create a YouTube channel and a Google Cloud project.
-2. Enable YouTube Data API v3: https://console.cloud.google.com/apis/library/youtube.googleapis.com
-3. Configure Google Auth Platform, add your Google account as a test user if required, and create a Desktop OAuth client: https://console.cloud.google.com/auth/clients
-4. Download the OAuth JSON as client_secrets.json in this folder. Never commit it.
+**Safe by default:** publishing is off in `config/channels.json`, every channel is
+disabled, and nothing uploads without a recorded human approval.
+
+## Folder structure
+
+```
+.
+├── agents/                  # one folder per agent (code + README, prompt.md where an LLM helps)
+│   ├── core/                # shared: config, brief schema, SQLite job state, ffmpeg helpers, LLM providers
+│   ├── research/            # 1. topic -> cited original ideas
+│   ├── scriptwriter/        # 2. idea -> draft brief (scenes, title, description)
+│   ├── compliance/          # 3. GATE: rights, audience, AI disclosure, sources, no copyright evasion
+│   ├── narrator/            # 4. voice per scene (macOS say, espeak-ng, your files) or silent
+│   ├── renderer/            # 5. 1080x1920 H.264 MP4, -14 LUFS / -1 dBTP
+│   ├── qc/                  # 6. GATE: 13 automated checks + preview stills
+│   ├── reviewer/            # 7. GATE: a person approves or rejects
+│   ├── scheduler/           # 8. daily caps per channel/platform and overall
+│   ├── publisher/           # 9. official APIs only (YouTube Data API v3; Instagram planned)
+│   ├── analytics/           # 10. Studio CSV -> report -> back into research
+│   └── orchestrator/        # runs the chain, resumable, logs every step
+├── config/channels.json     # 10 channels, caps, timezone, publishing switch
+├── briefs/
+│   ├── examples/            # ready-made briefs
+│   ├── ideas/               # research output
+│   └── drafts/              # scriptwriter output (needs your review)
+├── docs/                    # architecture, agents, analysis, launch, secrets, research
+├── tests/                   # unittest suite (24 tests; renders real video when ffmpeg exists)
+├── .claude/agents/          # Claude Code sub-agents that operate each stage
+├── upload.py                # manual one-off uploader (unchanged usage)
+└── .github/workflows/       # offline CI + manual upload workflow
+```
+
+Generated files go to `videos/jobs/<job>/` and `logs/` (both git-ignored).
+
+## Quick start (Mac mini)
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+cd ~/youtube-automation
+git pull
+python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt
-mkdir -p videos
+brew install ffmpeg-full                      # Homebrew's plain ffmpeg has no drawtext filter
+export PATH="/opt/homebrew/opt/ffmpeg-full/bin:$PATH"
+
+python -m unittest discover -s tests -v
+python -m agents status
+python -m agents run --brief briefs/examples/original_story.json      # renders + QC, stops for review
+open videos/jobs/*/final.mp4
+python -m agents review --job <id> --approve --by Gaurav
+python -m agents schedule --job <id> --platform youtube
+python -m agents publish --job <id> --dry-run
+```
+
+Marathi/Hindi text needs a Devanagari font: add `--font /path/NotoSansDevanagari-Regular.ttf`.
+Narration: `--tts say --voice <name>` (macOS) or `--tts files` with per-scene `"audio"` in the brief.
+
+## Full flow
+
+```
+research ─▶ scriptwriter ─▶ [you fact-check + set rights flags] ─▶ compliance ─▶ narrator
+   ▲                                                                                │
+   │                                                                                ▼
+analytics ◀── publisher ◀── scheduler ◀── [you approve] ◀── reviewer ◀── qc ◀── renderer
+```
+
+See [docs/AGENTS.md](docs/AGENTS.md) for every agent's inputs, outputs and gates,
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the state machine, and
+[docs/ANALYSIS.md](docs/ANALYSIS.md) for what's done, what's missing and what's next.
+
+## Manual upload (unchanged)
+
+`upload.py` still uploads one existing file. Private by default; public or scheduled
+needs `--approve-publish`.
+
+```bash
+python upload.py --authorize
 python upload.py --file videos/video.mp4 --title "First video" --not-made-for-kids
 ```
 
-Choose the audience flag truthfully. First run opens Google authorization in your browser. Select the correct channel. The token is stored locally and refreshed when possible.
-
-For public publishing add --privacy public --approve-publish. For scheduled publishing use --publish-at with a future ISO-8601 timestamp including timezone and --approve-publish. YouTube API/project restrictions may prevent public visibility. Check YouTube Studio after upload. External OAuth testing refresh tokens may expire after seven days.
-
-The script uses resumable chunks and retries within a run. It does not persist upload sessions across process restarts or prevent duplicate uploads; verify Studio before rerunning after an uncertain failure. Do not upload content you lack permission to publish.
-
-Official guide: https://developers.google.com/youtube/data/guides/uploading_a_video
-
-## Local environment and GitHub Actions
-Copy .env.example to .env. Set YOUTUBE_CLIENT_SECRETS_JSON to the single-line desktop OAuth JSON (or use client_secrets.json). Run `python upload.py --authorize` to generate token.json without uploading. Set YOUTUBE_TOKEN_JSON in .env to the single-line token JSON if desired; otherwise token.json is used. Environment variables take precedence over .env. Remove stale token JSON from .env after reauthorization.
-
-For GitHub Actions, set repository secret YOUTUBE_TOKEN_JSON to the complete token.json and VIDEO_URL to a direct HTTPS video download URL. Run Upload YouTube video from Actions. No client JSON is required in CI. Refresh tokens must remain valid; external OAuth testing tokens generally expire in seven days. Never rerun an uncertain upload without checking YouTube Studio. The workflow is manual, not a daily queue.
+Setup for OAuth (Google Cloud project, YouTube Data API v3, Desktop OAuth client saved as
+`client_secrets.json`) and the GitHub Actions upload workflow are in [docs/SECRETS.md](docs/SECRETS.md).
+Do not upload content you lack permission to publish.

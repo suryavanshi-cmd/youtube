@@ -14,7 +14,8 @@
         "instagram"
       ],
       "daily_limit": 1,
-      "secret_prefix": "MARATHI_SENSE"
+      "secret_prefix": "MARATHI_SENSE",
+      "legacy_token": true
     },
     {
       "id": "ai_tomorrow",
