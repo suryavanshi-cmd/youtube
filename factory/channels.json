@@ -1,0 +1,137 @@
+{
+  "publishing_enabled": false,
+  "daily_limit": 5,
+  "timezone": "Asia/Kolkata",
+  "channels": [
+    {
+      "id": "marathi_sense",
+      "name": "Marathi Sense",
+      "language": "mr",
+      "topic": "Maharashtra culture and history",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "MARATHI_SENSE"
+    },
+    {
+      "id": "ai_tomorrow",
+      "name": "AI Tomorrow",
+      "language": "en",
+      "topic": "AI tools and agents",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "AI_TOMORROW"
+    },
+    {
+      "id": "epic_bharat",
+      "name": "Epic Bharat",
+      "language": "hi",
+      "topic": "Indian epics with source attribution",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "EPIC_BHARAT"
+    },
+    {
+      "id": "cricket_decode",
+      "name": "Cricket Decode",
+      "language": "hi",
+      "topic": "Cricket statistics and history",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "CRICKET_DECODE"
+    },
+    {
+      "id": "cinema_lens",
+      "name": "Cinema Lens",
+      "language": "hi",
+      "topic": "Original film analysis",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "CINEMA_LENS"
+    },
+    {
+      "id": "money_simplified",
+      "name": "Money Simplified",
+      "language": "hi",
+      "topic": "Financial literacy",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "MONEY_SIMPLIFIED"
+    },
+    {
+      "id": "curious_universe",
+      "name": "Curious Universe",
+      "language": "en",
+      "topic": "Science and space",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "CURIOUS_UNIVERSE"
+    },
+    {
+      "id": "tiny_tales_studio",
+      "name": "Tiny Tales Studio",
+      "language": "en",
+      "topic": "Original fictional animation",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "TINY_TALES_STUDIO"
+    },
+    {
+      "id": "taste_of_bharat",
+      "name": "Taste of Bharat",
+      "language": "hi",
+      "topic": "Indian food culture",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "TASTE_OF_BHARAT"
+    },
+    {
+      "id": "developer_mind",
+      "name": "Developer Mind",
+      "language": "en",
+      "topic": "Software engineering",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "DEVELOPER_MIND"
+    }
+  ]
+}
