@@ -13,9 +13,10 @@
   const W = 1080, H = 1920;
   const templates = {};
   const IMAGES = {};
-  let canvas, ctx, layer, lctx, grain;
+  let canvas, ctx, layer, lctx, grain, hostLayer, hctx;
   let brief = null, theme = null, timing = null;
   let cur = null; // {index, scene, start, dur, total, state, tpl}
+  let CARTOON = false, INK = '#1D1D24', GT = 0; // style flags + global time (for line boil)
 
   // ---------- math / easing ----------
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -62,10 +63,41 @@
   // ---------- fonts ----------
   const DEV = /[ऀ-ॿ]/;
   function font(size, weight = 800, family) {
-    const fam = family || "'Mukta', 'Archivo', sans-serif";
+    const fam = family || (CARTOON ? "'Baloo 2', 'Mukta', sans-serif" : "'Mukta', 'Archivo', sans-serif");
     return `${weight} ${size}px ${fam}`;
   }
   const MONO = "'IBM Plex Mono', monospace";
+  const HAND = "'Kalam', 'Baloo 2', 'Mukta', cursive";
+
+  // ---------- hand-drawn (rough) paths for cartoon style ----------
+  // Lines "boil" (re-jitter) 8x per second like hand-drawn animation.
+  function roughPts(pts, seed, amp) {
+    const r = rng(seed + Math.floor(GT * 8) * 7919);
+    return pts.map(([x, y]) => [x + (r() - 0.5) * amp, y + (r() - 0.5) * amp]);
+  }
+  function strokePts(c, pts, closed) {
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; c.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); }
+    const L = pts[pts.length - 1]; c.lineTo(L[0], L[1]); if (closed) c.closePath(); c.stroke();
+  }
+  function roughStroke(c, pts, closed, color, lw, seed) {
+    c.save(); c.strokeStyle = color; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.lineWidth = lw; strokePts(c, roughPts(pts, seed, 2.2), closed);
+    c.globalAlpha *= 0.35; c.lineWidth = lw * 0.55; strokePts(c, roughPts(pts, seed + 17, 3.2), closed);
+    c.restore();
+  }
+  function rrectPts(x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2)); const pts = [];
+    const arc = (cx, cy, a0) => { for (let i = 0; i <= 4; i++) { const a = a0 + (i / 4) * Math.PI / 2; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } };
+    const seg = (x1, y1, x2, y2) => { const n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / 60)); for (let i = 1; i < n; i++) pts.push([lerp(x1, x2, i / n), lerp(y1, y2, i / n)]); };
+    arc(x + w - r, y + r, -Math.PI / 2); seg(x + w, y + r, x + w, y + h - r);
+    arc(x + w - r, y + h - r, 0); seg(x + w - r, y + h, x + r, y + h);
+    arc(x + r, y + h - r, Math.PI / 2); seg(x, y + h - r, x, y + r);
+    arc(x + r, y + r, Math.PI); seg(x + r, y, x + w - r, y);
+    pts.push(pts[0]); return pts;
+  }
+  function circPts(x, y, r) { const n = Math.max(12, Math.min(40, Math.round(r / 3))); const pts = []; for (let i = 0; i <= n + 1; i++) { const a = (i / n) * Math.PI * 2 - 0.3; pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); } return pts; }
+  const seedOf = (...v) => hashStr(v.map((n) => Math.round(n)).join(','));
 
   // ---------- drawing helpers (bound to a ctx) ----------
   function makeG(c) {
@@ -73,7 +105,8 @@
       ctx: c, W, H, E, clamp, lerp, prog, pulse, stagger, rng, hashStr, rgba, mix, font, MONO,
       theme, brief,
       stage: { x: 90, y: 470, w: 900, h: 910, cx: 540, cy: 925 },
-      glow(color, blur) { c.shadowColor = color; c.shadowBlur = blur; },
+      HAND, cartoon: CARTOON, ink: INK,
+      glow(color, blur) { if (CARTOON) return; c.shadowColor = color; c.shadowBlur = blur; },
       noGlow() { c.shadowBlur = 0; c.shadowColor = 'transparent'; },
       text(str, x, y, o = {}) {
         str = String(str);
@@ -103,17 +136,37 @@
       rrect(x, y, w, h, r, fill, stroke, lw = 3) {
         c.beginPath(); c.roundRect(x, y, w, h, r);
         if (fill) { c.fillStyle = fill; c.fill(); }
-        if (stroke) { c.lineWidth = lw; c.strokeStyle = stroke; c.stroke(); }
+        if (stroke) {
+          if (CARTOON && w > 14 && h > 14) roughStroke(c, rrectPts(x, y, w, h, r), true, INK, Math.max(lw, 4), seedOf(x, y, w, h));
+          else { c.lineWidth = lw; c.strokeStyle = stroke; c.stroke(); }
+        }
       },
       circle(x, y, r, fill, stroke, lw = 3) {
         c.beginPath(); c.arc(x, y, Math.max(0, r), 0, Math.PI * 2);
         if (fill) { c.fillStyle = fill; c.fill(); }
-        if (stroke) { c.lineWidth = lw; c.strokeStyle = stroke; c.stroke(); }
+        if (stroke) {
+          if (CARTOON && r > 10) roughStroke(c, circPts(x, y, r), false, stroke, Math.max(lw, 3), seedOf(x, y, r));
+          else { c.lineWidth = lw; c.strokeStyle = stroke; c.stroke(); }
+        }
       },
       line(x1, y1, x2, y2, color, lw = 3, k = 1) {
-        c.beginPath(); c.moveTo(x1, y1); c.lineTo(lerp(x1, x2, k), lerp(y1, y2, k));
+        const ex = lerp(x1, x2, k), ey = lerp(y1, y2, k);
+        if (CARTOON && Math.hypot(ex - x1, ey - y1) > 30) {
+          const n = Math.max(2, Math.round(Math.hypot(ex - x1, ey - y1) / 70)); const pts = [];
+          for (let i = 0; i <= n; i++) pts.push([lerp(x1, ex, i / n), lerp(y1, ey, i / n)]);
+          roughStroke(c, pts, false, color, lw, seedOf(x1, y1, x2, y2)); return;
+        }
+        c.beginPath(); c.moveTo(x1, y1); c.lineTo(ex, ey);
         c.strokeStyle = color; c.lineWidth = lw; c.lineCap = 'round'; c.stroke();
       },
+      /** hand-drawn outline helpers (work in both styles) */
+      sketchRect(x, y, w, h, r, fill, color, lw = 5) { if (fill) { c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = fill; c.fill(); } roughStroke(c, rrectPts(x, y, w, h, r), true, color ?? INK, lw, seedOf(x, y, w, h)); },
+      sketchCircle(x, y, r, fill, color, lw = 5) { if (fill) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = fill; c.fill(); } roughStroke(c, circPts(x, y, r), false, color ?? INK, lw, seedOf(x, y, r)); },
+      sketchPath(pts, closed, color, lw = 5, fill) { if (fill) { c.beginPath(); c.moveTo(...pts[0]); pts.slice(1).forEach((p) => c.lineTo(...p)); c.closePath(); c.fillStyle = fill; c.fill(); } roughStroke(c, pts, closed, color ?? INK, lw, seedOf(...pts.flat().slice(0, 6))); },
+      /** soft pastel tint of a colour for cartoon fills */
+      tint: (col, k = 0.2) => mix('#FFFFFF', col, k),
+      /** yellow highlighter swipe behind text */
+      highlight(x, y, w, h, k = 1, col = '#FFE066') { c.save(); c.globalAlpha *= 0.85; c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w * k, h, h * 0.3); c.fill(); c.restore(); },
       arrow(x1, y1, x2, y2, color, lw = 4, k = 1, head = 18) {
         const ex = lerp(x1, x2, k), ey = lerp(y1, y2, k);
         g.line(x1, y1, ex, ey, color, lw);
@@ -135,6 +188,13 @@
       /** glassy card */
       card(x, y, w, h, o = {}) {
         const col = o.color ?? theme.primary;
+        if (CARTOON) {
+          c.save(); c.globalAlpha *= o.alpha ?? 1; const r = o.r ?? 26;
+          c.fillStyle = rgba(INK, 0.13); c.beginPath(); c.roundRect(x + 7, y + 9, w, h, r); c.fill();
+          c.fillStyle = o.fill ?? mix('#FFFFFF', col, 0.2); c.beginPath(); c.roundRect(x, y, w, h, r); c.fill();
+          roughStroke(c, rrectPts(x, y, w, h, r), true, INK, o.lw ? Math.max(4, o.lw + 1) : 4.5, seedOf(x, y, w, h));
+          c.restore(); return;
+        }
         c.save(); c.globalAlpha *= o.alpha ?? 1;
         g.glow(rgba(col, 0.55), o.glow ?? 26);
         g.rrect(x, y, w, h, o.r ?? 26, rgba(mix(theme.bg, col, 0.12), 0.92), rgba(col, 0.9), o.lw ?? 3);
@@ -151,6 +211,7 @@
       icon(name, x, y, s, color, alpha = 1) { drawIcon(c, name, x, y, s, color ?? theme.text, alpha); },
       particles(seed, n, t, o = {}) {
         const r = rng(seed); const col = o.color ?? theme.primary;
+        if (CARTOON) n = Math.round(n * 0.35);
         for (let i = 0; i < n; i++) {
           const x0 = r() * W, y0 = r() * H, sp = 20 + r() * 60, sz = 1 + r() * 3, ph = r() * 6.28;
           const x = (x0 + Math.sin(t * 0.6 + ph) * 30) % W, y = ((y0 - t * sp) % H + H) % H;
@@ -163,7 +224,8 @@
         const r = rng(seed); const n = o.n ?? 40;
         for (let i = 0; i < n; i++) {
           const a = r() * Math.PI * 2, sp = (o.speed ?? 520) * (0.4 + r() * 0.8);
-          const d = sp * E.outCubic(k); const col = r() > 0.5 ? theme.primary : theme.accent;
+          const d = sp * E.outCubic(k); const col = [theme.primary, theme.accent, theme.good, '#FFC83D'][Math.floor(r() * 4)];
+          if (CARTOON) { const px = x + Math.cos(a) * d, py = y + Math.sin(a) * d + 300 * k * k, rot = r() * 6 + k * 8; c.save(); c.translate(px, py); c.rotate(rot); c.globalAlpha *= 1 - k * 0.7; c.fillStyle = col; c.fillRect(-7, -4, 14, 8); c.restore(); continue; }
           g.circle(x + Math.cos(a) * d, y + Math.sin(a) * d, (1 - k) * (2 + r() * 5), rgba(col, 1 - k));
         }
       },
@@ -246,6 +308,10 @@
   }
   function background(c, gt, sceneIdx) {
     c.fillStyle = theme.bg; c.fillRect(0, 0, W, H);
+    if (CARTOON) {
+      if (theme.grid) { c.fillStyle = rgba(INK, 0.06); for (let y = 30; y < H; y += 48) for (let x = 30; x < W; x += 48) c.fillRect(x, y, 3, 3); }
+      return;
+    }
     const blobs = [[theme.primary, 0.18, 0.28, 700], [theme.accent, 0.82, 0.72, 760], [theme.primary, 0.7, 0.1, 520]];
     blobs.forEach(([col, bx, by, r], i) => {
       const x = W * bx + Math.sin(gt * 0.23 + i * 2 + sceneIdx) * 90, y = H * by + Math.cos(gt * 0.19 + i) * 120;
@@ -265,6 +331,13 @@
     c.fillStyle = v; c.fillRect(0, 0, W, H);
   }
   function chrome(c, gt) {
+    if (CARTOON) {
+      const k = clamp(gt / (cur?.total || 1));
+      c.fillStyle = rgba(INK, 0.08); c.fillRect(0, 0, W, 10);
+      c.fillStyle = theme.primary; c.fillRect(0, 0, W * k, 10);
+      if (cur) { c.save(); c.font = font(28, 700); c.fillStyle = rgba(INK, 0.45); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(`${cur.index + 1} / ${brief.scenes.length}`, 70, 118); c.restore(); }
+      return;
+    }
     // grain (seeded per frame for determinism)
     const fr = Math.round(gt * 30); const r = rng(fr + 7);
     c.save(); c.globalCompositeOperation = 'overlay'; c.drawImage(grain, -r() * 256, -r() * 256, W + 512, H + 512); c.restore();
@@ -281,6 +354,139 @@
     }
   }
 
+
+  // ---------- stage layouts ----------
+  const STAGE_FULL = { x: 90, y: 470, w: 900, h: 910, cx: 540, cy: 925 };
+  const STAGE_CORNER = { x: 90, y: 440, w: 900, h: 680, cx: 540, cy: 780 }; // host occupies the bottom strip
+  function stageFor(mode, tpl) { return mode === 'corner' && tpl && tpl.fluid ? Object.assign({}, STAGE_CORNER) : Object.assign({}, STAGE_FULL); }
+
+  // ---------- host: original cartoon presenter, drawn entirely in code ----------
+  // Lip-sync from TTS word timings; blinks, bobs, gestures. Poses: talk point wow think wave thumbs idle.
+  function speech(t, words, dur) {
+    if (words && words.length) {
+      for (const w of words) if (t >= w.start - 0.02 && t <= w.end + 0.04) {
+        const ph = hashStr(w.text) % 7;
+        return 0.25 + 0.75 * Math.abs(Math.sin((t - w.start) * 13 + ph));
+      }
+      return 0;
+    }
+    return t > 0.3 && t < dur - 0.4 ? 0.3 + 0.6 * Math.abs(Math.sin(t * 11)) * (Math.sin(t * 2.3) > -0.6 ? 1 : 0) : 0;
+  }
+  function ik(sx, sy, hx, hy, L1, L2, bend) {
+    let dx = hx - sx, dy = hy - sy; let d = Math.hypot(dx, dy); const maxd = L1 + L2 - 1;
+    if (d > maxd) { dx *= maxd / d; dy *= maxd / d; d = maxd; }
+    const a = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1));
+    const base = Math.atan2(dy, dx), ea = base + bend * a;
+    return [sx + Math.cos(ea) * L1, sy + Math.sin(ea) * L1, sx + dx, sy + dy];
+  }
+  function drawHost(g, t, dur, h, mode, words, params) {
+    const c = g.ctx;
+    const side = h.side === 'right' ? 'right' : 'left';
+    const full = mode === 'full';
+    const s = full ? 1.75 : 0.8;
+    const fx = full ? W / 2 : side === 'left' ? 195 : W - 195, fy = full ? 1440 : 1445;
+    const mir = side === 'right' && !full ? -1 : 1;
+    const pose = h.pose || (full ? 'talk' : 'talk');
+    const open = speech(t, words, dur);
+    const talking = open > 0;
+    const bob = talking ? -Math.abs(Math.sin(t * 5.2)) * 5 : Math.sin(t * 2) * 2;
+    const jump = pose === 'wow' ? -Math.abs(Math.sin(t * 6)) * 14 * (t < 1.2 ? 1 : 0.3) : 0;
+    const enter = full ? 1 : E.outBack(clamp(t / 0.35));
+    // local -> world
+    c.save(); c.translate(fx, fy); c.scale(s * mir, s * enter); c.translate(0, bob + jump);
+    const ink = INK, lw = 5;
+    // target for pointing (world -> local)
+    const tw = h.at || [STAGE_CORNER.cx, STAGE_CORNER.cy];
+    const tl = [((tw[0] - fx) / s) * mir, (tw[1] - fy) / s - bob - jump];
+    // shadow
+    c.fillStyle = rgba(ink, 0.12); c.beginPath(); c.ellipse(0, 4 - bob - jump, 78, 13, 0, 0, Math.PI * 2); c.fill();
+    const fillStroke = (path, fill) => { path(); c.fillStyle = fill; c.fill(); c.lineWidth = lw; c.strokeStyle = ink; c.lineJoin = 'round'; c.stroke(); };
+    // legs + shoes
+    [-1, 1].forEach((d) => {
+      fillStroke(() => { c.beginPath(); c.roundRect(d * 20 - 13, -100, 26, 96, 10); }, h.pants);
+      fillStroke(() => { c.beginPath(); c.ellipse(d * 24, -6, 28, 13, 0, 0, Math.PI * 2); }, '#3A3A46');
+    });
+    // arms (behind torso for far arm? keep both in front for clarity)
+    const shoulderL = [-58, -198], shoulderR = [58, -198];
+    let hl = [-80, -96 + Math.sin(t * 2) * 3], hr = [80, -96 + Math.sin(t * 2 + 1) * 3], bendL = -1, bendR = 1;
+    const sw = Math.sin(t * 3.1), sw2 = Math.sin(t * 2.3 + 1);
+    if (pose === 'talk') { hr = [108 + sw * 10, -230 + sw2 * 26]; bendR = 1; }
+    if (pose === 'point') {
+      const dx = tl[0] - shoulderR[0], dy = tl[1] - shoulderR[1], d = Math.hypot(dx, dy) || 1;
+      hr = [shoulderR[0] + (dx / d) * 128, shoulderR[1] + (dy / d) * 128]; hl = [-62, -122]; bendL = 1;
+    }
+    if (pose === 'wow') { hl = [-100, -330]; hr = [100, -330]; bendL = 1; bendR = -1; }
+    if (pose === 'think') { hr = [22, -242]; bendR = 1; hl = [-20, -128]; bendL = 1; }
+    if (pose === 'wave') { hr = [120 + Math.sin(t * 9) * 22, -330]; bendR = 1; }
+    if (pose === 'thumbs') { hr = [112, -262]; bendR = 1; }
+    const arm = (sh, hd, bend) => {
+      const [ex, ey, hx, hy] = ik(sh[0], sh[1], hd[0], hd[1], 70, 66, bend);
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      c.beginPath(); c.moveTo(sh[0], sh[1]); c.lineTo(ex, ey); c.lineTo(hx, hy); c.strokeStyle = ink; c.lineWidth = 34; c.stroke();
+      c.strokeStyle = h.skin; c.lineWidth = 24; c.stroke();
+      c.beginPath(); c.moveTo(sh[0], sh[1]); c.lineTo(lerp(sh[0], ex, 0.55), lerp(sh[1], ey, 0.55)); c.strokeStyle = ink; c.lineWidth = 40; c.stroke(); c.strokeStyle = h.shirt; c.lineWidth = 30; c.stroke();
+      fillStroke(() => { c.beginPath(); c.arc(hx, hy, 18, 0, Math.PI * 2); }, h.skin);
+      return [hx, hy];
+    };
+    // torso
+    fillStroke(() => { c.beginPath(); c.roundRect(-64, -222, 128, 132, [40, 40, 22, 22]); }, h.shirt);
+    c.save(); c.translate(0, -158); drawIcon(c, h.logo || 'chip', 0, 0, 46, '#FFFFFF', 0.95); c.restore();
+    const hand = arm(shoulderL, hl, bendL); const handR = arm(shoulderR, hr, bendR);
+    if (pose === 'thumbs') fillStroke(() => { c.beginPath(); c.roundRect(handR[0] - 7, handR[1] - 40, 14, 30, 7); }, h.skin);
+    if (pose === 'point') { const a = Math.atan2(hr[1] - shoulderR[1], hr[0] - shoulderR[0]); fillStroke(() => { c.beginPath(); c.save(); c.translate(handR[0], handR[1]); c.rotate(a); c.roundRect(8, -6, 26, 12, 6); c.restore(); }, h.skin); }
+    // neck + head
+    fillStroke(() => { c.beginPath(); c.roundRect(-14, -238, 28, 24, 6); }, h.skin);
+    const hy = -318, tilt = pose === 'think' ? -0.08 : Math.sin(t * 1.7) * 0.04;
+    c.save(); c.translate(0, hy); c.rotate(tilt);
+    [-1, 1].forEach((d) => fillStroke(() => { c.beginPath(); c.arc(d * 86, 6, 17, 0, Math.PI * 2); }, h.skin));
+    fillStroke(() => { c.beginPath(); c.arc(0, 0, 88, 0, Math.PI * 2); }, h.skin);
+    // hair: cap + fringe + cowlick
+    fillStroke(() => { c.beginPath(); c.arc(0, 4, 92, Math.PI * 1.06, Math.PI * 1.94); c.quadraticCurveTo(60, -40, 30, -46); c.quadraticCurveTo(10, -30, -8, -48); c.quadraticCurveTo(-40, -30, -70, -44); c.closePath(); }, h.hair);
+    fillStroke(() => { c.beginPath(); c.moveTo(4, -88); c.quadraticCurveTo(26, -122, 40, -104); c.quadraticCurveTo(22, -108, 18, -86); c.closePath(); }, h.hair);
+    // eyes
+    const blink = ((t + (cur ? cur.index * 0.7 : 0)) % 3.4) < 0.12;
+    const look = pose === 'point' ? [Math.sign(tl[0]) * 0.8, tl[1] < -330 ? -0.6 : 0] : full ? [0, 0] : [0.7, -0.3];
+    [-1, 1].forEach((d) => {
+      const ex = d * 32, ey = -6;
+      if (blink) { c.beginPath(); c.moveTo(ex - 18, ey); c.quadraticCurveTo(ex, ey + 8, ex + 18, ey); c.strokeStyle = ink; c.lineWidth = 5; c.stroke(); return; }
+      fillStroke(() => { c.beginPath(); c.ellipse(ex, ey, 19, pose === 'wow' ? 27 : 23, 0, 0, Math.PI * 2); }, '#FFFFFF');
+      c.fillStyle = ink; c.beginPath(); c.arc(ex + look[0] * 7, ey + look[1] * 7 + 2, 9.5, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(ex + look[0] * 7 + 3, ey + look[1] * 7 - 2, 3, 0, Math.PI * 2); c.fill();
+    });
+    // brows
+    const br = pose === 'wow' ? -14 : pose === 'think' ? -6 : talking ? -3 * open : 0;
+    c.lineWidth = 6; c.strokeStyle = ink; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(-48, -40 + br); c.quadraticCurveTo(-32, -48 + br, -16, -40 + br); c.stroke();
+    c.beginPath(); c.moveTo(16, -40 + br + (pose === 'think' ? -8 : 0)); c.quadraticCurveTo(32, -48 + br + (pose === 'think' ? -10 : 0), 48, -40 + br); c.stroke();
+    // cheeks
+    c.fillStyle = 'rgba(255,110,110,0.25)'; [-1, 1].forEach((d) => { c.beginPath(); c.arc(d * 54, 28, 13, 0, Math.PI * 2); c.fill(); });
+    // mouth
+    if (pose === 'wow' && !talking) { fillStroke(() => { c.beginPath(); c.ellipse(0, 44, 13, 17, 0, 0, Math.PI * 2); }, '#5A1A22'); }
+    else if (talking) {
+      const mh = 6 + open * 24;
+      fillStroke(() => { c.beginPath(); c.ellipse(0, 42, 22, mh / 2 + 2, 0, 0, Math.PI * 2); }, '#5A1A22');
+      if (open > 0.4) { c.fillStyle = '#FF7B8A'; c.beginPath(); c.ellipse(0, 42 + mh / 4, 12, mh / 5, 0, 0, Math.PI * 2); c.fill(); }
+    } else { c.beginPath(); c.moveTo(-22, 36); c.quadraticCurveTo(0, 56, 22, 36); c.strokeStyle = ink; c.lineWidth = 6; c.stroke(); }
+    c.restore(); // head
+    c.restore(); // host
+    // speech bubble (world space, never mirrored)
+    if (h.say) {
+      const k = E.outBack(clamp((t - 0.35) / 0.35));
+      if (k > 0) {
+        const bw = 540, lines = g.wrap(h.say, bw - 60, 40, 700), bh = 50 + lines.length * 52;
+        const bx = full ? W / 2 - bw / 2 : side === 'left' ? 400 : W - 400 - bw, by = full ? 520 : 1150;
+        c.save(); c.translate(bx + bw / 2, by + bh / 2); c.scale(k, k); c.translate(-(bx + bw / 2), -(by + bh / 2));
+        const tx = full ? W / 2 : side === 'left' ? bx + 20 : bx + bw - 20, ty = full ? by + bh + 60 : by + bh * 0.7;
+        const tip = full ? [W / 2, 820] : [fx + (side === 'left' ? 90 : -90), 1250];
+        c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(tx - 22, ty - 30); c.lineTo(tip[0], tip[1]); c.lineTo(tx + 22, ty - 20); c.closePath(); c.fill();
+        g.sketchPath([[tx - 22, ty - 30], tip, [tx + 22, ty - 20]], false, INK, 5);
+        g.sketchRect(bx, by, bw, bh, 34, '#FFFFFF', INK, 5);
+        lines.forEach((ln, i) => g.text(ln, bx + bw / 2, by + 52 + i * 52, { size: 40, weight: 700, color: INK }));
+        c.restore();
+      }
+    }
+  }
+
   // ---------- public API ----------
   const MX = {
     W, H, ICONS, E,
@@ -288,7 +494,10 @@
     templates: () => Object.keys(templates),
     init(b, t) {
       brief = b; timing = t || null;
-      theme = Object.assign({ bg: '#05070D', primary: '#00D4FF', accent: '#FF6B00', good: '#3DFFA2', text: '#F4F6FB', muted: '#7C8BA6', grid: true }, b.theme || {});
+      theme = Object.assign({ bg: '#05070D', primary: '#00D4FF', accent: '#FF6B00', good: '#3DFFA2', text: '#F4F6FB', muted: '#7C8BA6', grid: true, style: 'neon', ink: '#1D1D24' }, b.theme || {});
+      CARTOON = theme.style === 'cartoon'; INK = theme.ink;
+      if (CARTOON) { theme.text = INK; if (!b.theme || !b.theme.muted) theme.muted = '#6B6F80'; }
+      hostLayer = document.createElement('canvas'); hostLayer.width = W; hostLayer.height = H; hctx = hostLayer.getContext('2d');
       canvas = document.getElementById('stage'); ctx = canvas.getContext('2d');
       layer = document.createElement('canvas'); layer.width = W; layer.height = H; lctx = layer.getContext('2d');
       grain = makeGrain();
@@ -320,7 +529,12 @@
       const total = durs.reduce((a, b) => a + b, 0);
       const p = Object.assign({}, s.params || {});
       cur = { index, scene: s, start, dur: durs[index], total, tpl, p, state: null };
+      cur.words = (timing && timing.scenes && timing.scenes[index] && timing.scenes[index].words) || [];
+      const hb = Object.assign({ enabled: false, mode: 'corner', side: 'left', skin: '#C68B59', hair: '#22201F', shirt: '#2F6BFF', pants: '#2B2D42' }, brief.host || {});
+      cur.host = Object.assign({}, hb, (s.params && s.params.host) || {});
+      cur.hostMode = cur.host.enabled ? cur.host.mode : 'off';
       const g = makeG(lctx);
+      g.stage = stageFor(cur.hostMode, tpl);
       cur.state = tpl.init ? tpl.init(g, p, cur.dur) : {};
       return { start, dur: cur.dur, total };
     },
@@ -330,19 +544,30 @@
       background(ctx, gt, index);
       // template draws on transparent layer
       lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.clearRect(0, 0, W, H);
-      lctx.save(); tpl.render(makeG(lctx), t, dur, p, state); lctx.restore();
+      GT = gt;
+      const g = makeG(lctx); g.stage = stageFor(cur.hostMode, tpl);
+      lctx.save(); tpl.render(g, t, dur, p, state); lctx.restore();
+      // host (cartoon presenter) on its own layer
+      hctx.setTransform(1, 0, 0, 1, 0, 0); hctx.clearRect(0, 0, W, H);
+      if (cur.hostMode !== 'off') { const hg = makeG(hctx); drawHost(hg, t, dur, cur.host, cur.hostMode, cur.words, p); }
+      // non-fluid templates are scaled into the smaller corner-mode stage
+      const shrink = cur.hostMode === 'corner' && !tpl.fluid ? STAGE_CORNER.h / 910 : 1;
       // enter / exit transition on the whole layer
-      const kin = prog(t, 0, 0.45, E.outExpo), kout = prog(t, dur - 0.22, dur, E.inCubic);
-      const sc = lerp(1.06, 1, kin) * lerp(1, 0.97, kout);
+      const kin = CARTOON ? prog(t, 0, 0.4, E.outBack) : prog(t, 0, 0.45, E.outExpo);
+      const kout = prog(t, dur - (CARTOON ? 0.15 : 0.22), dur, E.inCubic);
+      const sc = (CARTOON ? lerp(0.92, 1, kin) : lerp(1.06, 1, kin)) * lerp(1, 0.97, kout);
       ctx.save();
-      ctx.globalAlpha = kin * (1 - kout * 0.85);
+      ctx.globalAlpha = clamp(CARTOON ? prog(t, 0, 0.2) : kin) * (1 - kout * 0.85);
       ctx.translate(W / 2, H / 2); ctx.scale(sc, sc); ctx.translate(-W / 2, -H / 2);
-      if (kin < 1) { ctx.filter = `blur(${(1 - kin) * 14}px)`; }
-      ctx.drawImage(layer, 0, 0);
-      ctx.restore(); ctx.filter = 'none';
+      if (kin < 1 && !CARTOON) { ctx.filter = `blur(${(1 - kin) * 14}px)`; }
+      if (shrink !== 1) { ctx.save(); ctx.translate(W / 2, 470); ctx.scale(shrink, shrink); ctx.translate(-W / 2, -470); ctx.drawImage(layer, 0, 0); ctx.restore(); }
+      else ctx.drawImage(layer, 0, 0);
+      ctx.filter = 'none';
+      ctx.restore();
+      ctx.drawImage(hostLayer, 0, 0); // host stays put across cuts (continuity)
       // light flash on cut
       const fl = 1 - prog(t, 0, 0.18, E.linear);
-      if (fl > 0 && index > 0) { ctx.fillStyle = rgba(theme.text, 0.10 * fl); ctx.fillRect(0, 0, W, H); }
+      if (fl > 0 && index > 0 && !CARTOON) { ctx.fillStyle = rgba(theme.text, 0.10 * fl); ctx.fillRect(0, 0, W, H); }
       chrome(ctx, gt);
       return true;
     },

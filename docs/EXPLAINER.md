@@ -26,6 +26,11 @@ python -m explainer build   explainers/upi-explained     # -> videos/upi-explain
 python -m explainer upload-cmd explainers/upi-explained  # private upload command
 ```
 
+## Looks
+- **neon** (dark, glowing) — `explainers/zero-to-ai`
+- **cartoon** (white background, hand-drawn, presenter "Gappu" with lip-sync) — `explainers/gpu-deep-dive`
+  set `"theme": {"style": "cartoon", "bg": "#FFFFFF", ...}`, `"host": {"enabled": true}`, `"music": {"mood": "playful"}`.
+
 ## How it works
 | Step | Module | Notes |
 |---|---|---|

@@ -95,6 +95,19 @@ def clap(rng, dur=0.25):
     return (x * e * 0.5).astype(np.float32)
 
 
+def pluck(f, dur=0.35):
+    """Marimba-ish pluck for the playful mood."""
+    t = np.arange(int(dur * SR)) / SR
+    x = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 30)
+    return (x * np.exp(-t * 9)).astype(np.float32)
+
+
+def pop(dur=0.12):
+    t = np.arange(int(dur * SR)) / SR
+    f = 500 + 900 * (t / dur)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 30)).astype(np.float32)
+
+
 def riser(rng, dur):
     n = int(dur * SR)
     t = np.arange(n) / SR
@@ -135,9 +148,14 @@ def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
             for det, pan in ((-0.004, -0.5), (0.004, 0.5)):
                 sig = tone(midi_hz(nmid), dur, 5, "saw", det)
                 e = np.minimum(1, np.minimum(np.arange(len(sig)) / (0.4 * SR), (len(sig) - np.arange(len(sig))) / (0.3 * SR)))
-                m.add(t0, sig * e.astype(np.float32), 0.035 if mood != "calm" else 0.05, pan)
+                m.add(t0, sig * e.astype(np.float32), {"calm": 0.05, "playful": 0.018}.get(mood, 0.035), pan)
         # bass
-        if mood == "calm":
+        if mood == "playful":
+            for q in range(int(dur / beat)):
+                tt = t0 + q * beat
+                if tt < end:
+                    m.add(tt, pluck(midi_hz(ch[0 if q % 2 == 0 else 2] - 12), 0.5), 0.32)
+        elif mood == "calm":
             sig = tone(midi_hz(ch[0] - 12), dur, 3, "saw") * env(int(dur * SR), 0.05, dur, 2)
             m.add(t0, sig, 0.18)
         elif t0 >= intro - 1e-3 and t0 < end:
@@ -148,7 +166,16 @@ def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
                 m.add(tt, tone(midi_hz(ch[0] - 12), beat / 2 * 0.9, 4, "saw") * env(int(beat / 2 * 0.9 * SR), 0.005, 0.25, 3), 0.17)
         # arp
         step = beat / 4 if mood == "pulse" else beat / 2
-        if t0 >= (intro if mood == "pulse" else 0) - 1e-3:
+        if mood == "playful":
+            pat = [0, 2, 1, 2, 0, 1, 2, 1]
+            for kk in range(int(dur / step)):
+                tt = t0 + kk * step
+                if tt >= end + 0.8:
+                    break
+                if kk % 8 in (3, 7) and (b + kk) % 3 == 0:
+                    continue  # breathing gaps
+                m.add(tt, pluck(midi_hz(ch[pat[kk % 8]] + 12 + (12 if kk % 8 == 4 else 0)), 0.3), 0.11, 0.3 if kk % 2 else -0.3)
+        elif t0 >= (intro if mood == "pulse" else 0) - 1e-3:
             for k in range(int(dur / step)):
                 tt = t0 + k * step
                 if tt >= end + 0.8:
@@ -161,6 +188,15 @@ def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
     nbeats = int(end / beat)
     for b in range(nbeats):
         t = b * beat
+        if mood == "playful":
+            if t < intro:
+                continue
+            if b % 4 in (0, 2):
+                m.add(t, kick(0.25), 0.35)
+            if b % 2 == 1:
+                m.add(t, noise_hit(rng, 0.05, decay=80), 0.12, 0.25)  # finger snap
+            m.add(t + beat / 2, noise_hit(rng, 0.03), 0.035, -0.3)
+            continue
         if mood == "calm":
             if t >= intro and b % 2 == 1:
                 m.add(t, noise_hit(rng, 0.06), 0.05, 0.2)
@@ -187,9 +223,14 @@ def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
     for bt in boundaries:
         if bt <= 0.5 or bt >= total - 0.2:
             continue
+        if mood == "playful":
+            m.add(bt - 0.25, riser(rng, 0.25), 0.05)
+            m.add(bt, pop(), 0.35)
+            continue
         m.add(bt - 0.7, riser(rng, 0.7), 0.16 if mood != "calm" else 0.08)
         m.add(bt, impact(rng), 0.5 if mood != "calm" else 0.25)
-    m.add(0.0, impact(rng), 0.6)
+    if mood != "playful":
+        m.add(0.0, impact(rng), 0.6)
     m.add(max(0, total - 2.4), riser(rng, 2.2), 0.22)
 
     # master: soft clip + normalize + fade out

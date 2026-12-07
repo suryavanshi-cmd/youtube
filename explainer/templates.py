@@ -81,6 +81,39 @@ T: dict[str, dict] = {
         "use": "Last scene: channel + subscribe/follow CTA, loops nicely.",
         "params": {"channel": "मराठी सेन्स", "line": "अशाच माहितीसाठी फॉलो करा", "button": "SUBSCRIBE", "icon": "bulb"},
     },
+    # ---------------------------------------------------- html, cartoon-first (fluid, any style)
+    "html:host_talk": {
+        "use": "Presenter scene: hand-written title card; set params.host={mode:'full', pose:'wave'|'wow'|'talk', say:'...'}.",
+        "params": {"title": "जीपीयू म्हणजे काय?", "sub": "...", "icons": ["chip", "bolt"], "host": {"mode": "full", "pose": "wave"}},
+    },
+    "html:pixel_zoom": {
+        "use": "Screen -> pixels -> one pixel = R,G,B numbers. Basics of graphics.",
+        "params": {"res": "1920 × 1080", "total": "20,73,600 पिक्सेल", "rgb": [255, 200, 61]},
+    },
+    "html:cpu_vs_gpu": {
+        "use": "Few smart cores vs thousands of simple cores; or a picture-painting race.",
+        "params": {"phase": "cpu|gpu|race", "cpu_label": "CPU", "gpu_label": "GPU", "note": "..."},
+    },
+    "html:triangle_raster": {
+        "use": "Graphics pipeline: vertices -> triangle -> pixels -> shading.",
+        "params": {"steps": ["Vertices", "Raster", "Shade"]},
+    },
+    "html:gpu_anatomy": {
+        "use": "Inside a GPU: chip (SMs, L2, VRAM) or one SM (cores, tensor cores, scheduler, registers, shared memory).",
+        "params": {"level": "chip|sm", "labels": {"sm": "SM", "vram": "VRAM"}},
+    },
+    "html:simt_warp": {
+        "use": "SIMT: 32 threads, one instruction; phase diverge shows if/else halves waiting.",
+        "params": {"phase": "lockstep|diverge", "program": ["LOAD x", "x = x * 2", "STORE x"], "cond": "if (x > 0)"},
+    },
+    "html:memory_highway": {
+        "use": "Memory bandwidth as roads: narrow vs very wide highway feeding the cores.",
+        "params": {"top": {"label": "CPU RAM", "value": "~90 GB/s", "lanes": 2}, "bottom": {"label": "GPU HBM3", "value": "3,350 GB/s", "lanes": 10}, "note": "..."},
+    },
+    "html:matrix_multiply": {
+        "use": "Why AI loves GPUs: dot product per cell, all cells in parallel, tensor-core tile.",
+        "params": {"phase": "dot|parallel|tensor", "note": "..."},
+    },
     # --------------------------------------------------------------- blender
     "blender:chip_flythrough": {
         "use": "3D dive over a glowing circuit board to a central chip; pulses race along traces.",
@@ -125,4 +158,6 @@ def describe(engine: str | None = None) -> str:
              "shield bolt globe chart code rupee clock book star heart phone search tool leaf drop sun fort flag "
              "question bulb target network battery wifi")
     out.append(f"\nhtml icons: {icons}")
+    out.append("styles: theme.style 'neon' (dark) | 'cartoon' (white paper, ink, hand-drawn). Any html template works in both.")
+    out.append("host (cartoon presenter): brief.host.enabled; per scene params.host {mode: corner|full|off, pose: talk|point|wow|think|wave|thumbs, say, at:[x,y]}")
     return "\n".join(out)

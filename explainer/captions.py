@@ -69,14 +69,25 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
 
+CARTOON_STYLES = """Style: OSTGlow,Kalam,{ost_size},&HFF000000,&HFF000000,&HFF000000,&HFF000000,-1,0,0,0,100,100,0,0,1,0,0,8,80,80,{ost_v},1
+Style: OST,Kalam,{ost_size},{ink},{ink},{hl},&H00000000,-1,0,0,0,100,100,0,-1.5,3,10,0,8,80,80,{ost_v},1
+Style: Cap,Baloo 2 ExtraBold,{cap_size},{acc},{ink},&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,7,0,2,90,150,{cap_v},1
+"""
+
+
 def build(brief: Brief, timing: dict, out: Path) -> Path:
     th, cc = brief.theme, brief.captions
     W, H = brief.format.width, brief.format.height
     k = H / 1920
-    lines = [HEADER.format(
+    head = HEADER.format(
         W=W, H=H, ost_size=int(84 * k), cap_size=int(78 * k), ost_v=int(190 * k), cap_v=int(370 * k),
         prim=ass_color(th.primary, 0x30), text=ass_color(th.text), hl=ass_color("#FFD166"),
-    )]
+    )
+    if th.style == "cartoon":
+        styles = CARTOON_STYLES.format(ost_size=int(80 * k), cap_size=int(76 * k), ost_v=int(180 * k), cap_v=int(370 * k),
+                                       ink=ass_color(th.ink), hl=ass_color("#FFE066"), acc=ass_color(th.accent))
+        head = re.sub(r"Style: OSTGlow.*\nStyle: OST,.*\nStyle: Cap,.*\n", styles, head)
+    lines = [head]
     for sc, s in zip(timing["scenes"], brief.scenes):
         a, dur = sc["start"], sc["seconds"]
         b = a + dur - 0.04

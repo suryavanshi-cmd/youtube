@@ -55,6 +55,17 @@ change (one scene, one line) just do it directly. Each agent's file says exactly
 - Numbers: say them in words in `voiceover` when ambiguous (“दोन हजार चोवीस”), show digits on screen.
 - Scene 1 = a question or surprising fact in ≤ 3s. Last scene = callback to the hook + CTA.
 
+## Two looks
+- `theme.style: "neon"` — dark tech look (`explainers/zero-to-ai`).
+- `theme.style: "cartoon"` — **white paper, ink outlines, hand-drawn wobbly lines, pastel fills**, Baloo 2 + Kalam fonts,
+  highlighter-box headlines, playful music (`music.mood: "playful"`) and an original presenter character **Gappu**
+  (`host.enabled: true`) who lip-syncs to the voiceover, blinks and gestures. Example: `explainers/gpu-deep-dive`.
+  - Per scene: `params.host = {"mode": "corner"|"full"|"off", "pose": "talk|point|wow|think|wave|thumbs", "say": "bubble", "at": [x, y]}`.
+  - `corner`: Gappu stands bottom-left, the visual uses the upper stage (y 440–1120). Use `full` for intro/outro with `host_talk`.
+  - Every html template works in both looks; the cartoon-first ones are `host_talk, pixel_zoom, cpu_vs_gpu, triangle_raster,
+    gpu_anatomy, simt_warp, memory_highway, matrix_multiply`.
+  - Deep explainers: 15–20 scenes, ≤180s (`format.max_seconds: 180`); build up basics → mechanism → why it matters → recap.
+
 ## Visual rules
 - Canvas 1080×1920. Stage (visuals) y 470–1380; OST headline at top (~y 190); captions bottom (~y 1480–1560).
   Bottom 330px and right 150px are covered by Shorts UI — templates already respect this.

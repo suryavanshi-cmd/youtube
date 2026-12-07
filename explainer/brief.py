@@ -47,12 +47,14 @@ class Music(BaseModel):
     file: str | None = None  # licensed track when source == "file"
     bpm: int = 120
     key: Literal["A minor", "C minor", "D minor", "E minor", "G major", "C major"] = "A minor"
-    mood: Literal["pulse", "calm", "epic"] = "pulse"
+    mood: Literal["pulse", "calm", "epic", "playful"] = "pulse"
     volume: float = Field(0.32, ge=0.0, le=1.0)
     duck: bool = True
 
 
 class Theme(BaseModel):
+    style: Literal["neon", "cartoon"] = "neon"  # cartoon = white paper, ink outlines, hand-drawn wobble
+    ink: str = "#1D1D24"  # outline / text colour in cartoon style
     bg: str = "#05070D"
     primary: str = "#00D4FF"
     accent: str = "#FF6B00"
@@ -63,9 +65,29 @@ class Theme(BaseModel):
 
     @model_validator(mode="after")
     def _hex(self) -> "Theme":
-        for k in ("bg", "primary", "accent", "good", "text", "muted"):
+        for k in ("bg", "primary", "accent", "good", "text", "muted", "ink"):
             if not HEX.match(getattr(self, k)):
                 raise ValueError(f"theme.{k} must be #RRGGBB")
+        return self
+
+
+class Host(BaseModel):
+    """Cartoon presenter drawn in code (original character). Scene params.host overrides per scene:
+    {"mode": "corner"|"full"|"off", "pose": "talk"|"point"|"wow"|"think"|"wave"|"thumbs", "say": "bubble text"}"""
+    enabled: bool = False
+    name: str = "Gappu"
+    skin: str = "#C68B59"
+    hair: str = "#22201F"
+    shirt: str = "#2F6BFF"
+    pants: str = "#2B2D42"
+    side: Literal["left", "right"] = "left"
+    mode: Literal["corner", "full", "off"] = "corner"
+
+    @model_validator(mode="after")
+    def _hex(self) -> "Host":
+        for k in ("skin", "hair", "shirt", "pants"):
+            if not HEX.match(getattr(self, k)):
+                raise ValueError(f"host.{k} must be #RRGGBB")
         return self
 
 
@@ -119,6 +141,7 @@ class Brief(BaseModel):
     voice: Voice = Field(default_factory=Voice)
     music: Music = Field(default_factory=Music)
     theme: Theme = Field(default_factory=Theme)
+    host: Host = Field(default_factory=Host)
     captions: Captions = Field(default_factory=Captions)
     scenes: list[Scene]
 

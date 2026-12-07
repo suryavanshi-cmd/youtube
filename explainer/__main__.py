@@ -36,7 +36,37 @@ FONT_URLS = {
     "IBMPlexMono-SemiBold.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-SemiBold.ttf",
     "Archivo.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf",
     "OFL-Mukta.txt": "https://raw.githubusercontent.com/google/fonts/main/ofl/mukta/OFL.txt",
+    # cartoon style: Baloo 2 (rounded, body + captions) and Kalam (hand-written headlines)
+    "Baloo2-VF.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloo2/Baloo2%5Bwght%5D.ttf",
+    "Kalam-Bold.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/kalam/Kalam-Bold.ttf",
+    "OFL-Baloo2.txt": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloo2/OFL.txt",
+    "OFL-Kalam.txt": "https://raw.githubusercontent.com/google/fonts/main/ofl/kalam/OFL.txt",
 }
+
+
+def static_baloo():
+    """libass needs static weights; cut ExtraBold/Bold instances from the variable font."""
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib import instancer
+
+    for wght, style in ((800, "ExtraBold"), (700, "Bold")):
+        dst = FONTS / f"Baloo2-{style}.ttf"
+        if dst.exists():
+            continue
+        f = instancer.instantiateVariableFont(TTFont(FONTS / "Baloo2-VF.ttf"), {"wght": wght}, updateFontNames=True)
+        name = f["name"]
+        for rec in list(name.names):
+            if rec.nameID in (1, 4, 6, 16, 17):
+                name.removeNames(nameID=rec.nameID)
+        fam = f"Baloo 2 {style}"
+        name.setName(fam, 1, 3, 1, 0x409)
+        name.setName("Regular", 2, 3, 1, 0x409)
+        name.setName(fam, 4, 3, 1, 0x409)
+        name.setName(f"Baloo2-{style}", 6, 3, 1, 0x409)
+        f["OS/2"].usWeightClass = 400
+        f["OS/2"].fsSelection = (f["OS/2"].fsSelection | 0x40) & ~0x21
+        f["head"].macStyle = 0
+        f.save(dst)
 
 
 def log(*a):
@@ -74,6 +104,7 @@ def cmd_setup(a):
             continue
         log(f"  downloading {name}")
         urllib.request.urlretrieve(url, dst)
+    static_baloo()
     ok = True
     for tool in ("ffmpeg", "ffprobe"):
         found = shutil.which(tool)

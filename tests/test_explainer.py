@@ -32,6 +32,18 @@ class ExplainerTests(unittest.TestCase):
                 self.assertTrue((ROOT / f"explainer/blender/templates/{name}.py").exists(), key)
         self.assertEqual(sorted(idx), sorted(k.split(":")[1] for k in registry() if k.startswith("html:")))
 
+    def test_cartoon_example_valid(self):
+        b = B.load(ROOT / "explainers" / "gpu-deep-dive" / "brief.json")
+        self.assertEqual(b.theme.style, "cartoon")
+        self.assertTrue(b.host.enabled)
+        tm = planned_timing(b)
+        with tempfile.TemporaryDirectory() as td:
+            ass = captions.build(b, tm, Path(td) / "c.ass").read_text(encoding="utf-8")
+            self.assertIn("Style: Cap,Baloo 2 ExtraBold", ass)
+            self.assertIn("Style: OST,Kalam", ass)
+            wav = music.render(5.0, [2.5], Path(td) / "p.wav", 108, "C major", "playful")
+            self.assertTrue(wav.exists())
+
     def test_blender_rejects_devanagari(self):
         d = json.loads(json.dumps(self.data))
         d["scenes"][3]["params"]["label"] = "संगणक"
