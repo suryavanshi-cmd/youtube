@@ -1,0 +1,62 @@
+name: Upload YouTube video
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Video title
+        required: true
+      description:
+        description: Video description
+        required: false
+      privacy:
+        type: choice
+        options: [private, unlisted, public]
+        default: private
+      made_for_kids:
+        type: boolean
+        default: false
+      approve_publish:
+        type: boolean
+        default: false
+      publish_at:
+        description: Optional future ISO-8601 timestamp with timezone
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: youtube-upload
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Download and upload
+        env:
+          OAUTH_TOKEN: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          VIDEO_URL: ${{ secrets.VIDEO_URL }}
+          TITLE: ${{ inputs.title }}
+          DESCRIPTION: ${{ inputs.description }}
+          PRIVACY: ${{ inputs.privacy }}
+          KIDS: ${{ inputs.made_for_kids }}
+          APPROVE: ${{ inputs.approve_publish }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          trap 'rm -f token.json video.mp4' EXIT
+          test -n "$OAUTH_TOKEN" && test -n "$VIDEO_URL"
+          printf '%s' "$OAUTH_TOKEN" > token.json
+          python -c 'import json; t=json.load(open("token.json")); assert all(t.get(k) for k in ("refresh_token","client_id","client_secret","token_uri"))'
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 900 --output video.mp4 "$VIDEO_URL"
+          args=(--file video.mp4 --title "$TITLE" --description "$DESCRIPTION" --privacy "$PRIVACY")
+          if [[ "$KIDS" == true ]]; then args+=(--made-for-kids); else args+=(--not-made-for-kids); fi
+          if [[ "$APPROVE" == true ]]; then args+=(--approve-publish); fi
+          if [[ -n "$PUBLISH_AT" ]]; then args+=(--publish-at "$PUBLISH_AT"); fi
+          python upload.py "${args[@]}"
