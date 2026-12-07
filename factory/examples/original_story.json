@@ -1,0 +1,28 @@
+{
+  "channel": "tiny_tales_studio",
+  "language": "en",
+  "title": "The paper boat",
+  "description": "An original fictional micro-story.",
+  "kind": "fiction",
+  "sources": [],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "scenes": [
+    {
+      "text": "A paper boat waited for the rain.",
+      "narration": "A paper boat waited for the rain.",
+      "seconds": 4
+    },
+    {
+      "text": "The first drop arrived. Its adventure began.",
+      "narration": "The first drop arrived. Its adventure began.",
+      "seconds": 5
+    },
+    {
+      "text": "Even small beginnings can travel far.",
+      "narration": "Even small beginnings can travel far.",
+      "seconds": 5
+    }
+  ]
+}
