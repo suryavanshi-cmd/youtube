@@ -23,3 +23,8 @@ For public publishing add --privacy public --approve-publish. For scheduled publ
 The script uses resumable chunks and retries within a run. It does not persist upload sessions across process restarts or prevent duplicate uploads; verify Studio before rerunning after an uncertain failure. Do not upload content you lack permission to publish.
 
 Official guide: https://developers.google.com/youtube/data/guides/uploading_a_video
+
+## Local environment and GitHub Actions
+Copy .env.example to .env. Set YOUTUBE_CLIENT_SECRETS_JSON to the single-line desktop OAuth JSON (or use client_secrets.json). Run `python upload.py --authorize` to generate token.json without uploading. Set YOUTUBE_TOKEN_JSON in .env to the single-line token JSON if desired; otherwise token.json is used. Environment variables take precedence over .env. Remove stale token JSON from .env after reauthorization.
+
+For GitHub Actions, set repository secret YOUTUBE_TOKEN_JSON to the complete token.json and VIDEO_URL to a direct HTTPS video download URL. Run Upload YouTube video from Actions. No client JSON is required in CI. Refresh tokens must remain valid; external OAuth testing tokens generally expire in seven days. Never rerun an uncertain upload without checking YouTube Studio. The workflow is manual, not a daily queue.
