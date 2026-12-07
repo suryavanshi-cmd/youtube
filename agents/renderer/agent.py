@@ -11,7 +11,7 @@ import textwrap
 from pathlib import Path
 
 from ..core.base import Agent, AgentResult, Context, GateError
-from ..core.media import require, run
+from ..core.media import require, require_filter, run
 
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 TARGET_LUFS, TRUE_PEAK = -14, -1
@@ -25,6 +25,7 @@ class RendererAgent(Agent):
 
     def run(self, job: dict, ctx: Context) -> AgentResult:
         require("ffmpeg", "ffprobe")
+        require_filter("drawtext")
         work = ctx.job_dir(job["id"]) / "render"
         if work.exists():
             shutil.rmtree(work)

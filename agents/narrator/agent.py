@@ -56,7 +56,10 @@ class NarratorAgent(Agent):
                 shutil.copyfile(src_path, audio)
             if audio:
                 require("ffprobe")
-                seconds = max(seconds, math.ceil(duration(audio) + 0.5))
+                length = duration(audio)
+                if length < 0.3:
+                    raise GateError(f"Scene {i} narration came out empty ({audio.name}); check the TTS engine and voice")
+                seconds = max(seconds, math.ceil(length + 0.5))
                 if seconds > 20:
                     raise GateError(f"Scene {i} narration is longer than 20s; shorten it")
             tracks.append({"scene": i, "audio": str(audio) if audio else None, "seconds": seconds})

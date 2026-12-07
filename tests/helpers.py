@@ -8,7 +8,10 @@ from pathlib import Path
 from agents.core.config import ROOT, load_config
 from agents.core.state import Store
 
-HAS_FFMPEG = bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
+import subprocess
+
+HAS_FFMPEG = bool(shutil.which("ffmpeg") and shutil.which("ffprobe")) and " drawtext " in subprocess.run(
+    ["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout
 
 
 def example_brief(name="original_story.json"):

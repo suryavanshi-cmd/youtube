@@ -14,6 +14,14 @@ def require(*binaries: str) -> None:
             raise ValueError(f"Install {b} before running this agent")
 
 
+def require_filter(name: str) -> None:
+    """Fail early with a fix when ffmpeg was built without a filter (Homebrew's default ffmpeg lacks drawtext)."""
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout
+    if not re.search(rf"\s{re.escape(name)}\s", out):
+        raise ValueError(f"This ffmpeg has no '{name}' filter. On macOS run `brew install ffmpeg-full` and put "
+                         f"/opt/homebrew/opt/ffmpeg-full/bin first on PATH; on Linux install a full ffmpeg build.")
+
+
 def run(args: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True)
 
@@ -24,7 +32,10 @@ def probe(path: Path) -> dict:
 
 
 def duration(path: Path) -> float:
-    return float(probe(path)["format"]["duration"])
+    value = probe(path).get("format", {}).get("duration")
+    if value is None:
+        raise ValueError(f"{path} has no readable audio/video (is it empty?)")
+    return float(value)
 
 
 def loudness(path: Path) -> dict:

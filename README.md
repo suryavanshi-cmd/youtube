@@ -45,7 +45,8 @@ cd ~/youtube-automation
 git pull
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt
-brew install ffmpeg
+brew install ffmpeg-full                      # Homebrew's plain ffmpeg has no drawtext filter
+export PATH="/opt/homebrew/opt/ffmpeg-full/bin:$PATH"
 
 python -m unittest discover -s tests -v
 python -m agents status

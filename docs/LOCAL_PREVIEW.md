@@ -4,7 +4,8 @@ From ~/youtube-automation:
 
 ```bash
 git pull --ff-only origin main
-brew install ffmpeg
+brew install ffmpeg-full    # plain Homebrew ffmpeg lacks drawtext
+export PATH="/opt/homebrew/opt/ffmpeg-full/bin:$PATH"
 python -m unittest discover -s tests -v
 python -m agents status
 python -m agents validate --brief briefs/examples/original_story.json
