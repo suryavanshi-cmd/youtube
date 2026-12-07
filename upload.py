@@ -1,5 +1,7 @@
 import argparse
 import os
+import json
+from dotenv import load_dotenv
 from pathlib import Path
 from datetime import datetime, timezone
 from google.oauth2.credentials import Credentials
@@ -9,22 +11,40 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 BASE = Path(__file__).resolve().parent
+load_dotenv(BASE / ".env")
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 TOKEN = BASE / "token.json"
 SECRETS = BASE / "client_secrets.json"
 
-def authenticate():
-    creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES) if TOKEN.exists() else None
+def get_credentials(bootstrap=False):
+    raw = os.getenv("YOUTUBE_TOKEN_JSON")
+    if raw and not bootstrap:
+        info = json.loads(raw)
+        creds = Credentials.from_authorized_user_info(info, SCOPES)
+    elif not bootstrap and TOKEN.exists():
+        creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES)
+    else:
+        creds = None
+    if creds and creds.refresh_token and not creds.valid:
+        creds.refresh(Request())
     if not creds or not creds.valid:
-        if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-        else:
-            creds = InstalledAppFlow.from_client_secrets_file(str(SECRETS), SCOPES).run_local_server(port=0, access_type="offline")
+        if os.getenv("CI", "").lower() == "true":
+            raise RuntimeError("Valid YOUTUBE_TOKEN_JSON with refresh token required in CI")
+        raw_client = os.getenv("YOUTUBE_CLIENT_SECRETS_JSON")
+        flow = (InstalledAppFlow.from_client_config(json.loads(raw_client), SCOPES)
+                if raw_client else InstalledAppFlow.from_client_secrets_file(str(SECRETS), SCOPES))
+        creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
+    if not creds.refresh_token:
+        raise RuntimeError("Missing refresh token; run python upload.py --authorize locally")
+    if bootstrap or (not raw and os.getenv("CI", "").lower() != "true"):
         fd = os.open(str(TOKEN), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w") as f:
             f.write(creds.to_json())
         TOKEN.chmod(0o600)
-    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+    return creds
+
+def authenticate():
+    return build("youtube", "v3", credentials=get_credentials(), cache_discovery=False)
 
 def upload(args):
     path = Path(args.file)
@@ -55,6 +75,13 @@ def upload(args):
     return response["id"]
 
 def main():
+    import sys
+    if sys.argv[1:] == ["--authorize"]:
+        if os.getenv("CI", "").lower() == "true":
+            raise RuntimeError("Authorization requires a local browser")
+        get_credentials(bootstrap=True)
+        print("Authorization saved to token.json; no video uploaded.")
+        return
     p = argparse.ArgumentParser(description="Upload an existing video to YouTube")
     p.add_argument("--file", required=True)
     p.add_argument("--title", required=True)
