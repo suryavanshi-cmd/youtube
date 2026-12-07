@@ -12,3 +12,4 @@ logs/
 *.mov
 *.mkv
 .DS_Store
+!.env.example
