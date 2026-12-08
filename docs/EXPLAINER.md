@@ -43,6 +43,9 @@ python -m explainer upload-cmd explainers/upi-explained  # private upload comman
 | mix | `explainer/assemble.py` | sidechain ducking, loudnorm −14 LUFS, H.264/AAC, cover JPG, upload JSON |
 | QA | `explainer/qa.py` | duration, streams, LUFS, grown scenes, contact sheet |
 
+Voices (most natural Marathi first): `sarvam` (Bulbul v3, `SARVAM_API_KEY`, voices shubh/manan/shreya/ishita), `google` (Chirp 3 HD, `GOOGLE_TTS_API_KEY`), `edge` (free), `elevenlabs`.
+Pick by ear: `python -m explainer voice-samples explainers/<id> --provider sarvam`.
+
 Env: `MX_VOICE_PROVIDER=none` (offline dry run), `MX_BLENDER_ENGINE=cycles`, `MX_BLENDER=/path/blender`,
 `ELEVENLABS_API_KEY`.
 

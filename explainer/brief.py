@@ -33,11 +33,14 @@ class Format(BaseModel):
 
 
 class Voice(BaseModel):
-    provider: Literal["edge", "elevenlabs", "file", "none"] = "edge"
-    voice: str = "mr-IN-AarohiNeural"  # or mr-IN-ManoharNeural
+    provider: Literal["sarvam", "google", "edge", "elevenlabs", "file", "none"] = "edge"
+    # sarvam: shubh | manan (male), shreya | ishita (female)   — SARVAM_API_KEY
+    # google: mr-IN-Chirp3-HD-<Name> e.g. mr-IN-Chirp3-HD-Charon — GOOGLE_TTS_API_KEY
+    # edge:   mr-IN-AarohiNeural | mr-IN-ManoharNeural (free)
+    voice: str = "mr-IN-AarohiNeural"
     rate: str = "+6%"
     pitch: str = "+0Hz"
-    model: str = "eleven_v3"  # elevenlabs only
+    model: str = ""  # sarvam: bulbul:v3 (default) | bulbul:v4-flash ; elevenlabs: eleven_v3
     lead: float = 0.15  # silence before VO in each scene
     tail: float = 0.35  # breathing room after VO before the cut
 

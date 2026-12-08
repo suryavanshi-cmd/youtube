@@ -100,7 +100,7 @@ def description(brief: Brief) -> str:
     d = brief.description.strip()
     if brief.sources:
         d += "\n\nसंदर्भ / Sources:\n" + "\n".join(f"• {s}" for s in brief.sources)
-    if brief.voice.provider in ("edge", "elevenlabs"):
+    if brief.voice.provider in ("edge", "elevenlabs", "sarvam", "google"):
         d += "\n\nVoiceover: AI text-to-speech. Visuals and music generated in code."
     return d[:4900]
 

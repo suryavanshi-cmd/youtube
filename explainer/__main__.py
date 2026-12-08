@@ -5,6 +5,7 @@
   python -m explainer new <id> --channel marathi_sense --title "..."
   python -m explainer validate explainers/<id>
   python -m explainer voice    explainers/<id>      TTS + timing.json
+  python -m explainer voice-samples explainers/<id> --provider sarvam --voices shubh,manan,shreya,ishita
   python -m explainer still    explainers/<id> --scene 3 --t 1.5
   python -m explainer preview  explainers/<id>      live scrub player in your browser
   python -m explainer render   explainers/<id> [--scenes 2,5] [--draft]
@@ -126,6 +127,9 @@ def cmd_setup(a):
         log("  edge-tts OK")
     except ImportError:
         log("  edge-tts MISSING")
+    import os
+    for k, what in (("SARVAM_API_KEY", "Sarvam Bulbul (best Marathi)"), ("GOOGLE_TTS_API_KEY", "Google Chirp 3 HD"), ("ELEVENLABS_API_KEY", "ElevenLabs")):
+        log(f"  {k:20s} {'set' if os.environ.get(k) else 'not set'}  ({what})")
     try:
         from .engines.blender_engine import find_blender
         log(f"  blender  OK {find_blender()[0]}")
@@ -184,6 +188,13 @@ def cmd_voice(a):
     if tm["total"] > b.format.max_seconds:
         log("warning: over max_seconds — shorten voiceovers (scriptwriter) or raise format.max_seconds")
     return tm
+
+
+def cmd_voice_samples(a):
+    b = B.load(a.brief)
+    outs = tts.samples(b, a.provider, [x.strip() for x in a.voices.split(",") if x.strip()], a.scene - 1, log)
+    for o in outs:
+        log(o.relative_to(ROOT))
 
 
 def _render(b: B.Brief, tm: dict, idx: list[int], draft: bool):
@@ -299,6 +310,7 @@ def main(argv=None):
     sub.add_parser("setup").set_defaults(f=cmd_setup)
     s = sub.add_parser("templates"); s.add_argument("--engine", choices=["html", "blender"]); s.set_defaults(f=cmd_templates)  # noqa: E702
     sub.add_parser("schema").set_defaults(f=cmd_schema)
+    s = sub.add_parser("voice-samples"); s.add_argument("brief"); s.add_argument("--provider", default="sarvam", choices=["sarvam", "google", "edge", "elevenlabs"]); s.add_argument("--voices", default="shubh,manan,shreya,ishita"); s.add_argument("--scene", type=int, default=1); s.set_defaults(f=cmd_voice_samples)  # noqa: E702
     s = sub.add_parser("new"); s.add_argument("id"); s.add_argument("--channel", default="marathi_sense"); s.add_argument("--title"); s.set_defaults(f=cmd_new)  # noqa: E702
     for name, f in (("validate", cmd_validate), ("voice", cmd_voice), ("render", cmd_render), ("assemble", cmd_assemble),
                     ("build", cmd_build), ("qa", cmd_qa), ("upload-cmd", cmd_upload_cmd), ("still", cmd_still), ("preview", cmd_preview)):

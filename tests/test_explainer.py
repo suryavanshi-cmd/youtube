@@ -44,6 +44,25 @@ class ExplainerTests(unittest.TestCase):
             wav = music.render(5.0, [2.5], Path(td) / "p.wav", 108, "C major", "playful")
             self.assertTrue(wav.exists())
 
+    def test_sarvam_provider_parses_audio(self):
+        import base64, io, os, wave
+        from unittest import mock
+        from explainer import tts
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050); w.writeframes(b"\x00\x00" * 22050)
+        fake = {"audios": [base64.b64encode(buf.getvalue()).decode()]}
+        b = B.load(ROOT / "explainers" / "fastest-cpu-gpu-2026" / "brief.json")
+        self.assertEqual(b.voice.provider, "sarvam")
+        with tempfile.TemporaryDirectory() as td, mock.patch.dict(os.environ, {"SARVAM_API_KEY": "x"}), \
+                mock.patch.object(tts, "_post_json", return_value=fake) as post:
+            out = Path(td) / "a.wav"
+            tts.sarvam("नमस्कार", b.voice, out)
+            body = post.call_args[0][1]
+            self.assertEqual(body["target_language_code"], "mr-IN")
+            self.assertEqual(body["speaker"], "shubh")
+            self.assertAlmostEqual(tts.probe_seconds(out), 1.0, places=1)
+
     def test_blender_rejects_devanagari(self):
         d = json.loads(json.dumps(self.data))
         d["scenes"][3]["params"]["label"] = "संगणक"

@@ -1,6 +1,8 @@
 """Marathi voiceover + scene timing.
 
-Providers:
+Providers (most natural Marathi first):
+  sarvam      Sarvam AI Bulbul — built for Indian languages. SARVAM_API_KEY; voice: shubh, manan, shreya, ishita
+  google      Google Cloud Chirp 3 HD. GOOGLE_TTS_API_KEY; voice: mr-IN-Chirp3-HD-Charon (etc.)
   edge        free Microsoft neural voices: mr-IN-AarohiNeural (F), mr-IN-ManoharNeural (M)
   elevenlabs  ELEVENLABS_API_KEY + voice.voice = voice_id (model eleven_v3 speaks Marathi)
   file        your own recordings: scenes[i].vo_file
@@ -20,6 +22,7 @@ import re
 import shutil
 import subprocess
 import unicodedata
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -131,7 +134,7 @@ def elevenlabs(text: str, v, mp3: Path) -> list[dict]:
     if not key:
         raise RuntimeError("ELEVENLABS_API_KEY not set")
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{v.voice}/with-timestamps?output_format=mp3_44100_128"
-    body = json.dumps({"text": text, "model_id": v.model}).encode()
+    body = json.dumps({"text": text, "model_id": v.model or "eleven_v3"}).encode()
     req = urllib.request.Request(url, data=body, headers={"xi-api-key": key, "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
         data = json.loads(r.read())
@@ -152,6 +155,52 @@ def elevenlabs(text: str, v, mp3: Path) -> list[dict]:
     if cur:
         words.append(cur)
     return words
+
+
+def _rate_to_pace(rate: str) -> float:
+    m = re.fullmatch(r"([+-]?\d+)%", (rate or "").strip())
+    return round(min(2.0, max(0.5, 1 + int(m.group(1)) / 100)), 2) if m else 1.0
+
+
+def _post_json(url: str, body: dict, headers: dict) -> dict:
+    req = urllib.request.Request(url, data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+                                 headers={"Content-Type": "application/json", **headers})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"{url} -> HTTP {e.code}: {e.read()[:400].decode('utf-8', 'replace')}") from e
+
+
+def sarvam(text: str, v, wav: Path) -> list[dict]:
+    """Sarvam AI Bulbul (REST). Returns no word timings; captions are estimated from the audio length."""
+    key = os.environ.get("SARVAM_API_KEY")
+    if not key:
+        raise RuntimeError("SARVAM_API_KEY not set (get one at https://dashboard.sarvam.ai)")
+    body = {"text": text, "target_language_code": "mr-IN", "speaker": v.voice.lower(),
+            "model": v.model or "bulbul:v3", "speech_sample_rate": 48000, "pace": _rate_to_pace(v.rate)}
+    data = _post_json("https://api.sarvam.ai/text-to-speech", body, {"api-subscription-key": key})
+    audios = data.get("audios") or []
+    if not audios:
+        raise RuntimeError(f"Sarvam returned no audio: {str(data)[:300]}")
+    raw = wav.with_suffix(".src.wav")
+    raw.write_bytes(b"".join(base64.b64decode(a) for a in audios[:1]))
+    to_wav(raw, wav)
+    return []
+
+
+def google(text: str, v, wav: Path) -> list[dict]:
+    """Google Cloud TTS (Chirp 3 HD Marathi voices) via REST + API key."""
+    key = os.environ.get("GOOGLE_TTS_API_KEY")
+    if not key:
+        raise RuntimeError("GOOGLE_TTS_API_KEY not set (Google Cloud console -> APIs -> Text-to-Speech)")
+    body = {"input": {"text": text}, "voice": {"languageCode": "mr-IN", "name": v.voice},
+            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 48000, "speakingRate": _rate_to_pace(v.rate)}}
+    data = _post_json(f"https://texttospeech.googleapis.com/v1/text:synthesize?key={key}", body, {})
+    raw = wav.with_suffix(".src.wav")
+    raw.write_bytes(base64.b64decode(data["audioContent"]))
+    to_wav(raw, wav)
+    return []
 
 
 def silent(text: str, wav: Path) -> float:
@@ -185,6 +234,10 @@ def synthesize(brief: Brief, only: set[int] | None = None, log=print) -> dict:
             elif v.provider == "file":
                 src = (ROOT / s.vo_file) if not Path(s.vo_file).is_absolute() else Path(s.vo_file)
                 to_wav(src, wav)
+            elif v.provider == "sarvam":
+                sarvam(s.voiceover, v, wav)
+            elif v.provider == "google":
+                google(s.voiceover, v, wav)
             else:
                 mp3 = vod / f"{i + 1:02d}.mp3"
                 raw_words = edge(s.voiceover, v, mp3) if v.provider == "edge" else elevenlabs(s.voiceover, v, mp3)
@@ -231,3 +284,29 @@ def load_timing(brief: Brief) -> dict | None:
     if len(tm.get("scenes", [])) != len(brief.scenes):
         return None
     return tm
+
+
+def samples(brief: Brief, provider: str, voices: list[str], scene: int = 0, log=print) -> list[Path]:
+    """Render one scene's line in several voices so you can pick by ear."""
+    out_dir = build_dir(brief.id) / "voice-samples"
+    out_dir.mkdir(exist_ok=True)
+    text = brief.scenes[scene].voiceover
+    outs = []
+    for name in voices:
+        v = brief.voice.model_copy(update={"provider": provider, "voice": name})
+        wav = out_dir / f"{provider}-{name}.wav"
+        log(f"  [sample] {provider}:{name}")
+        if provider == "sarvam":
+            sarvam(text, v, wav)
+        elif provider == "google":
+            google(text, v, wav)
+        elif provider == "edge":
+            mp3 = wav.with_suffix(".mp3")
+            edge(text, v, mp3)
+            to_wav(mp3, wav)
+        elif provider == "elevenlabs":
+            mp3 = wav.with_suffix(".mp3")
+            elevenlabs(text, v, mp3)
+            to_wav(mp3, wav)
+        outs.append(wav)
+    return outs

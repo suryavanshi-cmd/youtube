@@ -22,6 +22,8 @@ python -m explainer build    explainers/<id> [--draft]  # everything + QA
 python -m explainer qa       explainers/<id>            # report + build/<id>/qa/contact.jpg
 python -m explainer upload-cmd explainers/<id>          # prints private upload.py command
 ```
+Realistic Marathi voice: `"voice": {"provider": "sarvam", "voice": "shubh"}` + `export SARVAM_API_KEY=...`
+(compare voices: `python -m explainer voice-samples explainers/<id> --voices shubh,manan,shreya,ishita`).
 Offline dry run (no TTS network): `MX_VOICE_PROVIDER=none python -m explainer build ... --draft`.
 Force Cycles for Blender (no GPU / EEVEE fails): `MX_BLENDER_ENGINE=cycles`.
 
