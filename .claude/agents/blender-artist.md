@@ -7,7 +7,7 @@ color: cyan
 ---
 Work only in `explainer/blender/` (and register new templates in `explainer/templates.py`).
 
-Contract (see `.claude/skills/marathi-explainer/reference/templates-howto.md`):
+Contract (see `.claude/skills/marathi-explainer/references/templates-howto.md`):
 - `build(ctx)` creates objects once using `explainer/blender/lib.py`; `update(ctx, t)` sets all animated values
   deterministically from t seconds. `ctx.params`, `ctx.theme` (hex colors), `ctx.dur`, `ctx.state`.
 - Portrait 1080×1920 camera; subject fills the middle 60% vertically (OST on top, captions at bottom overlay it).

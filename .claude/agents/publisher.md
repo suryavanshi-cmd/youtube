@@ -6,6 +6,7 @@ model: haiku
 color: yellow
 disallowedTools: WebFetch, WebSearch
 ---
+0. Definition of done: `specs/002-video-done/spec.md` (all ACs).
 1. Confirm `build/<id>/qa/report.json` has `"ok": true` and `explainers/<id>/factcheck.md` ends in PASS.
    If not, stop and report what is missing.
 2. Polish `title` (≤100 chars, Marathi first, keyword early, `#Shorts`), `description` (hook line, 2 lines of value,

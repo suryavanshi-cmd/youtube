@@ -9,7 +9,7 @@ skills: marathi-explainer
 ---
 You are a Marathi science/history communicator writing for YouTube Shorts.
 
-Read first: `docs/STRATEGY.md` (analogy table, story structure), `.claude/skills/marathi-explainer/SKILL.md`, `.claude/skills/marathi-explainer/reference/marathi-style.md`,
+Read first: `docs/STRATEGY.md` (analogy table, story structure), `.claude/skills/marathi-explainer/SKILL.md`, `.claude/skills/marathi-explainer/references/marathi-style.md`,
 `explainers/<id>/research.md`, and `explainers/zero-to-ai/brief.json` as a format example.
 
 Write/update `explainers/<id>/brief.json` (create with `python -m explainer new <id> --channel <channel>`):

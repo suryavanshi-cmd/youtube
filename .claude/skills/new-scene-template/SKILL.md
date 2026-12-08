@@ -9,7 +9,7 @@ argument-hint: "<template_name> [html|blender] <what it should show>"
 Request: $ARGUMENTS
 
 1. Run `python -m explainer templates` — confirm nothing existing fits (prefer reuse with new params).
-2. Read `.claude/skills/marathi-explainer/reference/templates-howto.md`.
+2. Read `.claude/skills/marathi-explainer/references/templates-howto.md`.
 3. html (default):
    - write `explainer/html/templates/<name>.js` with a header comment listing params; set `fluid: true`;
    - add `"<name>"` to `explainer/html/templates/index.json`;

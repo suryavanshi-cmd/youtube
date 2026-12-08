@@ -38,6 +38,9 @@ Gate: `build/<id>/qa/report.json` ok, contact sheet reviewed, LUFS −14 ± 2.
 ## 7. Package → `publisher`
 Output: `videos/<id>.mp4`, `videos/<id>.json`, and the private upload command. Do not upload.
 
+## 8. Definition of done
+Check `specs/002-video-done/spec.md` AC-1…AC-7 and list each with its evidence.
+
 ## Finish
 Tell the user: video path, length, voice used, 1-line summary of what's in it, sources count, and the upload command.
 If anything was skipped (no TTS key, Blender missing), say so plainly.

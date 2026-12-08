@@ -1,0 +1,11 @@
+# Architecture decision records (MADR 4.0)
+
+`NNNN-title-with-dashes.md`. Each has Context, Options, Decision, Consequences and **Confirmation** (how compliance is checked).
+
+| ADR | Decision |
+|---|---|
+| 0001 | Visuals are generated in code (canvas + Blender), not by AI video models |
+| 0002 | Marathi captions are burned with libass, not drawn in Blender |
+| 0003 | Sarvam Bulbul is the default realistic Marathi voice; Edge for free drafts |
+| 0004 | Uploads are private; a human publishes from YouTube Studio |
+| 0005 | Shared agent instructions live in AGENTS.md; CLAUDE.md imports it |

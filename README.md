@@ -34,19 +34,21 @@ For GitHub Actions, set repository secret YOUTUBE_TOKEN_JSON to the complete tok
 ## Folder structure
 ```
 .
-├── CLAUDE.md                    # project guide for Claude Code (always loaded)
+├── AGENTS.md                    # shared instructions for all coding agents (commands, gotchas, safety, done)
+├── CLAUDE.md                    # @AGENTS.md + Claude Code workflow
+├── .mcp.json                    # team MCP servers
 ├── .claude/
-│   ├── settings.json            # permissions + hooks
-│   ├── hooks/                   # guard-upload.sh, validate-brief.sh
+│   ├── settings.json            # permissions + hooks (guard-upload, validate-brief, stop-gate)
+│   ├── hooks/                   # hook scripts
 │   ├── rules/                   # path-scoped rules
-│   ├── skills/                  # marathi-explainer, make-video, new-scene-template, pick-voice, publish-video
-│   └── agents/                  # 7 role agents (research → script → fact-check → scenes → blender → QA → publish)
+│   ├── skills/                  # marathi-explainer, make-video, write-spec, new-scene-template, pick-voice, publish-video
+│   └── agents/                  # research → script → fact-check → scenes → blender → QA → publish, + spec-reviewer
+├── specs/<NNN>/spec.md          # requirements with acceptance criteria (AC-n)
+├── docs/                        # STRATEGY, ALGORITHMS, EXPLAINER, ARCHITECTURE, decisions/ (ADRs)
+├── codex/                       # GPT/Codex handoff
 ├── explainer/                   # video pipeline (+ CLAUDE.md)
-│   ├── html/                    # canvas runtime + 2D templates
-│   └── blender/                 # 3D templates
 ├── explainers/<id>/brief.json   # one folder per video
-├── factory/                     # draft factory + channels.json (+ CLAUDE.md)
-├── docs/                        # STRATEGY, ALGORITHMS, EXPLAINER, ARCHITECTURE
+├── factory/                     # drafts + channels.json (+ CLAUDE.md)
 ├── tests/
 └── upload.py                    # manual, private-by-default uploader
 ```

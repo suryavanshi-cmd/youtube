@@ -9,18 +9,25 @@ Planned production work: durable cloud queue with transactional reservations, ac
 → ffmpeg concat, burn, sidechain ducking, loudnorm −14 LUFS → `videos/<id>.mp4` + upload metadata → QA contact sheet.
 Details: `docs/EXPLAINER.md` (usage), `docs/ALGORITHMS.md` (how), `docs/STRATEGY.md` (what and why).
 
-## Claude Code project layout (agentic)
-| Path | Purpose | Loaded |
-|---|---|---|
-| `CLAUDE.md` | project map, commands, non-negotiables (< 200 lines) | every session |
-| `explainer/CLAUDE.md`, `factory/CLAUDE.md` | folder internals | when Claude touches files there |
-| `.claude/rules/*.md` | path-scoped rules (`paths:` frontmatter); `publishing-safety.md` always | on matching files |
-| `.claude/skills/<name>/SKILL.md` | workflows: `marathi-explainer`, `make-video`, `new-scene-template`, `pick-voice`, `publish-video` | on demand / `/name` |
-| `.claude/agents/*.md` | role subagents with restricted tools, model, colour, memory | when delegated |
-| `.claude/settings.json` | permission allow/ask/deny + hooks | every session |
-| `.claude/hooks/*.sh` | `guard-upload` (PreToolUse: blocks public publishing, secret commits), `validate-brief` (PostToolUse) | on tool calls |
-| `CLAUDE.local.md`, `.claude/settings.local.json` | personal overrides (gitignored) | every session |
+## Claude Code / agent layout
+Each piece of guidance goes to the cheapest mechanism that still enforces it.
 
-Agentic flow (`/make-video`): the main session orchestrates (subagents don't spawn subagents):
-researcher → scriptwriter → independent fact-checker (gate) → scene-director (+ blender-artist) → voice → render-qa (gate) → publisher.
-Instructions guide; settings + hooks enforce.
+| Path | Job | Loads |
+|---|---|---|
+| `AGENTS.md` | shared rules for every coding agent: commands, codebase map, gotchas, safety, done | via `@AGENTS.md` in CLAUDE.md; Codex natively |
+| `CLAUDE.md` | `@AGENTS.md` + Claude-only workflow (skills, subagents, hooks) | every session |
+| `explainer/CLAUDE.md`, `factory/CLAUDE.md` | folder gotchas and fast loops | first touch of a file there |
+| `CLAUDE.local.md` | personal notes (gitignored) | every session |
+| `.claude/settings.json` | permissions deny → ask → allow, hooks | every session |
+| `.claude/hooks/` | `guard-upload` (PreToolUse), `validate-brief` (PostToolUse), `stop-gate` (Stop: tests must pass) | on events, wired in settings.json |
+| `.claude/rules/` | path-scoped conventions (`paths:`); `publishing-safety.md` always | on matching files |
+| `.claude/skills/<name>/` | procedures: `marathi-explainer`, `make-video`, `write-spec`, `new-scene-template`, `pick-voice`, `publish-video` | description always, body on demand |
+| `.claude/agents/` | role subagents incl. `spec-reviewer` | when delegated |
+| `.mcp.json` | team MCP servers (Sarvam docs) | after approval prompt |
+| `.worktreeinclude` | gitignored files copied into new worktrees | worktree creation |
+| `specs/<NNN>/spec.md` | requirements with AC-n | by path, never imported |
+| `docs/decisions/` | ADRs (MADR) | by path |
+| `codex/` | GPT/Codex handoff and roadmap | by path |
+
+Agentic flow for videos (`/make-video`): researcher → scriptwriter → fact-checker (gate) → scene-director (+ blender-artist)
+→ voice → render-qa (gate, spec 002) → publisher. For pipeline code: `/write-spec` → fresh session builds → `spec-reviewer`.

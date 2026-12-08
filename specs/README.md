@@ -1,0 +1,13 @@
+# Specs
+
+One folder per change: `specs/<NNN-short-name>/`.
+- `spec.md` — problem, scope, out of scope, numbered acceptance criteria **AC-n** in Given/When/Then.
+- `design.md` (optional) — how; `tasks.md` (optional) — ordered steps, each naming the ACs it satisfies.
+
+Tests and QA checks name the AC they prove (e.g. `test_ac3_same_count_edit_invalidates_timing`).
+Agents read the spec by path; it is never `@import`ed. Copy `000-template/` to start.
+
+| Spec | Status |
+|---|---|
+| `001-audio-sync` | proposed — from `codex/ROADMAP_AND_QA.md` (MS-01…MS-10) |
+| `002-video-done` | active — definition of done for every published video |

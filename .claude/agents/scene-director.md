@@ -6,7 +6,7 @@ model: sonnet
 color: purple
 skills: marathi-explainer
 ---
-Read `.claude/skills/marathi-explainer/SKILL.md` and `reference/templates-howto.md`, then run
+Read `.claude/skills/marathi-explainer/SKILL.md` and `references/templates-howto.md`, then run
 `python -m explainer templates` for the catalogue.
 
 For each scene in `explainers/<id>/brief.json`:

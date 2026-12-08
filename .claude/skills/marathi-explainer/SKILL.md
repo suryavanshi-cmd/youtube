@@ -30,7 +30,7 @@ Force Cycles for Blender (no GPU / EEVEE fails): `MX_BLENDER_ENGINE=cycles`.
 ## Strategy, algorithms, related skills
 - Content strategy (hooks, simple-Marathi analogies, retention, packaging): [docs/STRATEGY.md](../../../docs/STRATEGY.md)
 - How the pipeline works (timing fit, captions, lip-sync, IK, music, mix): [docs/ALGORITHMS.md](../../../docs/ALGORITHMS.md)
-- Writing guide: [reference/marathi-style.md](reference/marathi-style.md) · templates: [reference/templates-howto.md](reference/templates-howto.md)
+- Writing guide: [references/marathi-style.md](references/marathi-style.md) · templates: [references/templates-howto.md](references/templates-howto.md)
 - `/make-video <topic>` runs the whole flow · `/new-scene-template` · `/pick-voice` · `/publish-video` (user-only)
 
 ## Agents (in `.claude/agents/`) — run in this order
@@ -56,7 +56,7 @@ change (one scene, one line) just do it directly. Each agent's file says exactly
 - Blender params: **Latin/digits only** (Blender can't shape Devanagari). Marathi always goes in `ost`/`voiceover`
   (burned by libass) or in html params (Chrome shapes it).
 
-## Marathi writing for TTS (read `reference/marathi-style.md`)
+## Marathi writing for TTS (read `references/marathi-style.md`)
 - Spoken, warm, "आपण/तुम्ही" register; short sentences; one idea per scene; ~12–15 words per 4–5s scene.
 - Write English terms the way they're said, in Devanagari, inside `voiceover`: एआय, सीपीयू, जीपीयू, रॅम,
   ट्रान्सफॉर्मर, डेटा, मॉडेल. Keep the Latin form in `ost` (`CPU • RAM • GPU`).
@@ -84,7 +84,7 @@ change (one scene, one line) just do it directly. Each agent's file says exactly
   Bottom 330px and right 150px are covered by Shorts UI — templates already respect this.
 - Mix engines: mostly `html` templates (fast, crisp Marathi) + 1–3 `blender` scenes for "wow" 3D moments.
 - Every scene must *show* what the VO *says* (concrete numbers, icons, diagrams), never generic b-roll.
-- Prefer existing templates (`python -m explainer templates`). New template → see `reference/templates-howto.md`.
+- Prefer existing templates (`python -m explainer templates`). New template → see `references/templates-howto.md`.
 
 ## Done means
 `build` finishes, `qa` has no errors, you looked at `build/<id>/qa/contact.jpg` and scene frames,

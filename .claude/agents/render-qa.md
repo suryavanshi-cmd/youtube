@@ -15,4 +15,5 @@ color: green
 3. Audio: integrated loudness −14 ±2 LUFS; listen-proxy checks: VO present in every scene (`build/<id>/vo/*.wav`).
 4. Duration ≤ `format.max_seconds`.
 Fix layout/param issues directly in brief.json params (re-render only affected scenes with `render --scenes`,
-then `assemble`). Report: PASS/FAIL, video path, length, LUFS, list of issues with scene numbers.
+then `assemble`). Check `specs/002-video-done/spec.md` AC-3…AC-6 explicitly.
+Report: PASS/FAIL, video path, length, LUFS, list of issues with scene numbers.

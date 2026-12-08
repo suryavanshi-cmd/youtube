@@ -77,7 +77,17 @@ class ExplainerTests(unittest.TestCase):
             text = (sk / "SKILL.md").read_text(encoding="utf-8")
             self.assertTrue(text.startswith("---"), sk)
             self.assertLess(len(text.splitlines()), 500, sk)
-        self.assertLess(len((ROOT / "CLAUDE.md").read_text().splitlines()), 200)
+        claude = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+        self.assertTrue(claude.startswith("@AGENTS.md"))
+        for f in ("CLAUDE.md", "AGENTS.md", "explainer/CLAUDE.md", "factory/CLAUDE.md"):
+            self.assertLess(len((ROOT / f).read_text(encoding="utf-8").splitlines()), 200, f)
+        self.assertIn("Stop", settings["hooks"])
+        json.loads((ROOT / ".mcp.json").read_text())
+        for spec in (ROOT / "specs").glob("[0-9][0-9][0-9]-*/spec.md"):
+            if not spec.parent.name.startswith("000"):
+                self.assertRegex(spec.read_text(encoding="utf-8"), r"\*\*AC-1\b", spec)
+        for adr in (ROOT / "docs/decisions").glob("[0-9][0-9][0-9][0-9]-*.md"):
+            self.assertIn("## Confirmation", adr.read_text(encoding="utf-8"), adr)
         for r in (ROOT / ".claude/rules").glob("*.md"):
             t = r.read_text(encoding="utf-8")
             if t.startswith("---"):
