@@ -1,6 +1,7 @@
 /* bar_chart — horizontal bars grow and count up; one bar can be highlighted.
  * params: { bars: [{label:"भारत", value: 42, color?: "#hex"}], unit?: "%", highlight?: 0, max?: 100, title?: "" } */
 MX.template('bar_chart', {
+  fluid: true,
   render(g, t, dur, p) {
     const { ctx: c, stage: S, theme: T, E } = g;
     const bars = (p.bars || []).slice(0, 7); const n = bars.length; if (!n) return;

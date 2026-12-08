@@ -56,7 +56,7 @@ MX.template('gpu_anatomy', {
       const cw = (pw * 0.62 - 20) / 8, ch = (ph - 80) / 4;
       for (let i = 0; i < 32; i++) { const cx = px + 14 + (i % 8) * cw, cy = py + 58 + Math.floor(i / 8) * ch; g.rrect(cx, cy, cw - 6, ch - 6, 5, on ? g.tint(T.good, 0.75) : g.tint(T.primary, 0.45), g.ink, 2); }
       g.sketchRect(px + pw * 0.66, py + 58, pw * 0.3, ph - 76, 12, g.tint(T.accent, 0.55), g.ink, 4);
-      g.text('TC', px + pw * 0.81, py + 58 + (ph - 76) / 2, { size: 32, weight: 800, family: "'Archivo','Mukta'" });
+      g.text(L.tc || 'TC', px + pw * 0.81, py + 58 + (ph - 76) / 2, { size: 32, weight: 800, family: "'Archivo','Mukta'" });
       c.restore();
     }
     const sy = y + h - 130;

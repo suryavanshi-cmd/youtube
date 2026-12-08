@@ -1,6 +1,7 @@
 /* list_reveal — numbered points slide in one by one; the active one glows.
  * params: { title?: "३ कारणं", points: ["...","...","..."], icons?: ["bolt","shield","clock"] } */
 MX.template('list_reveal', {
+  fluid: true,
   render(g, t, dur, p) {
     const { ctx: c, stage: S, theme: T, E } = g;
     const pts = (p.points || []).slice(0, 6); const n = pts.length; if (!n) return;

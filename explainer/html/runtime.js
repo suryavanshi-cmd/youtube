@@ -358,7 +358,7 @@
   // ---------- stage layouts ----------
   const STAGE_FULL = { x: 90, y: 470, w: 900, h: 910, cx: 540, cy: 925 };
   const STAGE_CORNER = { x: 90, y: 440, w: 900, h: 680, cx: 540, cy: 780 }; // host occupies the bottom strip
-  function stageFor(mode, tpl) { return mode === 'corner' && tpl && tpl.fluid ? Object.assign({}, STAGE_CORNER) : Object.assign({}, STAGE_FULL); }
+  function stageFor(mode, tpl) { return (mode === 'corner' || mode === 'half') && tpl && tpl.fluid ? Object.assign({}, STAGE_CORNER) : Object.assign({}, STAGE_FULL); }
 
   // ---------- host: original cartoon presenter, drawn entirely in code ----------
   // Lip-sync from TTS word timings; blinks, bobs, gestures. Poses: talk point wow think wave thumbs idle.
@@ -382,11 +382,11 @@
   function drawHost(g, t, dur, h, mode, words, params) {
     const c = g.ctx;
     const side = h.side === 'right' ? 'right' : 'left';
-    const full = mode === 'full';
-    const s = full ? 1.75 : 0.8;
-    const fx = full ? W / 2 : side === 'left' ? 195 : W - 195, fy = full ? 1440 : 1445;
+    const full = mode === 'full', half = mode === 'half';
+    const s = full ? 1.75 : half ? 2.15 : 0.8;
+    const fx = full ? W / 2 : side === 'left' ? (half ? 255 : 195) : W - (half ? 255 : 195), fy = full ? 1440 : half ? 2000 : 1445;
     const mir = side === 'right' && !full ? -1 : 1;
-    const pose = h.pose || (full ? 'talk' : 'talk');
+    const pose = h.pose || (half ? 'explain' : 'talk');
     const open = speech(t, words, dur);
     const talking = open > 0;
     const bob = talking ? -Math.abs(Math.sin(t * 5.2)) * 5 : Math.sin(t * 2) * 2;
@@ -399,10 +399,10 @@
     const tw = h.at || [STAGE_CORNER.cx, STAGE_CORNER.cy];
     const tl = [((tw[0] - fx) / s) * mir, (tw[1] - fy) / s - bob - jump];
     // shadow
-    c.fillStyle = rgba(ink, 0.12); c.beginPath(); c.ellipse(0, 4 - bob - jump, 78, 13, 0, 0, Math.PI * 2); c.fill();
+    if (!half) { c.fillStyle = rgba(ink, 0.12); c.beginPath(); c.ellipse(0, 4 - bob - jump, 78, 13, 0, 0, Math.PI * 2); c.fill(); }
     const fillStroke = (path, fill) => { path(); c.fillStyle = fill; c.fill(); c.lineWidth = lw; c.strokeStyle = ink; c.lineJoin = 'round'; c.stroke(); };
     // legs + shoes
-    [-1, 1].forEach((d) => {
+    if (!half) [-1, 1].forEach((d) => {
       fillStroke(() => { c.beginPath(); c.roundRect(d * 20 - 13, -100, 26, 96, 10); }, h.pants);
       fillStroke(() => { c.beginPath(); c.ellipse(d * 24, -6, 28, 13, 0, 0, Math.PI * 2); }, '#3A3A46');
     });
@@ -411,9 +411,15 @@
     let hl = [-80, -96 + Math.sin(t * 2) * 3], hr = [80, -96 + Math.sin(t * 2 + 1) * 3], bendL = -1, bendR = 1;
     const sw = Math.sin(t * 3.1), sw2 = Math.sin(t * 2.3 + 1);
     if (pose === 'talk') { hr = [108 + sw * 10, -230 + sw2 * 26]; bendR = 1; }
+    if (pose === 'explain') {
+      // both hands "talk": open palms moving in an easy, alternating rhythm
+      const a = Math.sin(t * 2.7), b = Math.sin(t * 3.3 + 1.7), e = talking ? 1 : 0.35;
+      hl = [-100 + a * 18 * e, -150 + b * 34 * e]; hr = [132 + b * 22 * e, -165 + a * 38 * e]; bendL = 1; bendR = -1;
+    }
     if (pose === 'point') {
-      const dx = tl[0] - shoulderR[0], dy = tl[1] - shoulderR[1], d = Math.hypot(dx, dy) || 1;
-      hr = [shoulderR[0] + (dx / d) * 128, shoulderR[1] + (dy / d) * 128]; hl = [-62, -122]; bendL = 1;
+      let ang = Math.atan2(tl[1] - shoulderR[1], tl[0] - shoulderR[0]);
+      if (half) ang = clamp(ang, -1.0, -0.15); // big presenter: point up-and-out, never across the face
+      hr = [shoulderR[0] + Math.cos(ang) * 130, shoulderR[1] + Math.sin(ang) * 130]; hl = half ? [-70, -120] : [-62, -122]; bendL = 1;
     }
     if (pose === 'wow') { hl = [-100, -330]; hr = [100, -330]; bendL = 1; bendR = -1; }
     if (pose === 'think') { hr = [22, -242]; bendR = 1; hl = [-20, -128]; bendL = 1; }
@@ -425,11 +431,18 @@
       c.beginPath(); c.moveTo(sh[0], sh[1]); c.lineTo(ex, ey); c.lineTo(hx, hy); c.strokeStyle = ink; c.lineWidth = 34; c.stroke();
       c.strokeStyle = h.skin; c.lineWidth = 24; c.stroke();
       c.beginPath(); c.moveTo(sh[0], sh[1]); c.lineTo(lerp(sh[0], ex, 0.55), lerp(sh[1], ey, 0.55)); c.strokeStyle = ink; c.lineWidth = 40; c.stroke(); c.strokeStyle = h.shirt; c.lineWidth = 30; c.stroke();
-      fillStroke(() => { c.beginPath(); c.arc(hx, hy, 18, 0, Math.PI * 2); }, h.skin);
+      if (pose === 'explain' || pose === 'wow' || pose === 'wave') {
+        // open palm: mitten + thumb + finger creases
+        const sgn = hx < 0 ? -1 : 1;
+        fillStroke(() => { c.beginPath(); c.ellipse(hx, hy - 4, 18, 22, 0, 0, Math.PI * 2); }, h.skin);
+        fillStroke(() => { c.beginPath(); c.ellipse(hx - sgn * 17, hy + 4, 8, 12, sgn * 0.6, 0, Math.PI * 2); }, h.skin);
+        c.strokeStyle = ink; c.lineWidth = 3;
+        for (const dx of [-6, 1, 8]) { c.beginPath(); c.moveTo(hx + dx * sgn, hy - 22); c.lineTo(hx + dx * sgn, hy - 12); c.stroke(); }
+      } else fillStroke(() => { c.beginPath(); c.arc(hx, hy, 18, 0, Math.PI * 2); }, h.skin);
       return [hx, hy];
     };
     // torso
-    fillStroke(() => { c.beginPath(); c.roundRect(-64, -222, 128, 132, [40, 40, 22, 22]); }, h.shirt);
+    fillStroke(() => { c.beginPath(); c.roundRect(-64, -222, 128, half ? 400 : 132, [40, 40, 22, 22]); }, h.shirt);
     c.save(); c.translate(0, -158); drawIcon(c, h.logo || 'chip', 0, 0, 46, '#FFFFFF', 0.95); c.restore();
     const hand = arm(shoulderL, hl, bendL); const handR = arm(shoulderR, hr, bendR);
     if (pose === 'thumbs') fillStroke(() => { c.beginPath(); c.roundRect(handR[0] - 7, handR[1] - 40, 14, 30, 7); }, h.skin);
@@ -445,7 +458,7 @@
     fillStroke(() => { c.beginPath(); c.moveTo(4, -88); c.quadraticCurveTo(26, -122, 40, -104); c.quadraticCurveTo(22, -108, 18, -86); c.closePath(); }, h.hair);
     // eyes
     const blink = ((t + (cur ? cur.index * 0.7 : 0)) % 3.4) < 0.12;
-    const look = pose === 'point' ? [Math.sign(tl[0]) * 0.8, tl[1] < -330 ? -0.6 : 0] : full ? [0, 0] : [0.7, -0.3];
+    const look = pose === 'point' ? (half ? [0.75, -0.6] : [Math.sign(tl[0]) * 0.8, tl[1] < -330 ? -0.6 : 0]) : full ? [0, 0] : half ? [0.35, -0.1] : [0.7, -0.3];
     [-1, 1].forEach((d) => {
       const ex = d * 32, ey = -6;
       if (blink) { c.beginPath(); c.moveTo(ex - 18, ey); c.quadraticCurveTo(ex, ey + 8, ex + 18, ey); c.strokeStyle = ink; c.lineWidth = 5; c.stroke(); return; }
@@ -549,9 +562,19 @@
       lctx.save(); tpl.render(g, t, dur, p, state); lctx.restore();
       // host (cartoon presenter) on its own layer
       hctx.setTransform(1, 0, 0, 1, 0, 0); hctx.clearRect(0, 0, W, H);
-      if (cur.hostMode !== 'off') { const hg = makeG(hctx); drawHost(hg, t, dur, cur.host, cur.hostMode, cur.words, p); }
+      if (cur.hostMode !== 'off') {
+        const hg = makeG(hctx); let h = cur.host;
+        // templates may publish what the presenter should point at (scaled with the stage when shrunk)
+        if (state && state.hostTarget && !['wow', 'wave', 'think'].includes(h.pose)) {
+          let [ax, ay] = state.hostTarget;
+          if ((cur.hostMode === 'corner' || cur.hostMode === 'half') && !tpl.fluid) { const k = STAGE_CORNER.h / 910; ax = W / 2 + (ax - W / 2) * k; ay = 470 + (ay - 470) * k; }
+          h = Object.assign({}, h, { pose: 'point', at: [ax, ay] });
+        }
+        if (h.points && h.points.length) { const pt = h.points.filter((q) => q[0] <= t).pop(); if (pt) h = Object.assign({}, h, { pose: 'point', at: [pt[1], pt[2]] }); }
+        drawHost(hg, t, dur, h, cur.hostMode, cur.words, p);
+      }
       // non-fluid templates are scaled into the smaller corner-mode stage
-      const shrink = cur.hostMode === 'corner' && !tpl.fluid ? STAGE_CORNER.h / 910 : 1;
+      const shrink = (cur.hostMode === 'corner' || cur.hostMode === 'half') && !tpl.fluid ? STAGE_CORNER.h / 910 : 1;
       // enter / exit transition on the whole layer
       const kin = CARTOON ? prog(t, 0, 0.4, E.outBack) : prog(t, 0, 0.45, E.outExpo);
       const kout = prog(t, dur - (CARTOON ? 0.15 : 0.22), dur, E.inCubic);

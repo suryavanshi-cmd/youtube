@@ -72,6 +72,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 CARTOON_STYLES = """Style: OSTGlow,Kalam,{ost_size},&HFF000000,&HFF000000,&HFF000000,&HFF000000,-1,0,0,0,100,100,0,0,1,0,0,8,80,80,{ost_v},1
 Style: OST,Kalam,{ost_size},{ink},{ink},{hl},&H00000000,-1,0,0,0,100,100,0,-1.5,3,10,0,8,80,80,{ost_v},1
 Style: Cap,Baloo 2 ExtraBold,{cap_size},{acc},{ink},&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,7,0,2,90,150,{cap_v},1
+Style: CapHalf,Baloo 2 ExtraBold,{half_size},{acc},{ink},&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,7,0,8,500,120,{half_v},1
 """
 
 
@@ -85,7 +86,8 @@ def build(brief: Brief, timing: dict, out: Path) -> Path:
     )
     if th.style == "cartoon":
         styles = CARTOON_STYLES.format(ost_size=int(80 * k), cap_size=int(76 * k), ost_v=int(180 * k), cap_v=int(370 * k),
-                                       ink=ass_color(th.ink), hl=ass_color("#FFE066"), acc=ass_color(th.accent))
+                                       ink=ass_color(th.ink), hl=ass_color("#FFE066"), acc=ass_color(th.accent),
+                                       half_size=int(66 * k), half_v=int(1215 * k))
         head = re.sub(r"Style: OSTGlow.*\nStyle: OST,.*\nStyle: Cap,.*\n", styles, head)
     lines = [head]
     for sc, s in zip(timing["scenes"], brief.scenes):
@@ -97,7 +99,10 @@ def build(brief: Brief, timing: dict, out: Path) -> Path:
             lines.append(f"Dialogue: 1,{ts(a + 0.08)},{ts(b)},OST,,0,0,0,,{pop}{esc(s.ost)}")
         if not cc.enabled or not sc.get("words"):
             continue
-        chunks = chunk_words(sc["words"], cc.max_chars)
+        hp = (s.params.get("host") or {}) if isinstance(s.params, dict) else {}
+        mode = hp.get("mode", brief.host.mode) if brief.host.enabled else "off"
+        half = th.style == "cartoon" and mode == "half"
+        chunks = chunk_words(sc["words"], min(cc.max_chars, 15) if half else cc.max_chars)
         for ci, ch in enumerate(chunks):
             st = a + ch[0]["start"]
             en = a + (chunks[ci + 1][0]["start"] if ci + 1 < len(chunks) else ch[-1]["end"] + 0.35)
@@ -110,7 +115,7 @@ def build(brief: Brief, timing: dict, out: Path) -> Path:
                 cs = max(1, round((nxt - w["start"]) * 100))
                 body.append((f"{{\\kf{cs}}}" if cc.karaoke else "") + esc(w["text"]))
             pop = r"{\fad(60,60)\fscx88\fscy88\t(0,110,\fscx104\fscy104)\t(110,200,\fscx100\fscy100)}"
-            lines.append(f"Dialogue: 2,{ts(st)},{ts(en)},Cap,,0,0,0,,{pop}" + " ".join(body))
+            lines.append(f"Dialogue: 2,{ts(st)},{ts(en)},{'CapHalf' if half else 'Cap'},,0,0,0,,{pop}" + " ".join(body))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out

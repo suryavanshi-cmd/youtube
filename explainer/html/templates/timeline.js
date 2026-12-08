@@ -1,6 +1,7 @@
 /* timeline — vertical line draws down; years and events reveal; auto-scrolls if long.
  * params: { events: [{year:"1947", label:"स्वातंत्र्य", icon?: "flag"}] } */
 MX.template('timeline', {
+  fluid: true,
   render(g, t, dur, p) {
     const { ctx: c, stage: S, theme: T, E } = g;
     const ev = (p.events || []).slice(0, 10); const n = ev.length; if (!n) return;

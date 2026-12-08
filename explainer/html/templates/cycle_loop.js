@@ -29,6 +29,6 @@ MX.template('cycle_loop', {
     });
     g.icon(p.center_icon || 'robot', S.cx, cy - 30, 150, T.primary, kr);
     if (p.center) g.text(p.center, S.cx, cy + 90, { size: 48, weight: 800, color: T.accent, alpha: kr, maxWidth: 380 });
-    g.text(`LOOP ×${Math.floor(u) + 1}`, S.cx, cy + R + 140, { size: 30, family: g.MONO, weight: 600, color: T.muted, alpha: kr });
+    g.text(`${p.loop_label || 'LOOP'} ×${Math.floor(u) + 1}`, S.cx, cy + R + 140, { size: 30, family: g.MONO, weight: 600, color: T.muted, alpha: kr });
   },
 });

@@ -73,7 +73,8 @@ class Theme(BaseModel):
 
 class Host(BaseModel):
     """Cartoon presenter drawn in code (original character). Scene params.host overrides per scene:
-    {"mode": "corner"|"full"|"off", "pose": "talk"|"point"|"wow"|"think"|"wave"|"thumbs", "say": "bubble text"}"""
+    {"mode": "corner"|"half"|"full"|"off", "pose": "explain"|"talk"|"point"|"wow"|"think"|"wave"|"thumbs", "say": "bubble text",
+    "points": [[t, x, y], ...]}  (half = big waist-up presenter that explains with hands)"""
     enabled: bool = False
     name: str = "Gappu"
     skin: str = "#C68B59"
@@ -81,7 +82,7 @@ class Host(BaseModel):
     shirt: str = "#2F6BFF"
     pants: str = "#2B2D42"
     side: Literal["left", "right"] = "left"
-    mode: Literal["corner", "full", "off"] = "corner"
+    mode: Literal["corner", "half", "full", "off"] = "corner"
 
     @model_validator(mode="after")
     def _hex(self) -> "Host":

@@ -114,6 +114,27 @@ T: dict[str, dict] = {
         "use": "Why AI loves GPUs: dot product per cell, all cells in parallel, tensor-core tile.",
         "params": {"phase": "dot|parallel|tensor", "note": "..."},
     },
+    "html:spec_card": {
+        "use": "One chip's key facts, popping in one by one; the presenter points at each fact automatically.",
+        "params": {"name": "थ्रेडरिपर प्रो 9995WX", "maker": "एएमडी", "kind": "cpu|gpu|ai", "badge": "नंबर 1",
+                   "stats": [{"icon": "users", "label": "कोअर्स", "value": "96"}]},
+    },
+    "html:switches": {
+        "use": "Transistor = tiny switch: ON/OFF bulb = 1/0, then zoom out to billions on a chip.",
+        "params": {"count": "९२ अब्ज", "on_label": "चालू = 1", "off_label": "बंद = 0", "caption": "ट्रान्झिस्टर"},
+    },
+    "html:clock_tick": {
+        "use": "Clock speed as a heartbeat: ticking clock speeds up, pulse wave, ticks per second.",
+        "params": {"ghz": 5.4, "big": "540 कोटी", "label": "ठोके / सेकंद"},
+    },
+    "html:kitchen": {
+        "use": "CPU vs GPU as a kitchen: few chefs cooking different dishes vs many helpers rolling चपात्या together.",
+        "params": {"phase": "cpu|gpu", "title": "सीपीयू", "dishes": ["वरण", "भाजी", "भात", "आमटी"], "helpers": 48, "unit": "पोळ्या"},
+    },
+    "html:memory_shelves": {
+        "use": "Memory hierarchy as a kitchen: cache = counter box, RAM = cupboard, SSD = godown (closer = faster).",
+        "params": {"items": [{"name": "कॅशे", "what": "ओट्यावरचा डबा", "time": "क्षणात", "icon": "bolt"}]},
+    },
     # --------------------------------------------------------------- blender
     "blender:chip_flythrough": {
         "use": "3D dive over a glowing circuit board to a central chip; pulses race along traces.",
@@ -159,5 +180,5 @@ def describe(engine: str | None = None) -> str:
              "question bulb target network battery wifi")
     out.append(f"\nhtml icons: {icons}")
     out.append("styles: theme.style 'neon' (dark) | 'cartoon' (white paper, ink, hand-drawn). Any html template works in both.")
-    out.append("host (cartoon presenter): brief.host.enabled; per scene params.host {mode: corner|full|off, pose: talk|point|wow|think|wave|thumbs, say, at:[x,y]}")
+    out.append("host (cartoon presenter): brief.host.enabled; per scene params.host {mode: corner|half|full|off, pose: explain|talk|point|wow|think|wave|thumbs, say, at:[x,y], points:[[t,x,y]]}; half = big waist-up presenter explaining with hands")
     return "\n".join(out)

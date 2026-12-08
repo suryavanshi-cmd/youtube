@@ -61,7 +61,12 @@ change (one scene, one line) just do it directly. Each agent's file says exactly
   highlighter-box headlines, playful music (`music.mood: "playful"`) and an original presenter character **Gappu**
   (`host.enabled: true`) who lip-syncs to the voiceover, blinks and gestures. Example: `explainers/gpu-deep-dive`.
   - Per scene: `params.host = {"mode": "corner"|"full"|"off", "pose": "talk|point|wow|think|wave|thumbs", "say": "bubble", "at": [x, y]}`.
-  - `corner`: Gappu stands bottom-left, the visual uses the upper stage (y 440–1120). Use `full` for intro/outro with `host_talk`.
+  - `corner`: small full-body Gappu bottom-left. `half`: **big, zoomed waist-up Gappu who explains with open-palm hand
+    gestures** (`pose: "explain"`) and automatically points at each fact on `spec_card`; captions move to his right.
+    Use `full` for intro/outro with `host_talk`. Example of `half`: `explainers/fastest-cpu-gpu-2026`.
+  - Kid-simple analogies work best: CPU = हुशार आचारी, GPU = पोळ्या लाटणारे हजारो मदतनीस (`kitchen`),
+    cache/RAM/SSD = डबा/कपाट/गोडाऊन (`memory_shelves`), transistor = बटण (`switches`), clock = ठोके (`clock_tick`).
+  - "All Marathi": write brand names in Devanagari on screen (आरटीएक्स 5090), keep only digits/units in Latin.
   - Every html template works in both looks; the cartoon-first ones are `host_talk, pixel_zoom, cpu_vs_gpu, triangle_raster,
     gpu_anatomy, simt_warp, memory_highway, matrix_multiply`.
   - Deep explainers: 15–20 scenes, ≤180s (`format.max_seconds: 180`); build up basics → mechanism → why it matters → recap.
