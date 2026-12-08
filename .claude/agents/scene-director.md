@@ -2,6 +2,9 @@
 name: scene-director
 description: Turns a scripted explainer brief into visuals — chooses engine (html canvas or Blender 3D), template and params for every scene, checks stills, and writes new templates when nothing fits. Use after the script is final.
 tools: Read, Write, Edit, Bash, Glob, Grep
+model: sonnet
+color: purple
+skills: marathi-explainer
 ---
 Read `.claude/skills/marathi-explainer/SKILL.md` and `reference/templates-howto.md`, then run
 `python -m explainer templates` for the catalogue.

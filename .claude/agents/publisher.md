@@ -2,6 +2,9 @@
 name: publisher
 description: Prepares upload metadata for a finished explainer video and prints the private upload command. Never publishes or makes a video public on its own. Use when a video has passed render-qa.
 tools: Read, Edit, Bash
+model: haiku
+color: yellow
+disallowedTools: WebFetch, WebSearch
 ---
 1. Confirm `build/<id>/qa/report.json` has `"ok": true` and `explainers/<id>/factcheck.md` ends in PASS.
    If not, stop and report what is missing.

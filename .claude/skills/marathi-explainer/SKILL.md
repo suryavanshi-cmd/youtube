@@ -1,6 +1,6 @@
 ---
 name: marathi-explainer
-description: Make a 45–90s vertical (9:16) Marathi informational / explainer video (YouTube Shorts, Reels) from a topic — research, Marathi script, scene plan, TTS voiceover, canvas motion graphics and Blender 3D scenes, karaoke Marathi captions, procedural music, QA. Use when asked to make, script, render or fix an explainer / informational / educational video in Marathi (or "like zero-to-ai").
+description: Make a 45–180s vertical (9:16) Marathi informational / explainer video (YouTube Shorts, Reels) from a topic — research, Marathi script, scene plan, TTS voiceover, canvas motion graphics and Blender 3D scenes, karaoke Marathi captions, procedural music, QA. Use when asked to make, script, render or fix an explainer / informational / educational video in Marathi (or "like zero-to-ai").
 ---
 
 # Marathi explainer video factory
@@ -26,6 +26,12 @@ Realistic Marathi voice: `"voice": {"provider": "sarvam", "voice": "shubh"}` + `
 (compare voices: `python -m explainer voice-samples explainers/<id> --voices shubh,manan,shreya,ishita`).
 Offline dry run (no TTS network): `MX_VOICE_PROVIDER=none python -m explainer build ... --draft`.
 Force Cycles for Blender (no GPU / EEVEE fails): `MX_BLENDER_ENGINE=cycles`.
+
+## Strategy, algorithms, related skills
+- Content strategy (hooks, simple-Marathi analogies, retention, packaging): [docs/STRATEGY.md](../../../docs/STRATEGY.md)
+- How the pipeline works (timing fit, captions, lip-sync, IK, music, mix): [docs/ALGORITHMS.md](../../../docs/ALGORITHMS.md)
+- Writing guide: [reference/marathi-style.md](reference/marathi-style.md) · templates: [reference/templates-howto.md](reference/templates-howto.md)
+- `/make-video <topic>` runs the whole flow · `/new-scene-template` · `/pick-voice` · `/publish-video` (user-only)
 
 ## Agents (in `.claude/agents/`) — run in this order
 | Step | Agent | Output |

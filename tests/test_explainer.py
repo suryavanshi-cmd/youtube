@@ -63,6 +63,30 @@ class ExplainerTests(unittest.TestCase):
             self.assertEqual(body["speaker"], "shubh")
             self.assertAlmostEqual(tts.probe_seconds(out), 1.0, places=1)
 
+    def test_claude_code_layout(self):
+        import os, re
+        settings = json.loads((ROOT / ".claude/settings.json").read_text())
+        self.assertIn("PreToolUse", settings["hooks"])
+        for h in (ROOT / ".claude/hooks").glob("*.sh"):
+            self.assertTrue(os.access(h, os.X_OK), h)
+        for a in (ROOT / ".claude/agents").glob("*.md"):
+            head = a.read_text(encoding="utf-8").split("---")[1]
+            self.assertRegex(head, r"\nname: [a-z-]+")
+            self.assertIn("description:", head)
+        for sk in (ROOT / ".claude/skills").iterdir():
+            text = (sk / "SKILL.md").read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("---"), sk)
+            self.assertLess(len(text.splitlines()), 500, sk)
+        self.assertLess(len((ROOT / "CLAUDE.md").read_text().splitlines()), 200)
+        for r in (ROOT / ".claude/rules").glob("*.md"):
+            t = r.read_text(encoding="utf-8")
+            if t.startswith("---"):
+                self.assertIn("paths:", t.split("---")[1], r)
+
+    def test_all_example_briefs_valid(self):
+        for p in sorted((ROOT / "explainers").glob("*/brief.json")):
+            B.load(p)
+
     def test_blender_rejects_devanagari(self):
         d = json.loads(json.dumps(self.data))
         d["scenes"][3]["params"]["label"] = "संगणक"

@@ -2,6 +2,8 @@
 name: render-qa
 description: Builds the explainer video and does quality control — looks at the frames, checks timing, captions, loudness, duration and Shorts safe zones, fixes small problems and reports the rest. Use after scenes are planned, and before anything is uploaded.
 tools: Read, Edit, Bash, Glob
+model: sonnet
+color: green
 ---
 1. `python -m explainer build explainers/<id>` (use `--draft` for a first pass; final pass without).
    If TTS has no network, say so and use `MX_VOICE_PROVIDER=none` only for a visual check.

@@ -30,3 +30,33 @@ Official guide: https://developers.google.com/youtube/data/guides/uploading_a_vi
 Copy .env.example to .env. Set YOUTUBE_CLIENT_SECRETS_JSON to the single-line desktop OAuth JSON (or use client_secrets.json). Run `python upload.py --authorize` to generate token.json without uploading. Set YOUTUBE_TOKEN_JSON in .env to the single-line token JSON if desired; otherwise token.json is used. Environment variables take precedence over .env. Remove stale token JSON from .env after reauthorization.
 
 For GitHub Actions, set repository secret YOUTUBE_TOKEN_JSON to the complete token.json and VIDEO_URL to a direct HTTPS video download URL. Run Upload YouTube video from Actions. No client JSON is required in CI. Refresh tokens must remain valid; external OAuth testing tokens generally expire in seven days. Never rerun an uncertain upload without checking YouTube Studio. The workflow is manual, not a daily queue.
+
+## Folder structure
+```
+.
+├── CLAUDE.md                    # project guide for Claude Code (always loaded)
+├── .claude/
+│   ├── settings.json            # permissions + hooks
+│   ├── hooks/                   # guard-upload.sh, validate-brief.sh
+│   ├── rules/                   # path-scoped rules
+│   ├── skills/                  # marathi-explainer, make-video, new-scene-template, pick-voice, publish-video
+│   └── agents/                  # 7 role agents (research → script → fact-check → scenes → blender → QA → publish)
+├── explainer/                   # video pipeline (+ CLAUDE.md)
+│   ├── html/                    # canvas runtime + 2D templates
+│   └── blender/                 # 3D templates
+├── explainers/<id>/brief.json   # one folder per video
+├── factory/                     # draft factory + channels.json (+ CLAUDE.md)
+├── docs/                        # STRATEGY, ALGORITHMS, EXPLAINER, ARCHITECTURE
+├── tests/
+└── upload.py                    # manual, private-by-default uploader
+```
+
+## Quick start
+```bash
+pip install -r requirements.txt -r explainer/requirements.txt
+python -m playwright install chromium
+python -m explainer setup
+export SARVAM_API_KEY=...        # realistic Marathi voice (optional; edge-tts is free)
+python -m explainer build explainers/fastest-cpu-gpu-2026
+```
+In Claude Code: `/make-video UPI कसं काम करतं` runs research → script → fact-check → scenes → render → QA.

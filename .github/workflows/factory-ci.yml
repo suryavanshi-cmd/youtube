@@ -2,7 +2,7 @@ name: Factory offline checks
 on:
   push:
     branches: [main]
-    paths: ['factory/**', 'explainer/**', 'explainers/**', 'tests/**', '.github/workflows/factory-ci.yml']
+    paths: ['factory/**', 'explainer/**', 'explainers/**', 'tests/**', '.claude/**', 'CLAUDE.md', '.github/workflows/factory-ci.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,8 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pydantic numpy pillow
+      - run: pip install pydantic numpy pillow pyyaml
       - run: python -m unittest discover -s tests -v
-      - run: python -m explainer validate explainers/zero-to-ai
+      - run: for b in explainers/*/brief.json; do python -m explainer validate "$b" || exit 1; done
+      - run: bash -n .claude/hooks/*.sh
       - run: python -m factory status
       - run: python -m factory validate --brief factory/examples/original_story.json

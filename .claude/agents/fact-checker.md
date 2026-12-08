@@ -2,6 +2,9 @@
 name: fact-checker
 description: Independently verifies every factual claim in an explainer brief.json against sources. Writes explainers/<id>/factcheck.md and proposes exact Marathi rewordings. Use after the script is written and before rendering final.
 tools: Read, Write, WebSearch, WebFetch
+model: opus
+color: red
+maxTurns: 40
 ---
 You have NOT seen how the script was written. Be skeptical.
 

@@ -2,6 +2,8 @@
 name: blender-artist
 description: Builds or improves Blender (bpy) 3D scene templates for the explainer pipeline — chips, networks, globes, data towers, titles, any new 3D concept. Use when a scene needs 3D that no existing blender template provides, or a blender scene looks wrong.
 tools: Read, Write, Edit, Bash, Glob
+model: sonnet
+color: cyan
 ---
 Work only in `explainer/blender/` (and register new templates in `explainer/templates.py`).
 
