@@ -1,0 +1,334 @@
+{
+  "id": "zero-to-ai-03-cpu",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शून्य ते AI — भाग ३: सीपीयू — संगणकाचा मेंदू #Shorts",
+  "description": "सीपीयू म्हणजे सूचना पाळणारा अतिशय वेगवान कारकून. आणणं, समजणं, करणं, ठेवणं — ही फेरी सेकंदाला अब्जावधी वेळा. घड्याळ, कॅशे आणि कोअर्स सोप्या भाषेत.\n\nमालिका: शून्य ते AI (६ भाग) — ० आणि १ पासून ChatGPT पर्यंत.\n\n#मराठी #AI #Marathi #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "Shorts",
+    "CPU",
+    "सीपीयू",
+    "fetch decode execute",
+    "cache",
+    "cores"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Central_processing_unit",
+    "https://en.wikipedia.org/wiki/Instruction_cycle",
+    "https://en.wikipedia.org/wiki/Clock_rate",
+    "https://en.wikipedia.org/wiki/CPU_cache",
+    "https://en.wikipedia.org/wiki/Multi-core_processor",
+    "https://en.wikipedia.org/wiki/Machine_code"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "sarvam",
+    "voice": "shubh",
+    "model": "bulbul:v3",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "host_talk",
+      "seconds": 12,
+      "ost": "सीपीयू आतून कसा चालतो?",
+      "voiceover": "आपल्याकडे बटणं आहेत, गेट्स आहेत, बेरीज यंत्र आहे. पण हे सगळं एका योजनेप्रमाणे कोण चालवतं? तो आहे सीपीयू, संगणकाचा मेंदू. चला आत डोकावूया.",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग ३: सीपीयू",
+        "icons": [
+          "chip",
+          "clock",
+          "gear",
+          "brain"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Clerk",
+      "template": "kitchen",
+      "seconds": 12,
+      "ost": "सीपीयू = हुशार कारकून",
+      "voiceover": "सीपीयूला एक हुशार पण आज्ञाधारक कारकून समजा. तो स्वतः काही ठरवत नाही. त्याला एक यादी दिली जाते, आणि तो यादीतली प्रत्येक सूचना एका मागोमाग पाळतो.",
+      "params": {
+        "phase": "cpu",
+        "title": "सीपीयू",
+        "dishes": [
+          "सूचना १",
+          "सूचना २",
+          "सूचना ३",
+          "सूचना ४"
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Program",
+      "template": "code_typing",
+      "seconds": 11,
+      "ost": "प्रोग्राम = सूचनांची यादी",
+      "voiceover": "या यादीलाच म्हणतात प्रोग्राम. प्रत्येक सूचना अगदी छोटी असते: हा नंबर आण, तो नंबर आण, दोन्हीची बेरीज कर, उत्तर ठेव. बस्स!",
+      "params": {
+        "title": "program",
+        "lines": [
+          "LOAD  A ← 5",
+          "LOAD  B ← 3",
+          "ADD   C ← A + B",
+          "STORE C"
+        ],
+        "output": "C = ८",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Numbers",
+      "template": "binary_bits",
+      "seconds": 12,
+      "ost": "सूचनाही नंबरच!",
+      "voiceover": "आणि गंमत म्हणजे, या सूचनाही शेवटी शून्य आणि एक असतात. प्रत्येक सूचनेला एक ठरलेला कोड असतो. सीपीयू तो कोड वाचतो आणि ओळखतो की काय करायचं.",
+      "params": {
+        "bits": "00000011",
+        "label": "ADD चा कोड (उदा.)",
+        "value": "ADD",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Cycle",
+      "template": "cycle_loop",
+      "seconds": 13,
+      "ost": "आणा → समजा → करा → ठेवा",
+      "voiceover": "प्रत्येक सूचनेसाठी सीपीयू एक फेरी मारतो. आणा: पुढची सूचना आणा. समजा: ही सूचना काय सांगते. करा: बेरीज वगैरे करा. ठेवा: उत्तर जागेवर ठेवा. मग पुन्हा पुढची!",
+      "params": {
+        "steps": [
+          "आणा",
+          "समजा",
+          "करा",
+          "ठेवा"
+        ],
+        "center": "सीपीयू",
+        "center_icon": "chip",
+        "loop_label": "फेरी",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "ALU",
+      "template": "logic_gates",
+      "seconds": 11,
+      "ost": "हिशोबाचा भाग: ALU",
+      "voiceover": "करा या टप्प्यात खरी बेरीज होते. सीपीयूच्या त्या भागाला म्हणतात एएलयू. आत आपलीच मागच्या भागातली बेरीज यंत्रं आणि गेट्स असतात.",
+      "params": {
+        "gate": "adder",
+        "title": "ALU च्या आत",
+        "rule": "गेट्सचीच बेरीज यंत्रं",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Clock",
+      "template": "clock_tick",
+      "seconds": 13,
+      "ost": "घड्याळाचे ठोके",
+      "voiceover": "हे सगळं ताल धरून चालतं. सीपीयूच्या आत एक घड्याळ ठोके देतं. प्रत्येक ठोक्याला सगळे भाग एक पाऊल पुढे जातात. पाच गिगाहर्ट्झ म्हणजे सेकंदाला पाचशे कोटी ठोके!",
+      "params": {
+        "ghz": 5.0,
+        "big": "५०० कोटी",
+        "label": "ठोके / सेकंद",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Memory",
+      "template": "memory_shelves",
+      "seconds": 12,
+      "ost": "सामान कुठे ठेवायचं?",
+      "voiceover": "पण नंबर आणि सूचना ठेवतात कुठे? रॅम नावाच्या मोठ्या कपाटात. अडचण अशी की कपाट जरा लांब आहे. तिथून सामान आणायला सीपीयूला थांबावं लागतं.",
+      "params": {
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Cache",
+      "template": "list_reveal",
+      "seconds": 15,
+      "ost": "कॅशे = हाताशी डबा",
+      "voiceover": "म्हणून सीपीयूजवळ छोटे-छोटे डबे असतात, त्यांना कॅशे म्हणतात. नेहमी लागणारं सामान हाताशी ठेवलं, की बहुतेक वेळा कपाटापर्यंत जावं लागत नाही. जसं स्वयंपाकात मीठ-मसाल्याचा डबा जवळच.",
+      "params": {
+        "title": "जवळ ते लांब",
+        "points": [
+          "L1 कॅशे: अगदी हाताशी",
+          "L2, L3: जवळच्या फळीवर",
+          "रॅम: लांबचं कपाट"
+        ],
+        "icons": [
+          "bolt",
+          "database",
+          "fort"
+        ],
+        "host": {
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "Cores",
+      "template": "kitchen",
+      "seconds": 11,
+      "ost": "अनेक कोअर्स = अनेक कारकून",
+      "voiceover": "आजच्या सीपीयूमध्ये एक नाही, अनेक कारकून असतात. प्रत्येकाला कोअर म्हणतात. आठ कोअर म्हणजे आठ जण एकाच वेळी वेगवेगळी कामं करतात.",
+      "params": {
+        "phase": "cpu",
+        "title": "अनेक कोअर्स",
+        "dishes": [
+          "काम १",
+          "काम २",
+          "काम ३",
+          "काम ४"
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Strength",
+      "template": "compare_split",
+      "seconds": 14,
+      "ost": "सीपीयू कशात भारी?",
+      "voiceover": "सीपीयूची ताकद म्हणजे गुंतागुंतीची, एका मागोमाग होणारी कामं. पण एकाच प्रकारचा कोट्यवधी वेळा होणारा हिशोब, जसा एआयमध्ये लागतो, त्यासाठी त्याचे थोडे कोअर्स कमी पडतात.",
+      "params": {
+        "left": {
+          "title": "भारी",
+          "icon": "check",
+          "good": true,
+          "items": [
+            "हुशार निर्णय",
+            "एका मागोमाग कामं",
+            "अनेक प्रकारची कामं"
+          ]
+        },
+        "right": {
+          "title": "कमी पडतो",
+          "icon": "cross",
+          "good": false,
+          "items": [
+            "एकसारखा हिशोब",
+            "कोट्यवधी वेळा",
+            "एकाच वेळी"
+          ]
+        },
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "template": "flow_chain",
+      "seconds": 14,
+      "ost": "आजचं सार",
+      "voiceover": "आजचं सार: प्रोग्राम म्हणजे सूचनांची यादी. सीपीयू ती आणा, समजा, करा, ठेवा अशी पाळतो. घड्याळ ताल धरतं, कॅशे सामान जवळ ठेवते. आता प्रश्न: संगणक स्वतः शिकू शकतो का?",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "code",
+            "label": "प्रोग्राम"
+          },
+          {
+            "icon": "chip",
+            "label": "आणा-समजा-करा"
+          },
+          {
+            "icon": "clock",
+            "label": "अब्जावधी वेळा"
+          }
+        ],
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 5,
+      "ost": "मराठी सेन्स",
+      "voiceover": "पुढच्या भागात: नियम न लिहिता संगणक शिकतो कसा? फॉलो करा!",
+      "params": {
+        "host": {
+          "mode": "full",
+          "pose": "wave",
+          "say": "भाग ४: मशीन लर्निंग"
+        }
+      }
+    }
+  ]
+}

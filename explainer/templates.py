@@ -135,6 +135,26 @@ T: dict[str, dict] = {
         "use": "Memory hierarchy as a kitchen: cache = counter box, RAM = cupboard, SSD = godown (closer = faster).",
         "params": {"items": [{"name": "कॅशे", "what": "ओट्यावरचा डबा", "time": "क्षणात", "icon": "bolt"}]},
     },
+    "html:binary_count": {
+        "use": "Binary place values with bulbs (count 0..15), or a letter → its number → 8 bits.",
+        "params": {"mode": "count|letter", "bits": 4, "to": 15, "letter": "A", "code": 65, "label": "दशांश संख्या"},
+    },
+    "html:logic_gates": {
+        "use": "AND / OR / NOT / XOR gate or a half adder, switches cycle through the truth table.",
+        "params": {"gate": "AND|OR|NOT|XOR|adder", "title": "आणि (AND)", "rule": "दोन्ही चालू तरच दिवा"},
+    },
+    "html:learn_line": {
+        "use": "Machine learning: points, a guessed line, error bars shrink as the line learns (gradient descent).",
+        "params": {"x_label": "अभ्यासाचे तास", "y_label": "गुण", "tries": 12, "try_label": "प्रयत्न", "err_label": "चूक"},
+    },
+    "html:neuron_math": {
+        "use": "One neuron: inputs × weights → sum → squash to 0..1 → answer.",
+        "params": {"inputs": [{"label": "ढग", "x": 0.9, "w": 2.0}], "bias": -1.0, "question": "पाऊस पडेल?"},
+    },
+    "html:word_map": {
+        "use": "Meaning map (embeddings): similar words cluster; arrows show relations.",
+        "params": {"words": [{"w": "राजा", "x": 0.2, "y": 0.3, "g": 0}], "groups": ["माणसं"], "arrows": [["पुरुष", "राजा"]], "note": "..."},
+    },
     # --------------------------------------------------------------- blender
     "blender:chip_flythrough": {
         "use": "3D dive over a glowing circuit board to a central chip; pulses race along traces.",

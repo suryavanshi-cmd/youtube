@@ -1,0 +1,362 @@
+{
+  "id": "zero-to-ai-01-bits",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शून्य ते AI — भाग १: ० आणि १ — संगणकाची भाषा #Shorts",
+  "description": "संगणकाला फक्त दोनच गोष्टी कळतात: चालू आणि बंद. त्यातूनच आकडे, अक्षरं, चित्रं आणि आवाज कसे बनतात — दिव्यांच्या सोप्या उदाहरणातून.\n\nमालिका: शून्य ते AI (६ भाग) — ० आणि १ पासून ChatGPT पर्यंत.\n\n#मराठी #AI #Marathi #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "Shorts",
+    "binary",
+    "बायनरी",
+    "bit",
+    "byte"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Bit",
+    "https://en.wikipedia.org/wiki/Binary_number",
+    "https://en.wikipedia.org/wiki/Byte",
+    "https://en.wikipedia.org/wiki/ASCII",
+    "https://www.unicode.org/charts/PDF/U0900.pdf",
+    "https://en.wikipedia.org/wiki/RGB_color_model"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "sarvam",
+    "voice": "shubh",
+    "model": "bulbul:v3",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "host_talk",
+      "seconds": 11,
+      "ost": "० आणि १ पासून AI पर्यंत",
+      "voiceover": "ChatGPT सारखं AI इतकं हुशार कसं? त्याचं मूळ आहे फक्त दोन आकड्यांत: शून्य आणि एक. आज आपण अगदी सुरुवातीपासून, हळूहळू समजून घेऊया.",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग १: ० आणि १",
+        "icons": [
+          "bulb",
+          "chip",
+          "brain",
+          "robot"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Switch",
+      "template": "switches",
+      "seconds": 11,
+      "ost": "एक बटण = चालू किंवा बंद",
+      "voiceover": "तुमच्या घरातलं लाईटचं बटण बघा. ते एकतर चालू असतं, किंवा बंद. मधलं काहीच नाही. संगणकाच्या आत अशीच कोट्यवधी छोटी-छोटी बटणं असतात.",
+      "params": {
+        "count": "चालू = १, बंद = ०",
+        "caption": "हीच संगणकाची भाषा",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Bit",
+      "template": "binary_count",
+      "seconds": 10,
+      "ost": "एक दिवा = एक बिट",
+      "voiceover": "चालू म्हणजे एक, बंद म्हणजे शून्य. अशा एका दिव्याला म्हणतात एक बिट. एका बिटमध्ये फक्त दोनच उत्तरं बसतात: हो किंवा नाही.",
+      "params": {
+        "mode": "count",
+        "bits": 1,
+        "to": 1,
+        "label": "उत्तरं: २",
+        "place_label": "",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "TwoBits",
+      "template": "binary_count",
+      "seconds": 12,
+      "ost": "२ दिवे = ४ प्रकार",
+      "voiceover": "आता दोन दिवे घेऊ. दोन्ही बंद, पहिला चालू, दुसरा चालू, दोन्ही चालू. म्हणजे चार वेगवेगळे प्रकार. प्रत्येक नवा दिवा प्रकार दुप्पट करतो.",
+      "params": {
+        "mode": "count",
+        "bits": 2,
+        "to": 3,
+        "label": "प्रकार मोजा",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Places",
+      "template": "binary_count",
+      "seconds": 13,
+      "ost": "प्रत्येक दिव्याची किंमत",
+      "voiceover": "आता चार दिवे. उजवीकडच्या दिव्याची किंमत एक, मग दोन, मग चार, मग आठ. प्रत्येक जागी किंमत दुप्पट. जे दिवे चालू, त्यांच्या किमती फक्त बेरीज करायच्या.",
+      "params": {
+        "mode": "count",
+        "bits": 4,
+        "to": 6,
+        "label": "दशांश संख्या",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Count",
+      "template": "binary_count",
+      "seconds": 13,
+      "ost": "० ते १५ मोजूया!",
+      "voiceover": "बघा, दिवे मोजत आहेत. शून्य, एक, दोन, तीन... ते पंधरा पर्यंत. फक्त चार दिव्यांनी सोळा वेगवेगळ्या संख्या! यालाच म्हणतात बायनरी, म्हणजे दोनची भाषा.",
+      "params": {
+        "mode": "count",
+        "bits": 4,
+        "to": 15,
+        "label": "दशांश संख्या",
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Byte",
+      "template": "binary_bits",
+      "seconds": 11,
+      "ost": "८ बिट = १ बाइट",
+      "voiceover": "आठ बिट एकत्र आले की त्याला म्हणतात एक बाइट. आठ दिव्यांनी शून्य ते दोनशे पंचावन्न, म्हणजे एकूण दोनशे छप्पन संख्या बनतात.",
+      "params": {
+        "bits": "11111111",
+        "label": "8 Bits = 1 Byte",
+        "value": "255",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Letter",
+      "template": "binary_count",
+      "seconds": 17,
+      "ost": "अक्षर = एक नंबर",
+      "voiceover": "पण संगणक अक्षरं कशी लिहितो? सोपं आहे: प्रत्येक अक्षराला एक ठरलेला नंबर दिलेला असतो. इंग्रजी मोठ्या ए चा नंबर आहे पासष्ट. आणि पासष्ट म्हणजे आठ दिव्यांत: शून्य एक शून्य शून्य शून्य शून्य शून्य एक.",
+      "params": {
+        "mode": "letter",
+        "bits": 8,
+        "letter": "A",
+        "code": 65,
+        "word": "प्रत्येक अक्षराला एक नंबर",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Marathi",
+      "template": "spec_card",
+      "seconds": 12,
+      "ost": "मराठी अक्षरांनाही नंबर",
+      "voiceover": "मराठी अक्षरांनाही असेच नंबर आहेत. युनिकोड नावाच्या जागतिक यादीत क ला नंबर आहे दोन हजार तीनशे पंचवीस. त्यामुळेच तुमच्या फोनवर मराठी दिसतं.",
+      "params": {
+        "name": "युनिकोड",
+        "maker": "जगाची अक्षर-यादी",
+        "kind": "cpu",
+        "badge": "मराठी",
+        "stats": [
+          {
+            "icon": "text",
+            "label": "A",
+            "value": "65"
+          },
+          {
+            "icon": "text",
+            "label": "क",
+            "value": "2325"
+          },
+          {
+            "icon": "text",
+            "label": "ख",
+            "value": "2326"
+          },
+          {
+            "icon": "globe",
+            "label": "लिपी",
+            "value": "१७०+"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Pixel",
+      "template": "pixel_zoom",
+      "seconds": 12,
+      "ost": "चित्र = रंगांचे नंबर",
+      "voiceover": "चित्र म्हणजे छोट्या-छोट्या ठिपक्यांची जाळी. प्रत्येक ठिपक्यात तीन नंबर: लाल किती, हिरवा किती, निळा किती. प्रत्येकी शून्य ते दोनशे पंचावन्न.",
+      "params": {
+        "res": "1920 × 1080",
+        "total": "20,73,600 ठिपके",
+        "rgb": [
+          255,
+          200,
+          61
+        ],
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Everything",
+      "template": "icon_grid",
+      "seconds": 13,
+      "ost": "सगळं काही = नंबर",
+      "voiceover": "आवाज म्हणजे लहरीची उंची दर क्षणी मोजलेले नंबर. व्हिडिओ म्हणजे एका मागोमाग एक चित्रं. म्हणजे अक्षर, चित्र, आवाज, व्हिडिओ, सगळं शेवटी शून्य आणि एक.",
+      "params": {
+        "cols": 2,
+        "items": [
+          {
+            "icon": "text",
+            "label": "अक्षर → नंबर"
+          },
+          {
+            "icon": "image",
+            "label": "चित्र → नंबर"
+          },
+          {
+            "icon": "audio",
+            "label": "आवाज → नंबर"
+          },
+          {
+            "icon": "video",
+            "label": "व्हिडिओ → नंबर"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Sizes",
+      "template": "list_reveal",
+      "seconds": 13,
+      "ost": "केबी, एमबी, जीबी",
+      "voiceover": "खूप सारे बाइट म्हणजे मोठ्या फाईल्स. साधारण हजार बाइट म्हणजे एक किलोबाइट, दहा लाख बाइट म्हणजे एक मेगाबाइट, आणि शंभर कोटी बाइट म्हणजे एक गिगाबाइट.",
+      "params": {
+        "title": "बाइटचे मोठे भाऊ",
+        "points": [
+          "१ KB ≈ १,००० बाइट",
+          "१ MB ≈ १० लाख बाइट",
+          "१ GB ≈ १०० कोटी बाइट"
+        ],
+        "icons": [
+          "text",
+          "image",
+          "video"
+        ],
+        "host": {
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "template": "flow_chain",
+      "seconds": 12,
+      "ost": "आजचं सार",
+      "voiceover": "तर आजचं सार: बटण म्हणजे बिट. आठ बिट म्हणजे एक बाइट. आणि प्रत्येक गोष्ट नंबरमध्ये बदलता येते. पण हे नंबर मोजायचे कसे? ते पुढच्या भागात.",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "bulb",
+            "label": "बटण = बिट"
+          },
+          {
+            "icon": "database",
+            "label": "८ बिट = बाइट"
+          },
+          {
+            "icon": "star",
+            "label": "सगळं = नंबर"
+          }
+        ],
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 7,
+      "ost": "मराठी सेन्स",
+      "voiceover": "पुढच्या भागात: बटणांनी बेरीज कशी होते? फॉलो करा, म्हणजे भाग दोन चुकणार नाही!",
+      "params": {
+        "host": {
+          "mode": "full",
+          "pose": "wave",
+          "say": "भाग २: लॉजिक गेट्स"
+        }
+      }
+    }
+  ]
+}

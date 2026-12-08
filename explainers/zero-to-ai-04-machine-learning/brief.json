@@ -1,0 +1,343 @@
+{
+  "id": "zero-to-ai-04-machine-learning",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शून्य ते AI — भाग ४: संगणक शिकतो कसा? #Shorts",
+  "description": "नियम लिहिण्याऐवजी उदाहरणं द्यायची. संगणक अंदाज करतो, चूक मोजतो, आणि चूक कमी होईल अशा दिशेने थोडं-थोडं बदलतो. मशीन लर्निंग — अभ्यास आणि गुणांच्या उदाहरणातून.\n\nमालिका: शून्य ते AI (६ भाग) — ० आणि १ पासून ChatGPT पर्यंत.\n\n#मराठी #AI #Marathi #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "Shorts",
+    "machine learning",
+    "मशीन लर्निंग",
+    "gradient descent",
+    "linear regression"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Machine_learning",
+    "https://developers.google.com/machine-learning/crash-course/linear-regression",
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+    "https://en.wikipedia.org/wiki/Gradient_descent",
+    "https://en.wikipedia.org/wiki/Overfitting",
+    "https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "sarvam",
+    "voice": "shubh",
+    "model": "bulbul:v3",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "host_talk",
+      "seconds": 12,
+      "ost": "संगणक शिकतो तरी कसा?",
+      "voiceover": "सीपीयू फक्त दिलेल्या सूचना पाळतो. मग संगणक नवीन गोष्टी शिकतो कसा? याचं उत्तर आहे मशीन लर्निंग. आज ते अगदी सोप्या उदाहरणाने, हळूहळू समजून घेऊ.",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग ४: मशीन लर्निंग",
+        "icons": [
+          "brain",
+          "chart",
+          "target",
+          "robot"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Rules",
+      "template": "compare_split",
+      "seconds": 13,
+      "ost": "नियम विरुद्ध उदाहरणं",
+      "voiceover": "मांजर ओळखायचे नियम लिहून बघा: कान टोकदार, मिशा, शेपूट. पण कुत्र्यालाही शेपूट असते! नियम संपतच नाहीत. म्हणून नवी युक्ती: नियम नकोत, फक्त खूप उदाहरणं द्या.",
+      "params": {
+        "left": {
+          "title": "जुनी पद्धत",
+          "icon": "code",
+          "items": [
+            "माणूस नियम लिहितो",
+            "नियम कधीच पुरत नाहीत"
+          ]
+        },
+        "right": {
+          "title": "मशीन लर्निंग",
+          "icon": "brain",
+          "items": [
+            "उदाहरणं द्या",
+            "संगणक नियम शोधतो"
+          ]
+        },
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Child",
+      "template": "flow_chain",
+      "seconds": 12,
+      "ost": "जसं लहान मूल शिकतं",
+      "voiceover": "लहान मूल आंबा ओळखायला कसं शिकतं? कोणी त्याला व्याख्या शिकवत नाही. त्याला खूप आंबे दाखवतात. चुकलं तर सांगतात. हळूहळू ते बरोबर ओळखायला लागतं.",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "eye",
+            "label": "बघणं"
+          },
+          {
+            "icon": "question",
+            "label": "अंदाज"
+          },
+          {
+            "icon": "check",
+            "label": "सुधारणा"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Data",
+      "template": "learn_line",
+      "seconds": 13,
+      "ost": "डेटा = उदाहरणं",
+      "voiceover": "एक सोपं उदाहरण घेऊ. आठ विद्यार्थी. प्रत्येकाने किती तास अभ्यास केला, आणि किती गुण मिळाले. प्रत्येक ठिपका म्हणजे एक विद्यार्थी. याला डेटा म्हणतात.",
+      "params": {
+        "x_label": "अभ्यासाचे तास",
+        "y_label": "गुण",
+        "tries": 0,
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Guess",
+      "template": "learn_line",
+      "seconds": 13,
+      "ost": "पहिला अंदाज: एक रेषा",
+      "voiceover": "आता संगणकाचं काम: एक अशी रेषा काढायची जी सगळ्या ठिपक्यांच्या जवळून जाईल. सुरुवातीला तो काहीतरी आडवी रेषा काढतो. हा पहिला अंदाज, अजिबात बरोबर नाही.",
+      "params": {
+        "x_label": "अभ्यासाचे तास",
+        "y_label": "गुण",
+        "tries": 1,
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Error",
+      "template": "learn_line",
+      "seconds": 13,
+      "ost": "चूक मोजा",
+      "voiceover": "लाल तुटक रेषा बघा. ती सांगते प्रत्येक विद्यार्थ्यासाठी अंदाज किती चुकला. या सगळ्या चुका एकत्र करून एक आकडा मिळतो. त्याला म्हणतात लॉस, म्हणजे एकूण चूक.",
+      "params": {
+        "x_label": "अभ्यासाचे तास",
+        "y_label": "गुण",
+        "tries": 2,
+        "err_label": "एकूण चूक",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Hill",
+      "template": "host_talk",
+      "seconds": 13,
+      "ost": "डोंगर उतरण्याची युक्ती",
+      "voiceover": "आता चूक कमी कशी करायची? कल्पना करा, धुक्यात तुम्ही डोंगरावर उभे आहात आणि खाली उतरायचंय. तुम्ही पायाखालचा उतार बघता, आणि उताराच्या दिशेने एक छोटं पाऊल टाकता.",
+      "params": {
+        "title": "उतार बघा",
+        "sub": "खाली एक छोटं पाऊल",
+        "icons": [
+          "target",
+          "chart",
+          "check"
+        ],
+        "host": {
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "Descent",
+      "template": "learn_line",
+      "seconds": 15,
+      "ost": "थोडं-थोडं सुधारणं",
+      "voiceover": "संगणक नेमकं तेच करतो. उतार सांगतो, रेषा कुठे फिरवली आणि सरकवली तर चूक कमी होईल. मग तिकडे थोडं पाऊल. पुन्हा पुन्हा. बघा, रेषा ठिपक्यांच्या जवळ येतेय. याला ग्रेडियंट डिसेंट म्हणतात.",
+      "params": {
+        "x_label": "अभ्यासाचे तास",
+        "y_label": "गुण",
+        "tries": 12,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Learned",
+      "template": "learn_line",
+      "seconds": 12,
+      "ost": "शिकलं!",
+      "voiceover": "चूक खूप कमी झाली. आता ही रेषाच संगणकाचं शिकलेलं ज्ञान आहे. एखाद्याने पाच तास अभ्यास केला, तर रेषेवरून संगणक गुणांचा अंदाज सांगू शकतो.",
+      "params": {
+        "x_label": "अभ्यासाचे तास",
+        "y_label": "गुण",
+        "tries": 12,
+        "done_label": "शिकलं! ✓",
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Test",
+      "template": "compare_split",
+      "seconds": 13,
+      "ost": "परीक्षा नव्या प्रश्नांवर",
+      "voiceover": "पण शिकलं हे कसं ओळखायचं? काही उदाहरणं बाजूला ठेवायची, ती शिकताना दाखवायचीच नाहीत. शेवटी त्यांच्यावर परीक्षा. जसं परीक्षेत पाठ केलेले नाही, नवे प्रश्न येतात.",
+      "params": {
+        "left": {
+          "title": "सरावासाठी",
+          "good": true,
+          "icon": "book",
+          "items": [
+            "बहुतेक उदाहरणं",
+            "यातून शिकतो"
+          ]
+        },
+        "right": {
+          "title": "परीक्षेसाठी",
+          "icon": "check",
+          "items": [
+            "बाजूला ठेवलेली",
+            "खरी कसोटी"
+          ]
+        },
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Overfit",
+      "template": "list_reveal",
+      "seconds": 14,
+      "ost": "घोकंपट्टीचा धोका",
+      "voiceover": "एक धोका आहे: घोकंपट्टी. एखादं मॉडेल सरावाची उत्तरं पाठ करतं, पण नव्या प्रश्नांवर नापास होतं. यालाच ओव्हरफिटिंग म्हणतात. म्हणून चांगला, विविध डेटा खूप महत्त्वाचा.",
+      "params": {
+        "title": "चांगल्या शिकण्यासाठी",
+        "points": [
+          "खूप उदाहरणं",
+          "विविध उदाहरणं",
+          "नव्या प्रश्नांवर परीक्षा"
+        ],
+        "icons": [
+          "database",
+          "users",
+          "check"
+        ],
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "template": "flow_chain",
+      "seconds": 14,
+      "ost": "आजचं सार",
+      "voiceover": "आजचं सार: उदाहरणं द्या, अंदाज करा, चूक मोजा, चूक कमी होईल असं थोडं बदला, पुन्हा करा. पण सरळ रेषा तर सोपी झाली. चेहरा किंवा भाषा ओळखायला काय लागतं? न्यूरल नेटवर्क!",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "database",
+            "label": "उदाहरणं"
+          },
+          {
+            "icon": "target",
+            "label": "चूक मोजा"
+          },
+          {
+            "icon": "chart",
+            "label": "थोडं सुधारा"
+          }
+        ],
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 6,
+      "ost": "मराठी सेन्स",
+      "voiceover": "पुढच्या भागात: न्यूरल नेटवर्क आतून कसं काम करतं? फॉलो करा!",
+      "params": {
+        "host": {
+          "mode": "full",
+          "pose": "wave",
+          "say": "भाग ५: न्यूरल नेटवर्क"
+        }
+      }
+    }
+  ]
+}

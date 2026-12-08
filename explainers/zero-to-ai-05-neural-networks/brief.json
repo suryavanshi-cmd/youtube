@@ -1,0 +1,339 @@
+{
+  "id": "zero-to-ai-05-neural-networks",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शून्य ते AI — भाग ५: न्यूरल नेटवर्क आतून #Shorts",
+  "description": "एक कृत्रिम न्यूरॉन म्हणजे: माहितीला वजन द्या, बेरीज करा, आणि ० ते १ मध्ये उत्तर द्या. असे लाखो न्यूरॉन थरांमध्ये जोडले, चूक मागे पाठवून वजनं सुधारली, की तयार होतं न्यूरल नेटवर्क.\n\nमालिका: शून्य ते AI (६ भाग) — ० आणि १ पासून ChatGPT पर्यंत.\n\n#मराठी #AI #Marathi #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "Shorts",
+    "neural network",
+    "न्यूरल नेटवर्क",
+    "neuron",
+    "backpropagation",
+    "GPU"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Artificial_neuron",
+    "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)",
+    "https://en.wikipedia.org/wiki/Backpropagation",
+    "https://en.wikipedia.org/wiki/Sigmoid_function",
+    "https://www.3blue1brown.com/topics/neural-networks",
+    "https://en.wikipedia.org/wiki/AlexNet"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "sarvam",
+    "voice": "shubh",
+    "model": "bulbul:v3",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "host_talk",
+      "seconds": 13,
+      "ost": "मेंदूसारखं जाळं",
+      "voiceover": "सरळ रेषेने गुणांचा अंदाज सोपा होता. पण फोटोत मांजर आहे का, हे ओळखायला काय लागतं? त्याचं उत्तर: न्यूरल नेटवर्क. आज एका छोट्या न्यूरॉनपासून सुरुवात करू.",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग ५: न्यूरल नेटवर्क",
+        "icons": [
+          "brain",
+          "network",
+          "chip",
+          "eye"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Brain",
+      "template": "neural_net",
+      "seconds": 13,
+      "ost": "मेंदूवरून सुचलेली कल्पना",
+      "voiceover": "आपल्या मेंदूत अब्जावधी पेशी असतात, त्यांना न्यूरॉन म्हणतात. त्या एकमेकांना संदेश देतात. संगणकातलं न्यूरल नेटवर्क याच कल्पनेवरून सुचलं, पण ते साधं गणित आहे.",
+      "params": {
+        "layers": [
+          3,
+          4,
+          4,
+          2
+        ],
+        "inputs": [
+          "",
+          "",
+          ""
+        ],
+        "outputs": [
+          "हो",
+          "नाही"
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Neuron",
+      "template": "neuron_math",
+      "seconds": 12,
+      "ost": "एक न्यूरॉन: तीन माहिती",
+      "voiceover": "एक न्यूरॉन घेऊ. त्याचं काम: उद्या पाऊस पडेल का? त्याला तीन माहिती मिळते: आभाळात ढग किती, वारा किती, आणि ऊन किती. प्रत्येकी शून्य ते एक.",
+      "params": {
+        "question": "पाऊस पडेल?",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Weights",
+      "template": "neuron_math",
+      "seconds": 12,
+      "ost": "वजन = महत्त्व",
+      "voiceover": "प्रत्येक माहितीला एक वजन असतं, म्हणजे ती किती महत्त्वाची. ढगांचं वजन मोठं, दोन. वाऱ्याचं एक. आणि ऊन पावसाच्या विरुद्ध, म्हणून त्याचं वजन उणे.",
+      "params": {
+        "question": "पाऊस पडेल?",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Sum",
+      "template": "neuron_math",
+      "seconds": 14,
+      "ost": "गुणा करा, बेरीज करा",
+      "voiceover": "न्यूरॉन प्रत्येक माहितीला तिच्या वजनाने गुणतो, आणि सगळ्यांची बेरीज करतो. वरून एक छोटा आकडा मिळवतो, त्याला बायस म्हणतात. इथे बेरीज झाली सुमारे एक पूर्णांक एक.",
+      "params": {
+        "question": "पाऊस पडेल?",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Squash",
+      "template": "neuron_math",
+      "seconds": 13,
+      "ost": "उत्तर ० ते १ मध्ये",
+      "voiceover": "शेवटी ही बेरीज एका वळणदार वक्रातून जाते. मोठी बेरीज म्हणजे उत्तर एकजवळ, छोटी म्हणजे शून्यजवळ. इथे उत्तर आलं पंचाहत्तर टक्के: हो, पाऊस पडण्याची शक्यता!",
+      "params": {
+        "question": "पाऊस पडेल?",
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Layers",
+      "template": "neural_net",
+      "seconds": 13,
+      "ost": "थरांमध्ये जोडलेले न्यूरॉन",
+      "voiceover": "आता असे अनेक न्यूरॉन घ्या, आणि थरांमध्ये रचा. पहिल्या थराचं उत्तर पुढच्या थराची माहिती बनतं. शेवटचा थर अंतिम उत्तर देतो. डावीकडून उजवीकडे माहिती वाहते.",
+      "params": {
+        "layers": [
+          3,
+          5,
+          5,
+          2
+        ],
+        "inputs": [
+          "",
+          "",
+          ""
+        ],
+        "outputs": [
+          "मांजर",
+          "कुत्रा"
+        ],
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Features",
+      "template": "flow_chain",
+      "seconds": 14,
+      "ost": "प्रत्येक थर काहीतरी शोधतो",
+      "voiceover": "फोटो ओळखताना असं दिसतं: सुरुवातीचे थर रेषा आणि कडा शोधतात. मधले थर डोळे, कान असे आकार. आणि शेवटचे थर संपूर्ण मांजर. कोणी हे शिकवलं नाही, नेटवर्क स्वतः शिकतं.",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "image",
+            "label": "रेषा, कडा"
+          },
+          {
+            "icon": "eye",
+            "label": "डोळे, कान"
+          },
+          {
+            "icon": "star",
+            "label": "मांजर!"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Learn",
+      "template": "learn_line",
+      "seconds": 11,
+      "ost": "शिकणं = वजनं बदलणं",
+      "voiceover": "शिकणं म्हणजे काय? फक्त वजनं बदलणं! मागच्या भागातल्या रेषेसारखंच: अंदाज करा, चूक मोजा, चूक कमी होईल असं प्रत्येक वजन थोडं-थोडं बदला.",
+      "params": {
+        "x_label": "माहिती",
+        "y_label": "उत्तर",
+        "tries": 10,
+        "done_label": "वजनं सुधारली ✓",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Backprop",
+      "template": "cycle_loop",
+      "seconds": 13,
+      "ost": "चूक मागे पाठवा",
+      "voiceover": "पण लाखो वजनं असताना कोणतं किती बदलायचं? युक्ती अशी: शेवटची चूक मागे-मागे पाठवायची. प्रत्येक वजनाला कळतं, चुकीत माझा वाटा किती. याला बॅकप्रोपगेशन म्हणतात.",
+      "params": {
+        "steps": [
+          "पुढे: अंदाज",
+          "चूक मोजा",
+          "मागे: वाटा",
+          "वजन सुधारा"
+        ],
+        "center": "शिकणं",
+        "center_icon": "brain",
+        "loop_label": "फेरी",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Matrix",
+      "template": "matrix_multiply",
+      "seconds": 13,
+      "ost": "प्रचंड गुणाकार",
+      "voiceover": "प्रत्येक थरात हजारो गुणाकार आणि बेरजा, आणि त्याही एकाच वेळी. हे सगळं गणित म्हणजे आकड्यांच्या तक्त्यांचा गुणाकार. आणि हा हिशोब कोट्यवधी वेळा करावा लागतो.",
+      "params": {
+        "phase": "dot",
+        "host": {
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "GPU",
+      "template": "cpu_vs_gpu",
+      "seconds": 18,
+      "ost": "म्हणून जीपीयू!",
+      "voiceover": "इथे जीपीयू कामाला येतो. त्यात हजारो छोटे कोअर्स असतात, जे एकाच वेळी हे सारखे गुणाकार करतात. दोन हजार बारामध्ये अलेक्सनेटने जीपीयूवर शिकून फोटो ओळखण्याची स्पर्धा मोठ्या फरकाने जिंकली, आणि डीप लर्निंगची लाट सुरू झाली.",
+      "params": {
+        "phase": "gpu",
+        "cpu_label": "GPU",
+        "note": "हजारो कोअर्स एकत्र",
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "template": "flow_chain",
+      "seconds": 13,
+      "ost": "आजचं सार",
+      "voiceover": "आजचं सार: न्यूरॉन म्हणजे वजन, बेरीज आणि उत्तर. अनेक न्यूरॉन थरांमध्ये. चूक मागे पाठवून वजनं सुधारायची. आता शेवटचा प्रश्न: याच कल्पनेतून चॅटजीपीटी बोलतो कसा?",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "brain",
+            "label": "न्यूरॉन"
+          },
+          {
+            "icon": "network",
+            "label": "थर"
+          },
+          {
+            "icon": "chip",
+            "label": "जीपीयूवर शिकणं"
+          }
+        ],
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 5,
+      "ost": "मराठी सेन्स",
+      "voiceover": "शेवटच्या भागात: चॅटजीपीटी शब्द कसे निवडतो? फॉलो करा!",
+      "params": {
+        "host": {
+          "mode": "full",
+          "pose": "wave",
+          "say": "भाग ६: ChatGPT"
+        }
+      }
+    }
+  ]
+}

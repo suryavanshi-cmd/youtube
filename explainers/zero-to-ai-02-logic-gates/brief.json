@@ -1,0 +1,341 @@
+{
+  "id": "zero-to-ai-02-logic-gates",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शून्य ते AI — भाग २: बटणं विचार कशी करतात? #Shorts",
+  "description": "ट्रान्झिस्टर म्हणजे विजेवर चालणारं बटण. अशी बटणं जोडून AND, OR, NOT गेट्स बनतात — आणि त्यातून संगणक बेरीज करायला शिकतो. एक अधिक एक = १०!\n\nमालिका: शून्य ते AI (६ भाग) — ० आणि १ पासून ChatGPT पर्यंत.\n\n#मराठी #AI #Marathi #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "Shorts",
+    "logic gates",
+    "transistor",
+    "AND OR NOT",
+    "adder"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Transistor",
+    "https://en.wikipedia.org/wiki/Logic_gate",
+    "https://en.wikipedia.org/wiki/Adder_(electronics)",
+    "https://en.wikipedia.org/wiki/Truth_table",
+    "https://www.techpowerup.com/gpu-specs/geforce-rtx-5090.c4216"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "sarvam",
+    "voice": "shubh",
+    "model": "bulbul:v3",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "host_talk",
+      "seconds": 12,
+      "ost": "बटणं बेरीज कशी करतात?",
+      "voiceover": "मागच्या भागात आपण पाहिलं, सगळं काही शून्य आणि एक आहे. पण नुसती बटणं विचार कशी करतात? बेरीज कशी करतात? आज अगदी हळू, एक-एक पाऊल समजून घेऊ.",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग २: लॉजिक गेट्स",
+        "icons": [
+          "bulb",
+          "gear",
+          "chip",
+          "brain"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Transistor",
+      "template": "switches",
+      "seconds": 12,
+      "ost": "ट्रान्झिस्टर = विजेचं बटण",
+      "voiceover": "संगणकातलं बटण हाताने दाबत नाहीत. ते वीज दाबते. अशा छोट्या बटणाला म्हणतात ट्रान्झिस्टर. एका तारेत वीज आली, की दुसऱ्या तारेतून वीज वाहू लागते.",
+      "params": {
+        "count": "ट्रान्झिस्टर",
+        "caption": "वीज बटण दाबते",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "NOT",
+      "template": "logic_gates",
+      "seconds": 12,
+      "ost": "NOT — उलटं करणारा",
+      "voiceover": "पहिला सोपा गेट: नॉट. तो उलटं करतो. आत शून्य आलं तर बाहेर एक. आत एक आलं तर बाहेर शून्य. जसा हट्टी मुलगा: तुम्ही हो म्हणा, तो नाही म्हणतो!",
+      "params": {
+        "gate": "NOT",
+        "title": "नाही (NOT)",
+        "rule": "जे येईल त्याच्या उलट",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "AND",
+      "template": "logic_gates",
+      "seconds": 12,
+      "ost": "AND — दोन्ही हवेत",
+      "voiceover": "दुसरा गेट: अँड. यात दोन बटणं आहेत. दिवा तेव्हाच लागतो, जेव्हा दोन्ही बटणं चालू असतात. जसं घरातून बाहेर पडायला चप्पल आणि चावी, दोन्ही हवेत.",
+      "params": {
+        "gate": "AND",
+        "title": "आणि (AND)",
+        "rule": "दोन्ही चालू तरच दिवा",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "OR",
+      "template": "logic_gates",
+      "seconds": 11,
+      "ost": "OR — एक पुरे",
+      "voiceover": "तिसरा गेट: ऑर. यात कोणतंही एक बटण चालू असलं तरी दिवा लागतो. जसं घराला दोन दारं: कोणत्याही दारातून आलं, तरी घरात पोहोचतो.",
+      "params": {
+        "gate": "OR",
+        "title": "किंवा (OR)",
+        "rule": "एक चालू, तरी दिवा",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Table",
+      "template": "list_reveal",
+      "seconds": 12,
+      "ost": "नियमांचा तक्ता",
+      "voiceover": "या गेट्सचे नियम एका तक्त्यात लिहितात. आत काय आलं, आणि बाहेर काय गेलं. याला ट्रुथ टेबल म्हणतात. गेटचं संपूर्ण वागणं त्या छोट्या तक्त्यात असतं.",
+      "params": {
+        "title": "तिन्ही गेट्स",
+        "points": [
+          "NOT: उलटं करतो",
+          "AND: दोन्ही हवेत",
+          "OR: एक पुरे"
+        ],
+        "icons": [
+          "cross",
+          "check",
+          "star"
+        ],
+        "host": {
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "BinaryAdd",
+      "template": "binary_count",
+      "seconds": 13,
+      "ost": "बायनरीत बेरीज",
+      "voiceover": "आता बेरीज. बायनरीत एक अधिक एक किती? दोन! पण दोन लिहायचं कसं? आपल्याकडे फक्त शून्य आणि एक. म्हणून लिहितात एक शून्य. म्हणजे शून्य लिहा, आणि एक हातचा पुढे.",
+      "params": {
+        "mode": "count",
+        "bits": 2,
+        "to": 2,
+        "label": "१ + १ = २ = १०",
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Carry",
+      "template": "compare_split",
+      "seconds": 11,
+      "ost": "शाळेतली बेरीज आठवा",
+      "voiceover": "हे शाळेतल्या बेरजेसारखंच आहे. पाच अधिक सात म्हणजे बारा: दोन लिहायचे, आणि एक हातचा. बायनरीत फक्त दोन झाले की हातचा येतो.",
+      "params": {
+        "left": {
+          "title": "दशांश",
+          "good": true,
+          "icon": "book",
+          "items": [
+            "५ + ७ = १२",
+            "२ लिहा",
+            "१ हातचा"
+          ]
+        },
+        "right": {
+          "title": "बायनरी",
+          "icon": "chip",
+          "items": [
+            "१ + १ = १०",
+            "० लिहा",
+            "१ हातचा"
+          ]
+        },
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "XOR",
+      "template": "logic_gates",
+      "seconds": 10,
+      "ost": "XOR — फक्त एकच",
+      "voiceover": "बेरजेचा अंक काढायला एक खास गेट लागतो: एक्सऑर. फक्त एकच बटण चालू असेल तर एक. दोन्ही चालू किंवा दोन्ही बंद, तर शून्य.",
+      "params": {
+        "gate": "XOR",
+        "title": "फक्त एक (XOR)",
+        "rule": "फक्त एकच चालू तर दिवा",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Adder",
+      "template": "logic_gates",
+      "seconds": 14,
+      "ost": "बेरीज यंत्र तयार!",
+      "voiceover": "आता जादू बघा. एक्सऑर देतो बेरजेचा अंक, आणि अँड देतो हातचा. दोन गेट्स जोडले, की तयार झालं छोटं बेरीज यंत्र. एक अधिक एक: बेरीज शून्य, हातचा एक. म्हणजे एक शून्य!",
+      "params": {
+        "gate": "adder",
+        "title": "बेरीज यंत्र",
+        "rule": "XOR = बेरीज, AND = हातचा",
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Chain",
+      "template": "flow_chain",
+      "seconds": 16,
+      "ost": "यंत्रं जोडा, मोठी बेरीज",
+      "voiceover": "आता या यंत्रात मागून आलेला हातचाही घेण्याची सोय करा. अशी पूर्ण बेरीज यंत्रं एका रांगेत जोडा, एकाचा हातचा पुढच्याला. आठ जोडली तर आठ बिटच्या संख्यांची बेरीज. चौसष्ट जोडली तर प्रचंड मोठ्या संख्या!",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "gear",
+            "label": "यंत्र १"
+          },
+          {
+            "icon": "gear",
+            "label": "यंत्र २"
+          },
+          {
+            "icon": "gear",
+            "label": "यंत्र ३"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Billions",
+      "template": "counter_stat",
+      "seconds": 12,
+      "ost": "अब्जावधी ट्रान्झिस्टर",
+      "voiceover": "आणि आजच्या चिपमध्ये किती ट्रान्झिस्टर असतात? एनव्हिडियाच्या आरटीएक्स पन्नास नव्वद मध्ये सुमारे बाण्णव अब्ज! सगळे मिळून हेच छोटे गेट्स बनवतात.",
+      "params": {
+        "value": 92200000000,
+        "label": "ट्रान्झिस्टर — RTX 5090",
+        "sub": "सुमारे ९२ अब्ज",
+        "ring": 1,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "template": "flow_chain",
+      "seconds": 13,
+      "ost": "आजचं सार",
+      "voiceover": "आजचं सार: ट्रान्झिस्टर म्हणजे विजेचं बटण. बटणं जोडून गेट्स. गेट्स जोडून बेरीज यंत्र. पण हा हिशोब एका मागोमाग एक कोण चालवतो? तो आहे सीपीयू, पुढच्या भागात.",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "bulb",
+            "label": "ट्रान्झिस्टर"
+          },
+          {
+            "icon": "gear",
+            "label": "गेट्स"
+          },
+          {
+            "icon": "chip",
+            "label": "बेरीज यंत्र"
+          }
+        ],
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 6,
+      "ost": "मराठी सेन्स",
+      "voiceover": "पुढच्या भागात: सीपीयू हजारो कामं एका मागोमाग कशी करतो? फॉलो करा!",
+      "params": {
+        "host": {
+          "mode": "full",
+          "pose": "wave",
+          "say": "भाग ३: सीपीयू"
+        }
+      }
+    }
+  ]
+}
