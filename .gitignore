@@ -13,3 +13,8 @@ logs/
 *.mkv
 .DS_Store
 !.env.example
+build/
+assets/fonts/*.ttf
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/agent-memory-local/

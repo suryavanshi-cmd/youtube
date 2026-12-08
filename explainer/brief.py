@@ -1,0 +1,257 @@
+"""Explainer brief schema (v2).
+
+A brief is the single source of truth for one video: script, scenes, visuals,
+voice, music and upload metadata. Agents write it; every pipeline step reads it.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Any, Literal
+
+from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
+
+from .paths import ROOT
+
+DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
+
+
+class Format(BaseModel):
+    width: int = 1080
+    height: int = 1920
+    fps: int = 30
+    max_seconds: float = 60.0
+
+    @field_validator("fps")
+    @classmethod
+    def _fps(cls, v: int) -> int:
+        if v not in (24, 25, 30, 60):
+            raise ValueError("fps must be 24, 25, 30 or 60")
+        return v
+
+
+class Voice(BaseModel):
+    provider: Literal["sarvam", "google", "edge", "elevenlabs", "file", "none"] = "edge"
+    # sarvam: shubh | manan (male), shreya | ishita (female)   — SARVAM_API_KEY
+    # google: mr-IN-Chirp3-HD-<Name> e.g. mr-IN-Chirp3-HD-Charon — GOOGLE_TTS_API_KEY
+    # edge:   mr-IN-AarohiNeural | mr-IN-ManoharNeural (free)
+    voice: str = "mr-IN-AarohiNeural"
+    rate: str = "+6%"
+    pitch: str = "+0Hz"
+    model: str = ""  # sarvam: bulbul:v3 (default) | bulbul:v4-flash ; elevenlabs: eleven_v3
+    lead: float = 0.15  # silence before VO in each scene
+    tail: float = 0.35  # breathing room after VO before the cut
+
+
+class Music(BaseModel):
+    source: Literal["procedural", "file", "none"] = "procedural"
+    file: str | None = None  # licensed track when source == "file"
+    bpm: int = 120
+    key: Literal["A minor", "C minor", "D minor", "E minor", "G major", "C major"] = "A minor"
+    mood: Literal["pulse", "calm", "epic", "playful"] = "pulse"
+    volume: float = Field(0.32, ge=0.0, le=1.0)
+    duck: bool = True
+
+
+class Theme(BaseModel):
+    style: Literal["neon", "cartoon"] = "neon"  # cartoon = white paper, ink outlines, hand-drawn wobble
+    ink: str = "#1D1D24"  # outline / text colour in cartoon style
+    bg: str = "#05070D"
+    primary: str = "#00D4FF"
+    accent: str = "#FF6B00"
+    good: str = "#3DFFA2"
+    text: str = "#F4F6FB"
+    muted: str = "#7C8BA6"
+    grid: bool = True
+
+    @model_validator(mode="after")
+    def _hex(self) -> "Theme":
+        for k in ("bg", "primary", "accent", "good", "text", "muted", "ink"):
+            if not HEX.match(getattr(self, k)):
+                raise ValueError(f"theme.{k} must be #RRGGBB")
+        return self
+
+
+class Host(BaseModel):
+    """Cartoon presenter drawn in code (original character). Scene params.host overrides per scene:
+    {"mode": "corner"|"half"|"full"|"off", "pose": "explain"|"talk"|"point"|"wow"|"think"|"wave"|"thumbs", "say": "bubble text",
+    "points": [[t, x, y], ...]}  (half = big waist-up presenter that explains with hands)"""
+    enabled: bool = False
+    name: str = "Gappu"
+    skin: str = "#C68B59"
+    hair: str = "#22201F"
+    shirt: str = "#2F6BFF"
+    pants: str = "#2B2D42"
+    side: Literal["left", "right"] = "left"
+    mode: Literal["corner", "half", "full", "off"] = "corner"
+
+    @model_validator(mode="after")
+    def _hex(self) -> "Host":
+        for k in ("skin", "hair", "shirt", "pants"):
+            if not HEX.match(getattr(self, k)):
+                raise ValueError(f"host.{k} must be #RRGGBB")
+        return self
+
+
+class Captions(BaseModel):
+    enabled: bool = True
+    max_chars: int = 22  # per caption chunk (graphemes, approx)
+    karaoke: bool = True
+    ost: bool = True  # on-screen headline per scene
+
+
+class Scene(BaseModel):
+    name: str
+    engine: Literal["html", "blender"] = "html"
+    template: str
+    seconds: float = Field(ge=2.0, le=20.0)  # minimum; grows to fit VO
+    ost: str = ""  # on-screen headline (short; English tech terms allowed)
+    voiceover: str  # Marathi narration, TTS-friendly
+    params: dict[str, Any] = Field(default_factory=dict)
+    vo_file: str | None = None  # pre-recorded clip when voice.provider == "file"
+
+    @field_validator("ost")
+    @classmethod
+    def _ost(cls, v: str) -> str:
+        if len(v) > 60:
+            raise ValueError("ost longer than 60 chars; it is a headline, not a sentence")
+        return v
+
+    @field_validator("voiceover")
+    @classmethod
+    def _vo(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("voiceover is empty")
+        if len(v) > 320:
+            raise ValueError("voiceover longer than 320 chars; split the scene")
+        return v.strip()
+
+
+class Brief(BaseModel):
+    id: str
+    channel: str
+    language: Literal["mr", "hi", "en"] = "mr"
+    kind: Literal["factual", "fiction"] = "factual"
+    title: str
+    description: str
+    tags: list[str] = Field(default_factory=list)
+    sources: list[str] = Field(default_factory=list)
+    rights_confirmed: bool
+    made_for_kids: bool
+    synthetic_media_reviewed: bool
+    format: Format = Field(default_factory=Format)
+    voice: Voice = Field(default_factory=Voice)
+    music: Music = Field(default_factory=Music)
+    theme: Theme = Field(default_factory=Theme)
+    host: Host = Field(default_factory=Host)
+    captions: Captions = Field(default_factory=Captions)
+    scenes: list[Scene]
+
+    @field_validator("id")
+    @classmethod
+    def _id(cls, v: str) -> str:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,60}", v):
+            raise ValueError("id must be kebab-case a-z0-9-")
+        return v
+
+    @field_validator("title")
+    @classmethod
+    def _title(cls, v: str) -> str:
+        if not 1 <= len(v) <= 100:
+            raise ValueError("title must be 1-100 chars (YouTube limit)")
+        return v
+
+    @field_validator("description")
+    @classmethod
+    def _desc(cls, v: str) -> str:
+        if len(v.encode("utf-8")) > 5000:
+            raise ValueError("description exceeds 5000 bytes")
+        return v
+
+    @model_validator(mode="after")
+    def _checks(self) -> "Brief":
+        if not self.rights_confirmed:
+            raise ValueError("rights_confirmed must be true (you own/licensed every asset)")
+        if not self.synthetic_media_reviewed:
+            raise ValueError("synthetic_media_reviewed must be true (review YouTube AI-disclosure rules)")
+        if any(not s.startswith("https://") for s in self.sources):
+            raise ValueError("sources must be https URLs")
+        if self.kind == "factual" and not self.sources:
+            raise ValueError("factual briefs need at least one source URL")
+        if not 1 <= len(self.scenes) <= 20:
+            raise ValueError("1-20 scenes")
+        if sum(len(t) for t in self.tags) + 2 * len(self.tags) > 500:
+            raise ValueError("tags exceed 500 chars")
+        if self.music.source == "file" and not self.music.file:
+            raise ValueError("music.file required when music.source == 'file'")
+        if self.voice.provider == "file" and any(not s.vo_file for s in self.scenes):
+            raise ValueError("every scene needs vo_file when voice.provider == 'file'")
+        if self.language == "mr" and not any(DEVANAGARI.search(s.voiceover) for s in self.scenes):
+            raise ValueError("language is mr but no voiceover contains Devanagari")
+        for i, s in enumerate(self.scenes, 1):
+            if s.engine == "blender" and DEVANAGARI.search(json.dumps(s.params, ensure_ascii=False)):
+                raise ValueError(
+                    f"scene {i}: Blender cannot shape Devanagari; keep Marathi in ost/voiceover "
+                    "(rendered by the caption layer) and use Latin/digits in blender params"
+                )
+        return self
+
+    def planned_seconds(self) -> float:
+        return sum(s.seconds for s in self.scenes)
+
+
+def check_channel(brief: Brief) -> list[str]:
+    """Cross-check against factory/channels.json. Returns warnings."""
+    warnings: list[str] = []
+    cfg_path = ROOT / "factory" / "channels.json"
+    if not cfg_path.exists():
+        return ["factory/channels.json not found; channel not checked"]
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    channels = {c["id"]: c for c in cfg.get("channels", [])}
+    ch = channels.get(brief.channel)
+    if ch is None:
+        raise ValueError(f"unknown channel '{brief.channel}' (see factory/channels.json)")
+    if ch.get("language") != brief.language:
+        raise ValueError(
+            f"channel '{brief.channel}' is language '{ch.get('language')}', brief is '{brief.language}'"
+        )
+    if not ch.get("enabled", False):
+        warnings.append(f"channel '{brief.channel}' is disabled in channels.json (drafts only)")
+    return warnings
+
+
+def check_templates(brief: Brief) -> None:
+    from .templates import registry
+
+    reg = registry()
+    for i, s in enumerate(brief.scenes, 1):
+        key = f"{s.engine}:{s.template}"
+        if key not in reg:
+            known = ", ".join(sorted(k for k in reg if k.startswith(s.engine + ":")))
+            raise ValueError(f"scene {i} '{s.name}': unknown template {key}. Known: {known}")
+
+
+def load(path: str | Path) -> Brief:
+    p = Path(path)
+    if p.is_dir():
+        p = p / "brief.json"
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{p}: invalid JSON: {e}") from e
+    import os
+
+    if os.environ.get("MX_VOICE_PROVIDER"):  # e.g. MX_VOICE_PROVIDER=none for offline dry runs
+        data.setdefault("voice", {})["provider"] = os.environ["MX_VOICE_PROVIDER"]
+    try:
+        brief = Brief.model_validate(data)
+    except ValidationError as e:
+        raise ValueError(f"{p}: invalid brief\n{e}") from e
+    check_templates(brief)
+    return brief
+
+
+def json_schema() -> dict:
+    return Brief.model_json_schema()

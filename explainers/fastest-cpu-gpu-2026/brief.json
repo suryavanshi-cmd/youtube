@@ -1,0 +1,487 @@
+{
+  "id": "fastest-cpu-gpu-2026",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "जगातले सगळ्यात वेगवान सीपीयू आणि जीपीयू — आतून कसे चालतात? #Shorts",
+  "description": "स्वयंपाकघराच्या सोप्या उदाहरणातून: ट्रान्झिस्टर, घड्याळाचे ठोके, कोअर्स, कॅशे, आणि आजचे सगळ्यात वेगवान सीपीयू-जीपीयू — थ्रेडरिपर प्रो 9995WX, ॲपल M5 अल्ट्रा, आरटीएक्स 5090 आणि एनव्हिडिया रुबिन. (माहिती डिसेंबर 2026 पर्यंतची)\n\n#मराठी #CPU #GPU #Marathi #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "CPU",
+    "GPU",
+    "RTX 5090",
+    "Threadripper",
+    "Apple M5 Ultra",
+    "NVIDIA Rubin",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.amd.com/en/blogs/2025/amd-introduces-new-zen-5-based-ryzen-threadripper-pro.html",
+    "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/",
+    "https://www.macrumors.com/2026/08/25/apple-debuts-m5-ultra/",
+    "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+    "https://www.tomshardware.com/pc-components/gpus/nvidia-geforce-rtx-5090-review",
+    "https://www.techpowerup.com/gpu-specs/geforce-rtx-5090.c4216",
+    "https://gpuperhour.com/blog/nvidia-vera-rubin",
+    "https://www.techtimes.com/articles/319203/20260627/nvidia-vera-rubin-ships-this-fall-8-cloud-partners-10x-lower-token-cost-hbm4-triples-bandwidth.htm",
+    "https://videocardz.com/newz/amd-zen-6-desktop-ryzen-cpus-reportedly-delayed-until-after-computex-2027",
+    "https://wccftech.com/intel-nova-lake-core-ultra-400-q1-2027-launch-lga-1954-razor-lake-hammer-lake-desktop-cpus/"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "sarvam",
+    "voice": "shubh",
+    "model": "bulbul:v3",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 104,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.2
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "host_talk",
+      "seconds": 6,
+      "ost": "सगळ्यात वेगवान मेंदू!",
+      "voiceover": "जगातले सगळ्यात वेगवान संगणक-मेंदू कोणते? आणि ते आतून काम कसं करतात? चला, अगदी सोप्या भाषेत बघूया!",
+      "params": {
+        "title": "सीपीयू आणि जीपीयू",
+        "sub": "आतून कसे चालतात?",
+        "icons": [
+          "chip",
+          "video",
+          "brain",
+          "bolt"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Switch",
+      "template": "switches",
+      "seconds": 7,
+      "ost": "छोटं बटण = ट्रान्झिस्टर",
+      "voiceover": "प्रत्येक चिपच्या आत अब्जावधी छोटी बटणं असतात. चालू म्हणजे एक, बंद म्हणजे शून्य. यांना ट्रान्झिस्टर म्हणतात.",
+      "params": {
+        "count": "अब्जावधी बटणं!",
+        "caption": "एका छोट्या चिपवर",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Clock",
+      "template": "clock_tick",
+      "seconds": 7,
+      "ost": "चिपचे हृदयाचे ठोके",
+      "voiceover": "चिपला एक घड्याळ असतं. सेकंदाला पाचशे चाळीस कोटी वेळा टिक-टिक! प्रत्येक टिकला थोडं काम पूर्ण होतं.",
+      "params": {
+        "ghz": 5.4,
+        "big": "540 कोटी",
+        "label": "ठोके / सेकंद",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "CPUKitchen",
+      "template": "kitchen",
+      "seconds": 7,
+      "ost": "सीपीयू = हुशार आचारी",
+      "voiceover": "सीपीयू म्हणजे स्वयंपाकघरातले काही हुशार आचारी. प्रत्येकजण वेगळा, अवघड पदार्थ बनवतो.",
+      "params": {
+        "phase": "cpu",
+        "title": "सीपीयू",
+        "dishes": [
+          "वरण",
+          "भाजी",
+          "भात",
+          "आमटी"
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "GPUKitchen",
+      "template": "kitchen",
+      "seconds": 7,
+      "ost": "जीपीयू = हजारो मदतनीस",
+      "voiceover": "जीपीयू म्हणजे हजारो मदतनीस. सगळे एकच सोपं काम करतात, पोळ्या लाटणं, पण सगळे एकाच वेळी!",
+      "params": {
+        "phase": "gpu",
+        "title": "जीपीयू",
+        "helpers": 48,
+        "unit": "पोळ्या",
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Cache",
+      "template": "memory_shelves",
+      "seconds": 8,
+      "ost": "जवळचं सामान = झटपट काम",
+      "voiceover": "सामान जवळच्या डब्यात असेल, तर काम झटपट. चिपमधल्या या डब्याला कॅशे म्हणतात. कपाट म्हणजे रॅम, आणि गोडाऊन म्हणजे एसएसडी.",
+      "params": {
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "CoreSteps",
+      "template": "cycle_loop",
+      "seconds": 7,
+      "ost": "एक कोअर कसा चालतो?",
+      "voiceover": "प्रत्येक कोअर चार पायऱ्या पुन्हा पुन्हा करतो: सूचना आणणं, समजून घेणं, काम करणं, आणि उत्तर ठेवणं.",
+      "params": {
+        "steps": [
+          "आणणं",
+          "समजणं",
+          "करणं",
+          "ठेवणं"
+        ],
+        "center": "कोअर",
+        "center_icon": "chip",
+        "loop_label": "फेरी",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Threadripper",
+      "template": "spec_card",
+      "seconds": 8,
+      "ost": "सगळ्यात ताकदवान डेस्कटॉप सीपीयू",
+      "voiceover": "आज सगळ्यात ताकदवान डेस्कटॉप सीपीयू, एएमडी थ्रेडरिपर प्रो. यात शहाण्णव कोअर्स, म्हणजे शहाण्णव आचारी एकत्र!",
+      "params": {
+        "name": "थ्रेडरिपर प्रो 9995WX",
+        "maker": "एएमडी",
+        "kind": "cpu",
+        "badge": "नंबर 1",
+        "stats": [
+          {
+            "icon": "users",
+            "label": "कोअर्स",
+            "value": "96"
+          },
+          {
+            "icon": "network",
+            "label": "थ्रेड्स",
+            "value": "192"
+          },
+          {
+            "icon": "clock",
+            "label": "कमाल वेग",
+            "value": "5.4 GHz"
+          },
+          {
+            "icon": "bolt",
+            "label": "वीज",
+            "value": "350 W"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Apple",
+      "template": "spec_card",
+      "seconds": 8,
+      "ost": "ॲपल एम५ अल्ट्रा",
+      "voiceover": "ॲपलचा एम5 अल्ट्रा. छत्तीस कोअर्स, आणि एकाच चिपवर सीपीयू, जीपीयू आणि मेमरी. ॲपलच्या मते, यातला एक कोअर जगात सगळ्यात वेगवान!",
+      "params": {
+        "name": "एम5 अल्ट्रा",
+        "maker": "ॲपल",
+        "kind": "cpu",
+        "color": "#6B7280",
+        "stats": [
+          {
+            "icon": "users",
+            "label": "सीपीयू कोअर्स",
+            "value": "36"
+          },
+          {
+            "icon": "video",
+            "label": "जीपीयू कोअर्स",
+            "value": "80"
+          },
+          {
+            "icon": "database",
+            "label": "मेमरी",
+            "value": "512 GB"
+          },
+          {
+            "icon": "bolt",
+            "label": "मेमरी-वेग",
+            "value": "1.2 TB/s"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RTX5090",
+      "template": "spec_card",
+      "seconds": 8,
+      "ost": "गेमिंगचा राजा",
+      "voiceover": "गेमिंगचा राजा, एनव्हिडिया आरटीएक्स पन्नास नव्वद. एकवीस हजारांहून जास्त कोअर्स, आणि बत्तीस जीबी वेगवान मेमरी!",
+      "params": {
+        "name": "आरटीएक्स 5090",
+        "maker": "एनव्हिडिया",
+        "kind": "gpu",
+        "badge": "गेमिंग 1",
+        "stats": [
+          {
+            "icon": "users",
+            "label": "कोअर्स",
+            "value": "21,760"
+          },
+          {
+            "icon": "database",
+            "label": "मेमरी",
+            "value": "32 GB"
+          },
+          {
+            "icon": "bolt",
+            "label": "मेमरी-वेग",
+            "value": "1,792 GB/s"
+          },
+          {
+            "icon": "chip",
+            "label": "ट्रान्झिस्टर",
+            "value": "92 अब्ज"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GPUInside",
+      "template": "gpu_anatomy",
+      "seconds": 7,
+      "ost": "जीपीयूच्या आत",
+      "voiceover": "याच्या आत एकशे सत्तर छोटे कारखाने आहेत. प्रत्येकात एकशे अठ्ठावीस मदतनीस. म्हणून एवढे कोअर्स!",
+      "params": {
+        "level": "chip",
+        "count_label": "170 कारखाने × 128",
+        "labels": {
+          "l2": "जवळचा साठा",
+          "vram": "मेमरी"
+        },
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Triangles",
+      "template": "triangle_raster",
+      "seconds": 7,
+      "ost": "गेमचं चित्र कसं बनतं?",
+      "voiceover": "गेममधलं प्रत्येक दृश्य छोट्या त्रिकोणांनी बनतं. जीपीयू प्रत्येक त्रिकोणाच्या आतल्या ठिपक्याला रंग भरतो.",
+      "params": {
+        "steps": [
+          "कोपरे",
+          "त्रिकोण",
+          "रंग"
+        ],
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Rubin",
+      "template": "spec_card",
+      "seconds": 8,
+      "ost": "एआयचा राक्षस",
+      "voiceover": "आणि एआयसाठी सगळ्यात मोठा, एनव्हिडिया रुबिन. तीनशे छत्तीस अब्ज ट्रान्झिस्टर, आणि दोनशे अठ्ठ्याऐंशी जीबी मेमरी!",
+      "params": {
+        "name": "रुबिन",
+        "maker": "एनव्हिडिया",
+        "kind": "ai",
+        "badge": "एआय 1",
+        "stats": [
+          {
+            "icon": "chip",
+            "label": "ट्रान्झिस्टर",
+            "value": "336 अब्ज"
+          },
+          {
+            "icon": "database",
+            "label": "मेमरी",
+            "value": "288 GB"
+          },
+          {
+            "icon": "bolt",
+            "label": "मेमरी-वेग",
+            "value": "~20 TB/s"
+          },
+          {
+            "icon": "calendar",
+            "label": "पाठवणी सुरू",
+            "value": "ऑगस्ट 2026"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Highway",
+      "template": "memory_highway",
+      "seconds": 8,
+      "ost": "डेटाचा महामार्ग",
+      "voiceover": "एवढ्या मदतनीसांना सामान पुरवायला मोठा महामार्ग लागतो. रुबिनची मेमरी आपल्या पीसीपेक्षा दोनशे पटींहून जास्त वेगानं डेटा देते.",
+      "params": {
+        "top": {
+          "label": "आपल्या पीसीची रॅम",
+          "value": "~90 GB/s",
+          "lanes": 2
+        },
+        "bottom": {
+          "label": "रुबिनची मेमरी",
+          "value": "~20,000 GB/s",
+          "lanes": 11
+        },
+        "note": "२०० पटींहून जास्त रुंद!",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "CoreCompare",
+      "template": "bar_chart",
+      "seconds": 7,
+      "ost": "कोअर्सची तुलना",
+      "voiceover": "कोअर्सची तुलना बघा. सीपीयूमध्ये शंभरच्या आत, जीपीयूमध्ये हजारो! पण सीपीयूचा प्रत्येक कोअर खूप हुशार.",
+      "params": {
+        "bars": [
+          {
+            "label": "थ्रेडरिपर (सीपीयू)",
+            "value": 96
+          },
+          {
+            "label": "एम5 अल्ट्रा (सीपीयू)",
+            "value": 36
+          },
+          {
+            "label": "आरटीएक्स 5090 (जीपीयू)",
+            "value": 21760
+          }
+        ],
+        "highlight": 2,
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Next",
+      "template": "list_reveal",
+      "seconds": 7,
+      "ost": "पुढे काय येणार?",
+      "voiceover": "पुढच्या वर्षी इंटेल आणि एएमडीचे नवे डेस्कटॉप सीपीयू येणार असल्याच्या बातम्या आहेत. वेगाची शर्यत चालूच!",
+      "params": {
+        "title": "2027 मध्ये (बातम्यांनुसार)",
+        "points": [
+          "इंटेल नोव्हा लेक",
+          "एएमडी झेन 6",
+          "एनव्हिडिया रुबिन अल्ट्रा"
+        ],
+        "icons": [
+          "chip",
+          "chip",
+          "brain"
+        ],
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "template": "list_reveal",
+      "seconds": 8,
+      "ost": "थोडक्यात",
+      "voiceover": "लक्षात ठेवा: सीपीयू म्हणजे हुशार आचारी, जीपीयू म्हणजे हजारो मदतनीस, आणि कॅशे म्हणजे जवळचा डबा!",
+      "params": {
+        "points": [
+          "सीपीयू = हुशार आचारी",
+          "जीपीयू = हजारो मदतनीस",
+          "कॅशे = जवळचा डबा",
+          "मेमरी = डेटाचा रस्ता"
+        ],
+        "icons": [
+          "user",
+          "users",
+          "bolt",
+          "network"
+        ],
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 5,
+      "ost": "मराठी सेन्स",
+      "voiceover": "आवडलं तर फॉलो करा, आणि पुढचा विषय कमेंटमध्ये सांगा!",
+      "params": {
+        "host": {
+          "mode": "full",
+          "pose": "wave",
+          "say": "पुढचा विषय कमेंटमध्ये सांगा!"
+        }
+      }
+    }
+  ]
+}
