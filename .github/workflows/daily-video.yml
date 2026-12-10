@@ -1,0 +1,198 @@
+name: Daily शून्य ते AI video
+# Twice a day (06:00 and 18:00 IST) make the next video of factory/daily_queue.json in the cloud:
+# Claude writes + fact-checks the brief -> Google Chirp voice -> 2D canvas render -> Cloudflare R2 -> YouTube PRIVATE.
+# Nothing here publishes publicly. Scheduled workflows run only from the default branch (main).
+on:
+  schedule:
+    - cron: '30 0 * * *'    # 06:00 IST
+    - cron: '30 12 * * *'   # 18:00 IST
+  workflow_dispatch:
+    inputs:
+      youtube_upload:
+        description: Upload to YouTube as private (needs YOUTUBE_TOKEN_JSON)
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      PYTHONUNBUFFERED: '1'
+      GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+      MX_R2_ACCOUNT_ID: ${{ secrets.MX_R2_ACCOUNT_ID }}
+      MX_R2_ACCESS_KEY_ID: ${{ secrets.MX_R2_ACCESS_KEY_ID }}
+      MX_R2_SECRET_ACCESS_KEY: ${{ secrets.MX_R2_SECRET_ACCESS_KEY }}
+      MX_R2_BUCKET: ${{ secrets.MX_R2_BUCKET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install ffmpeg, fonts and Python deps
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-core fonts-noto-color-emoji
+          python -m pip install -q -r requirements.txt -r explainer/requirements.txt
+          python -m playwright install --with-deps chromium
+          python -m explainer setup
+
+      - name: Owner's standing yes for rights + AI-voice disclosure is required
+        run: |
+          # Briefs only validate with rights_confirmed and synthetic_media_reviewed true.
+          # Gaurav gives a standing yes for these auto videos (own diagrams, AI voice) by setting repo variable AUTO_FLAGS=yes.
+          test "${{ vars.AUTO_FLAGS }}" = "yes" || { echo "Set repository variable AUTO_FLAGS=yes first"; exit 1; }
+
+      - name: Pick next topic
+        id: q
+        run: python -m factory.daily next | tee -a "$GITHUB_OUTPUT"
+
+      - name: Claude writes and fact-checks the brief
+        if: steps.q.outputs.found == 'true' && steps.q.outputs.has_brief == 'false'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: >-
+            --max-turns 90
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Task,Bash(python -m explainer validate:*),Bash(python -m explainer still:*),Bash(python -m explainer templates:*),Bash(python -m explainer schema:*),Bash(ls:*),Bash(cat:*)"
+          prompt: |
+            You are making one video of the Marathi YouTube series "शून्य ते AI" for the channel मराठी सेन्स, unattended in CI.
+            Video id: ${{ steps.q.outputs.id }}   Part: ${{ steps.q.outputs.part }}
+            Topic: ${{ steps.q.outputs.topic }}
+            Previous part: ${{ steps.q.outputs.prev_topic }}   Next part: ${{ steps.q.outputs.next_topic }}
+
+            Write explainers/${{ steps.q.outputs.id }}/brief.json, research.md and factcheck.md, following
+            CLAUDE.md, AGENTS.md, the marathi-explainer skill, docs/STRATEGY.md and docs/SERIES-zero-to-ai.md.
+            Look at explainers/zero-to-ai-06-chatgpt/brief.json for the shape, theme, host and voice of the series.
+
+            Audience and style (the owner's words): teach like to an 11th/12th or college student. Very simple,
+            very diagrammatic, flow-wise. Marathi sentences with the common English technical words kept in English
+            (token, GPU, model, training, LoRA ...). One idea per scene, an everyday Indian analogy for every hard idea,
+            and a flow/diagram scene (flow_chain, system_arch, cycle_loop, compare_split, list_reveal, neural_net,
+            tokens_attention, word_map, matrix_multiply ...) for every process. Hook in the first 3 seconds, a recap
+            flow near the end, and an outro that teases the next part.
+
+            Hard rules:
+            - 2D canvas templates only. No scene with "engine": "blender" (CI has no GPU).
+            - format 1080x1920, 30 fps, max_seconds 180; aim for 120-170 s of voiceover.
+            - voice: provider google, voice mr-IN-Chirp3-HD-Charon (copy the series voice block).
+            - Real https sources in "sources"; attribute vendor claims; no invented numbers.
+            - Set rights_confirmed and synthetic_media_reviewed to true: the owner gave a standing yes for this series
+              (only our own canvas diagrams, AI voice disclosed). Never add third-party images, clips or music.
+            - Run the fact-checker subagent on the brief path only. Fix everything it flags until it gives PASS,
+              and save its report as factcheck.md. If it cannot PASS, write the word FAIL as the first line of factcheck.md.
+            - Run `python -m explainer validate explainers/${{ steps.q.outputs.id }}` until it passes.
+              You may check a few scenes with `python -m explainer still ... --scene N` and Read the PNG.
+            - Do not build, render, upload, commit or push. Do not create new templates. Do not touch other files.
+
+      - name: Check the brief
+        if: steps.q.outputs.found == 'true'
+        id: brief
+        env:
+          ID: ${{ steps.q.outputs.id }}
+        run: |
+          set -euo pipefail
+          python -m factory.daily set-flags "$ID"
+          python -m explainer validate "explainers/$ID"
+          if [ -f "explainers/$ID/factcheck.md" ] && head -1 "explainers/$ID/factcheck.md" | grep -q FAIL; then
+            echo "Fact-check failed for $ID"; exit 1
+          fi
+          if grep -q '"engine": "blender"' "explainers/$ID/brief.json"; then
+            echo "Blender scenes are not allowed in CI"; exit 1
+          fi
+          python -m factory.daily mark "$ID" scripted
+
+      - name: Build (voice, render, assemble) and QA
+        if: steps.q.outputs.found == 'true'
+        env:
+          ID: ${{ steps.q.outputs.id }}
+        run: |
+          set -euo pipefail
+          python -m explainer build "explainers/$ID"
+          python -m explainer qa "explainers/$ID"
+          python -m factory.daily mark "$ID" built
+
+      - name: Store in Cloudflare R2
+        if: steps.q.outputs.found == 'true'
+        id: r2
+        env:
+          ID: ${{ steps.q.outputs.id }}
+        run: |
+          set -euo pipefail
+          python -m explainer r2-upload "explainers/$ID" --upload --expires 604800 > r2.json
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          r = json.load(open("r2.json"))
+          print(f"key={r.get('key', '')}")
+          print(f"url={r.get('url', '')}")
+          EOF
+
+      - name: Upload to YouTube (private)
+        if: >-
+          steps.q.outputs.found == 'true' && vars.YOUTUBE_AUTO_UPLOAD == 'true' &&
+          (github.event_name == 'schedule' || inputs.youtube_upload)
+        id: yt
+        env:
+          ID: ${{ steps.q.outputs.id }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          set -euo pipefail
+          test -n "$YOUTUBE_TOKEN_JSON"
+          python - <<'EOF' > yt_args.json
+          import json, os
+          b = json.load(open(f"explainers/{os.environ['ID']}/brief.json", encoding="utf-8"))
+          json.dump({"title": b["title"][:100], "description": b.get("description", "") + "\n\nSources:\n" + "\n".join(b.get("sources", [])),
+                     "tags": b.get("tags", [])}, open("yt_args.json", "w"), ensure_ascii=False)
+          EOF
+          python - <<'EOF' | tee yt.log
+          import json, os, subprocess, sys
+          a = json.load(open("yt_args.json", encoding="utf-8"))
+          cmd = [sys.executable, "upload.py", "--file", f"videos/{os.environ['ID']}.mp4", "--title", a["title"],
+                 "--description", a["description"], "--privacy", "private", "--not-made-for-kids", "--tags", *a["tags"]]
+          subprocess.run(cmd, check=True)
+          EOF
+          vid=$(grep -oE 'watch\?v=[A-Za-z0-9_-]{11}' yt.log | tail -1 | cut -d= -f2 || true)
+          echo "video_id=$vid" >> "$GITHUB_OUTPUT"
+          python -m factory.daily mark "$ID" uploaded --youtube-id "$vid"
+
+      - name: Save brief and queue progress
+        if: always() && steps.q.outputs.found == 'true'
+        env:
+          ID: ${{ steps.q.outputs.id }}
+          R2_KEY: ${{ steps.r2.outputs.key }}
+        run: |
+          set -euo pipefail
+          if [ -n "$R2_KEY" ]; then python -m factory.daily mark "$ID" - --r2-key "$R2_KEY"; fi
+          git config user.name "daily-video-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add factory/daily_queue.json "explainers/$ID" 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "daily: $ID [skip ci]"
+          for n in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## ${{ steps.q.outputs.id || 'Queue empty' }}"
+            echo "${{ steps.q.outputs.topic }}"
+            if [ -n "${{ steps.r2.outputs.url }}" ]; then echo; echo "[Download the MP4 from R2 (link valid 7 days)](${{ steps.r2.outputs.url }})"; fi
+            if [ -n "${{ steps.yt.outputs.video_id }}" ]; then echo; echo "YouTube (private): https://studio.youtube.com/video/${{ steps.yt.outputs.video_id }}/edit"; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the MP4 as a run artifact too
+        if: steps.q.outputs.found == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.q.outputs.id }}
+          path: videos/${{ steps.q.outputs.id }}.mp4
+          retention-days: 14
+          if-no-files-found: ignore

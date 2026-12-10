@@ -1,0 +1,151 @@
+{
+  "series": "शून्य ते AI",
+  "id_prefix": "zero-to-ai",
+  "note": "Daily cloud queue. The workflow takes the first entry with status 'todo'. Add or reorder topics freely; keep ids unique.",
+  "items": [
+    {
+      "part": "07",
+      "id": "zero-to-ai-07-llm-training",
+      "topic": "LLM ट्रेनिंग: pre-training, data, GPUs, loss कसा कमी होतो",
+      "status": "todo"
+    },
+    {
+      "part": "08",
+      "id": "zero-to-ai-08-lora",
+      "topic": "Fine-tuning आणि LoRA: पूर्ण मॉडेल न बदलता नवीन skill शिकवणं",
+      "status": "todo"
+    },
+    {
+      "part": "09",
+      "id": "zero-to-ai-09-rag",
+      "topic": "RAG: मॉडेलला तुमची स्वतःची documents वाचायला देणं",
+      "status": "todo"
+    },
+    {
+      "part": "10",
+      "id": "zero-to-ai-10-ai-agents",
+      "topic": "AI Agents: plan → tool → observe → repeat loop",
+      "status": "todo"
+    },
+    {
+      "part": "11",
+      "id": "zero-to-ai-11-quantization",
+      "topic": "Quantization: 16-bit ते 4-bit, मॉडेल लहान आणि वेगवान",
+      "status": "todo"
+    },
+    {
+      "part": "12",
+      "id": "zero-to-ai-12-inference-engines",
+      "topic": "Inference engines: vLLM, KV cache, batching — उत्तर इतक्या वेगाने कसं येतं",
+      "status": "todo"
+    },
+    {
+      "part": "13",
+      "id": "zero-to-ai-13-multi-agent-systems",
+      "topic": "Multi-agent systems: manager, researcher, writer agents एकत्र कसे काम करतात",
+      "status": "todo"
+    },
+    {
+      "part": "14",
+      "id": "zero-to-ai-14-tokenizer",
+      "topic": "Tokenizer: शब्द tokens मध्ये कसे तुटतात आणि मराठीला जास्त tokens का लागतात",
+      "status": "todo"
+    },
+    {
+      "part": "15",
+      "id": "zero-to-ai-15-embeddings-vector-db",
+      "topic": "Embeddings आणि vector database: अर्थाने search कसा होतो",
+      "status": "todo"
+    },
+    {
+      "part": "16",
+      "id": "zero-to-ai-16-prompt-engineering",
+      "topic": "Prompt engineering: system prompt, examples, step-by-step",
+      "status": "todo"
+    },
+    {
+      "part": "17",
+      "id": "zero-to-ai-17-rlhf-alignment",
+      "topic": "RLHF: माणसांच्या feedback ने मॉडेल सभ्य आणि उपयोगी कसं बनतं",
+      "status": "todo"
+    },
+    {
+      "part": "18",
+      "id": "zero-to-ai-18-mixture-of-experts",
+      "topic": "Mixture of Experts: प्रत्येक प्रश्नाला फक्त काही experts जागे होतात",
+      "status": "todo"
+    },
+    {
+      "part": "19",
+      "id": "zero-to-ai-19-context-window",
+      "topic": "Context window: मॉडेलची short-term memory आणि long context",
+      "status": "todo"
+    },
+    {
+      "part": "20",
+      "id": "zero-to-ai-20-hallucination-evals",
+      "topic": "Hallucination आणि evals: AI चुकीचं का बोलतं आणि ते मोजायचं कसं",
+      "status": "todo"
+    },
+    {
+      "part": "21",
+      "id": "zero-to-ai-21-tool-calling-mcp",
+      "topic": "Tool calling आणि MCP: AI ला calculator, browser, apps कसे वापरता येतात",
+      "status": "todo"
+    },
+    {
+      "part": "22",
+      "id": "zero-to-ai-22-diffusion-models",
+      "topic": "Diffusion models: noise पासून चित्र कसं बनतं",
+      "status": "todo"
+    },
+    {
+      "part": "23",
+      "id": "zero-to-ai-23-multimodal-vision",
+      "topic": "Multimodal AI: मॉडेल चित्र कसं 'बघतं'",
+      "status": "todo"
+    },
+    {
+      "part": "24",
+      "id": "zero-to-ai-24-speech-ai",
+      "topic": "Speech AI: आवाज → text (ASR) आणि text → आवाज (TTS)",
+      "status": "todo"
+    },
+    {
+      "part": "25",
+      "id": "zero-to-ai-25-distillation-small-models",
+      "topic": "Distillation: मोठ्या मॉडेलकडून छोटं मॉडेल शिकतं",
+      "status": "todo"
+    },
+    {
+      "part": "26",
+      "id": "zero-to-ai-26-distributed-training",
+      "topic": "Distributed training: हजारो GPUs एकाच मॉडेलवर एकत्र कसे काम करतात",
+      "status": "todo"
+    },
+    {
+      "part": "27",
+      "id": "zero-to-ai-27-ai-safety-guardrails",
+      "topic": "AI safety आणि guardrails: prompt injection, filters, red-teaming",
+      "status": "todo"
+    },
+    {
+      "part": "28",
+      "id": "zero-to-ai-28-build-rag-app-flow",
+      "topic": "स्वतःचं RAG app: PDF → chunks → embeddings → search → उत्तर (पूर्ण flow)",
+      "status": "todo"
+    },
+    {
+      "part": "29",
+      "id": "zero-to-ai-29-run-llm-locally",
+      "topic": "Open-source LLM स्वतःच्या laptop वर: Llama, Ollama, GGUF",
+      "status": "todo"
+    },
+    {
+      "part": "30",
+      "id": "zero-to-ai-30-ai-engineer-roadmap",
+      "topic": "AI Engineer roadmap: शून्य ते AI नंतर पुढे काय शिकायचं",
+      "status": "todo"
+    }
+  ]
+}
