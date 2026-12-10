@@ -2,6 +2,7 @@ import json, os, copy
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'explainers')
 base = json.load(open(f'{ROOT}/fastest-cpu-gpu-2026/brief.json'))
 COMMON = {k: base[k] for k in ['channel','language','kind','rights_confirmed','made_for_kids','synthetic_media_reviewed','format','voice','theme','host','captions']}
+COMMON['voice'] = {'provider': 'google', 'voice': 'mr-IN-Chirp3-HD-Charon', 'model': '', 'rate': '+0%', 'pitch': '+0Hz', 'lead': 0.15, 'tail': 0.35}
 COMMON['music'] = {'source':'procedural','bpm':96,'key':'G major','mood':'calm','volume':0.18}
 H = lambda pose, **kw: {'host': {'pose': pose, **kw}}
 def S(name, tpl, ost, vo, params=None, pose='explain', host=None):

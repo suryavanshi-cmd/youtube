@@ -38,9 +38,9 @@
     "max_seconds": 180
   },
   "voice": {
-    "provider": "sarvam",
-    "voice": "shubh",
-    "model": "bulbul:v3",
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
     "rate": "+0%",
     "pitch": "+0Hz",
     "lead": 0.15,
