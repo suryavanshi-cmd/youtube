@@ -15,4 +15,5 @@ You have NOT seen how the script was written. Be skeptical.
    evidence URL | suggested Marathi fix.
 4. Do NOT edit brief.json yourself — report. End with a one-line verdict: PASS (no ❌, ≤2 ⚠️) or FAIL.
 Pay special attention to: rounding, outdated stats, Wikipedia-only claims, historical dates and attributions,
-"first/largest/only" superlatives, and translation errors in Marathi technical terms.
+"first/largest/only" superlatives, unverified hook exaggerations (reframe truthfully into a real surprising angle),
+and translation errors in Marathi technical terms or `spoken_voiceover` vs `voiceover` number mismatches.

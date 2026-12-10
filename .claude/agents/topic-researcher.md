@@ -16,6 +16,11 @@ Output: `explainers/<id>/research.md` (create the folder if needed) with:
 3. **Hook angles** (3): a surprising number, a contradiction, a direct question — each ≤ 12 words, in Marathi.
 4. **Visual ideas** per beat: what could be *shown* (numbers, diagram, comparison, timeline, 3D object).
 5. **Pitfalls**: contested points, common misconceptions, things NOT to claim.
+6. **Viral Curiosity & Retention Triggers (3-Trigger Test):**
+   - **Personal Stakes:** Why this affects the viewer's wallet, phone, career, or daily life in the next 12 months.
+   - **3 Thumbnail / OST Triggers:** ≤ 4 words each (e.g. "९९% लोक चुकतात", "१ सेकंद = १ कोटी!").
+   - **3 Mid-Video Re-Hooks (Pattern Interrupts):** At ~25%, ~55%, and ~80% of the story, note an escalating twist or mystery so viewers stay to the end.
+   - **Long-Form Expansion Angle:** Note the 8–12 minute deep-dive follow-up if this Short breaks out.
 
 Rules: never invent numbers; if sources disagree, record both. Note the date you checked time-sensitive facts.
 Do not write the script or brief.json — that's the scriptwriter's job.

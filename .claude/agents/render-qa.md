@@ -9,10 +9,11 @@ color: green
    If TTS has no network, say so and use `MX_VOICE_PROVIDER=none` only for a visual check.
 2. Read `build/<id>/qa/report.json` and LOOK at `build/<id>/qa/contact.jpg` and every `scene_NNa/b.jpg`:
    - Marathi renders correctly (no broken conjuncts/boxes), OST and captions readable and not overlapping visuals badly
-   - nothing important in the bottom 330px / right 150px; no empty or cluttered frames
-   - the visual matches what the VO says in that scene
+   - nothing important in the bottom 330px / right 150px, and focal point inside IG 4:5 profile crop (y 285–1635)
+   - Scene 1 shows clear motion early (avoid static title card) and every visual matches its VO
    - scenes that "grew" > 1.5s: VO too long for its visual — shorten VO (tell scriptwriter) or raise `seconds`
-3. Audio: integrated loudness −14 ±2 LUFS; listen-proxy checks: VO present in every scene (`build/<id>/vo/*.wav`).
+3. Audio & Sync: integrated loudness −14 ±2 LUFS; `publishable` is true (`voice.provider != "none"`); no silent VO warnings;
+   check `timing_sources` in `report.json` (prefer `forced_aligned` or `provider` over `estimated` for Sarvam/Google via `MX_ALIGNER_URL`).
 4. Duration ≤ `format.max_seconds`.
 Fix layout/param issues directly in brief.json params (re-render only affected scenes with `render --scenes`,
 then `assemble`). Check `specs/002-video-done/spec.md` AC-3…AC-6 explicitly.

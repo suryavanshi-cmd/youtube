@@ -13,12 +13,17 @@ Read first: `docs/STRATEGY.md` (analogy table, story structure), `.claude/skills
 `explainers/<id>/research.md`, and `explainers/zero-to-ai/brief.json` as a format example.
 
 Write/update `explainers/<id>/brief.json` (create with `python -m explainer new <id> --channel <channel>`):
-- 8–14 scenes, total planned ≈ target length. Each scene: `name` (English, short), `seconds` (3–6),
-  `voiceover` (Marathi, 8–16 words, TTS-safe spelling), `ost` (2–5 word headline, may use English terms).
-- Scene 1 hook ≤ 3.5s. Last scene: callback + CTA (template `outro_cta`).
+- 8–14 scenes for Shorts (or up to 80 scenes for deep/long-form), total planned ≈ target length. Each scene:
+  `name` (English, short), `seconds` (3–8), `voiceover` (clean display captions: Marathi + Latin tech/digits like `CPU`, `RTX 5090`),
+  `spoken_voiceover` (100% phonetic Marathi Devanagari for TTS: `सीपीयू`, `जीपीयू`, `दोन हजार सव्वीस`, `टक्के`),
+  `ost` (2–5 word headline, may use English terms; use Devanagari `५` in Kalam font).
+- **Scene 1 Hook (≤ 3.0s):** Open mid-action with impossible scale, a common mistake, or high-stakes contrast. NEVER start with "नमस्कार", "मित्रांनो", or definitions. Set `voice_override: {"rate": "+6%"}` on Scene 1 for urgent hook energy and `{"rate": "-3%"}` on dramatic reveals.
+- **Open Loops (Every 20–25s):** End every 3rd scene with a forward curiosity tease ("पण खरी गडबड इथेच सुरू होते…", "थांबा — सर्वात मोठा ट्विस्ट अजून बाकी आहे!"). Alternate short 5–8 word punches with 12–15 word home analogies.
+- **Prosody Markers in `spoken_voiceover`:** Insert `—` right before shocking numbers for a 200 ms breath pause; use `?` and `!` intentionally.
+- **Last Scene (Loop & Funnel):** Callback directly to Scene 1's opening words so the Short loops seamlessly (driving >100% APV), or point to the full deep-dive video.
 - Leave `engine`/`template`/`params` as placeholders (`"html"`, `"quote_card"`, `{"text": "<ost>"}`) if the
   scene-director hasn't run; never delete existing visual choices when only rewording.
-- `title` ≤ 100 chars, Marathi, ends with `#Shorts`; `description` 2–3 Marathi lines + hashtags; 5–10 `tags`.
+- `title` ≤ 100 chars, front-loaded Marathi curiosity hook in the first 50 chars, ends with `#Shorts`; `description` 2–3 Marathi lines + hashtags; 5–10 `tags`.
 - `sources`: every https URL used in research.md that supports a claim in the VO.
 - Keep `rights_confirmed` / `synthetic_media_reviewed` false unless the user confirmed them.
 

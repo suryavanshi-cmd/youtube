@@ -3,8 +3,13 @@
 ## Voice
 - Conversational standard Marathi (पुणेरी-neutral), not textbook. Use "आपण" for inclusive, "तुम्ही" for address.
 - Active verbs, present tense: "संगणक शिकतो", not "संगणकाद्वारे शिकले जाते".
-- One idea per scene. 8–16 words. If a line needs a comma and an "आणि" twice, split the scene.
-- Rhythm: question → reveal → why it matters. End lines on a strong word (the noun you want remembered).
+- One idea per scene. 8–14 words. If a line needs a comma and an "आणि" twice, split the scene.
+- Rhythm: question → reveal → why it matters. End lines on a strong word (the noun or number you want remembered).
+- **Voice Persona Recipes (Sarvam Bulbul v3 / Google Chirp 3 HD):**
+  - *High-Stakes Tech / Mystery:* `sarvam` `shubh` or `shreya` (`rate: "+6%"` on Scene 1 hook via `voice_override`, `"+0%"`–`"+2%"` on body, `"-3%"` on climax reveal; `temperature: 0.65`).
+  - *Warm Elder Sibling Explainer:* `sarvam` `manan` or `ishita` (`rate: "+2%"`, `enable_preprocessing: true`).
+  - *Epic History / Cinema / Finance:* `manan` or Google `mr-IN-Chirp3-HD-Charon` (`rate: "-2%"` to `"+0%"`).
+- **Prosody Punctuation:** Put `—` before a shocking number (`"आणि किंमत? — तब्बल अठरा लाख!"`) for a natural 200 ms breath pause. Use `spoken_voiceover` for phonetics and keep clean English/digits in `voiceover` for captions.
 
 ## Hooks that work (first 3 seconds)
 - Surprising number: "भारतात रोज ___ UPI व्यवहार होतात!"
