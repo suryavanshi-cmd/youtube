@@ -28,9 +28,10 @@ MX.template('flow_chain', {
     nodes.forEach((nd, i) => {
       const [x, y] = pos[i];
       const k = g.prog(t, 0.1 + i * 0.35, 0.5 + i * 0.35, E.outBack);
-      const live = g.pulse((t * 0.9 + i * 0.13) % 1, 0.98, 0.1);
+      const cf = nd.cue ? g.cueFlash(nd.cue, t, 0.5) : 0;
+      const live = Math.max(cf, g.pulse((t * 0.9 + i * 0.13) % 1, 0.98, 0.1));
       const col = nd.color || (i === n - 1 ? T.good : T.primary);
-      c.save(); c.translate(x, y); c.scale(k, k);
+      c.save(); c.translate(x, y); c.scale(k * (1 + cf * 0.06), k * (1 + cf * 0.06));
       g.card(-bw / 2, -bh / 2, bw, bh, { color: col, alpha: g.clamp(k), glow: 18 + live * 30 });
       if (vert) {
         g.icon(nd.icon || 'gear', -bw / 2 + bh * 0.55, 0, bh * 0.55, col);

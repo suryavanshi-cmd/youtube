@@ -28,7 +28,7 @@ from pathlib import Path
 
 from . import brief as B
 from . import captions, music, qa, tts
-from .paths import FONTS, ROOT, build_dir, out_video
+from .paths import FONTS, ROOT, build_dir, ffmpeg_bin, ffprobe_bin, out_video
 
 FONT_URLS = {
     "Mukta-SemiBold.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/mukta/Mukta-SemiBold.ttf",
@@ -107,14 +107,15 @@ def cmd_setup(a):
         urllib.request.urlretrieve(url, dst)
     static_baloo()
     ok = True
-    for tool in ("ffmpeg", "ffprobe"):
-        found = shutil.which(tool)
-        log(f"  {tool:8s} {'OK ' + found if found else 'MISSING (brew install ffmpeg)'}")
+    ff_exe, fp_exe = ffmpeg_bin(), ffprobe_bin()
+    for tool, exe in (("ffmpeg", ff_exe), ("ffprobe", fp_exe)):
+        found = shutil.which(exe) or (exe if Path(exe).is_file() else None)
+        log(f"  {tool:8s} {'OK ' + found if found else 'MISSING (brew install ffmpeg-full)'}")
         ok &= bool(found)
-    if shutil.which("ffmpeg"):
-        filters = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout
+    if shutil.which(ff_exe) or Path(ff_exe).is_file():
+        filters = subprocess.run([ff_exe, "-hide_banner", "-filters"], capture_output=True, text=True).stdout
         has_ass = " ass " in filters
-        log(f"  libass   {'OK' if has_ass else 'MISSING — install an ffmpeg build with libass'}")
+        log(f"  libass   {'OK' if has_ass else 'MISSING — install ffmpeg-full (or ffmpeg with libass)'}")
         ok &= has_ass
     try:
         import playwright  # noqa: F401
@@ -152,12 +153,21 @@ def cmd_new(a):
     if (d / "brief.json").exists():
         raise SystemExit(f"{d}/brief.json exists")
     (d / "assets").mkdir(parents=True, exist_ok=True)
+    wide = getattr(a, "aspect", "9:16") == "16:9"
     skel = {
         "id": a.id, "channel": a.channel, "language": "mr", "kind": "factual",
-        "title": a.title or "शीर्षक #Shorts", "description": "", "tags": ["मराठी", "Marathi"],
+        "title": a.title or ("शीर्षक" if wide else "शीर्षक #Shorts"), "description": "",
+        "tags": ["मराठी", "Marathi"] + ([] if wide else ["Shorts"]),
         "sources": [], "rights_confirmed": False, "made_for_kids": False, "synthetic_media_reviewed": False,
+        "format": {"width": 1920 if wide else 1080, "height": 1080 if wide else 1920, "fps": 30, "max_seconds": 900.0 if wide else 120.0},
         "voice": {"provider": "edge", "voice": "mr-IN-AarohiNeural", "rate": "+6%"},
-        "music": {"source": "procedural", "bpm": 120, "key": "A minor", "mood": "pulse", "volume": 0.3},
+        "music": {"source": "procedural", "bpm": 102 if wide else (108 if a.channel == "marathi_sense" else 120),
+                  "key": "G major" if a.channel == "marathi_sense" else "A minor",
+                  "mood": "calm" if wide else ("playful" if a.channel == "marathi_sense" else "pulse"), "volume": 0.22},
+        "theme": {"style": "cartoon", "bg": "#FFFFFF", "ink": "#1D1D24", "primary": "#2F6BFF", "accent": "#FF7A1A",
+                  "good": "#1FAA59", "text": "#1D1D24", "muted": "#6B6F80", "grid": False} if a.channel == "marathi_sense" else {"bg": "#05070D"},
+        "host": {"enabled": a.channel == "marathi_sense", "name": "Gappu", "mode": "half", "side": "left", "shirt": "#FF7A1A"},
+        "captions": {"enabled": True, "max_chars": 26 if wide else 15, "karaoke": True, "ost": True},
         "scenes": [
             {"name": "Hook", "engine": "html", "template": "hook_burst", "seconds": 3.5, "ost": "", "voiceover": "…", "params": {"big": "?"}},
             {"name": "Outro", "engine": "html", "template": "outro_cta", "seconds": 3, "ost": "", "voiceover": "…", "params": {"channel": ""}},
@@ -243,12 +253,31 @@ def cmd_preview(a):
     html_engine.preview_server(p, a.port)
 
 
+def _collect_sfx(b: B.Brief, tm: dict) -> list[tuple[float, str]]:
+    events: list[tuple[float, str]] = []
+    for sc, s in zip(tm["scenes"], b.scenes):
+        base = float(sc["start"])
+        dur = float(sc["seconds"])
+        for c in sc.get("cues") or []:
+            sfx = c.get("sfx") or {"burst": "pop", "success": "ding", "error": "buzz", "zoom": "whoosh"}.get(c.get("action"))
+            if sfx:
+                events.append((base + float(c["t"]), sfx))
+        cam = (s.params or {}).get("cam") if isinstance(s.params, dict) else None
+        if isinstance(cam, list) and len(cam) >= 2:
+            for kf in cam[1:]:
+                if isinstance(kf, (list, tuple)) and kf:
+                    u = float(kf[0])
+                    events.append((base + (u * dur if u <= 1.0 else u), "whoosh"))
+    return events
+
+
 def _music_and_captions(b: B.Brief, tm: dict):
     bd = build_dir(b.id)
     if b.music.source == "procedural":
         bounds = [sc["start"] for sc in tm["scenes"][1:]]
-        music.render(tm["total"], bounds, bd / "music.wav", b.music.bpm, b.music.key, b.music.mood)
-        log("  [music] procedural soundtrack")
+        sfx = _collect_sfx(b, tm)
+        music.render(tm["total"], bounds, bd / "music.wav", b.music.bpm, b.music.key, b.music.mood, sfx=sfx)
+        log(f"  [music] procedural soundtrack ({len(sfx)} micro-SFX)")
     captions.build(b, tm, bd / "captions.ass")
     log("  [captions] OST + karaoke captions")
 
@@ -294,6 +323,39 @@ def cmd_qa(a):
         sys.exit(2)
 
 
+def cmd_audit(a):
+    from .audit import audit_brief
+    b = B.load(a.brief)
+    rep = audit_brief(b)
+    print(json.dumps(rep, ensure_ascii=False, indent=2))
+
+
+def cmd_publish_preflight(a):
+    from .instagram import publish_preflight
+    b = B.load(a.brief)
+    rep = publish_preflight(b)
+    print(json.dumps(rep, ensure_ascii=False, indent=2))
+    if not rep["ready_to_publish"]:
+        sys.exit(2)
+
+
+def cmd_r2_upload(a):
+    from .storage import upload_to_r2
+    b = B.load(a.brief)
+    vid = out_video(b.id)
+    res = upload_to_r2(vid, key=f"{b.channel}/{vid.name}", expires=a.expires, dry_run=not a.upload)
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+
+
+def cmd_analytics(a):
+    from .analytics import import_csv, summarize
+    if a.action == "import":
+        n = import_csv(Path(a.csv), a.channel, a.day)
+        print(json.dumps({"imported_rows": n, "channel": a.channel}, ensure_ascii=False))
+    else:
+        print(json.dumps(summarize(a.channel), ensure_ascii=False, indent=2))
+
+
 def cmd_upload_cmd(a):
     b = B.load(a.brief)
     meta = out_video(b.id).with_suffix(".json")
@@ -311,8 +373,12 @@ def main(argv=None):
     s = sub.add_parser("templates"); s.add_argument("--engine", choices=["html", "blender"]); s.set_defaults(f=cmd_templates)  # noqa: E702
     sub.add_parser("schema").set_defaults(f=cmd_schema)
     s = sub.add_parser("voice-samples"); s.add_argument("brief"); s.add_argument("--provider", default="sarvam", choices=["sarvam", "google", "edge", "elevenlabs"]); s.add_argument("--voices", default="shubh,manan,shreya,ishita"); s.add_argument("--scene", type=int, default=1); s.set_defaults(f=cmd_voice_samples)  # noqa: E702
-    s = sub.add_parser("new"); s.add_argument("id"); s.add_argument("--channel", default="marathi_sense"); s.add_argument("--title"); s.set_defaults(f=cmd_new)  # noqa: E702
-    for name, f in (("validate", cmd_validate), ("voice", cmd_voice), ("render", cmd_render), ("assemble", cmd_assemble),
+    s = sub.add_parser("new"); s.add_argument("id"); s.add_argument("--channel", default="marathi_sense"); s.add_argument("--title"); s.add_argument("--aspect", default="9:16", choices=["9:16", "16:9"]); s.set_defaults(f=cmd_new)  # noqa: E702
+    an = sub.add_parser("analytics"); an_sub = an.add_subparsers(dest="action", required=True)
+    an_imp = an_sub.add_parser("import"); an_imp.add_argument("--channel", required=True); an_imp.add_argument("--csv", required=True); an_imp.add_argument("--day"); an_imp.set_defaults(f=cmd_analytics)
+    an_rep = an_sub.add_parser("report"); an_rep.add_argument("--channel"); an_rep.set_defaults(f=cmd_analytics)
+    r2 = sub.add_parser("r2-upload"); r2.add_argument("brief"); r2.add_argument("--upload", action="store_true", help="perform actual R2 PUT (dry-run by default)"); r2.add_argument("--expires", type=int, default=86400); r2.set_defaults(f=cmd_r2_upload)
+    for name, f in (("validate", cmd_validate), ("audit", cmd_audit), ("publish-preflight", cmd_publish_preflight), ("voice", cmd_voice), ("render", cmd_render), ("assemble", cmd_assemble),
                     ("build", cmd_build), ("qa", cmd_qa), ("upload-cmd", cmd_upload_cmd), ("still", cmd_still), ("preview", cmd_preview)):
         s = sub.add_parser(name)
         s.add_argument("brief")

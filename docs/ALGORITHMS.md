@@ -20,18 +20,18 @@ brief.json ─validate─► voice (TTS) ─► timing.json ─┬─► render 
 
 ## 3. Scene timing fit — `explainer/tts.py: synthesize`
 ```
-need_i   = lead + vo_seconds_i + tail          (lead 0.15 s, tail 0.35 s)
-scene_i  = ceil(max(planned_i, need_i) × fps) / fps
+need_i   = lead_i + vo_seconds_i + tail_i      (per-scene voice_override supported)
+frames_i = max(ceil(planned_i × fps), ceil(need_i × fps))
+scene_i  = frames_i / fps
 start_i  = Σ scene_<i
 ```
-Scenes grow to fit speech, snapped to whole frames so audio/video never drift. QA warns when a scene grew > 1.5 s.
+Scenes grow to fit speech, snapped to integer frame counts so audio/video never drift. `load_timing()` validates a SHA-256 `fingerprint` over `fps`, `voice`, `pronunciation`, scene text, and `vo_file` file bytes so same-count edits never reuse stale timing. QA warns when a scene grew > 1.5 s.
 
-## 4. Word timing and alignment — `explainer/tts.py`
-- Providers with timestamps (edge WordBoundary, ElevenLabs character alignment) are mapped back onto the
-  script's own words (keeping punctuation) with a greedy 4-word look-ahead match on normalised text.
-- Unmatched runs are filled by spreading them evenly between known neighbours.
-- Providers without timestamps (Sarvam, Google): **grapheme-weighted estimate** — each word gets
-  `duration × (letters_without_matras + 1.2) / Σ`, which tracks Marathi syllable length well.
+## 4. Word timing, pronunciation & forced alignment — `explainer/tts.py`
+- **Spoken vs. Display text:** `spoken_text_for_scene()` feeds `scene.spoken_voiceover` (or `brief.pronunciation` whole-token substitutions) to TTS while `captions.py` renders clean display words from `scene.voiceover`.
+- **Timestamps:** Providers with timestamps (`edge` WordBoundary, `elevenlabs` character alignment) are mapped back onto script words via greedy 4-word look-ahead (`timing_source: "provider"`).
+- **Colab GPU Forced Alignment (`MX_ALIGNER_URL`):** For providers without timestamps (`sarvam`, `google`, `file`), setting `MX_ALIGNER_URL` routes `(WAV, spoken_text)` to `workers/colab_gpu_worker.py` (`ctc-forced-aligner`) for millisecond word sync (`timing_source: "forced_aligned"`).
+- **Grapheme fallback:** Without an aligner, `estimate_words()` weights each word by `letters_without_matras + 1.2` (`timing_source: "estimated"`). `validate_word_timings()` clamps/enforces monotonicity.
 
 ## 5. Caption chunking + karaoke — `explainer/captions.py`
 - Greedy chunking: add words while `chars ≤ max_chars` (22, or 15 next to the half-body presenter) and ≤ 4 words;
@@ -67,8 +67,11 @@ Shapes are sampled into points, each point jittered ±1.1 px with a PRNG seeded 
 Two passes (full + 35 % alpha thinner) give a pencil feel.
 
 ## 10. Stage layout + shrink — `runtime.js: stageFor()`
-`fluid` templates lay out inside the active stage (full 910 px tall, or 680 px when the presenter occupies the
-bottom). Non-fluid templates are rendered at full size and scaled by 680/910 about (540, 470).
+`fluid` templates lay out inside the active stage:
+- **`9:16` (`1080×1920`):** `STAGE_FULL` (`900×910`), or `STAGE_CORNER` (`900×680`) above the bottom-left/right presenter; non-fluid templates scale uniformly by `680/910` about `(540, 470)`. Templates with bottom controls (`macro_zoom`, `system_arch`, `bug_vs_fix`, `compare_split`, `cheat_sheet`) reserve presenter clearance only when `!g.wide && S.h < 750`.
+- **`16:9` (`1920×1080`):** `STAGE_FULL` (`1613×734`), or side-by-side `STAGE_CORNER` (`1286×734`) next to Gappu; non-fluid templates scale uniformly by `STAGE_CORNER.w / STAGE_FULL.w` centered inside `STAGE_CORNER` (left or right opposite the presenter), while `host.say` bubbles and `auto-pointing` targets (`state.hostTarget`) map into widescreen coordinates.
+- **`g.wide` layouts:** `system_arch` switches to Left→Right flow (cache branch underneath), `bug_vs_fix` and `compare_split` render side-by-side cards, and `cheat_sheet` arranges into a 2-column grid.
+- **Camera pan & zoom (`runtime.js: cameraAt()`):** Optional `params.cam` keyframes `[[u_or_s, cx_or_rx, cy_or_ry, zoom], ...]` interpolate smoothly with `inOutCubic` on `lctx` (clipped cleanly to the stage box when `zoom > 1.01`).
 
 ## 11. Procedural music — `explainer/music.py`
 - Chord loop: minor i–VI–III–VII or major I–V–vi–IV, voiced from the key root; 2 bars per chord.
@@ -76,22 +79,33 @@ bottom). Non-fluid templates are rendered at full size and scaled by 680/910 abo
   kick (pitch-swept sine), clap/snap (filtered noise bursts).
 - Beat grid from BPM; **scene boundaries drive transitions**: riser (rising noise + sweep) ends exactly on each cut,
   then impact (sub drop) or pop (playful mood).
+- **Intra-scene micro-SFX (`sfx`):** Cue-synced `pop`, `tick`/`key`, `whoosh` (camera zooms), `ding`, and `buzz` events layer onto the stereo grid from `timing.json` `cues` and `params.cam`.
 - Master: soft clip `tanh(1.4x)/tanh(1.4)`, peak-normalise to −1 dBFS, 0.6 s fade-out.
 
 ## 12. Mix — `explainer/assemble.py`
 ```
-VO_i ─adelay(start_i + lead)─┐
-                             ├─ amix ─► VO ─┬─────────────────────────────┐
-music ─volume─► sidechaincompress(key = VO, ratio 8, attack 15 ms, release 350 ms) ┴─ amix ─► loudnorm I=−14 TP=−1.5 LRA=11
+VO_i ─adelay(start_i + lead)─► amix ─► highpass(80) ─► eq(3kHz +2.2dB) ─► acompressor(3:1) ─► VO ─┬─ amix ─► loudnorm I=−14 TP=−1.5
+music ─volume─► sidechaincompress(key = VO, ratio 8, attack 15 ms, release 350 ms) ─────────────────┘
 ```
-One video encode (concat → ASS burn → H.264 CRF 18) and one audio pass.
+One video encode (concat → ASS burn → H.264 CRF 18) and one audio pass. Three cover frames (`hook`, `mid`, `climax`) and `title_variants` export to `videos/<id>.json` for A/B testing.
 
 ## 13. Blender scenes — `explainer/blender/`
 - `build(ctx)` creates objects once; `update(ctx, t)` sets every animated value from t; the renderer loops frames
   itself (no keyframe/fcurve API → works on Blender 4.2–5.x).
+- `lib.camera()` uses `sensor_fit = "VERTICAL"` (`sensor_height = 48.0`) when `resolution_x > resolution_y` so `16:9` landscape renders preserve full vertical framing; `blender_engine.still()` honors `brief["format"]`.
 - Bloom via compositor Glare (node-group API on Blender 5, `scene.node_tree` on 4.x).
 - EEVEE first, automatic Cycles fallback; `--draft` renders every 2nd frame at half resolution and holds frames.
 
 ## 14. QA — `explainer/qa.py`
-Duration ≤ max, stream sanity (1080×1920, audio present), EBU R128 loudness within −14 ± 2 LUFS, grown scenes,
-speech-rate sanity, two frames per scene (35 % and 80 %) + contact sheet for visual review by `render-qa`.
+Duration ≤ max, stream sanity (matching `brief.format` width×height, audio present, `nb_frames` parity, A/V duration delta), EBU R128 loudness within −14 ± 2 LUFS, per-scene VO peak > −55 dB, monotonic word timings, cue frame bounds, `brief_hash` / `output_sha256` manifest fields, `publishable` flag (`voice.provider != "none"`), `timing_sources` provenance, grown scenes, speech-rate sanity, two frames per scene (35 % and 80 %, `540px` portrait or `960px` wide) + contact sheet for visual review by `render-qa`.
+
+## 15. Cross-engine semantic cues — `explainer/tts.py: resolve_cues`
+- `Scene.cues[]` (`id`, `word`, `occurrence`, `action`) resolves the N-th normalized word match (already lead-adjusted) to canonical scene-local integer frame `frame = clamp(0, frame_count - 1, round(start * fps))`.
+- HTML runtime exposes `g.cue(id)` / `g.cueProg(id, t, span)` at `frame / fps`; Blender `render_scene.py` exposes `ctx.cue(id)` / `ctx.cue_prog(id, t, dur)` with `blender_frame = 1 + frame`.
+
+## 16. Retention audit, multi-strategy scaffolding & Colab TPU workers — `explainer/audit.py`, `factory/strategies.py`, `workers/colab_tpu_worker.py`
+- `python -m explainer audit` checks hook duration (`<= 4.5 s`), greeting-free openers, Kalam `5` digit traps, unmapped Latin acronyms in Marathi TTS, and back-to-back template repeats.
+- `factory/strategies.py` encodes 6 deterministic retention presets (`fireship_speedrun`, `bytebytego_arch`, `branch_macro_micro`, `veritasium_paradox`, `ig_save_cheatsheet`, and `16:9` `longform_documentary`) with built-in pronunciation maps, camera keyframes (`g.cameraAt`), and cue-synced micro-SFX (`tick`, `whoosh`, `ding`, `buzz`, `pop`).
+- **Dual-Aspect Rendering (`9:16` & `16:9`):** `runtime.js`, `runtime.html`, `html_engine.py`, `blender_engine.py`, `lib.py`, `captions.py` (including side-aware `CapHalf` margins), `qa.py`, `explainer new --aspect 16:9`, and `factory.strategies` (`--aspect 16:9` / `longform_documentary`) adapt stages, Gappu host placement, speech bubbles, ASS subtitle baselines (`ost_v = 305` for IG Reels `4:5` crop; scaled `1920×1080` layout for widescreen), and optional `MX_VIDEO_CODEC` (`libx264` / `h264_nvenc` / `h264_videotoolbox`), while `assemble.py` generates 3 A/B cover frames (`.jpg`, `_mid.jpg`, `_climax.jpg`).
+- `workers/colab_tpu_worker.py` + `explainer/analytics.py` provide JAX/NumPy character 3-gram cosine deduplication (`threshold = 0.82`), Studio/Insights CSV ingestion into `logs/studio.sqlite3`, and Thompson-Sampling strategy selection (`Beta(wins+1, losses+1)`).
+- `explainer/storage.py` (zero-dependency AWS SigV4 Cloudflare R2 uploader/presigner) + `explainer/instagram.py` implement HTTPS URL staging and the 3-step Meta Graph API Reels container flow behind `publish-preflight` and `approve_publish=True`.

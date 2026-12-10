@@ -79,16 +79,32 @@ Style: CapHalf,Baloo 2 ExtraBold,{half_size},{acc},{ink},&H00FFFFFF,&H00000000,0
 def build(brief: Brief, timing: dict, out: Path) -> Path:
     th, cc = brief.theme, brief.captions
     W, H = brief.format.width, brief.format.height
-    k = H / 1920
+    wide = W > H
+    k = (H / 1080) if wide else (H / 1920)
+    ig = (not wide) and getattr(brief, "platform", "both") == "instagram"
+    ost_y = int((58 if wide else (305 if ig else 190)) * k)
+    cap_y = int((72 if wide else 370) * k)
+    ost_sz = int((64 if wide else 84) * k)
+    cap_sz = int((56 if wide else 78) * k)
     head = HEADER.format(
-        W=W, H=H, ost_size=int(84 * k), cap_size=int(78 * k), ost_v=int(190 * k), cap_v=int(370 * k),
+        W=W, H=H, ost_size=ost_sz, cap_size=cap_sz, ost_v=ost_y, cap_v=cap_y,
         prim=ass_color(th.primary, 0x30), text=ass_color(th.text), hl=ass_color("#FFD166"),
     )
     if th.style == "cartoon":
-        styles = CARTOON_STYLES.format(ost_size=int(80 * k), cap_size=int(76 * k), ost_v=int(180 * k), cap_v=int(370 * k),
+        c_ost_sz = int((62 if wide else 80) * k)
+        c_cap_sz = int((54 if wide else 76) * k)
+        c_half_sz = int((52 if wide else 66) * k)
+        c_half_v = int((72 if wide else 1215) * k)
+        styles = CARTOON_STYLES.format(ost_size=c_ost_sz, cap_size=c_cap_sz, ost_v=ost_y if wide else int((305 if ig else 180) * k), cap_v=cap_y,
                                        ink=ass_color(th.ink), hl=ass_color("#FFE066"), acc=ass_color(th.accent),
-                                       half_size=int(66 * k), half_v=int(1215 * k))
+                                       half_size=c_half_sz, half_v=c_half_v)
         head = re.sub(r"Style: OSTGlow.*\nStyle: OST,.*\nStyle: Cap,.*\n", styles, head)
+        if wide:
+            head = head.replace(f"2,90,150,{cap_y},1", f"2,120,120,{cap_y},1")
+            ml, mr = ("120", "460") if brief.host.side == "right" else ("460", "120")
+            head = head.replace(f"8,500,120,{c_half_v},1", f"2,{ml},{mr},{c_half_v},1")
+    elif wide:
+        head = head.replace(f"2,90,150,{cap_y},1", f"2,120,120,{cap_y},1")
     lines = [head]
     for sc, s in zip(timing["scenes"], brief.scenes):
         a, dur = sc["start"], sc["seconds"]
@@ -102,7 +118,7 @@ def build(brief: Brief, timing: dict, out: Path) -> Path:
         hp = (s.params.get("host") or {}) if isinstance(s.params, dict) else {}
         mode = hp.get("mode", brief.host.mode) if brief.host.enabled else "off"
         half = th.style == "cartoon" and mode == "half"
-        chunks = chunk_words(sc["words"], min(cc.max_chars, 15) if half else cc.max_chars)
+        chunks = chunk_words(sc["words"], min(cc.max_chars, 15) if (half and not wide) else cc.max_chars)
         for ci, ch in enumerate(chunks):
             st = a + ch[0]["start"]
             en = a + (chunks[ci + 1][0]["start"] if ci + 1 < len(chunks) else ch[-1]["end"] + 0.35)

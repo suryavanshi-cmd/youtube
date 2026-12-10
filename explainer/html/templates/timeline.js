@@ -10,7 +10,7 @@ MX.template('timeline', {
     const lineK = g.prog(t, 0.2, reveal(n - 1) + 0.3, E.linear);
     const scroll = Math.max(0, totalH - (S.h - 120)) * g.prog(t, reveal(1), reveal(n - 1) + 0.4, E.inOutSine);
     const x = S.x + 200, y0 = S.y + 60 - scroll + Math.max(0, (S.h - 120 - totalH) / 2);
-    c.save(); c.beginPath(); c.rect(0, S.y - 40, 1080, S.h + 80); c.clip();
+    c.save(); c.beginPath(); c.rect(0, S.y - 40, g.W, S.h + 80); c.clip();
     g.line(x, y0, x, y0 + totalH, g.rgba(T.muted, 0.3), 6);
     c.save(); g.glow(T.primary, 20); g.line(x, y0, x, y0 + totalH, T.primary, 6, lineK); c.restore();
     ev.forEach((e, i) => {

@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from ..paths import BLENDER, build_dir
+from ..paths import BLENDER, build_dir, ffmpeg_bin
 
 MAC_APP = "/Applications/Blender.app/Contents/MacOS/Blender"
 
@@ -54,10 +54,11 @@ def render_scenes(brief_json: dict, timing: dict, indices: list[int], outdir: Pa
         _run({"scene": sc, "theme": brief_json.get("theme", {}), "frames": n, "fps": fps,
               "width": int(brief_json["format"]["width"] * scale) // 2 * 2,
               "height": int(brief_json["format"]["height"] * scale) // 2 * 2,
+              "cues": timing["scenes"][i].get("cues", []),
               "samples": samples, "stride": stride, "out": str(fdir)}, log)
         out = outdir / f"{i + 1:02d}.mp4"
         outdir.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-framerate", f"{fps}/{stride}",
+        subprocess.run([ffmpeg_bin(), "-hide_banner", "-loglevel", "error", "-y", "-framerate", f"{fps}/{stride}",
                         "-i", str(fdir / "f_%04d.png"), "-frames:v", str(n),
                         "-vf", f"scale={brief_json['format']['width']}:{brief_json['format']['height']}:flags=lanczos,fps={fps},tpad=stop_mode=clone:stop_duration=1",
                         "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
@@ -73,7 +74,8 @@ def still(brief_json: dict, index: int, t: float, fps: int, seconds: float, out:
         shutil.rmtree(fdir)
     n = max(1, round(seconds * fps))
     _run({"scene": sc, "theme": brief_json.get("theme", {}), "frames": n, "fps": fps,
-          "width": int(1080 * scale) // 2 * 2, "height": int(1920 * scale) // 2 * 2,
+          "width": int(brief_json["format"]["width"] * scale) // 2 * 2,
+          "height": int(brief_json["format"]["height"] * scale) // 2 * 2,
           "samples": None, "out": str(fdir), "only_frame": min(n, int(t * fps) + 1)})
     src = next(fdir.glob("f_*.png"))
     shutil.move(src, out)

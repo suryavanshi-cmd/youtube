@@ -47,5 +47,41 @@ class FactoryTests(unittest.TestCase):
             self.cfg["daily_limit"] = 5
             self.assertEqual(queue_brief(self.brief,self.cfg,"2026-12-07",db),2)
 
+    def test_multi_strategy_generators_and_llm_topic(self):
+        from explainer.audit import audit_brief
+        from explainer.brief import Brief, check_templates
+        from factory.strategies import STRATEGIES, scaffold_strategy
+        from factory.topics.llm_inference import build_llm_inference_brief
+
+        for name in STRATEGIES:
+            b_dict = scaffold_strategy(
+                f"demo-{name.replace('_', '-')}",
+                strategy=name,
+                topic="API Caching",
+                sources=["https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/"],
+            )
+            b = Brief.model_validate(b_dict)
+            check_templates(b)
+            self.assertEqual(b.strategy, name)
+            self.assertEqual(b.theme.style, "cartoon")
+            self.assertEqual(b.theme.bg, "#FFFFFF")
+            self.assertGreaterEqual(len(b.title_variants), 2)
+
+            llm_dict = build_llm_inference_brief(f"llm-{name.replace('_', '-')}", strategy=name)
+            llm_b = Brief.model_validate(llm_dict)
+            check_templates(llm_b)
+            self.assertEqual(llm_b.theme.style, "cartoon")
+            self.assertEqual(llm_b.theme.bg, "#FFFFFF")
+            rep = audit_brief(llm_b)
+            self.assertEqual(rep["warnings"], [], rep)
+            self.assertEqual(rep["errors"], [], rep)
+            expected_aspect = "16:9" if name == "longform_documentary" else "9:16"
+            self.assertEqual(rep["aspect"], expected_aspect)
+
+        wide_llm = Brief.model_validate(build_llm_inference_brief("llm-wide-test", strategy="bytebytego_arch", aspect="16:9"))
+        self.assertEqual((wide_llm.format.width, wide_llm.format.height), (1920, 1080))
+        self.assertEqual(wide_llm.format.max_seconds, 900.0)
+        self.assertNotIn("#Shorts", wide_llm.title)
+
 if __name__ == "__main__":
     unittest.main()

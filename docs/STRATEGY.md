@@ -42,7 +42,7 @@ Shorts can run up to 3 minutes; keep the first version of a topic ≤ 60 s and m
 - In `voiceover`, spell English terms as spoken (सीपीयू, जीपीयू, एआय) and numbers as words when ambiguous.
 
 ## 5. Visual rules
-- 9:16, 1080×1920, white cartoon or dark neon; one look per video.
+- 9:16, 1080×1920, white cartoon (`#FFFFFF` — mandatory default for all `marathi_sense` videos; dark neon only for non-Marathi-Sense or legacy fixtures); one look per video.
 - Every scene **shows** the claim (number, diagram, comparison) — never decoration.
 - Change template every scene; 1–3 "wow" moments (Blender 3D or a big reveal).
 - Safe zones: headline top (~y 180–300), visuals y 440–1380, nothing important bottom 330 px / right 150 px.

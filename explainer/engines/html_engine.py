@@ -6,13 +6,14 @@ import contextlib
 import functools
 import http.server
 import json
+import os
 import shutil
 import socketserver
 import subprocess
 import threading
 from pathlib import Path
 
-from ..paths import ROOT
+from ..paths import ROOT, ffmpeg_bin
 
 
 class _Quiet(http.server.SimpleHTTPRequestHandler):
@@ -49,10 +50,18 @@ def _launch(pw):
 
 def _encoder(out: Path, fps: int, w: int, h: int, scale: float, crf: int) -> subprocess.Popen:
     vf = f"scale={int(w * scale) // 2 * 2}:{int(h * scale) // 2 * 2}:flags=lanczos" if scale != 1 else "null"
+    codec = os.environ.get("MX_VIDEO_CODEC", "libx264")
+    vopts = ["-c:v", codec]
+    if codec == "libx264":
+        vopts += ["-preset", "medium", "-crf", str(crf)]
+    elif codec == "h264_nvenc":
+        vopts += ["-preset", "p5", "-cq", str(crf)]
+    elif codec == "h264_videotoolbox":
+        vopts += ["-q:v", "65"]
     cmd = [
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        ffmpeg_bin(), "-hide_banner", "-loglevel", "error", "-y",
         "-f", "image2pipe", "-framerate", str(fps), "-i", "-",
-        "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
+        "-vf", vf, *vopts,
         "-pix_fmt", "yuv420p", "-r", str(fps), str(out),
     ]
     return subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -64,12 +73,13 @@ def render_scenes(brief_json: dict, timing: dict, indices: list[int], outdir: Pa
     """Render the given html scene indices to outdir/NN.mp4. Returns paths."""
     from playwright.sync_api import sync_playwright
 
-    if not shutil.which("ffmpeg"):
+    ff = ffmpeg_bin()
+    if not (shutil.which(ff) or Path(ff).is_file()):
         raise RuntimeError("ffmpeg not found")
     outdir.mkdir(parents=True, exist_ok=True)
     W, H = brief_json["format"]["width"], brief_json["format"]["height"]
-    if (W, H) != (1080, 1920):
-        raise RuntimeError("html engine is authored for 1080x1920; use scale for smaller output")
+    if W < 720 or H < 720 or W % 2 or H % 2:
+        raise RuntimeError(f"html engine requires even dimensions >= 720px, got {W}x{H}")
     outs: list[Path] = []
     with serve() as base, sync_playwright() as pw:
         browser = _launch(pw)
@@ -108,9 +118,10 @@ def still(brief_json: dict, timing: dict | None, index: int, t: float, out: Path
     from playwright.sync_api import sync_playwright
 
     out.parent.mkdir(parents=True, exist_ok=True)
+    W, H = brief_json["format"]["width"], brief_json["format"]["height"]
     with serve() as base, sync_playwright() as pw:
         browser = _launch(pw)
-        page = browser.new_page(viewport={"width": 1080, "height": 1920})
+        page = browser.new_page(viewport={"width": W, "height": H})
         errors: list[str] = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(f"{base}/explainer/html/runtime.html?render=1")

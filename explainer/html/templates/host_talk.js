@@ -6,24 +6,27 @@ MX.template('host_talk', {
   render(g, t, dur, p) {
     const { ctx: c, stage: S, theme: T, E } = g;
     const k = g.prog(t, 0.1, 0.6, E.outBack);
-    const y = Math.min(S.y + 40, 520);
-    if (p.title) {
-      const lines = g.wrap(p.title, 860, 96, 800, g.HAND);
-      lines.forEach((ln, i) => {
-        const w = g.measure(ln, 96, 800, g.HAND);
-        g.highlight(540 - w / 2 - 20, y + i * 112 + 10, w + 40, 70, g.prog(t, 0.3 + i * 0.15, 0.8 + i * 0.15, E.outCubic));
-        c.save(); c.translate(540, y + i * 112 + 40); c.rotate(-0.02); c.scale(k, k);
-        g.text(ln, 0, 0, { size: 96, family: g.HAND, color: g.ink, maxWidth: 940 });
-        c.restore();
-      });
-    }
-    if (p.sub) g.text(p.sub, 540, y + (p.title ? 130 * g.wrap(p.title, 860, 96, 800, g.HAND).length : 0) + 20, { size: 48, weight: 700, color: T.primary, alpha: g.prog(t, 0.7, 1.1), maxWidth: 900 });
-    (p.icons || []).forEach((name, i, arr) => {
+    const sc = Math.min(1, S.h / 860);
+    const titleSz = Math.round(96 * sc);
+    const lineH = Math.round(112 * sc);
+    const maxLineW = Math.min(860, S.w - 40);
+    const y = Math.min(S.y + 40, S.y + (g.wide ? 24 : 50));
+    const lines = p.title ? g.wrap(p.title, maxLineW, titleSz, 800, g.HAND) : [];
+    lines.forEach((ln, i) => {
+      const w = g.measure(ln, titleSz, 800, g.HAND);
+      g.highlight(S.cx - w / 2 - 20, y + i * lineH + 10, w + 40, Math.round(70 * sc), g.prog(t, 0.3 + i * 0.15, 0.8 + i * 0.15, E.outCubic));
+      c.save(); c.translate(S.cx, y + i * lineH + Math.round(40 * sc)); c.rotate(-0.02); c.scale(k, k);
+      g.text(ln, 0, 0, { size: titleSz, family: g.HAND, color: g.ink, maxWidth: S.w });
+      c.restore();
+    });
+    if (p.sub) g.text(p.sub, S.cx, y + (lines.length ? Math.round(130 * sc) * lines.length : 0) + 20, { size: Math.round(48 * sc), weight: 700, color: T.primary, alpha: g.prog(t, 0.7, 1.1), maxWidth: S.w });
+    (p.icons || []).forEach((name, i) => {
       const kk = g.prog(t, 0.6 + i * 0.12, 1.0 + i * 0.12, E.outBack);
-      const x = i % 2 ? 900 : 180, yy = 860 + Math.floor(i / 2) * 230 + Math.sin(t * 2 + i) * 8;
+      const x = i % 2 ? S.x + S.w - 90 : S.x + 90;
+      const yy = Math.min(S.y + S.h - 80, (g.wide ? S.cy - 40 : 860) + Math.floor(i / 2) * Math.round(210 * sc) + Math.sin(t * 2 + i) * 8);
       c.save(); c.translate(x, yy); c.scale(kk, kk); c.rotate(Math.sin(t * 1.5 + i) * 0.1);
-      g.sketchCircle(0, 0, 58, g.tint([T.primary, T.accent, T.good, '#FFC83D'][i % 4], 0.35), g.ink, 5);
-      g.icon(name, 0, 0, 62, g.ink);
+      g.sketchCircle(0, 0, Math.round(58 * sc), g.tint([T.primary, T.accent, T.good, '#FFC83D'][i % 4], 0.35), g.ink, 5);
+      g.icon(name, 0, 0, Math.round(62 * sc), g.ink);
       c.restore();
     });
   },

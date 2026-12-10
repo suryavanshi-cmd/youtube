@@ -19,7 +19,10 @@
   #overlay { position: absolute; inset: 0; pointer-events: none; }
   #ost { position: absolute; top: 200px; left: 70px; right: 70px; text-align: center; font: 800 68px 'Mukta'; color: #fff; text-shadow: 0 0 24px rgba(0,212,255,.8), 0 4px 0 #000; }
   #cap { position: absolute; top: 1440px; left: 90px; right: 140px; text-align: center; font: 700 56px 'Mukta'; color: #fff; text-shadow: 0 3px 0 #000, 0 0 12px #000; }
-  #safe { position: absolute; left: 0; right: 0; bottom: 0; height: 380px; background: repeating-linear-gradient(45deg, rgba(255,0,0,.08) 0 12px, transparent 12px 24px); display: none; }
+  #safe { position: absolute; inset: 0; pointer-events: none; display: none; }
+  #safe-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; background: repeating-linear-gradient(45deg, rgba(255,0,0,.12) 0 12px, transparent 12px 24px); border-top: 2px dashed rgba(255,80,80,.8); }
+  #safe-right { position: absolute; right: 0; top: 860px; width: 150px; bottom: 330px; background: rgba(255,165,0,.14); border-left: 2px dashed rgba(255,165,0,.85); }
+  #safe-ig { position: absolute; left: 0; right: 0; top: 285px; height: 1350px; border: 3px dashed rgba(236,72,153,.85); box-sizing: border-box; }
   #ui { position: fixed; right: 16px; top: 16px; width: 360px; background: #111a; backdrop-filter: blur(6px); padding: 14px; border-radius: 12px; font: 14px system-ui; }
   #ui button { margin: 2px; padding: 6px 10px; background: #222; color: #eee; border: 1px solid #444; border-radius: 6px; cursor: pointer; }
   #ui button.on { border-color: #00D4FF; color: #00D4FF; }
@@ -30,7 +33,7 @@
 <body>
 <div id="wrap">
   <canvas id="stage" width="1080" height="1920"></canvas>
-  <div id="overlay"><div id="ost"></div><div id="cap"></div><div id="safe"></div></div>
+  <div id="overlay"><div id="ost"></div><div id="cap"></div><div id="safe"><div id="safe-ig"></div><div id="safe-right"></div><div id="safe-bottom"></div></div></div>
 </div>
 <div id="ui">
   <div><b id="title">…</b></div>
@@ -70,7 +73,17 @@
       document.getElementById('title').textContent = brief.title;
       const durs = MX.durations(); const total = durs.reduce((a, b) => a + b, 0);
       const wrap = document.getElementById('wrap');
-      const fit = () => { const s = Math.min((innerHeight - 10) / 1920, (innerWidth - 400) / 1080); wrap.style.transform = `scale(${s})`; };
+      const wide = MX.W > MX.H;
+      wrap.style.width = MX.W + 'px'; wrap.style.height = MX.H + 'px';
+      if (wide) {
+        const ostEl = document.getElementById('ost'), capEl = document.getElementById('cap');
+        ostEl.style.top = '48px'; ostEl.style.fontSize = '54px';
+        capEl.style.top = 'auto'; capEl.style.bottom = '56px'; capEl.style.left = '120px'; capEl.style.right = '120px'; capEl.style.fontSize = '48px';
+        document.getElementById('safe-ig').style.display = 'none';
+        document.getElementById('safe-right').style.display = 'none';
+        document.getElementById('safe-bottom').style.height = '130px';
+      }
+      const fit = () => { const s = Math.min((innerHeight - 10) / MX.H, (innerWidth - 400) / MX.W); wrap.style.transform = `scale(${s})`; };
       addEventListener('resize', fit); fit();
       let gt = 0, playing = false, last = 0, curIdx = -1;
       const sc = document.getElementById('scenes');

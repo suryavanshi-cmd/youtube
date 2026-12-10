@@ -41,8 +41,24 @@ class Voice(BaseModel):
     rate: str = "+6%"
     pitch: str = "+0Hz"
     model: str = ""  # sarvam: bulbul:v3 (default) | bulbul:v4-flash ; elevenlabs: eleven_v3
+    temperature: float | None = Field(default=None, ge=0.01, le=2.0)  # sarvam expressiveness
+    loudness: float | None = Field(default=None, ge=0.5, le=2.0)  # sarvam output gain
+    enable_preprocessing: bool = True  # sarvam number/date/acronym normalization
     lead: float = 0.15  # silence before VO in each scene
     tail: float = 0.35  # breathing room after VO before the cut
+
+
+class SceneVoiceOverride(BaseModel):
+    """Per-scene prosody or speaker override (e.g., faster urgent hook, slower climax)."""
+    provider: Literal["sarvam", "google", "edge", "elevenlabs", "file", "none"] | None = None
+    voice: str | None = None
+    rate: str | None = None
+    pitch: str | None = None
+    model: str | None = None
+    temperature: float | None = Field(default=None, ge=0.01, le=2.0)
+    loudness: float | None = Field(default=None, ge=0.5, le=2.0)
+    lead: float | None = Field(default=None, ge=0.0, le=2.0)
+    tail: float | None = Field(default=None, ge=0.0, le=3.0)
 
 
 class Music(BaseModel):
@@ -102,15 +118,35 @@ class Captions(BaseModel):
     ost: bool = True  # on-screen headline per scene
 
 
+class Cue(BaseModel):
+    """Semantic animation cue anchored to a specific word occurrence in the scene."""
+    id: str
+    word: str
+    occurrence: int = Field(default=1, ge=1)
+    action: str = "highlight"
+    sfx: Literal["pop", "tick", "whoosh", "ding", "buzz", "key"] | None = None
+
+
 class Scene(BaseModel):
     name: str
     engine: Literal["html", "blender"] = "html"
     template: str
-    seconds: float = Field(ge=2.0, le=20.0)  # minimum; grows to fit VO
+    seconds: float = Field(ge=2.0, le=45.0)  # minimum; grows to fit VO
     ost: str = ""  # on-screen headline (short; English tech terms allowed)
-    voiceover: str  # Marathi narration, TTS-friendly
+    voiceover: str  # display caption text (clean Marathi + Latin terms/numbers)
+    spoken_voiceover: str | None = None  # optional TTS phonetic script (e.g. सीपीयू, दोन हजार सव्वीस)
+    voice_override: SceneVoiceOverride | None = None
+    cues: list[Cue] = Field(default_factory=list)
     params: dict[str, Any] = Field(default_factory=dict)
     vo_file: str | None = None  # pre-recorded clip when voice.provider == "file"
+
+    @field_validator("cues")
+    @classmethod
+    def _unique_cues(cls, v: list[Cue]) -> list[Cue]:
+        ids = [c.id for c in v]
+        if len(ids) != len(set(ids)):
+            raise ValueError("cue ids within a scene must be unique")
+        return v
 
     @field_validator("ost")
     @classmethod
@@ -128,6 +164,18 @@ class Scene(BaseModel):
             raise ValueError("voiceover longer than 320 chars; split the scene")
         return v.strip()
 
+    @field_validator("spoken_voiceover")
+    @classmethod
+    def _spoken_vo(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        v = v.strip()
+        if not v:
+            raise ValueError("spoken_voiceover cannot be blank if provided")
+        if len(v) > 400:
+            raise ValueError("spoken_voiceover longer than 400 chars; split the scene")
+        return v
+
 
 class Brief(BaseModel):
     id: str
@@ -135,7 +183,10 @@ class Brief(BaseModel):
     language: Literal["mr", "hi", "en"] = "mr"
     kind: Literal["factual", "fiction"] = "factual"
     title: str
+    title_variants: list[str] = Field(default_factory=list)
     description: str
+    strategy: str = ""
+    platform: Literal["both", "youtube", "instagram"] = "both"
     tags: list[str] = Field(default_factory=list)
     sources: list[str] = Field(default_factory=list)
     rights_confirmed: bool
@@ -143,6 +194,7 @@ class Brief(BaseModel):
     synthetic_media_reviewed: bool
     format: Format = Field(default_factory=Format)
     voice: Voice = Field(default_factory=Voice)
+    pronunciation: dict[str, str] = Field(default_factory=dict)
     music: Music = Field(default_factory=Music)
     theme: Theme = Field(default_factory=Theme)
     host: Host = Field(default_factory=Host)
@@ -163,6 +215,14 @@ class Brief(BaseModel):
             raise ValueError("title must be 1-100 chars (YouTube limit)")
         return v
 
+    @field_validator("title_variants")
+    @classmethod
+    def _title_variants(cls, v: list[str]) -> list[str]:
+        for item in v:
+            if not 1 <= len(item) <= 100:
+                raise ValueError("every title_variant must be 1-100 chars (YouTube limit)")
+        return v
+
     @field_validator("description")
     @classmethod
     def _desc(cls, v: str) -> str:
@@ -180,15 +240,15 @@ class Brief(BaseModel):
             raise ValueError("sources must be https URLs")
         if self.kind == "factual" and not self.sources:
             raise ValueError("factual briefs need at least one source URL")
-        if not 1 <= len(self.scenes) <= 20:
-            raise ValueError("1-20 scenes")
+        if not 1 <= len(self.scenes) <= 80:
+            raise ValueError("1-80 scenes")
         if sum(len(t) for t in self.tags) + 2 * len(self.tags) > 500:
             raise ValueError("tags exceed 500 chars")
         if self.music.source == "file" and not self.music.file:
             raise ValueError("music.file required when music.source == 'file'")
         if self.voice.provider == "file" and any(not s.vo_file for s in self.scenes):
             raise ValueError("every scene needs vo_file when voice.provider == 'file'")
-        if self.language == "mr" and not any(DEVANAGARI.search(s.voiceover) for s in self.scenes):
+        if self.language == "mr" and not any(DEVANAGARI.search(s.spoken_voiceover or s.voiceover) for s in self.scenes):
             raise ValueError("language is mr but no voiceover contains Devanagari")
         for i, s in enumerate(self.scenes, 1):
             if s.engine == "blender" and DEVANAGARI.search(json.dumps(s.params, ensure_ascii=False)):
@@ -243,8 +303,16 @@ def load(path: str | Path) -> Brief:
         raise ValueError(f"{p}: invalid JSON: {e}") from e
     import os
 
-    if os.environ.get("MX_VOICE_PROVIDER"):  # e.g. MX_VOICE_PROVIDER=none for offline dry runs
-        data.setdefault("voice", {})["provider"] = os.environ["MX_VOICE_PROVIDER"]
+    if os.environ.get("MX_VOICE_PROVIDER"):  # e.g. MX_VOICE_PROVIDER=none|edge for previews
+        prov = os.environ["MX_VOICE_PROVIDER"]
+        v = data.setdefault("voice", {})
+        v["provider"] = prov
+        if prov == "edge" and not os.environ.get("MX_VOICE") and not str(v.get("voice", "")).endswith("Neural"):
+            v["voice"] = "mr-IN-ManoharNeural"
+    if os.environ.get("MX_VOICE"):
+        data.setdefault("voice", {})["voice"] = os.environ["MX_VOICE"]
+    if os.environ.get("MX_VOICE_RATE"):
+        data.setdefault("voice", {})["rate"] = os.environ["MX_VOICE_RATE"]
     try:
         brief = Brief.model_validate(data)
     except ValidationError as e:

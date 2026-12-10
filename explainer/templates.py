@@ -155,6 +155,29 @@ T: dict[str, dict] = {
         "use": "Meaning map (embeddings): similar words cluster; arrows show relations.",
         "params": {"words": [{"w": "राजा", "x": 0.2, "y": 0.3, "g": 0}], "groups": ["माणसं"], "arrows": [["पुरुष", "राजा"]], "note": "..."},
     },
+    # ---------------------------------------------------- html, viral tech pack (ByteByteGo / Fireship / Branch / IG Saves)
+    "html:system_arch": {
+        "use": "ByteByteGo-style color-coded architecture flow with live request packets and optional cache branch.",
+        "params": {"load": "10k req/s", "nodes": [{"id": "client", "icon": "phone", "label": "User", "role": "client"}],
+                   "branch": {"from": 1, "label": "KV CACHE", "hit": "HIT", "cue": "cache"}},
+    },
+    "html:bug_vs_fix": {
+        "use": "Fireship-style failure/error shock card flipping into an optimized green fix with sparks.",
+        "params": {"bad": {"title": "O(n²) Recompute", "code": "for t in tokens: recompute_all()", "stat": "SLOW"},
+                   "good": {"title": "KV Cache Reuse", "code": "cache.append(k, v)  # O(n)", "stat": "10× FAST"}, "fix_cue": "fix"},
+    },
+    "html:algo_race": {
+        "use": "Live head-to-head algorithm/inference speed simulation racing two strategies with token counters.",
+        "params": {"slow": {"title": "No Cache", "sub": "O(n²)"}, "fast": {"title": "KV Cache", "sub": "O(n)"}, "tokens": 18, "badge": "10× वेगवान!"},
+    },
+    "html:macro_zoom": {
+        "use": "Branch Education continuous macro-to-micro zoom across 3-5 nested layers.",
+        "params": {"layers": [{"label": "फोन", "sub": "Prompt", "icon": "phone"}, {"label": "GPU क्लस्टर", "sub": "Weights", "icon": "chip"}]},
+    },
+    "html:cheat_sheet": {
+        "use": "High-contrast reference cheat-sheet card with SAVE badge engineered for Instagram Saves and DM Sends.",
+        "params": {"title": "CHEAT SHEET", "badge": "SAVE 📌", "rows": [{"tag": "01", "title": "Tokens", "detail": "~0.75 words", "icon": "text"}]},
+    },
     # --------------------------------------------------------------- blender
     "blender:chip_flythrough": {
         "use": "3D dive over a glowing circuit board to a central chip; pulses race along traces.",

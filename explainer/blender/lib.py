@@ -291,7 +291,12 @@ def text3d(body, loc=(0, 0, 0), size=1.0, extrude=0.08, mat=None, align="CENTER"
 def camera(loc, look_at=(0, 0, 0), lens=35):
     cd = bpy.data.cameras.new("cam")
     cd.lens = lens
-    cd.sensor_fit = "AUTO"
+    r = bpy.context.scene.render
+    if r.resolution_x > r.resolution_y:
+        cd.sensor_fit = "VERTICAL"
+        cd.sensor_height = 48.0
+    else:
+        cd.sensor_fit = "AUTO"
     o = link(bpy.data.objects.new("cam", cd))
     o.location = loc
     aim(o, look_at)

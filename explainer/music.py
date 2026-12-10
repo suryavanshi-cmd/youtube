@@ -108,6 +108,34 @@ def pop(dur=0.12):
     return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 30)).astype(np.float32)
 
 
+def tick(dur=0.045, f0=1800.0):
+    t = np.arange(int(dur * SR)) / SR
+    return (np.sin(2 * np.pi * f0 * t) * np.exp(-t * 95)).astype(np.float32)
+
+
+def whoosh(rng, dur=0.28):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    u = t / max(dur, 1e-4)
+    x = rng.uniform(-1, 1, n).astype(np.float32)
+    x = np.diff(x, prepend=0)
+    sweep = np.sin(2 * np.pi * np.cumsum(220 + 1800 * np.sin(np.pi * u)) / SR) * 0.25
+    win = np.sin(np.pi * u) ** 1.6
+    return ((x * 0.65 + sweep) * win).astype(np.float32)
+
+
+def ding(f=1046.5, dur=0.38):
+    t = np.arange(int(dur * SR)) / SR
+    sig = 0.65 * np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * (f * 1.5) * t)
+    return (sig * np.exp(-t * 10)).astype(np.float32)
+
+
+def buzz(dur=0.24):
+    t = np.arange(int(dur * SR)) / SR
+    sig = tone(110.0, dur, harmonics=5, kind="saw")
+    return (sig * np.exp(-t * 10)).astype(np.float32)
+
+
 def riser(rng, dur):
     n = int(dur * SR)
     t = np.arange(n) / SR
@@ -127,7 +155,8 @@ def impact(rng):
 
 
 def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
-           key: str = "A minor", mood: str = "pulse", seed: int = 7) -> Path:
+           key: str = "A minor", mood: str = "pulse", seed: int = 7,
+           sfx: list[tuple[float, str]] | None = None) -> Path:
     m = Mix(total + 1.0, seed)
     rng = m.rng
     beat = 60.0 / bpm
@@ -232,6 +261,21 @@ def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
     if mood != "playful":
         m.add(0.0, impact(rng), 0.6)
     m.add(max(0, total - 2.4), riser(rng, 2.2), 0.22)
+
+    # intra-scene cue-synced micro-SFX (Fireship/Reels tactile pacing)
+    for st, kind in (sfx or ()):
+        if st < 0 or st > total:
+            continue
+        if kind == "pop":
+            m.add(st, pop(), 0.42)
+        elif kind in ("tick", "key"):
+            m.add(st, tick(f0=1650.0 if kind == "key" else 1950.0), 0.32)
+        elif kind == "whoosh":
+            m.add(max(0.0, st - 0.12), whoosh(rng), 0.35)
+        elif kind == "ding":
+            m.add(st, ding(), 0.38)
+        elif kind == "buzz":
+            m.add(st, buzz(), 0.38)
 
     # master: soft clip + normalize + fade out
     x = np.stack([m.L, m.R], axis=1)[: int((total + 0.05) * SR)]

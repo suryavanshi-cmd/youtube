@@ -13,8 +13,8 @@ import subprocess
 from pathlib import Path
 
 from .brief import Brief
-from .paths import FONTS, ROOT, build_dir, out_video
-from .tts import probe_seconds
+from .paths import FONTS, ROOT, build_dir, ffmpeg_bin, out_video
+from .tts import probe_seconds, timing_fingerprint
 
 
 def _q(p: str) -> str:
@@ -23,6 +23,8 @@ def _q(p: str) -> str:
 
 
 def assemble(brief: Brief, timing: dict, log=print, crf: int = 18) -> Path:
+    if timing.get("fingerprint") and timing["fingerprint"] != timing_fingerprint(brief):
+        raise RuntimeError("timing.json does not match current brief — run `voice` first")
     bd = build_dir(brief.id)
     sd = bd / "scenes"
     fps = brief.format.fps
@@ -65,7 +67,9 @@ def assemble(brief: Brief, timing: dict, log=print, crf: int = 18) -> Path:
     fc.append(vchain)
     fc.append(f"[1:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{total:.3f},volume={m.volume}[mus]")
     if vo_labels:
-        fc.append("".join(vo_labels) + f"amix=inputs={len(vo_labels)}:normalize=0:dropout_transition=0,apad,atrim=0:{total:.3f}[vo]")
+        fc.append("".join(vo_labels) + f"amix=inputs={len(vo_labels)}:normalize=0:dropout_transition=0,apad,atrim=0:{total:.3f}[voraw]")
+        # Broadcast vocal mastering chain: strip sub-80Hz rumble, warm 3kHz presence, even vocal dynamics
+        fc.append("[voraw]highpass=f=80,equalizer=f=3000:t=q:w=1.2:g=2.2,acompressor=threshold=-18dB:ratio=3:attack=8:release=120[vo]")
         if m.duck:
             fc.append("[vo]asplit=2[vo1][vosc]")
             fc.append("[mus][vosc]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350:makeup=1[duck]")
@@ -78,21 +82,37 @@ def assemble(brief: Brief, timing: dict, log=print, crf: int = 18) -> Path:
 
     out = out_video(brief.id)
     tmp = bd / "final.mp4"
-    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs,
+    codec = os.environ.get("MX_VIDEO_CODEC", "libx264")
+    vopts = ["-c:v", codec]
+    if codec == "libx264":
+        vopts += ["-preset", "medium", "-crf", str(crf), "-profile:v", "high"]
+    elif codec == "h264_nvenc":
+        vopts += ["-preset", "p5", "-cq", str(crf)]
+    elif codec == "h264_videotoolbox":
+        vopts += ["-q:v", "65"]
+    cmd = [ffmpeg_bin(), "-hide_banner", "-loglevel", "error", "-y", *inputs,
            "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
            "-t", f"{total:.3f}", "-r", str(fps),
-           "-c:v", "libx264", "-preset", "medium", "-crf", str(crf), "-profile:v", "high",
+           *vopts,
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
            "-movflags", "+faststart", str(tmp.name)]
     (bd / "assemble.cmd.txt").write_text(shlex.join(cmd), encoding="utf-8")
     log("  [ffmpeg] assembling final video")
     subprocess.run(cmd, cwd=bd, check=True)
-    shutil.copyfile(tmp, out)
-    # cover frame for thumbnails / social
+    tmp_out = out.with_name(f".{out.name}.tmp")
+    shutil.copyfile(tmp, tmp_out)
+    tmp_out.replace(out)
+    # cover frames for A/B thumbnail testing (hook, mid-reveal, climax)
     hook_t = min(1.4, timing["scenes"][0]["seconds"] - 0.1)
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{hook_t:.2f}", "-i", str(out),
-                    "-frames:v", "1", "-q:v", "2", str(out.with_suffix(".jpg"))], check=True)
-    write_upload_meta(brief, timing, out)
+    covers = [
+        (out.with_suffix(".jpg"), max(0.0, hook_t)),
+        (out.with_name(f"{out.stem}_mid.jpg"), max(0.0, total * 0.45)),
+        (out.with_name(f"{out.stem}_climax.jpg"), max(0.0, total * 0.78)),
+    ]
+    for cov_path, ts in covers:
+        subprocess.run([ffmpeg_bin(), "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{ts:.2f}", "-i", str(out),
+                        "-frames:v", "1", "-q:v", "2", str(cov_path)], check=True)
+    write_upload_meta(brief, timing, out, [c[0] for c in covers])
     return out
 
 
@@ -105,10 +125,14 @@ def description(brief: Brief) -> str:
     return d[:4900]
 
 
-def write_upload_meta(brief: Brief, timing: dict, out: Path) -> Path:
+def write_upload_meta(brief: Brief, timing: dict, out: Path, covers: list[Path] | None = None) -> Path:
     meta = {
         "file": str(out.relative_to(ROOT)),
         "title": brief.title,
+        "title_variants": getattr(brief, "title_variants", []),
+        "strategy": getattr(brief, "strategy", ""),
+        "platform": getattr(brief, "platform", "both"),
+        "cover_variants": [str(c.relative_to(ROOT)) for c in (covers or [out.with_suffix(".jpg")])],
         "description": description(brief),
         "tags": brief.tags,
         "category": "27",  # Education

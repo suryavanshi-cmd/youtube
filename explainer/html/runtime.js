@@ -10,7 +10,7 @@
  */
 (function () {
   'use strict';
-  const W = 1080, H = 1920;
+  let W = 1080, H = 1920;
   const templates = {};
   const IMAGES = {};
   let canvas, ctx, layer, lctx, grain, hostLayer, hctx;
@@ -105,6 +105,7 @@
       ctx: c, W, H, E, clamp, lerp, prog, pulse, stagger, rng, hashStr, rgba, mix, font, MONO,
       theme, brief,
       stage: { x: 90, y: 470, w: 900, h: 910, cx: 540, cy: 925 },
+      wide: W > H,
       HAND, cartoon: CARTOON, ink: INK,
       glow(color, blur) { if (CARTOON) return; c.shadowColor = color; c.shadowBlur = blur; },
       noGlow() { c.shadowBlur = 0; c.shadowColor = 'transparent'; },
@@ -239,6 +240,38 @@
       },
       devanagari: (s) => DEV.test(String(s)),
       img: (src) => IMAGES[src] || null,
+      cues: cur ? cur.cues : [],
+      cue: (id) => (cur && cur.cues || []).find((q) => q.id === id) || null,
+      cueProg: (id, t, span = 0.45) => {
+        const q = (cur && cur.cues || []).find((x) => x.id === id);
+        return q ? prog(t, q.t, q.t + span, E.outCubic) : 0;
+      },
+      cueFlash: (id, t, halfW = 0.4) => {
+        const q = (cur && cur.cues || []).find((x) => x.id === id);
+        return q ? pulse(t, q.t + halfW * 0.4, halfW) : 0;
+      },
+      cameraAt: (cam, t, dur, S) => {
+        if (!Array.isArray(cam) || !cam.length) return { x: S.cx, y: S.cy, zoom: 1 };
+        const norm = (kf) => {
+          const u = Number(kf[0] ?? 0);
+          const kt = u <= 1 ? u * dur : u;
+          const rx = Number(kf[1] ?? 0.5), ry = Number(kf[2] ?? 0.5);
+          const x = rx <= 1 ? S.x + S.w * rx : rx;
+          const y = ry <= 1 ? S.y + S.h * ry : ry;
+          return { t: kt, x, y, zoom: Math.max(0.5, Number(kf[3] ?? 1)) };
+        };
+        const kfs = cam.map(norm).sort((a, b) => a.t - b.t);
+        if (t <= kfs[0].t) return kfs[0];
+        if (t >= kfs[kfs.length - 1].t) return kfs[kfs.length - 1];
+        for (let i = 0; i < kfs.length - 1; i++) {
+          const a = kfs[i], b = kfs[i + 1];
+          if (t >= a.t && t <= b.t) {
+            const k = E.inOutCubic(clamp((t - a.t) / Math.max(1e-4, b.t - a.t)));
+            return { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), zoom: lerp(a.zoom, b.zoom, k) };
+          }
+        }
+        return kfs[0];
+      },
     };
     return g;
   }
@@ -335,7 +368,7 @@
       const k = clamp(gt / (cur?.total || 1));
       c.fillStyle = rgba(INK, 0.08); c.fillRect(0, 0, W, 10);
       c.fillStyle = theme.primary; c.fillRect(0, 0, W * k, 10);
-      if (cur) { c.save(); c.font = font(28, 700); c.fillStyle = rgba(INK, 0.45); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(`${cur.index + 1} / ${brief.scenes.length}`, 70, 118); c.restore(); }
+      if (cur) { c.save(); c.font = font(28, 700); c.fillStyle = rgba(INK, 0.45); c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(`${cur.index + 1} / ${brief.scenes.length}`, 70, W > H ? 58 : 118); c.restore(); }
       return;
     }
     // grain (seeded per frame for determinism)
@@ -350,15 +383,34 @@
     if (brief?.chrome?.chip !== false && cur) {
       const label = String(cur.index + 1).padStart(2, '0') + ' / ' + String(brief.scenes.length).padStart(2, '0');
       c.save(); c.font = font(26, 600, MONO); c.fillStyle = rgba(theme.muted, 0.9); c.textAlign = 'left'; c.textBaseline = 'middle';
-      c.fillText(label, 70, 120); c.restore();
+      c.fillText(label, 70, W > H ? 58 : 120); c.restore();
     }
   }
 
 
   // ---------- stage layouts ----------
-  const STAGE_FULL = { x: 90, y: 470, w: 900, h: 910, cx: 540, cy: 925 };
-  const STAGE_CORNER = { x: 90, y: 440, w: 900, h: 680, cx: 540, cy: 780 }; // host occupies the bottom strip
-  function stageFor(mode, tpl) { return (mode === 'corner' || mode === 'half') && tpl && tpl.fluid ? Object.assign({}, STAGE_CORNER) : Object.assign({}, STAGE_FULL); }
+  let STAGE_FULL = { x: 90, y: 470, w: 900, h: 910, cx: 540, cy: 925 };
+  let STAGE_CORNER = { x: 90, y: 440, w: 900, h: 680, cx: 540, cy: 780 }; // host occupies the bottom strip
+  function computeStages() {
+    if (W > H) {
+      const sy = Math.round(H * 0.16), sh = Math.round(H * 0.68);
+      STAGE_FULL = { x: Math.round(W * 0.08), y: sy, w: Math.round(W * 0.84), h: sh, cx: W / 2, cy: sy + sh / 2 };
+      STAGE_CORNER = { x: Math.round(W * 0.27), y: sy, w: Math.round(W * 0.67), h: sh, cx: Math.round(W * 0.605), cy: sy + sh / 2 };
+    } else {
+      STAGE_FULL = { x: 90, y: 470, w: 900, h: 910, cx: 540, cy: 925 };
+      STAGE_CORNER = { x: 90, y: 440, w: 900, h: 680, cx: 540, cy: 780 };
+    }
+  }
+  function stageFor(mode, tpl, side) {
+    const active = (mode === 'corner' || mode === 'half') && tpl && tpl.fluid;
+    if (!active) return Object.assign({}, STAGE_FULL);
+    const s = Object.assign({}, STAGE_CORNER);
+    if (W > H && side === 'right') {
+      s.x = Math.round(W * 0.06);
+      s.cx = Math.round(W * 0.395);
+    }
+    return s;
+  }
 
   // ---------- host: original cartoon presenter, drawn entirely in code ----------
   // Lip-sync from TTS word timings; blinks, bobs, gestures. Poses: talk point wow think wave thumbs idle.
@@ -383,8 +435,18 @@
     const c = g.ctx;
     const side = h.side === 'right' ? 'right' : 'left';
     const full = mode === 'full', half = mode === 'half';
-    const s = full ? 1.75 : half ? 2.15 : 0.8;
-    const fx = full ? W / 2 : side === 'left' ? (half ? 255 : 195) : W - (half ? 255 : 195), fy = full ? 1440 : half ? 2000 : 1445;
+    const wide = W > H;
+    const s = wide
+      ? (full ? 1.35 * (H / 1080) : half ? 1.48 * (H / 1080) : 0.85 * (H / 1080))
+      : (full ? 1.75 : half ? 2.15 : 0.8);
+    const fx = full
+      ? W / 2
+      : wide
+        ? (side === 'left' ? Math.round(W * 0.145) : Math.round(W * 0.855))
+        : (side === 'left' ? (half ? 255 : 195) : W - (half ? 255 : 195));
+    const fy = wide
+      ? (full ? Math.round(H * 0.86) : half ? Math.round(H * 1.12) : Math.round(H * 0.88))
+      : (full ? 1440 : half ? 2000 : 1445);
     const mir = side === 'right' && !full ? -1 : 1;
     const pose = h.pose || (half ? 'explain' : 'talk');
     const open = speech(t, words, dur);
@@ -486,15 +548,19 @@
     if (h.say) {
       const k = E.outBack(clamp((t - 0.35) / 0.35));
       if (k > 0) {
-        const bw = 540, lines = g.wrap(h.say, bw - 60, 40, 700), bh = 50 + lines.length * 52;
-        const bx = full ? W / 2 - bw / 2 : side === 'left' ? 400 : W - 400 - bw, by = full ? 520 : 1150;
+        const bw = wide ? (full ? 540 : 460) : 540, sz = wide ? 34 : 40, lh = wide ? 44 : 52;
+        const lines = g.wrap(h.say, bw - 60, sz, 700), bh = (wide ? 42 : 50) + lines.length * lh;
+        const bx = full ? W / 2 - bw / 2 : wide ? (side === 'left' ? 450 : W - 450 - bw) : (side === 'left' ? 400 : W - 400 - bw);
+        const by = wide ? (full ? 210 : Math.round(H * 0.40)) : (full ? 480 : 1150);
         c.save(); c.translate(bx + bw / 2, by + bh / 2); c.scale(k, k); c.translate(-(bx + bw / 2), -(by + bh / 2));
-        const tx = full ? W / 2 : side === 'left' ? bx + 20 : bx + bw - 20, ty = full ? by + bh + 60 : by + bh * 0.7;
-        const tip = full ? [W / 2, 820] : [fx + (side === 'left' ? 90 : -90), 1250];
-        c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(tx - 22, ty - 30); c.lineTo(tip[0], tip[1]); c.lineTo(tx + 22, ty - 20); c.closePath(); c.fill();
-        g.sketchPath([[tx - 22, ty - 30], tip, [tx + 22, ty - 20]], false, INK, 5);
+        const tx = full ? W / 2 : side === 'left' ? bx + 20 : bx + bw - 20, ty = full ? by + bh : by + bh * 0.7;
+        const tip = wide
+          ? (full ? [W / 2 - 20, 380] : [fx + (side === 'left' ? 115 : -115), Math.round(H * 0.62)])
+          : (full ? [W / 2 - 20, 670] : [fx + (side === 'left' ? 90 : -90), 1250]);
+        c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(tx - 22, ty - 16); c.lineTo(tip[0], tip[1]); c.lineTo(tx + 22, ty - 16); c.closePath(); c.fill();
+        g.sketchPath([[tx - 22, ty - 16], tip, [tx + 22, ty - 16]], false, INK, 5);
         g.sketchRect(bx, by, bw, bh, 34, '#FFFFFF', INK, 5);
-        lines.forEach((ln, i) => g.text(ln, bx + bw / 2, by + 52 + i * 52, { size: 40, weight: 700, color: INK }));
+        lines.forEach((ln, i) => g.text(ln, bx + bw / 2, by + (wide ? 44 : 52) + i * lh, { size: sz, weight: 700, color: INK }));
         c.restore();
       }
     }
@@ -507,11 +573,15 @@
     templates: () => Object.keys(templates),
     init(b, t) {
       brief = b; timing = t || null;
+      W = (b.format && b.format.width) || 1080;
+      H = (b.format && b.format.height) || 1920;
+      MX.W = W; MX.H = H;
+      computeStages();
       theme = Object.assign({ bg: '#05070D', primary: '#00D4FF', accent: '#FF6B00', good: '#3DFFA2', text: '#F4F6FB', muted: '#7C8BA6', grid: true, style: 'neon', ink: '#1D1D24' }, b.theme || {});
       CARTOON = theme.style === 'cartoon'; INK = theme.ink;
       if (CARTOON) { theme.text = INK; if (!b.theme || !b.theme.muted) theme.muted = '#6B6F80'; }
       hostLayer = document.createElement('canvas'); hostLayer.width = W; hostLayer.height = H; hctx = hostLayer.getContext('2d');
-      canvas = document.getElementById('stage'); ctx = canvas.getContext('2d');
+      canvas = document.getElementById('stage'); canvas.width = W; canvas.height = H; ctx = canvas.getContext('2d');
       layer = document.createElement('canvas'); layer.width = W; layer.height = H; lctx = layer.getContext('2d');
       grain = makeGrain();
       return true;
@@ -543,11 +613,12 @@
       const p = Object.assign({}, s.params || {});
       cur = { index, scene: s, start, dur: durs[index], total, tpl, p, state: null };
       cur.words = (timing && timing.scenes && timing.scenes[index] && timing.scenes[index].words) || [];
+      cur.cues = (timing && timing.scenes && timing.scenes[index] && timing.scenes[index].cues) || [];
       const hb = Object.assign({ enabled: false, mode: 'corner', side: 'left', skin: '#C68B59', hair: '#22201F', shirt: '#2F6BFF', pants: '#2B2D42' }, brief.host || {});
       cur.host = Object.assign({}, hb, (s.params && s.params.host) || {});
       cur.hostMode = cur.host.enabled ? cur.host.mode : 'off';
       const g = makeG(lctx);
-      g.stage = stageFor(cur.hostMode, tpl);
+      g.stage = stageFor(cur.hostMode, tpl, cur.host.side);
       cur.state = tpl.init ? tpl.init(g, p, cur.dur) : {};
       return { start, dur: cur.dur, total };
     },
@@ -558,8 +629,20 @@
       // template draws on transparent layer
       lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.clearRect(0, 0, W, H);
       GT = gt;
-      const g = makeG(lctx); g.stage = stageFor(cur.hostMode, tpl);
-      lctx.save(); tpl.render(g, t, dur, p, state); lctx.restore();
+      const g = makeG(lctx); g.stage = stageFor(cur.hostMode, tpl, cur.host.side);
+      const cam = g.cameraAt(p.cam, t, dur, g.stage);
+      g.cam = cam;
+      lctx.save();
+      if (p.cam && (Math.abs(cam.zoom - 1) > 0.01 || Math.abs(cam.x - g.stage.cx) > 1 || Math.abs(cam.y - g.stage.cy) > 1)) {
+        lctx.beginPath(); lctx.rect(g.stage.x - 45, g.stage.y - 45, g.stage.w + 90, g.stage.h + 90); lctx.clip();
+        lctx.translate(g.stage.cx, g.stage.cy); lctx.scale(cam.zoom, cam.zoom); lctx.translate(-cam.x, -cam.y);
+      }
+      tpl.render(g, t, dur, p, state);
+      lctx.restore();
+      const wide = W > H;
+      const nonFluidCorner = (cur.hostMode === 'corner' || cur.hostMode === 'half') && !tpl.fluid;
+      const targetStage = wide && nonFluidCorner ? stageFor(cur.hostMode, { fluid: true }, cur.host.side) : STAGE_CORNER;
+      const shrink = nonFluidCorner ? (wide ? STAGE_CORNER.w / STAGE_FULL.w : STAGE_CORNER.h / STAGE_FULL.h) : 1;
       // host (cartoon presenter) on its own layer
       hctx.setTransform(1, 0, 0, 1, 0, 0); hctx.clearRect(0, 0, W, H);
       if (cur.hostMode !== 'off') {
@@ -567,14 +650,15 @@
         // templates may publish what the presenter should point at (scaled with the stage when shrunk)
         if (state && state.hostTarget && !['wow', 'wave', 'think'].includes(h.pose)) {
           let [ax, ay] = state.hostTarget;
-          if ((cur.hostMode === 'corner' || cur.hostMode === 'half') && !tpl.fluid) { const k = STAGE_CORNER.h / 910; ax = W / 2 + (ax - W / 2) * k; ay = 470 + (ay - 470) * k; }
+          if (nonFluidCorner) {
+            if (wide) { ax = targetStage.cx + (ax - STAGE_FULL.cx) * shrink; ay = targetStage.cy + (ay - STAGE_FULL.cy) * shrink; }
+            else { ax = W / 2 + (ax - W / 2) * shrink; ay = STAGE_FULL.y + (ay - STAGE_FULL.y) * shrink; }
+          }
           h = Object.assign({}, h, { pose: 'point', at: [ax, ay] });
         }
         if (h.points && h.points.length) { const pt = h.points.filter((q) => q[0] <= t).pop(); if (pt) h = Object.assign({}, h, { pose: 'point', at: [pt[1], pt[2]] }); }
         drawHost(hg, t, dur, h, cur.hostMode, cur.words, p);
       }
-      // non-fluid templates are scaled into the smaller corner-mode stage
-      const shrink = (cur.hostMode === 'corner' || cur.hostMode === 'half') && !tpl.fluid ? STAGE_CORNER.h / 910 : 1;
       // enter / exit transition on the whole layer
       const kin = CARTOON ? prog(t, 0, 0.4, E.outBack) : prog(t, 0, 0.45, E.outExpo);
       const kout = prog(t, dur - (CARTOON ? 0.15 : 0.22), dur, E.inCubic);
@@ -583,8 +667,13 @@
       ctx.globalAlpha = clamp(CARTOON ? prog(t, 0, 0.2) : kin) * (1 - kout * 0.85);
       ctx.translate(W / 2, H / 2); ctx.scale(sc, sc); ctx.translate(-W / 2, -H / 2);
       if (kin < 1 && !CARTOON) { ctx.filter = `blur(${(1 - kin) * 14}px)`; }
-      if (shrink !== 1) { ctx.save(); ctx.translate(W / 2, 470); ctx.scale(shrink, shrink); ctx.translate(-W / 2, -470); ctx.drawImage(layer, 0, 0); ctx.restore(); }
-      else ctx.drawImage(layer, 0, 0);
+      if (shrink !== 1) {
+        ctx.save();
+        if (wide) { ctx.translate(targetStage.cx, targetStage.cy); ctx.scale(shrink, shrink); ctx.translate(-STAGE_FULL.cx, -STAGE_FULL.cy); }
+        else { ctx.translate(W / 2, STAGE_FULL.y); ctx.scale(shrink, shrink); ctx.translate(-W / 2, -STAGE_FULL.y); }
+        ctx.drawImage(layer, 0, 0);
+        ctx.restore();
+      } else ctx.drawImage(layer, 0, 0);
       ctx.filter = 'none';
       ctx.restore();
       ctx.drawImage(hostLayer, 0, 0); // host stays put across cuts (continuity)

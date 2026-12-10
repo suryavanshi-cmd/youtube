@@ -30,7 +30,18 @@ class Ctx:
         self.fps = job["fps"]
         self.frames = job["frames"]
         self.dur = self.frames / self.fps
+        self.cues = job.get("cues", [])
+        self._cue_map = {c["id"]: c for c in self.cues}
         self.state = {}
+
+    def cue(self, cue_id):
+        return self._cue_map.get(cue_id)
+
+    def cue_prog(self, cue_id, t, dur=0.45):
+        c = self._cue_map.get(cue_id)
+        if not c or t < c["t"]:
+            return 0.0
+        return min(1.0, (t - c["t"]) / max(1e-6, dur))
 
 
 def main():

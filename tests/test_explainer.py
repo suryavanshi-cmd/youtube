@@ -128,6 +128,520 @@ class ExplainerTests(unittest.TestCase):
             wav = music.render(6.0, [2.0, 4.0], Path(td) / "m.wav")
             self.assertGreater(wav.stat().st_size, 48000 * 4 * 5)
 
+    def test_pronunciation_and_spoken_voiceover(self):
+        from explainer import tts
+        d = json.loads(json.dumps(self.data))
+        d["pronunciation"] = {"AI": "एआय", "CPU": "सीपीयू", "GPU": "जीपीयू"}
+        d["scenes"][0]["voiceover"] = "AI आणि CPU आणि GPU!"
+        d["scenes"][1]["spoken_voiceover"] = "ट्रान्झिस्टर चालू — किंवा बंद!"
+        b = B.Brief.model_validate(d)
+        self.assertEqual(tts.spoken_text_for_scene(b, b.scenes[0]), "एआय आणि सीपीयू आणि जीपीयू!")
+        self.assertEqual(tts.spoken_text_for_scene(b, b.scenes[1]), "ट्रान्झिस्टर चालू — किंवा बंद!")
+        mapped = tts.map_spoken_to_display(
+            "AI आणि CPU", "एआय आणि सीपीयू",
+            [{"text": "एआय", "start": 0.1, "end": 0.4}, {"text": "आणि", "start": 0.4, "end": 0.6}, {"text": "सीपीयू", "start": 0.6, "end": 1.1}],
+            1.2,
+        )
+        self.assertEqual([w["text"] for w in mapped], ["AI", "आणि", "CPU"])
+        self.assertAlmostEqual(mapped[2]["end"], 1.1, places=2)
+
+    def test_voice_override_and_fingerprint_invalidation(self):
+        from unittest import mock
+        from explainer import tts
+        d = json.loads(json.dumps(self.data))
+        d["scenes"][0]["voice_override"] = {"rate": "+10%", "voice": "manan"}
+        b1 = B.Brief.model_validate(d)
+        ev0 = tts.effective_voice(b1.voice, b1.scenes[0])
+        self.assertEqual(ev0.rate, "+10%")
+        self.assertEqual(ev0.voice, "manan")
+        self.assertEqual(tts.effective_voice(b1.voice, b1.scenes[1]).voice, b1.voice.voice)
+
+        d2 = json.loads(json.dumps(d))
+        d2["scenes"][0]["voiceover"] = "नवीन मराठी ओळ"
+        b2 = B.Brief.model_validate(d2)
+        self.assertNotEqual(tts.timing_fingerprint(b1), tts.timing_fingerprint(b2))
+
+        with tempfile.TemporaryDirectory() as td:
+            bd = Path(td)
+            (bd / "timing.json").write_text(json.dumps({
+                "id": b1.id, "fps": b1.format.fps, "fingerprint": tts.timing_fingerprint(b1),
+                "scenes": [{} for _ in b1.scenes],
+            }), encoding="utf-8")
+            with mock.patch.object(tts, "build_dir", return_value=bd):
+                self.assertIsNotNone(tts.load_timing(b1))
+                self.assertIsNone(tts.load_timing(b2))  # AC-2: same scene count, changed text
+
+    def test_validate_word_timings_and_forced_align(self):
+        import os
+        from unittest import mock
+        from explainer import tts
+        with self.assertRaises(ValueError):
+            tts.validate_word_timings(
+                [{"text": "a", "start": 0.8, "end": 1.0}, {"text": "b", "start": 0.3, "end": 0.5}],
+                2.0, strict=True,
+            )
+        with tempfile.TemporaryDirectory() as td:
+            wav = Path(td) / "vo.wav"
+            wav.write_bytes(b"RIFFdata")
+            fake_resp = {"words": [{"text": "नमस्कार", "start": 0.05, "end": 0.55}]}
+            with mock.patch.dict(os.environ, {"MX_ALIGNER_URL": "http://localhost:8787/align"}), \
+                    mock.patch.object(tts, "_post_json", return_value=fake_resp):
+                words = tts.forced_align(wav, "नमस्कार", "mr")
+                self.assertEqual(words[0]["text"], "नमस्कार")
+                self.assertEqual(words[0]["end"], 0.55)
+
+    def test_sarvam_chunks_and_language(self):
+        import base64, io, os, wave
+        from unittest import mock
+        from explainer import tts
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050); w.writeframes(b"\x00\x00" * 11025)
+        fake = {"audios": [base64.b64encode(buf.getvalue()).decode()]}
+        b = B.load(ROOT / "explainers" / "fastest-cpu-gpu-2026" / "brief.json")
+        long_text = " ".join(["हा एक मोठा मराठी वाक्य आहे."] * 30)  # > 480 chars
+        with tempfile.TemporaryDirectory() as td, mock.patch.dict(os.environ, {"SARVAM_API_KEY": "x"}), \
+                mock.patch.object(tts, "_post_json", return_value=fake) as post:
+            out = Path(td) / "long.wav"
+            tts.sarvam(long_text, b.voice, out, lang="hi-IN")
+            self.assertGreaterEqual(post.call_count, 2)
+            self.assertEqual(post.call_args_list[0][0][1]["target_language_code"], "hi-IN")
+            self.assertTrue(post.call_args_list[0][0][1]["enable_preprocessing"])
+            self.assertGreater(tts.probe_seconds(out), 0.9)
+
+    def test_assemble_mastering_and_qa_checks(self):
+        import shutil, subprocess
+        from unittest import mock
+        from explainer import assemble, qa, tts
+        if not shutil.which("ffmpeg"):
+            self.skipTest("ffmpeg not installed")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            vo_src = root / "vo.wav"
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
+                            "-i", "sine=frequency=440:duration=1.2", "-ac", "1", "-ar", "48000", str(vo_src)], check=True)
+            d = json.loads(json.dumps(self.data))
+            d["scenes"] = [dict(d["scenes"][0], seconds=2.0, engine="html", vo_file=str(vo_src))]
+            d["voice"] = {"provider": "file", "voice": "custom"}
+            d["music"] = {"source": "none"}
+            b = B.Brief.model_validate(d)
+            bd = root / "build" / b.id
+            out_mp4 = root / "videos" / f"{b.id}.mp4"
+            out_mp4.parent.mkdir(parents=True, exist_ok=True)
+            with mock.patch.object(tts, "build_dir", return_value=bd), \
+                 mock.patch.object(assemble, "build_dir", return_value=bd), \
+                 mock.patch.object(assemble, "out_video", return_value=out_mp4), \
+                 mock.patch.object(assemble, "ROOT", root), \
+                 mock.patch.object(qa, "build_dir", return_value=bd), \
+                 mock.patch.object(qa, "out_video", return_value=out_mp4):
+                tm = tts.synthesize(b)
+                sd = bd / "scenes"
+                sd.mkdir(parents=True, exist_ok=True)
+                subprocess.run([
+                    "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                    "-f", "lavfi", "-i", f"color=c=0x112233:s=1080x1920:r={b.format.fps}",
+                    "-t", f"{tm['scenes'][0]['seconds']:.4f}",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", str(sd / "01.mp4"),
+                ], check=True)
+                final = assemble.assemble(b, tm)
+                self.assertTrue(final.exists())
+                rep = qa.run(b, tm)
+                self.assertTrue(rep["ok"], rep)
+                self.assertTrue(rep["publishable"])
+                self.assertEqual(rep["timing_sources"], ["estimated"])
+                self.assertLessEqual(rep.get("av_delta_seconds", 0), 0.2)
+
+    def test_runtime_env_and_libass_ffmpeg_resolution(self):
+        import os
+        from unittest import mock
+        from explainer import paths
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / ".env").write_text("MX_TEST_DOTENV=from_dotenv\n", encoding="utf-8")
+            fake_ff = root / "ffmpeg"
+            fake_fp = root / "ffprobe"
+            fake_ff.write_text("", encoding="utf-8")
+            fake_fp.write_text("", encoding="utf-8")
+            paths.ffmpeg_bin.cache_clear()
+            paths.ffprobe_bin.cache_clear()
+            try:
+                with mock.patch.dict(os.environ, {"MX_FFMPEG": str(fake_ff)}, clear=False):
+                    os.environ.pop("MX_TEST_DOTENV", None)
+                    os.environ.pop("MX_FFPROBE", None)
+                    paths.load_env(root)
+                    self.assertEqual(os.environ.get("MX_TEST_DOTENV"), "from_dotenv")
+                    self.assertEqual(paths.ffmpeg_bin(), str(fake_ff))
+                    self.assertEqual(paths.ffprobe_bin(), str(fake_fp))
+                    os.environ.pop("MX_TEST_DOTENV", None)
+                with mock.patch.dict(os.environ, {"MX_VOICE_PROVIDER": "edge", "MX_VOICE_RATE": "+5%"}, clear=False):
+                    b = B.load(ROOT / "explainers" / "fastest-cpu-gpu-2026" / "brief.json")
+                    self.assertEqual(b.voice.provider, "edge")
+                    self.assertEqual(b.voice.voice, "mr-IN-ManoharNeural")
+                    self.assertEqual(b.voice.rate, "+5%")
+            finally:
+                paths.ffmpeg_bin.cache_clear()
+                paths.ffprobe_bin.cache_clear()
+
+    def test_ac2_stale_timing_and_partial_resynthesis(self):
+        from unittest import mock
+        from explainer import tts
+        with tempfile.TemporaryDirectory() as td:
+            bd = Path(td)
+            d = json.loads(json.dumps(self.data))
+            d["scenes"] = [dict(d["scenes"][0], seconds=2.0), dict(d["scenes"][1], seconds=2.0)]
+            d["voice"] = {"provider": "none", "voice": "silent"}
+            b1 = B.Brief.model_validate(d)
+            d2 = json.loads(json.dumps(d))
+            d2["scenes"][1]["voiceover"] = "हा बदललेला दुसरा सीन आहे"
+            b2 = B.Brief.model_validate(d2)
+            with mock.patch.object(tts, "build_dir", return_value=bd):
+                tm1 = tts.synthesize(b1)
+                h0_before = tm1["scenes"][0]["audio_sha256"]
+                self.assertIsNotNone(tts.load_timing(b1))
+                self.assertIsNone(tts.load_timing(b2))  # AC-2: same scene count, edited scene 2 invalidates
+                calls = []
+                orig_silent = tts.silent
+                def track_silent(text, wav):
+                    calls.append(wav.name)
+                    return orig_silent(text, wav)
+                with mock.patch.object(tts, "silent", side_effect=track_silent):
+                    tm2 = tts.synthesize(b2)
+                self.assertEqual(calls, ["02.wav"])  # only scene 2 re-synthesized
+                self.assertEqual(tm2["scenes"][0]["audio_sha256"], h0_before)
+
+    def test_ac3_measured_timing_validation(self):
+        from explainer import tts
+        # Non-monotonic / overlapping fails AC-3
+        with self.assertRaises(ValueError):
+            tts.validate_measured_timings(
+                [{"text": "एक", "start": 0.5, "end": 0.9}, {"text": "दोन", "start": 0.7, "end": 1.1}],
+                2.0,
+            )
+        # Low-confidence fails AC-3
+        with self.assertRaises(ValueError):
+            tts.validate_measured_timings(
+                [{"text": "एक", "start": 0.1, "end": 0.4, "confidence": 0.35}],
+                2.0, min_confidence=0.6,
+            )
+        # Out-of-range fails AC-3
+        with self.assertRaises(ValueError):
+            tts.validate_measured_timings(
+                [{"text": "एक", "start": 0.1, "end": 2.5}],
+                2.0,
+            )
+
+    def test_ac5_semantic_cues_html_blender_parity(self):
+        import sys
+        from unittest import mock
+        from explainer import tts
+        d = json.loads(json.dumps(self.data))
+        d["scenes"] = [dict(
+            d["scenes"][0],
+            seconds=2.0,
+            voiceover="एक आणि एक म्हणजे दोन",
+            cues=[
+                {"id": "first_ek", "word": "एक", "occurrence": 1},
+                {"id": "second_ek", "word": "एक", "occurrence": 2},
+            ],
+        )]
+        d["voice"] = {"provider": "none", "voice": "silent"}
+        b = B.Brief.model_validate(d)
+        with tempfile.TemporaryDirectory() as td:
+            bd = Path(td)
+            with mock.patch.object(tts, "build_dir", return_value=bd):
+                tm = tts.synthesize(b)
+        cues = tm["scenes"][0]["cues"]
+        self.assertEqual(len(cues), 2)
+        self.assertGreater(cues[1]["frame"], cues[0]["frame"])
+        self.assertEqual(cues[1]["blender_frame"], 1 + cues[1]["frame"])
+        # Verify Blender Ctx and HTML runtime expose identical cue frame & time
+        with mock.patch.dict(sys.modules, {"bpy": mock.MagicMock(), "lib": mock.MagicMock()}):
+            from explainer.blender.render_scene import Ctx
+            ctx = Ctx({"scene": {"params": {}}, "fps": b.format.fps, "frames": tm["scenes"][0]["frame_count"], "cues": cues})
+            self.assertEqual(ctx.cue("second_ek")["frame"], cues[1]["frame"])
+            self.assertEqual(ctx.cue_prog("second_ek", cues[1]["t"]), 0.0)
+            self.assertAlmostEqual(ctx.cue_prog("second_ek", cues[1]["t"] + 0.45), 1.0, places=6)
+        rt = (ROOT / "explainer" / "html" / "runtime.js").read_text(encoding="utf-8")
+        self.assertIn("cueProg:", rt)
+
+    def test_ac6_ac7_ac8_offline_composition_and_qa(self):
+        import subprocess
+        from unittest import mock
+        from explainer import assemble, captions, qa, tts
+        from explainer.paths import ffmpeg_bin
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            vo_src = root / "vo.wav"
+            subprocess.run([ffmpeg_bin(), "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
+                            "-i", "sine=frequency=520:duration=1.1", "-ac", "1", "-ar", "48000", str(vo_src)], check=True)
+            d = json.loads(json.dumps(self.data))
+            d["scenes"] = [dict(
+                d["scenes"][0],
+                seconds=2.0,
+                engine="html",
+                vo_file=str(vo_src),
+                cues=[{"id": "hook_hit", "word": "शून्य", "occurrence": 1}],
+            )]
+            d["voice"] = {"provider": "file", "voice": "fixture"}
+            d["music"] = {"source": "none"}
+            b = B.Brief.model_validate(d)
+            bd = root / "build" / b.id
+            out_mp4 = root / "videos" / f"{b.id}.mp4"
+            out_mp4.parent.mkdir(parents=True, exist_ok=True)
+            with mock.patch.object(tts, "build_dir", return_value=bd), \
+                 mock.patch.object(assemble, "build_dir", return_value=bd), \
+                 mock.patch.object(assemble, "out_video", return_value=out_mp4), \
+                 mock.patch.object(assemble, "ROOT", root), \
+                 mock.patch.object(qa, "build_dir", return_value=bd), \
+                 mock.patch.object(qa, "out_video", return_value=out_mp4):
+                tm = tts.synthesize(b)
+                captions.build(b, tm, bd / "captions.ass")
+                sd = bd / "scenes"
+                sd.mkdir(parents=True, exist_ok=True)
+                subprocess.run([
+                    ffmpeg_bin(), "-hide_banner", "-loglevel", "error", "-y",
+                    "-f", "lavfi", "-i", f"color=c=0x112233:s=1080x1920:r={b.format.fps}",
+                    "-t", f"{tm['scenes'][0]['seconds']:.4f}",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", str(sd / "01.mp4"),
+                ], check=True)
+                # Stale timing fingerprint must fail assemble (AC-6)
+                stale_tm = json.loads(json.dumps(tm))
+                stale_tm["fingerprint"] = "stale_hash"
+                with self.assertRaises(RuntimeError):
+                    assemble.assemble(b, stale_tm)
+                final = assemble.assemble(b, tm)
+                self.assertTrue(final.exists())
+                rep = qa.run(b, tm)
+                self.assertTrue(rep["ok"], rep)
+                self.assertEqual(rep["cue_count"], 1)
+                self.assertTrue(rep["output_sha256"])
+                self.assertTrue(rep["brief_hash"])
+
+    def test_audit_and_tpu_worker(self):
+        from explainer.audit import audit_brief
+        from workers.colab_tpu_worker import is_topic_unique, score_script_retention, select_hook_archetype
+        b = B.load(EXAMPLE)
+        rep = audit_brief(b)
+        self.assertTrue(rep["ok"])
+        self.assertEqual(rep["scenes"], len(b.scenes))
+        uniq, sim = is_topic_unique("Quantum computers explained in Marathi", ["Zero to AI in Marathi", "UPI architecture"])
+        self.assertTrue(uniq)
+        self.assertLess(sim, 0.82)
+        dup, sim_dup = is_topic_unique("Zero to AI in Marathi", ["Zero to AI in Marathi"])
+        self.assertFalse(dup)
+        self.assertGreaterEqual(sim_dup, 0.99)
+        arch = select_hook_archetype({"question": (12, 2), "stat_shock": (2, 10)}, seed=7)
+        self.assertEqual(arch, "question")
+        sc = score_script_retention([s.model_dump() for s in b.scenes])
+        self.assertGreater(sc["score"], 50)
+
+    def test_analytics_csv_and_bandit(self):
+        from explainer import analytics
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            csv_path = root / "studio.csv"
+            csv_path.write_text(
+                "Video title,Content,Strategy,Views,Watch time (minutes),Average percentage viewed (%),Likes,Comments added,Shares\n"
+                "ChatGPT एका शब्दासाठी काय करतो?,vid1,bytebytego_arch,45000,32000,104.2,2100,85,410\n"
+                "जुना व्हिडिओ,vid2,veritasium_paradox,1200,450,51.0,22,1,2\n",
+                encoding="utf-8",
+            )
+            db_path = root / "studio.sqlite3"
+            n = analytics.import_csv(csv_path, "marathi_sense", day="2026-12-10", db_path=db_path)
+            self.assertEqual(n, 2)
+            rep = analytics.summarize("marathi_sense", db_path=db_path, seed=11)
+            self.assertEqual(rep["videos"], 2)
+            self.assertEqual(rep["total_views"], 46200)
+            self.assertEqual(rep["strategy_stats"]["bytebytego_arch"], {"wins": 1, "losses": 0})
+            self.assertEqual(rep["recommended_strategy"], "bytebytego_arch")
+
+    def test_instagram_container_and_preflight(self):
+        from unittest import mock
+        from explainer import instagram
+        with self.assertRaises(ValueError):
+            instagram.build_container_payload("/tmp/local.mp4", "caption")
+        dry = instagram.publish_reel("ig123", "tok", "https://cdn.example.com/reel.mp4", "Marathi Sense", dry_run=True)
+        self.assertTrue(dry["dry_run"])
+        self.assertEqual(dry["payload"]["media_type"], "REELS")
+
+        responses = [
+            {"id": "cont_99"},
+            {"status_code": "IN_PROGRESS"},
+            {"status_code": "FINISHED"},
+            {"id": "media_777"},
+        ]
+        with mock.patch.object(instagram, "_graph_request", side_effect=responses) as req, \
+             mock.patch.object(instagram.time, "sleep", return_value=None):
+            live = instagram.publish_reel(
+                "ig123", "tok", "https://cdn.example.com/reel.mp4", "Marathi Sense",
+                dry_run=False, approve_publish=True, poll_interval=0.0,
+            )
+            self.assertFalse(live["dry_run"])
+            self.assertEqual(live["media_id"], "media_777")
+            self.assertEqual(req.call_count, 4)
+
+        b = B.load(ROOT / "explainers" / "llm-inference-marathi" / "brief.json")
+        pre = instagram.publish_preflight(b)
+        self.assertFalse(pre["ready_to_publish"])
+        self.assertTrue(any("disabled" in blk or "publishing_enabled" in blk for blk in pre["blockers"]))
+
+    def test_widescreen_16_9_captions_and_longform_strategy(self):
+        import shutil
+        import subprocess
+        from unittest import mock
+        from PIL import Image
+        from explainer import __main__ as cli, assemble, music, qa, tts
+        from explainer.audit import audit_brief
+        from explainer.engines import blender_engine, html_engine
+        from explainer.paths import ffmpeg_bin
+        from factory.strategies import scaffold_strategy
+
+        b_dict = scaffold_strategy(
+            "demo-longform-doc",
+            strategy="longform_documentary",
+            topic="LLM Inference",
+            sources=["https://arxiv.org/abs/1706.03762"],
+        )
+        # Ensure non-fluid template + host speech bubble + side-by-side templates all render on 16:9
+        b_dict["scenes"][1]["params"]["host"] = {"mode": "half", "side": "right", "say": "तपासणी!"}
+        b_dict["scenes"].insert(2, {
+            "name": "NonFluidFlow", "engine": "html", "template": "flow_chain", "seconds": 2.0,
+            "ost": "प्रवाह", "voiceover": "गती प्रवाह चाचणी.",
+            "params": {"nodes": [{"icon": "phone", "label": "इनपुट"}, {"icon": "chip", "label": "प्रोसेस"}]},
+        })
+        b = B.Brief.model_validate(b_dict)
+        self.assertEqual((b.format.width, b.format.height), (1920, 1080))
+        self.assertEqual(b.format.max_seconds, 900.0)
+        self.assertNotIn("#Shorts", b.title)
+        self.assertEqual(audit_brief(b)["aspect"], "16:9")
+        tm = planned_timing(b)
+        for sc, s in zip(tm["scenes"], b.scenes):
+            sc["words"] = estimate_words(s.voiceover, sc["seconds"] - 0.5, 0.15)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            ass = captions.build(b, tm, root / "wide.ass").read_text(encoding="utf-8")
+            self.assertIn("PlayResX: 1920", ass)
+            self.assertIn("PlayResY: 1080", ass)
+            self.assertIn(",2,460,120,72,1\n", ass)
+            self.assertIn(",2,120,120,72,1\n", ass)
+
+            b_right = json.loads(b.model_dump_json())
+            b_right["host"]["side"] = "right"
+            ass_r = captions.build(B.Brief.model_validate(b_right), tm, root / "wide_r.ass").read_text(encoding="utf-8")
+            self.assertIn(",2,120,460,72,1\n", ass_r)
+
+            bj = json.loads(b.model_dump_json())
+            for idx in (1, 2, 4, 8):
+                still_path = html_engine.still(bj, tm, idx, 1.5, root / f"wide_{idx}.png")
+                with Image.open(still_path) as im:
+                    self.assertEqual(im.size, (1920, 1080))
+
+            # Blender still must honor brief format instead of hardcoded 1080x1920
+            recorded = {}
+            def _fake_blender_run(job, log=print):
+                recorded.update(job)
+                Path(job["out"]).mkdir(parents=True, exist_ok=True)
+                Image.new("RGB", (job["width"], job["height"]), "black").save(Path(job["out"]) / "f_0001.png")
+
+            with mock.patch.object(blender_engine, "_run", side_effect=_fake_blender_run):
+                bst = blender_engine.still(bj, 0, 1.0, 30, 3.0, root / "bl.png", scale=0.5)
+                self.assertTrue(bst.exists())
+                self.assertEqual((recorded["width"], recorded["height"]), (960, 540))
+
+            # Full offline 16:9 end-to-end assemble + QA (with 2 short scenes rendered cleanly)
+            ff = ffmpeg_bin()
+            if shutil.which(ff) or Path(ff).is_file():
+                vo_src = root / "vo.wav"
+                subprocess.run([ff, "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
+                                "-i", "sine=frequency=440:duration=1.2", "-ac", "1", "-ar", "48000", str(vo_src)], check=True)
+                short_d = json.loads(json.dumps(b_dict))
+                short_d["id"] = "demo-wide-e2e"
+                short_d["scenes"] = [
+                    dict(b_dict["scenes"][4], seconds=2.0, vo_file=str(vo_src)),
+                    dict(b_dict["scenes"][5], seconds=2.0, vo_file=str(vo_src)),
+                ]
+                short_d["voice"] = {"provider": "file", "voice": "custom"}
+                short_b = B.Brief.model_validate(short_d)
+                bd = root / "build" / short_b.id
+                out_mp4 = root / "videos" / f"{short_b.id}.mp4"
+                out_mp4.parent.mkdir(parents=True, exist_ok=True)
+                with mock.patch.object(tts, "build_dir", return_value=bd), \
+                     mock.patch.object(assemble, "build_dir", return_value=bd), \
+                     mock.patch.object(assemble, "out_video", return_value=out_mp4), \
+                     mock.patch.object(assemble, "ROOT", root), \
+                     mock.patch.object(qa, "build_dir", return_value=bd), \
+                     mock.patch.object(qa, "out_video", return_value=out_mp4):
+                    wtm = tts.synthesize(short_b)
+                    html_engine.render_scenes(json.loads(short_b.model_dump_json()), wtm, [0, 1], bd / "scenes", 30, quality=0.8, crf=23)
+                    music.render(wtm["total"], [wtm["scenes"][1]["start"]], bd / "music.wav", 102, "G major", "calm")
+                    captions.build(short_b, wtm, bd / "captions.ass")
+                    final = assemble.assemble(short_b, wtm)
+                    self.assertTrue(final.exists())
+                    rep = qa.run(short_b, wtm)
+                    self.assertTrue(rep["ok"], rep)
+                    with Image.open(rep["frames"][0]) as qf:
+                        self.assertEqual(qf.size, (960, 540))
+
+            # CLI `explainer new --aspect 16:9`
+            with mock.patch.object(cli, "ROOT", root):
+                cli.main(["new", "wide-cli-test", "--aspect", "16:9", "--title", "चाचणी"])
+                nb = json.loads((root / "explainers" / "wide-cli-test" / "brief.json").read_text(encoding="utf-8"))
+                self.assertEqual((nb["format"]["width"], nb["format"]["height"]), (1920, 1080))
+                self.assertEqual(nb["format"]["max_seconds"], 900.0)
+                self.assertEqual(nb["theme"]["bg"], "#FFFFFF")
+
+    def test_r2_sigv4_presign_and_dry_run(self):
+        from datetime import datetime, timezone
+        from unittest import mock
+        from explainer import storage
+        cfg = {
+            "account_id": "0123456789abcdef0123456789abcdef",
+            "access_key": "AKIA_TEST",
+            "secret_key": "SECRET_TEST",
+            "bucket": "studio-media",
+            "public_base": "",
+        }
+        url = storage.presign_r2_get(
+            "marathi_sense/video.mp4",
+            cfg=cfg,
+            expires=3600,
+            now=datetime(2026, 12, 10, 0, 0, 0, tzinfo=timezone.utc),
+        )
+        self.assertIn("https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com/studio-media/marathi_sense/video.mp4", url)
+        self.assertIn("X-Amz-Signature=", url)
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "demo.mp4"
+            f.write_bytes(b"mp4bytes")
+            dry = storage.upload_to_r2(f, key="marathi_sense/demo.mp4", cfg=cfg, dry_run=True)
+            self.assertTrue(dry["dry_run"])
+            self.assertTrue(dry["configured"])
+            resp = mock.MagicMock()
+            resp.status = 200
+            resp.__enter__ = lambda s: s
+            resp.__exit__ = lambda *a: False
+            with mock.patch.object(storage.urllib.request, "urlopen", return_value=resp) as up:
+                live = storage.upload_to_r2(f, key="marathi_sense/demo.mp4", cfg=cfg, dry_run=False)
+                self.assertFalse(live["dry_run"])
+                self.assertEqual(up.call_args[0][0].get_method(), "PUT")
+
+    def test_cue_micro_sfx_instagram_captions_and_ab_covers(self):
+        from explainer import captions, music
+        with tempfile.TemporaryDirectory() as td:
+            wav = Path(td) / "sfx.wav"
+            music.render(4.0, [2.0], wav, sfx=[(0.4, "pop"), (1.1, "buzz"), (1.8, "ding"), (2.4, "whoosh"), (3.1, "tick")])
+            self.assertGreater(wav.stat().st_size, 48000 * 4 * 3)
+        d = json.loads(json.dumps(self.data))
+        d["platform"] = "instagram"
+        d["title_variants"] = ["Variant A #Shorts", "Variant B #Shorts"]
+        b = B.Brief.model_validate(d)
+        tm = planned_timing(b)
+        with tempfile.TemporaryDirectory() as td:
+            ass = captions.build(b, tm, Path(td) / "ig.ass").read_text(encoding="utf-8")
+            # Instagram 4:5 grid-safe OST vertical margin (305 vs 190)
+            self.assertIn(",305,1\n", ass)
+        rt = (ROOT / "explainer" / "html" / "runtime.js").read_text(encoding="utf-8")
+        self.assertIn("cameraAt:", rt)
+
 
 if __name__ == "__main__":
     unittest.main()
