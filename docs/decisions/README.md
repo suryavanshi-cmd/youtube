@@ -10,3 +10,4 @@
 | 0004 | Uploads are private; a human publishes from YouTube Studio |
 | 0005 | Shared agent instructions live in AGENTS.md; CLAUDE.md imports it |
 | 0008 | "studio" realistic look is per-scene Blender templates + render profiles + a content-addressed scene cache |
+| 0009 | rust-blender-mcp (Blender 5.2.5 app) is for look-development and inspection; headless bpy stays the renderer |
