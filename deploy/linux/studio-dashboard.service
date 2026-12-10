@@ -1,0 +1,18 @@
+# For a Linux server later: copy repo to /opt/youtube-automation, create .venv, then
+#   sudo cp deploy/linux/studio-dashboard.service /etc/systemd/system/ && sudo systemctl enable --now studio-dashboard
+# Keep HOST=127.0.0.1 and reach it via SSH tunnel, or set DASHBOARD_PASSWORD + a TLS reverse proxy.
+[Unit]
+Description=Studio dashboard (video library, YouTube drafts, approvals)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/youtube-automation
+ExecStart=/opt/youtube-automation/.venv/bin/python -m dashboard serve
+Restart=always
+RestartSec=5
+Nice=5
+User=studio
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+{
+  "as_of": "2026-12-10",
+  "usd_to_inr": 90.0,
+  "tts": {
+    "google": {"label": "Google Chirp 3 HD", "currency": "USD", "per_million_chars": 30.0, "free_chars_per_month": 1000000,
+               "source": "https://cloud.google.com/text-to-speech/pricing"},
+    "sarvam": {"label": "Sarvam Bulbul v3", "currency": "INR", "per_million_chars": 3000.0, "free_chars_per_month": 0,
+               "source": "https://docs.sarvam.ai/api/getting-started/pricing"},
+    "elevenlabs": {"label": "ElevenLabs", "currency": "USD", "per_million_chars": 165.0, "free_chars_per_month": 0,
+                   "source": "https://elevenlabs.io/pricing (estimate, plan-dependent)"},
+    "edge": {"label": "Edge TTS", "currency": "USD", "per_million_chars": 0.0, "free_chars_per_month": 0, "source": "free"},
+    "file": {"label": "Own recording", "currency": "USD", "per_million_chars": 0.0, "free_chars_per_month": 0, "source": "free"},
+    "none": {"label": "Silent preview", "currency": "USD", "per_million_chars": 0.0, "free_chars_per_month": 0, "source": "free"}
+  },
+  "youtube": {"uploads_per_day_default": 100, "units_per_day_default": 10000, "update_units": 50, "list_units": 1,
+              "source": "https://developers.google.com/youtube/v3/determine_quota_cost"},
+  "server": {"label": "Mac mini electricity (estimate)", "watts": 10, "inr_per_kwh": 9.0}
+}

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Dashboard</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#16181d; --mute:#6b7080; --line:#e4e6eb; --blue:#2f6bff; --green:#13924d; --amber:#b7791f; --red:#c53030; }
+  * { box-sizing:border-box }
+  body { margin:0; font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Devanagari", sans-serif; background:var(--bg); color:var(--ink) }
+  header { display:flex; align-items:center; gap:16px; padding:12px 20px; background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5 }
+  header h1 { font-size:16px; margin:0 }
+  nav button { border:0; background:none; padding:8px 12px; border-radius:8px; cursor:pointer; color:var(--mute); font-weight:600 }
+  nav button.on { background:#eef3ff; color:var(--blue) }
+  .sp { flex:1 }
+  .muted { color:var(--mute) } .small { font-size:12px }
+  main { padding:20px; max-width:1400px; margin:0 auto }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)) }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px }
+  .kpi .v { font-size:26px; font-weight:700 } .kpi .l { color:var(--mute); font-size:12px; text-transform:uppercase; letter-spacing:.04em }
+  h2 { font-size:15px; margin:22px 0 10px }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:middle }
+  th { font-size:12px; color:var(--mute); font-weight:600; background:#fafbfc }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums }
+  img.th { width:54px; height:96px; object-fit:cover; border-radius:6px; background:#ddd; display:block }
+  .pill { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; font-weight:600; background:#eef0f3 }
+  .pill.draft { background:#fff4e0; color:var(--amber) } .pill.public { background:#e4f6ec; color:var(--green) }
+  .pill.scheduled,.pill.approved,.pill.unlisted { background:#eef3ff; color:var(--blue) } .pill.error { background:#fde8e8; color:var(--red) }
+  .pill.skipped { background:#f0f0f0; color:#888 } .pill.uploading { background:#efe7ff; color:#6b46c1 }
+  button.b { border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; font-weight:600; font-size:12px }
+  button.b.pri { background:var(--blue); border-color:var(--blue); color:#fff } button.b.ok { background:var(--green); border-color:var(--green); color:#fff }
+  button.b:disabled { opacity:.45; cursor:not-allowed }
+  .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center }
+  .bar { height:8px; background:#eef0f3; border-radius:99px; overflow:hidden } .bar > i { display:block; height:100%; background:var(--blue) }
+  dialog { border:0; border-radius:14px; padding:0; width:min(760px, 94vw); box-shadow:0 20px 60px rgba(0,0,0,.25) }
+  dialog .in { padding:18px } dialog video { width:100%; max-height:60vh; background:#000; border-radius:10px }
+  input, select { padding:7px 9px; border:1px solid var(--line); border-radius:8px; font:inherit }
+  .note { color:var(--red); font-size:12px }
+  .chart { display:flex; align-items:flex-end; gap:2px; height:60px } .chart i { flex:1; background:#cfdcff; border-radius:2px 2px 0 0; min-height:1px }
+  a { color:var(--blue); text-decoration:none }
+  .hidden { display:none }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 Studio Dashboard</h1>
+  <nav id="tabs"></nav>
+  <span class="sp"></span>
+  <span class="muted small" id="upd"></span>
+  <button class="b" onclick="post('/api/scan').then(()=>setTimeout(load,1500))">Scan now</button>
+  <button class="b" onclick="post('/api/sync').then(()=>toast('Stats refresh started'))">Refresh stats</button>
+</header>
+<main id="view"></main>
+
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+
+<script>
+const TABS = ["Overview", "Approvals", "Videos", "Channels", "Costs", "System"];
+let S = null, tab = location.hash.slice(1) || "Overview";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr = (n) => "₹" + Number(n || 0).toLocaleString("en-IN", {maximumFractionDigits: 2});
+const num = (n) => n == null ? "—" : Number(n).toLocaleString("en-IN");
+const dur = (s) => s ? `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,"0")}` : "—";
+const when = (iso) => iso ? iso.replace("T", " ").slice(0, 16) : "—";
+function toast(m) { $("#upd").textContent = m; }
+async function post(url, body) {
+  const r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json", "X-Studio": "1"}, body: JSON.stringify(body || {})});
+  const j = await r.json(); if (!r.ok) { alert(j.error || "failed"); throw j; } return j;
+}
+async function load() {
+  try { S = await (await fetch("/api/state", {cache: "no-store"})).json(); render(); toast("Updated " + S.now.slice(11, 19) + " IST"); }
+  catch (e) { toast("Server not reachable"); }
+}
+function render() {
+  $("#tabs").innerHTML = TABS.map(t => `<button class="${t===tab?"on":""}" onclick="go('${t}')">${t}${t==="Approvals"&&S.totals.waiting_approval?` (${S.totals.waiting_approval})`:""}</button>`).join("");
+  $("#view").innerHTML = ({Overview, Approvals, Videos, Channels, Costs, System})[tab]();
+}
+function go(t) { tab = t; location.hash = t; render(); }
+
+function kpi(l, v, sub) { return `<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div>${sub?`<div class="muted small">${sub}</div>`:""}</div>`; }
+function pill(s) { return `<span class="pill ${s}">${({local:"not uploaded",draft:"private draft",skipped:"silent preview"})[s]||s}</span>`; }
+
+function Overview() {
+  const t = S.totals, c = S.costs, m = c.months[0];
+  const subs = S.channels.reduce((a, ch) => a + (ch.youtube?.subscribers || 0), 0);
+  const views28 = S.channels.reduce((a, ch) => a + (ch.youtube?.analytics?.views || 0), 0);
+  return `<div class="grid">
+    ${kpi("Generated videos", t.generated, `${t.silent} silent previews`)}
+    ${kpi("Waiting approval", t.waiting_approval, "private drafts on YouTube")}
+    ${kpi("Public", t.public, `${t.scheduled} scheduled`)}
+    ${kpi("Uploads today", t.uploads_today, `limit ${S.settings.draft_uploads_per_day ?? 20}`)}
+    ${kpi("Subscribers", num(subs), "all channels")}
+    ${kpi("Views (28 days)", num(views28), "YouTube Analytics")}
+    ${kpi("TTS cost this month", inr(m?.total_inr), m ? m.month : "no videos yet")}
+    ${kpi("Server power / month", inr(c.server_inr_per_month), "estimate")}
+  </div>
+  <h2>Channels</h2>${channelTable()}
+  <h2>Latest videos</h2>${videoTable(S.videos.slice(0, 8))}
+  <h2>Activity</h2>${events(12)}`;
+}
+function channelTable() {
+  return `<table><tr><th>Channel</th><th class="num">Generated</th><th class="num">Drafts</th><th class="num">Public</th><th class="num">Subscribers</th><th class="num">Total views</th><th class="num">28-day views</th><th class="num">Watch hrs (28d)</th><th class="num">TTS cost</th><th>YouTube</th><th>Auto draft</th></tr>
+  ${S.channels.map(c => `<tr><td><b>${esc(c.name)}</b><div class="muted small">${esc(c.id)}${c.youtube?.title?` · ${esc(c.youtube.title)}`:""}</div></td>
+    <td class="num">${c.generated}</td><td class="num">${c.drafts}</td><td class="num">${c.public}</td>
+    <td class="num">${num(c.youtube?.subscribers)}</td><td class="num">${num(c.youtube?.views)}</td>
+    <td class="num">${num(c.youtube?.analytics?.views)}</td><td class="num">${c.youtube?.analytics?.watch_hours ?? "—"}</td>
+    <td class="num">${inr(c.cost_inr)}</td>
+    <td>${c.authorized ? '<span class="pill public">connected</span>' : `<span class="muted small">run <code>python -m dashboard auth ${esc(c.id)}</code></span>`}</td>
+    <td><input type="checkbox" ${c.auto_draft?"checked":""} onchange="post('/api/settings',{channel:'${esc(c.id)}',channel_auto_draft:this.checked}).then(load)"></td></tr>`).join("")}</table>`;
+}
+function videoTable(list, approvals) {
+  if (!list.length) return `<div class="card muted">No videos yet. Every new render in <code>videos/</code> appears here within ${S.settings.scan_seconds}s.</div>`;
+  return `<table><tr><th></th><th>Video</th><th>Channel</th><th>Generated (IST)</th><th class="num">Length</th><th>Voice</th><th class="num">TTS cost</th><th>Status</th><th class="num">Views</th><th>Actions</th></tr>
+  ${list.map(v => `<tr>
+    <td><img class="th" loading="lazy" src="/media?key=${encodeURIComponent(v.key)}&f=thumbnail.jpg" onerror="this.style.visibility='hidden'"></td>
+    <td><b>${esc(v.title)}</b><div class="muted small">${esc(v.brief_id)}</div>${v.note?`<div class="note">${esc(v.note)}</div>`:""}</td>
+    <td>${esc(v.channel)}</td><td>${when(v.created_at)}</td><td class="num">${dur(v.seconds)}</td>
+    <td class="small">${esc(v.voice_provider || "—")}<div class="muted">${esc(v.voice || "")} · ${num(v.tts_chars)} chars</div></td>
+    <td class="num">${inr(v.est_cost_inr)}</td><td>${pill(v.status)}${v.publish_at?`<div class="muted small">${when(v.publish_at)} UTC</div>`:""}</td>
+    <td class="num">${num(v.views)}</td>
+    <td><div class="row">
+      <button class="b" onclick="openVideo('${esc(v.key)}')">Preview</button>
+      ${!v.youtube_id && !v.silent ? `<button class="b pri" onclick="upload('${esc(v.key)}')">Upload draft</button>` : ""}
+      ${v.youtube_id ? `<a class="b" style="padding:6px 10px" target="_blank" href="https://studio.youtube.com/video/${esc(v.youtube_id)}/edit">Studio ↗</a>` : ""}
+      ${v.youtube_id && ["draft","approved","error"].includes(v.status) ? `<button class="b ok" onclick="approveDlg('${esc(v.key)}')">Approve…</button>` : ""}
+    </div></td></tr>`).join("")}</table>`;
+}
+function Approvals() {
+  const q = S.videos.filter(v => ["draft", "approved", "error", "uploading"].includes(v.status));
+  const pend = S.videos.filter(v => v.status === "local");
+  return `<h2>Private drafts waiting for your approval (${q.length})</h2>${videoTable(q)}
+    <h2>Not uploaded yet (${pend.length})</h2>
+    <p class="muted small">Auto draft upload is <b>${S.settings.auto_draft_upload ? "ON" : "OFF"}</b> — uploads are always <b>private</b>. Nothing becomes public until you approve here or publish in YouTube Studio.</p>
+    ${videoTable(pend)}`;
+}
+function Videos() {
+  const ch = [...new Set(S.videos.map(v => v.channel))];
+  const f = window._f || "";
+  const list = S.videos.filter(v => !f || v.channel === f);
+  return `<div class="row" style="margin-bottom:10px">Channel: <select onchange="window._f=this.value;render()"><option value="">All</option>${ch.map(c=>`<option ${c===f?"selected":""}>${esc(c)}</option>`).join("")}</select>
+    <span class="muted small">Library folder: <code>${esc(S.system.library)}/&lt;channel&gt;/&lt;YYYY-MM-DD_HH-MM-SS_IST&gt;__&lt;id&gt;/</code></span></div>${videoTable(list)}`;
+}
+function Channels() {
+  return S.channels.map(c => {
+    const y = c.youtube, a = y?.analytics || {}, days = a.days || [], mx = Math.max(1, ...days.map(d => d.views || 0));
+    return `<div class="card" style="margin-bottom:12px"><div class="row"><h2 style="margin:0">${esc(c.name)}</h2><span class="muted">${esc(c.id)} · ${esc(c.language||"")}</span><span class="sp"></span>
+      ${y?.fetched_at?`<span class="muted small">stats ${when(y.fetched_at)}</span>`:""}</div>
+      ${!c.authorized ? `<p class="muted">Not connected. On the server run <code>python -m dashboard auth ${esc(c.id)}</code> and pick this channel's Google account.</p>` : ""}
+      ${y?.error?`<p class="note">${esc(y.error)}</p>`:""}
+      <div class="grid" style="margin-top:10px">
+        ${kpi("Subscribers", num(y?.subscribers))}${kpi("Total views", num(y?.views))}${kpi("Videos on YouTube", num(y?.video_count))}
+        ${kpi("Views 28d", num(a.views))}${kpi("Watch hours 28d", a.watch_hours ?? "—")}${kpi("Avg view (s)", a.avg_view_seconds ?? "—")}
+        ${kpi("Subs net 28d", a.subs_net ?? "—")}${kpi("Generated here", c.generated, `${c.public} public · ${c.drafts} drafts`)}
+      </div>
+      ${days.length?`<h2>Daily views (28 days)</h2><div class="chart">${days.map(d=>`<i title="${esc(d.day)}: ${d.views}" style="height:${(d.views||0)/mx*100}%"></i>`).join("")}</div>`:""}
+      ${(y?.top_videos||[]).length?`<h2>Top videos</h2><table><tr><th>Title</th><th>Privacy</th><th class="num">Views</th><th class="num">Likes</th><th class="num">Comments</th></tr>
+        ${y.top_videos.map(t=>`<tr><td><a target="_blank" href="https://youtu.be/${esc(t.id)}">${esc(t.title)}</a></td><td>${pill(t.privacy)}</td><td class="num">${num(t.views)}</td><td class="num">${num(t.likes)}</td><td class="num">${num(t.comments)}</td></tr>`).join("")}</table>`:""}
+    </div>`; }).join("");
+}
+function Costs() {
+  const c = S.costs;
+  return `<div class="grid">${kpi("TTS total (all months)", inr(c.total_tts_inr))}${kpi("Server power / month", inr(c.server_inr_per_month), "Mac mini estimate")}${kpi("YouTube API", "Free", `${c.youtube.units_per_day_default.toLocaleString()} units/day`)}${kpi("USD → INR", c.usd_to_inr, "edit dashboard/pricing.json")}</div>
+  <h2>By month (free tier applied)</h2>
+  <table><tr><th>Month</th><th>Provider</th><th class="num">Characters</th><th class="num">Free</th><th class="num">Billable</th><th class="num">Cost</th></tr>
+  ${c.months.flatMap(m => m.providers.map((p, i) => `<tr><td>${i?"":m.month}</td><td>${esc(p.label)}</td><td class="num">${num(p.chars)}</td><td class="num">${num(p.free_chars)}</td><td class="num">${num(p.billable_chars)}</td><td class="num">${inr(p.inr)}</td></tr>`)).join("") || `<tr><td colspan=6 class="muted">No voiced videos yet</td></tr>`}</table>
+  <h2>Rates (as of ${esc(c.as_of)})</h2>
+  <table><tr><th>Voice</th><th class="num">₹ / 1,000 chars</th><th class="num">Typical 2.5-min video (~2,200 chars)</th><th class="num">Free chars / month</th><th>Source</th></tr>
+  ${c.rates.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${r.inr_per_1000_chars}</td><td class="num">${inr(r.typical_video_inr)}</td><td class="num">${num(r.free_chars_per_month)}</td><td class="small">${esc(r.source)}</td></tr>`).join("")}</table>
+  <p class="muted small">${esc(c.note)}</p>`;
+}
+function System() {
+  const s = S.system, w = s.worker, used = 1 - s.disk_free_gb / s.disk_total_gb;
+  return `<div class="grid">${kpi("Uptime", s.uptime_hours + " h")}${kpi("Library size", s.library_gb + " GB")}${kpi("Disk free", s.disk_free_gb + " GB", `<div class="bar"><i style="width:${used*100}%"></i></div>`)}${kpi("Worker errors", w.errors)}</div>
+  <h2>Worker</h2><div class="card small">Started ${when(w.started)} · last scan ${when(w.last_scan)} · last stats ${when(w.last_stats)} · ${w.busy ? esc(w.busy) : "idle"}<br>
+  OAuth client file: ${s.client_secrets ? "found" : "<b>missing client_secrets.json</b>"}</div>
+  <h2>Settings</h2><div class="card row">
+    <label><input type="checkbox" ${S.settings.auto_draft_upload?"checked":""} onchange="post('/api/settings',{auto_draft_upload:this.checked}).then(load)"> Auto-upload new videos as private drafts</label>
+    <label>Max drafts/day <input type="number" style="width:70px" value="${S.settings.draft_uploads_per_day ?? 20}" onchange="post('/api/settings',{draft_uploads_per_day:+this.value}).then(load)"></label>
+    <label>Stats every <input type="number" style="width:60px" value="${S.settings.stats_hours}" onchange="post('/api/settings',{stats_hours:+this.value}).then(load)"> h</label>
+    <label><input type="checkbox" ${S.settings.contains_synthetic_media?"checked":""} onchange="post('/api/settings',{contains_synthetic_media:this.checked}).then(load)"> Declare altered/synthetic content</label>
+  </div>
+  <h2>Activity log</h2>${events(60)}`;
+}
+function events(n) {
+  return `<table><tr><th>Time (IST)</th><th>Kind</th><th>Item</th><th>Message</th></tr>${S.events.slice(0, n).map(e => `<tr><td class="small">${when(e.at)}</td><td>${pill(e.kind)}</td><td class="small">${esc(e.key)}</td><td class="small">${esc(e.message)}</td></tr>`).join("") || `<tr><td colspan=4 class="muted">Nothing yet</td></tr>`}</table>`;
+}
+function openVideo(key) {
+  const v = S.videos.find(x => x.key === key);
+  $("#dlgIn").innerHTML = `<div class="row"><b>${esc(v.title)}</b><span class="sp"></span><button class="b" onclick="dlg.close()">Close</button></div>
+    <video controls preload="metadata" src="/media?key=${encodeURIComponent(key)}&f=video.mp4"></video>
+    <p class="muted small">${esc(v.folder)}</p>`;
+  dlg.showModal();
+}
+async function upload(key) {
+  if (!confirm("Upload as a PRIVATE draft to YouTube?")) return;
+  toast("Uploading…"); await post("/api/upload", {key}); load();
+}
+function approveDlg(key) {
+  const v = S.videos.find(x => x.key === key);
+  $("#dlgIn").innerHTML = `<div class="row"><b>Approve: ${esc(v.title)}</b><span class="sp"></span><button class="b" onclick="dlg.close()">Close</button></div>
+    <video controls preload="metadata" src="/media?key=${encodeURIComponent(key)}&f=video.mp4"></video>
+    <p>Before publishing check: voice pronunciation, facts/sources in description, <b>Altered or synthetic content</b> declared, made-for-kids answer (${v.made_for_kids ? "yes" : "no"}).</p>
+    <div class="row"><select id="mode"><option value="public">Public now</option><option value="unlisted">Unlisted</option><option value="schedule">Schedule…</option></select>
+    <input type="datetime-local" id="at" title="IST"> <input id="cf" placeholder="type APPROVE"> <button class="b ok" onclick="doApprove('${esc(key)}')">Publish</button></div>
+    <p class="muted small">If your Google Cloud project is not audited, YouTube keeps API uploads private — then publish from Studio ↗ instead.</p>`;
+  dlg.showModal();
+}
+async function doApprove(key) {
+  const mode = $("#mode").value, at = $("#at").value;
+  await post("/api/approve", {key, mode, publish_at: mode === "schedule" ? at : null, confirm: $("#cf").value.trim()});
+  dlg.close(); load();
+}
+const dlg = $("#dlg");
+window.addEventListener("hashchange", () => { tab = location.hash.slice(1) || "Overview"; if (S) render(); });
+load(); setInterval(load, 15000);
+</script>
+</body>
+</html>

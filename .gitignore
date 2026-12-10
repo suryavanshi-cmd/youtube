@@ -18,3 +18,7 @@ assets/fonts/*.ttf
 CLAUDE.local.md
 .claude/settings.local.json
 .claude/agent-memory-local/
+
+# studio dashboard
+library/
+secrets/
