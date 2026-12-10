@@ -8,7 +8,9 @@ REPO="${REPO:-suryavanshi-cmd/youtube}"
 cd "$(dirname "$0")/.."
 
 command -v gh >/dev/null || { echo "Install the GitHub CLI first: brew install gh"; exit 1; }
-gh auth status >/dev/null 2>&1 || { echo "Log in first: gh auth login"; exit 1; }
+# `gh auth status` fails if any saved login is stale, so test the repo itself instead.
+gh api "repos/$REPO" --jq .full_name >/dev/null 2>&1 || {
+  echo "gh can't reach $REPO. Run: gh auth status   (a GH_TOKEN/GITHUB_TOKEN env var can override your login: unset it)"; exit 1; }
 
 put() {  # put NAME  (value on stdin)
   gh secret set "$1" --repo "$REPO" >/dev/null && echo "  ✓ secret $1"
