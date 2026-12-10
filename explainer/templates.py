@@ -203,6 +203,19 @@ T: dict[str, dict] = {
         "use": "Extruded 3D title (Latin/digits only, e.g. 'AI', '2047', 'GDP'), dramatic light sweep.",
         "params": {"text": "AI", "sub": "optional Latin"},
     },
+    # ------------------------------------------- blender, studio style (realistic objects; docs/styles/STUDIO_STYLE.md)
+    "blender:studio_gate": {
+        "use": "Realistic PCB: toggle switches -> logic chip -> real glass bulb; steps through the truth table. NOT/AND/OR/XOR or a half adder (SUM + CARRY bulbs).",
+        "params": {"gate": "AND", "rows": [[0, 0], [0, 1], [1, 0], [1, 1]], "hold": 1.0},
+    },
+    "blender:studio_switch": {
+        "use": "Realistic transistor as an electric switch: battery, push-button gate, current pulses, bulb lights on press.",
+        "params": {"press_at": 0.4, "label": "GATE"},
+    },
+    "blender:studio_chip": {
+        "use": "Hero macro of a real-looking GPU package (die, gold capacitors), slow push-in, optional count-up number.",
+        "params": {"count_to": 92200000000, "label": "GPU", "suffix": ""},
+    },
 }
 
 

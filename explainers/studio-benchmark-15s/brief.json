@@ -1,0 +1,112 @@
+{
+  "id": "studio-benchmark-15s",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "Studio style benchmark (15 s, not for upload)",
+  "description": "15-second benchmark of the realistic Blender studio style. Internal test, not for upload.",
+  "tags": [
+    "benchmark"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Transistor",
+    "https://en.wikipedia.org/wiki/Logic_gate",
+    "https://www.tomshardware.com/pc-components/gpus/nvidia-geforce-rtx-5090-review"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": false,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "mr-IN-ManoharNeural",
+    "model": "",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "scenes": [
+    {
+      "name": "Transistor",
+      "engine": "blender",
+      "template": "studio_switch",
+      "seconds": 5,
+      "ost": "ट्रान्झिस्टर = विजेचं बटण",
+      "voiceover": "वीज बटण दाबते, आणि दिवा लागतो.",
+      "params": {
+        "press_at": 0.35
+      }
+    },
+    {
+      "name": "AND",
+      "engine": "blender",
+      "template": "studio_gate",
+      "seconds": 5,
+      "ost": "AND — दोन्ही हवेत",
+      "voiceover": "दोन्ही बटणं चालू, तरच दिवा.",
+      "params": {
+        "gate": "AND",
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "hold": 0.6
+      }
+    },
+    {
+      "name": "Billions",
+      "engine": "blender",
+      "template": "studio_chip",
+      "seconds": 5,
+      "ost": "अब्जावधी ट्रान्झिस्टर",
+      "voiceover": "एका चिपमध्ये सुमारे बाण्णव अब्ज ट्रान्झिस्टर!",
+      "params": {
+        "count_to": 92200000000,
+        "label": "GPU"
+      }
+    }
+  ]
+}
