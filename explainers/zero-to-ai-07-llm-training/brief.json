@@ -1,0 +1,389 @@
+{
+  "id": "zero-to-ai-07-llm-training",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शून्य ते AI — भाग ७: LLM ट्रेनिंग कशी होते? #Shorts",
+  "description": "ChatGPT सारखं LLM कसं शिकतं? प्रचंड data, tokens, आणि \"पुढचा शब्द ओळखा\" हा खेळ — अंदाज, चूक (loss), सुधारणा, हजारो GPU वर. Pre-training, fine-tuning आणि feedback सोप्या मराठीत.\n\nमालिका: शून्य ते AI — ० आणि १ पासून AI engineering पर्यंत.\n\n#मराठी #AI #Marathi #Shorts #LLM",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "Shorts",
+    "LLM",
+    "LLM training",
+    "pre-training",
+    "fine-tuning",
+    "GPU",
+    "tokens"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2407.21783",
+    "https://ai.meta.com/blog/meta-llama-3/",
+    "https://arxiv.org/abs/2005.14165",
+    "https://arxiv.org/abs/2203.02155",
+    "https://en.wikipedia.org/wiki/Large_language_model",
+    "https://en.wikipedia.org/wiki/Cross-entropy"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
+    "rate": "+8%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "host_talk",
+      "seconds": 12,
+      "ost": "ChatGPT कसं शिकलं?",
+      "voiceover": "चॅटजीपीटीचं बहुतेक शिक्षण कोणत्याही शिक्षकाशिवाय झालं. त्याने फक्त एकच खेळ खेळला, पण शेकडो अब्ज वेळा. आज बघूया, एलएलएम ट्रेनिंग म्हणजे नक्की काय.",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग ७: LLM Training",
+        "icons": [
+          "book",
+          "chip",
+          "brain",
+          "robot"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Game",
+      "template": "tokens_attention",
+      "seconds": 12,
+      "ost": "खेळ: पुढचा शब्द ओळखा",
+      "voiceover": "मागच्या भागातला खेळ आठवा. भारताची राजधानी आहे... दिल्ली! वाक्याचा पुढचा तुकडा, म्हणजे पुढचा टोकन ओळखायचा. ट्रेनिंगमध्ये मॉडेल हाच खेळ खेळतं.",
+      "params": {
+        "tokens": [
+          "भारताची",
+          "राजधानी",
+          "आहे"
+        ],
+        "focus": 2,
+        "next": [
+          {
+            "tok": "दिल्ली",
+            "p": 0.9
+          },
+          {
+            "tok": "मोठी",
+            "p": 0.06
+          },
+          {
+            "tok": "सुंदर",
+            "p": 0.03
+          }
+        ],
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Data",
+      "template": "icon_grid",
+      "seconds": 14,
+      "ost": "Data: प्रचंड वाचन",
+      "voiceover": "पण खेळायला वाक्यं कुठून? इंटरनेटवरची पानं, पुस्तकं, विकिपीडिया, आणि प्रोग्रामिंगचा कोड. अशा मजकुराला डेटा म्हणतात. एक माणूस आयुष्यभरात वाचेल त्यापेक्षा हजारो पट जास्त.",
+      "params": {
+        "cols": 2,
+        "items": [
+          {
+            "icon": "globe",
+            "label": "वेबसाइट्स"
+          },
+          {
+            "icon": "book",
+            "label": "पुस्तकं"
+          },
+          {
+            "icon": "text",
+            "label": "Wikipedia"
+          },
+          {
+            "icon": "code",
+            "label": "Code"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Clean",
+      "template": "flow_chain",
+      "seconds": 14,
+      "ost": "आधी डेटा साफ करा",
+      "voiceover": "हा डेटा जसाच्या तसा वापरत नाहीत. आधी गोळा करतात, मग साफ करतात: एकच मजकूर दोनदा असेल तर काढतात, मेनू, सूचना असा कचरा काढतात. मग सगळं टोकनमध्ये, म्हणजे नंबरमध्ये बदलतात.",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "database",
+            "label": "गोळा करा"
+          },
+          {
+            "icon": "shield",
+            "label": "साफ करा"
+          },
+          {
+            "icon": "text",
+            "label": "Tokens (नंबर)"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Scale",
+      "template": "counter_stat",
+      "seconds": 13,
+      "ost": "किती टोकन?",
+      "voiceover": "किती मोठा डेटा? मेटा कंपनीने लामा तीन मॉडेल सुमारे पंधरा ट्रिलियन टोकनवर शिकवलं, असं त्यांच्या रिसर्च पेपरमध्ये लिहिलंय. म्हणजे पंधरा लाख कोटी तुकडे!",
+      "params": {
+        "value": 15000000000000,
+        "label": "१५ लाख कोटी tokens",
+        "sub": "Llama 3 (Meta, 2024)",
+        "ring": 1,
+        "indian": true,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Loop",
+      "template": "cycle_loop",
+      "seconds": 15,
+      "ost": "एक पाऊल = ४ स्टेप्स",
+      "voiceover": "आता ट्रेनिंगचं एक पाऊल बघूया. एक वाक्य द्या. मॉडेल पुढचा टोकन अंदाजाने सांगतं. खरा टोकन आणि अंदाज यांची तुलना करून चूक मोजतात. आणि ती चूक कमी व्हावी म्हणून वजनं थोडी बदलतात.",
+      "params": {
+        "steps": [
+          "वाक्य द्या",
+          "अंदाज",
+          "चूक मोजा",
+          "वजनं सुधारा"
+        ],
+        "center": "Training",
+        "center_icon": "brain",
+        "laps": 1.5,
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Loss",
+      "template": "neural_net",
+      "seconds": 14,
+      "ost": "Loss = चूक किती?",
+      "voiceover": "या चुकीच्या आकड्याला लॉस म्हणतात. सुरुवातीला मॉडेल अगदी रँडम अंदाज करतं, लॉस खूप मोठा. मग चूक मागे पाठवून प्रत्येक वजन थोडं सुधारतात. लाखो पावलांनंतर लॉस हळूहळू खाली येतो.",
+      "params": {
+        "layers": [
+          4,
+          6,
+          6,
+          4
+        ],
+        "inputs": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "outputs": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "backprop": true,
+        "loss": true,
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Math",
+      "template": "matrix_multiply",
+      "seconds": 15,
+      "ost": "प्रत्येक पावलात गुणाकार",
+      "voiceover": "प्रत्येक पावलात मॉडेलच्या अब्जावधी वजनांसोबत प्रचंड गुणाकार-बेरीज होतात. संपूर्ण ट्रेनिंग एकेक गुणाकार करत केलं तर लाखो वर्षंसुद्धा पुरणार नाहीत. म्हणून जीपीयू: हजारो छोटे कोअर एकाच वेळी गुणाकार करतात.",
+      "params": {
+        "phase": "parallel",
+        "note": "हजारो गुणाकार एकाच वेळी",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "GPUs",
+      "template": "counter_stat",
+      "seconds": 14,
+      "ost": "हजारो GPU एकत्र",
+      "voiceover": "आणि एक जीपीयू पुरत नाही. लामा तीनच्या सगळ्यात मोठ्या मॉडेलसाठी मेटाने सोळा हजारपर्यंत एच शंभर जीपीयू एकत्र वापरले. एवढं करूनही ट्रेनिंगला आठवडे ते महिने लागतात.",
+      "params": {
+        "value": 16000,
+        "label": "H100 GPUs",
+        "sub": "Llama 3 405B (Meta, 2024)",
+        "ring": 0.9,
+        "indian": true,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Stages",
+      "template": "flow_chain",
+      "seconds": 14,
+      "ost": "ट्रेनिंगचे ३ टप्पे",
+      "voiceover": "हा मोठा भाग म्हणजे प्री-ट्रेनिंग. त्यानंतर फाइन-ट्यूनिंग: माणसांनी लिहिलेल्या प्रश्न-उत्तरांच्या उदाहरणांवर. आणि शेवटी माणसांचा फीडबॅक: कोणतं उत्तर चांगलं, याला गुण.",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "book",
+            "label": "Pre-training"
+          },
+          {
+            "icon": "users",
+            "label": "Fine-tuning"
+          },
+          {
+            "icon": "star",
+            "label": "Feedback"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "BaseVsChat",
+      "template": "compare_split",
+      "seconds": 13,
+      "ost": "Base model vs Chat model",
+      "voiceover": "हे का लागतं? फक्त प्री-ट्रेनिंग झालेलं मॉडेल प्रश्नाचं उत्तर न देता, कदाचित पुढचा प्रश्नच लिहील! फाइन-ट्यूनिंगनंतर ते नीट संवाद करणारा मदतनीस बनतं.",
+      "params": {
+        "left": {
+          "title": "Base model",
+          "icon": "book",
+          "items": [
+            "फक्त वाक्य पुढे चालवतं",
+            "प्रश्नावर प्रश्न"
+          ]
+        },
+        "right": {
+          "title": "Chat model",
+          "good": true,
+          "icon": "robot",
+          "items": [
+            "प्रश्न समजतं",
+            "उपयोगी उत्तर"
+          ]
+        },
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "template": "flow_chain",
+      "seconds": 15,
+      "ost": "आजचं सार",
+      "voiceover": "तर आजचं सार: प्रचंड डेटा, त्याचे टोकन, आणि पुढचा टोकन ओळखण्याचा खेळ. अंदाज, चूक, सुधारणा, लाखो वेळा, हजारो जीपीयूवर. पण नवीन काम शिकवायला पूर्ण मॉडेल पुन्हा ट्रेन करायचं? नाही!",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "database",
+            "label": "Data → Tokens"
+          },
+          {
+            "icon": "gear",
+            "label": "अंदाज → चूक → सुधार"
+          },
+          {
+            "icon": "brain",
+            "label": "LLM तयार"
+          }
+        ],
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 8,
+      "ost": "मराठी सेन्स",
+      "voiceover": "पुढच्या भागात: लोरा, म्हणजे छोटासा बदल करून मॉडेलला नवीन कौशल्य कसं शिकवायचं. फॉलो करा!",
+      "params": {
+        "host": {
+          "mode": "full",
+          "pose": "wave",
+          "say": "भाग ८: LoRA"
+        }
+      }
+    }
+  ]
+}
