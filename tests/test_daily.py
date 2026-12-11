@@ -21,6 +21,8 @@ class DailyQueueTests(unittest.TestCase):
                        {"id": "c", "part": "3", "topic": "C", "status": "scripted"}]}
         self.assertEqual(daily.next_item(q)["id"], "c")
         q["items"][2]["status"] = "built"
+        self.assertEqual(daily.next_item(q)["id"], "c")
+        q["items"][2]["status"] = "uploaded"
         self.assertEqual(daily.next_item(q)["id"], "b")
         q["items"][1]["status"] = "failed"
         self.assertIsNone(daily.next_item(q))

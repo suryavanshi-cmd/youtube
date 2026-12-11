@@ -128,6 +128,8 @@ jobs:
           ID: ${{ steps.q.outputs.id }}
         run: |
           set -euo pipefail
+          # Format check only (value is never printed): the R2 host is <account id>.r2.cloudflarestorage.com
+          python -c "import os,re,sys; a=os.environ['MX_R2_ACCOUNT_ID'].strip(); ok=bool(re.fullmatch(r'[0-9a-f]{32}', a)); print('MX_R2_ACCOUNT_ID looks like a 32-char hex account id:', ok, '(length', len(a), ')'); sys.exit(0 if ok else 1)"
           python -m explainer r2-upload "explainers/$ID" --upload --expires 604800 > r2.json
           python - <<'EOF' >> "$GITHUB_OUTPUT"
           import json
@@ -190,7 +192,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the MP4 as a run artifact too
-        if: steps.q.outputs.found == 'true'
+        if: always() && steps.q.outputs.found == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.q.outputs.id }}

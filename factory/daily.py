@@ -37,8 +37,9 @@ def save(q: dict, path: Path = QUEUE) -> None:
 
 
 def next_item(q: dict) -> dict | None:
-    """First item still to make. A 'scripted' item (brief written, build failed) is retried before new topics."""
-    for want in ("scripted", "todo"):
+    """First item still to make. An unfinished item ('scripted': build failed, 'built': video made but not stored,
+    since build outputs don't survive between runs) is retried before new topics."""
+    for want in ("built", "scripted", "todo"):
         for i in q["items"]:
             if i.get("status", "todo") == want:
                 return i
