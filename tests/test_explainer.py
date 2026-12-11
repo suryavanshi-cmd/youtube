@@ -73,6 +73,11 @@ class ExplainerTests(unittest.TestCase):
             head = a.read_text(encoding="utf-8").split("---")[1]
             self.assertRegex(head, r"\nname: [a-z-]+")
             self.assertIn("description:", head)
+            self.assertRegex(head, r"\ntools: ", a)
+            self.assertRegex(head, r"\nmodel: (opus|sonnet|haiku|inherit)", a)
+            for sk in re.findall(r"\nskills: (.+)", head):
+                for name in sk.split(","):
+                    self.assertTrue((ROOT / ".claude/skills" / name.strip() / "SKILL.md").exists(), (a, name))
         for sk in (ROOT / ".claude/skills").iterdir():
             text = (sk / "SKILL.md").read_text(encoding="utf-8")
             self.assertTrue(text.startswith("---"), sk)

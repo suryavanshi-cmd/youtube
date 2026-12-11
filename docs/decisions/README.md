@@ -9,3 +9,4 @@
 | 0003 | Sarvam Bulbul is the default realistic Marathi voice; Edge for free drafts |
 | 0004 | Uploads are private; a human publishes from YouTube Studio |
 | 0005 | Shared agent instructions live in AGENTS.md; CLAUDE.md imports it |
+| 0008 | Google Chirp 3 HD (Charon) is the voice for the series and daily cloud videos (refines 0003) |

@@ -22,7 +22,8 @@ python -m explainer build    explainers/<id> [--draft]  # everything + QA
 python -m explainer qa       explainers/<id>            # report + build/<id>/qa/contact.jpg
 python -m explainer upload-cmd explainers/<id>          # prints private upload.py command
 ```
-Realistic Marathi voice: `"voice": {"provider": "sarvam", "voice": "shubh"}` + `export SARVAM_API_KEY=...`
+Series voice (ADR 0008): `"voice": {"provider": "google", "voice": "mr-IN-Chirp3-HD-Charon"}` + `GOOGLE_TTS_API_KEY`;
+alternative `{"provider": "sarvam", "voice": "shubh"}` + `SARVAM_API_KEY`.
 (compare voices: `python -m explainer voice-samples explainers/<id> --voices shubh,manan,shreya,ishita`).
 Offline dry run (no TTS network): `MX_VOICE_PROVIDER=none python -m explainer build ... --draft`.
 Force Cycles for Blender (no GPU / EEVEE fails): `MX_BLENDER_ENGINE=cycles`.
@@ -31,7 +32,9 @@ Force Cycles for Blender (no GPU / EEVEE fails): `MX_BLENDER_ENGINE=cycles`.
 - Content strategy (hooks, simple-Marathi analogies, retention, packaging): [docs/STRATEGY.md](../../../docs/STRATEGY.md)
 - How the pipeline works (timing fit, captions, lip-sync, IK, music, mix): [docs/ALGORITHMS.md](../../../docs/ALGORITHMS.md)
 - Writing guide: [references/marathi-style.md](references/marathi-style.md) · templates: [references/templates-howto.md](references/templates-howto.md)
-- `/make-video <topic>` runs the whole flow · `/new-scene-template` · `/pick-voice` · `/publish-video` (user-only)
+- `/make-video <topic>` runs the whole flow · `/series-episode` next शून्य ते AI part (also the daily cloud run) ·
+  `/cut-short` 60 s cut of a long video · `/fix-daily-run` failed cloud run · `/new-scene-template` · `/pick-voice` ·
+  `/publish-video` (user-only) · `/write-spec` before pipeline code changes
 
 ## Agents (in `.claude/agents/`) — run in this order
 | Step | Agent | Output |
@@ -43,6 +46,9 @@ Force Cycles for Blender (no GPU / EEVEE fails): `MX_BLENDER_ENGINE=cycles`.
 | 5 | `blender-artist` | only when a scene needs new/changed 3D (`explainer/blender/templates/*.py`) |
 | 6 | `render-qa` | builds, looks at frames, fixes timing/layout, reports |
 | 7 | `publisher` | final metadata + the **private** upload command; never publishes |
+| — | `retention-architect` | long-form outline from a Short that worked |
+| — | `channel-analyst` | analytics → next topics, hooks, queue proposals |
+| — | `spec-reviewer` | checks a pipeline-code diff against its spec's ACs |
 
 Run them yourself sequentially with the Agent tool when the user asks for a full video; for a quick
 change (one scene, one line) just do it directly. Each agent's file says exactly what it may edit.
@@ -58,8 +64,8 @@ change (one scene, one line) just do it directly. Each agent's file says exactly
 
 ## Marathi writing for TTS (read `references/marathi-style.md`)
 - Spoken, warm, "आपण/तुम्ही" register; short sentences; one idea per scene; ~12–15 words per 4–5s scene.
-- Write English terms the way they're said, in Devanagari, inside `voiceover`: एआय, सीपीयू, जीपीयू, रॅम,
-  ट्रान्सफॉर्मर, डेटा, मॉडेल. Keep the Latin form in `ost` (`CPU • RAM • GPU`).
+- Audience: 11th/12th and college students. Keep common English tech words in English in `voiceover` and `ost`
+  (`CPU`, `token`, `model`, `training`); for TTS map them once in the brief's `pronunciation` (`{"GPU": "जीपीयू"}`) or use a scene's `spoken_voiceover`.
 - Numbers: say them in words in `voiceover` when ambiguous (“दोन हजार चोवीस”), show digits on screen.
 - Scene 1 = a question or surprising fact in ≤ 3s. Last scene = callback to the hook + CTA.
 
