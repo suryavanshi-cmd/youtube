@@ -43,5 +43,19 @@ class BlenderMcpTests(unittest.TestCase):
         self.assertEqual(blender_engine.MAC_APP, "/Applications/Blender.app/Contents/MacOS/Blender")
 
 
+class HostLookTests(unittest.TestCase):
+    def test_host_look_and_backdrop(self):
+        from explainer.brief import Host
+        h = Host()
+        self.assertEqual((h.look, h.backdrop), ("flat", "none"))  # old briefs render as before
+        h = Host(look="shaded", backdrop="circle", backdrop_color="#FFD43B")
+        self.assertEqual(h.backdrop_color, "#FFD43B")
+        with self.assertRaises(Exception):
+            Host(backdrop_color="yellow")
+        js = (ROOT / "explainer/html/runtime.js").read_text(encoding="utf-8")
+        self.assertIn("h.look === 'shaded'", js)
+        self.assertIn("h.backdrop === 'circle'", js)
+
+
 if __name__ == "__main__":
     unittest.main()

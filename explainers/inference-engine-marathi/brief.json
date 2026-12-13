@@ -62,7 +62,7 @@
   },
   "music": {"source": "procedural", "bpm": 104, "key": "G major", "mood": "playful", "volume": 0.2},
   "theme": {"style": "cartoon", "bg": "#FFFFFF", "ink": "#1D1D24", "primary": "#2F6BFF", "accent": "#FF7A1A", "good": "#1FAA59", "text": "#1D1D24", "muted": "#6B6F80", "grid": false},
-  "host": {"enabled": true, "name": "Gappu", "skin": "#C68B59", "hair": "#22201F", "shirt": "#FF7A1A", "pants": "#2B2D42", "side": "left", "mode": "half"},
+  "host": {"enabled": true, "name": "Gappu", "skin": "#C68B59", "hair": "#22201F", "shirt": "#FF7A1A", "pants": "#2B2D42", "side": "left", "mode": "half", "look": "shaded", "backdrop": "circle", "backdrop_color": "#FFD43B"},
   "captions": {"max_chars": 15},
   "scenes": [
     {"name": "Hook", "engine": "html", "template": "hook_burst", "seconds": 3.6,
@@ -102,7 +102,7 @@
      "ost": "त्याच GPU वर 2–4× जास्त काम",
      "voiceover": "Research paper नुसार, यामुळे जुन्या systems पेक्षा दोन ते चार पट जास्त throughput मिळतो.",
      "spoken_voiceover": "रिसर्च पेपर नुसार, यामुळे जुन्या सिस्टिम्स पेक्षा दोन ते चार पट जास्त थ्रूपुट मिळतो.",
-     "params": {"value": 4, "prefix": "2–", "suffix": "×", "decimals": 0, "label": "जास्त throughput", "sub": "vLLM paper, 2023", "ring": 0.8, "indian": false}},
+     "params": {"value": 4, "prefix": "2–", "suffix": "×", "decimals": 0, "label": "जास्त throughput", "sub": "vLLM paper, 2023", "ring": 0.8, "indian": false, "host": {"backdrop": "none"}}},
     {"name": "Quantization", "engine": "html", "template": "compare_split", "seconds": 7.5,
      "ost": "Trick ३: 4-bit Quantization",
      "voiceover": "llama.cpp सारखे engines model ला 4-bit मध्ये दाबतात. म्हणून सोळा GB चा model चार-पाच GB वर येतो आणि laptop वर चालतो.",
