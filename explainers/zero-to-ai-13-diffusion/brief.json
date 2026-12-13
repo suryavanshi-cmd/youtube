@@ -1,0 +1,475 @@
+{
+  "id": "zero-to-ai-13-diffusion",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शून्य ते AI — भाग १३: फक्त खरखरीतून AI चित्र कसं काढतं? #Shorts",
+  "description": "AI चित्र काढताना सुरुवात होते फक्त खरखरीतून (नॉइज). जाळं प्रत्येक पायरीवर नॉइज ओळखतं, थोडा वजा करतं — आणि हळूहळू चित्र उमटतं. प्रॉम्प्ट वाटाड्यासारखा दिशा देतो, आणि latent युक्तीमुळे आकडे ४८ पट कमी होतात (Stable Diffusion v1, ५१२×५१२).\nआकडे संशोधन पेपर्स (DDPM २०२०, Latent Diffusion, DiT, SD3) आणि कंपनीचे दावे (Stability AI, SDXL Turbo, २०२३) यांतून. (माहिती डिसेंबर २०२६ पर्यंतची)\n\nमालिका: शून्य ते AI — ० आणि १ पासून ChatGPT आणि AI चित्रांपर्यंत.\n\n#मराठी #AI #Marathi #StableDiffusion #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "diffusion",
+    "Stable Diffusion",
+    "AI image",
+    "text to image",
+    "AI चित्र",
+    "Shorts"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2006.11239",
+    "https://ar5iv.labs.arxiv.org/html/2006.11239",
+    "https://arxiv.org/abs/2103.00020",
+    "https://huggingface.co/CompVis/stable-diffusion-v1-4",
+    "https://arxiv.org/abs/2207.12598",
+    "https://arxiv.org/abs/2112.10752",
+    "https://arxiv.org/abs/2212.09748",
+    "https://arxiv.org/abs/2210.02747",
+    "https://arxiv.org/abs/2403.03206",
+    "https://arxiv.org/abs/2311.17042",
+    "https://stability.ai/news-updates/stability-ai-sdxl-turbo"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "denoise_steps",
+      "seconds": 3,
+      "ost": "खरखर → चित्र?!",
+      "voiceover": "फक्त खरखरीतून — AI चित्र कसं काढतं?",
+      "spoken_voiceover": "फक्त खरखरीतून — एआय चित्र कसं काढतं?",
+      "voice_override": {
+        "rate": "+6%"
+      },
+      "params": {
+        "mode": "reverse",
+        "picture": "house",
+        "label": "खरखर → चित्र"
+      }
+    },
+    {
+      "name": "Pixels",
+      "template": "pixel_zoom",
+      "seconds": 10,
+      "ost": "चित्र = आकड्यांची जाळी",
+      "voiceover": "चित्र म्हणजे आकड्यांची जाळी. 512 × 512 चित्र, प्रत्येक बिंदूत तीन रंग — म्हणजे 7,86,432 आकडे!",
+      "spoken_voiceover": "चित्र म्हणजे आकड्यांची जाळी. पाचशे बारा बाय पाचशे बारा चित्र, प्रत्येक बिंदूत तीन रंग — म्हणजे सात लाख शहाऐंशी हजार चारशे बत्तीस आकडे!",
+      "params": {
+        "res": "५१२ × ५१२",
+        "total": "७,८६,४३२ आकडे",
+        "rgb": [
+          255,
+          200,
+          61
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Noise",
+      "template": "denoise_steps",
+      "seconds": 10,
+      "ost": "Noise = खरखर",
+      "voiceover": "आता प्रत्येक आकड्यात रँडम आकडा मिसळा — हा नॉइज, टीव्हीवरची खरखर. थोडा मिसळला, चित्र दिसतं. खूप, तर फक्त खरखर! पण गंमत पुढे आहे…",
+      "spoken_voiceover": "आता प्रत्येक आकड्यात रँडम आकडा मिसळा — हा नॉइज, टीव्हीवरची खरखर. थोडा मिसळला, चित्र दिसतं. खूप, तर फक्त खरखर! पण गंमत पुढे आहे…",
+      "params": {
+        "mode": "forward",
+        "picture": "cat",
+        "label": "जास्त नॉइज = चित्र गायब",
+        "host": {
+          "mode": "corner",
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "Forward",
+      "template": "flow_chain",
+      "seconds": 9,
+      "ost": "बिघडवणं सोपं: १००० पायऱ्या",
+      "voiceover": "चित्र बिघडवणं सोपं. 2020 च्या DDPM पेपरमध्ये खरखर — 1000 छोट्या पायऱ्यांत मिसळली. दुधात साखर विरघळवणं सोपं; परत काढणं कठीण!",
+      "spoken_voiceover": "चित्र बिघडवणं सोपं. दोन हजार वीसच्या डीडीपीएम पेपरमध्ये खरखर — हजार छोट्या पायऱ्यांत मिसळली. दुधात साखर विरघळवणं सोपं; परत काढणं कठीण!",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "image",
+            "label": "चित्र"
+          },
+          {
+            "icon": "drop",
+            "label": "थोडी खरखर"
+          },
+          {
+            "icon": "drop",
+            "label": "जास्त"
+          },
+          {
+            "icon": "cross",
+            "label": "फक्त खरखर"
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Training",
+      "template": "neural_net",
+      "seconds": 11,
+      "ost": "AI चं काम: नॉइज ओळखा!",
+      "voiceover": "मग AI ला काय शिकवतात? खरखरीत चित्र आणि पायरीचा नंबर द्या. प्रश्न: यात कोणता नॉइज मिसळला? अंदाज चुकला की loss, आणि वजनं थोडी फिरवा — भाग चारसारखं.",
+      "spoken_voiceover": "मग एआयला काय शिकवतात? खरखरीत चित्र आणि पायरीचा नंबर द्या. प्रश्न: यात कोणता नॉइज मिसळला? अंदाज चुकला की लॉस, आणि वजनं थोडी फिरवा — भाग चारसारखं.",
+      "params": {
+        "layers": [
+          2,
+          5,
+          5,
+          1
+        ],
+        "inputs": [
+          "चित्र",
+          "पायरी"
+        ],
+        "outputs": [
+          "नॉइज?"
+        ],
+        "backprop": true,
+        "loss": true,
+        "host": {
+          "mode": "corner",
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Reverse",
+      "template": "cycle_loop",
+      "seconds": 11,
+      "ost": "उलटा प्रवास: खरखर → चित्र",
+      "voiceover": "लाखो चित्रांवर शिकून झालं, की उलटं चालवा. सुरुवात फक्त खरखर. जाळं नॉइज ओळखतं, आपण थोडा वजा करतो. पुन्हा, पुन्हा — जसा शिल्पकार दगडातून मूर्ती काढतो!",
+      "spoken_voiceover": "लाखो चित्रांवर शिकून झालं, की उलटं चालवा. सुरुवात फक्त खरखर. जाळं नॉइज ओळखतं, आपण थोडा वजा करतो. पुन्हा, पुन्हा — जसा शिल्पकार दगडातून मूर्ती काढतो!",
+      "params": {
+        "steps": [
+          "नॉइज ओळख",
+          "थोडा वजा कर",
+          "चित्र स्पष्ट"
+        ],
+        "center": "खरखर → चित्र",
+        "center_icon": "image",
+        "laps": 2,
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Seed",
+      "template": "denoise_steps",
+      "seconds": 9,
+      "ost": "वेगळी खरखर = वेगळं चित्र",
+      "voiceover": "सुरुवातीची खरखर एका आकड्यावरून ठरते — त्याला seed म्हणतात. वेगळा seed, वेगळी खरखर, वेगळं चित्र. पण AI ला कसं कळतं — मांजर काढायची, की घर?",
+      "spoken_voiceover": "सुरुवातीची खरखर एका आकड्यावरून ठरते — त्याला सीड म्हणतात. वेगळा सीड, वेगळी खरखर, वेगळं चित्र. पण एआयला कसं कळतं — मांजर काढायची, की घर?",
+      "params": {
+        "mode": "seeds",
+        "pictures": [
+          "house",
+          "cat",
+          "stars"
+        ],
+        "label": "वेगळी खरखर = वेगळं चित्र",
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Prompt",
+      "template": "tokens_attention",
+      "seconds": 12,
+      "ost": "Prompt → आकडे → Attention",
+      "voiceover": "तुमचं वाक्य आधी आकड्यांत बदलतं — भाग सहाचे embeddings. Stable Diffusion v1 मध्ये हे काम CLIP चा text encoder करतो. प्रत्येक पायरीवर जाळं attention ने त्या आकड्यांकडे बघतं.",
+      "spoken_voiceover": "तुमचं वाक्य आधी आकड्यांत बदलतं — भाग सहाचे एम्बेडिंग्स. स्टेबल डिफ्युजन व्ही वन मध्ये हे काम क्लिपचा टेक्स्ट एन्कोडर करतो. प्रत्येक पायरीवर जाळं अटेन्शनने त्या आकड्यांकडे बघतं.",
+      "params": {
+        "tokens": [
+          "टोपी",
+          "घातलेली",
+          "मांजर"
+        ],
+        "focus": 2,
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Guidance",
+      "template": "flow_chain",
+      "seconds": 11,
+      "ost": "Guidance डायल",
+      "voiceover": "प्रत्येक पायरीवर दोन अंदाज: प्रॉम्प्टसह, आणि प्रॉम्प्टशिवाय. फरकाच्या दिशेने जरा जास्त ढकला — जसा वाटाड्या म्हणतो, अजून थोडं उजवीकडे! डायल जास्त, तर प्रॉम्प्ट जास्त पाळतो.",
+      "spoken_voiceover": "प्रत्येक पायरीवर दोन अंदाज: प्रॉम्प्टसह, आणि प्रॉम्प्टशिवाय. फरकाच्या दिशेने जरा जास्त ढकला — जसा वाटाड्या म्हणतो, अजून थोडं उजवीकडे! डायल जास्त, तर प्रॉम्प्ट जास्त पाळतो.",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "text",
+            "label": "प्रॉम्प्टसह अंदाज"
+          },
+          {
+            "icon": "question",
+            "label": "प्रॉम्प्टशिवाय अंदाज"
+          },
+          {
+            "icon": "target",
+            "label": "फरक × डायल"
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Problem",
+      "template": "counter_stat",
+      "seconds": 10,
+      "ost": "१००० वेळा जाळं!",
+      "voiceover": "पण अडचण! DDPM सारखं थेट चित्रावर चालवलं, तर 512 × 512 चित्रासाठी जाळं 1000 वेळा — दर वेळी पावणेआठ लाखांहून जास्त आकडे. मग युक्ती काय?",
+      "spoken_voiceover": "पण अडचण! डीडीपीएमसारखं थेट चित्रावर चालवलं, तर पाचशे बारा बाय पाचशे बारा चित्रासाठी जाळं हजार वेळा — दर वेळी पावणेआठ लाखांहून जास्त आकडे. मग युक्ती काय?",
+      "params": {
+        "value": 1000,
+        "label": "वेळा जाळं चालवायचं",
+        "sub": "५१२×५१२ · दर पायरीला ७,८६,४३२ आकडे",
+        "ring": 1,
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Latent",
+      "template": "bar_chart",
+      "seconds": 13,
+      "ost": "Latent: ४८ पट लहान!",
+      "voiceover": "चित्र आधी छोट्या रफ स्केचमध्ये दाबा — याला latent म्हणतात. Stable Diffusion v1 मध्ये फक्त — 16,384 आकडे, 48 पट कमी! शेवटी decoder ते मोठं चित्र रंगवतो.",
+      "spoken_voiceover": "चित्र आधी छोट्या रफ स्केचमध्ये दाबा — याला लेटंट म्हणतात. स्टेबल डिफ्युजन व्ही वन मध्ये फक्त — सोळा हजार तीनशे चौऱ्याऐंशी आकडे, अठ्ठेचाळीस पट कमी! शेवटी डिकोडर ते मोठं चित्र रंगवतो.",
+      "voice_override": {
+        "rate": "-3%"
+      },
+      "params": {
+        "title": "आकडे किती? (SD v1, ५१२×५१२)",
+        "bars": [
+          {
+            "label": "पूर्ण चित्र ५१२×५१२×३",
+            "value": 786432
+          },
+          {
+            "label": "लेटंट ६४×६४×४",
+            "value": 16384
+          }
+        ],
+        "unit": "",
+        "highlight": 1,
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "NewBrain",
+      "template": "compare_split",
+      "seconds": 14,
+      "ost": "U-Net → Transformer",
+      "voiceover": "जाळंही बदललं: आधी U-Net, मग 2022 च्या DiT पेपरपासून transformer — स्केचच्या तुकड्यांवर. SD3 च्या पेपरनुसार मॉडेल खरखर ते चित्र सरळ रस्ता शिकतं — diffusion चंच नवं रूप. सरळ रस्ता, म्हणजे कमी पायऱ्या… किती कमी?",
+      "spoken_voiceover": "जाळंही बदललं: आधी यू-नेट, मग दोन हजार बावीसच्या डीआयटी पेपरपासून ट्रान्सफॉर्मर — स्केचच्या तुकड्यांवर. एसडी थ्रीच्या पेपरनुसार मॉडेल खरखर ते चित्र सरळ रस्ता शिकतं — डिफ्युजनचंच नवं रूप. सरळ रस्ता, म्हणजे कमी पायऱ्या… किती कमी?",
+      "params": {
+        "left": {
+          "title": "आधी: U-Net",
+          "icon": "network",
+          "items": [
+            "DDPM (२०२०)",
+            "SD v1"
+          ],
+          "good": false
+        },
+        "right": {
+          "title": "नंतर: ट्रान्सफॉर्मर",
+          "icon": "brain",
+          "items": [
+            "स्केचचे तुकडे (DiT, २०२२)",
+            "सरळ रस्ता (SD3 पेपर)"
+          ],
+          "good": true
+        },
+        "vs": "→",
+        "host": {
+          "mode": "corner",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Turbo",
+      "template": "spec_card",
+      "seconds": 14,
+      "ost": "५० पायऱ्या → १!",
+      "voiceover": "हळू शिक्षक-मॉडेल विद्यार्थ्याला मोठ्या उड्या शिकवतो. Stability AI च्या मते, 2023 चं SDXL Turbo: 50 पायऱ्यांवरून — फक्त 1! A100 GPU वर 512 × 512 चित्र — 207 मिलिसेकंदांत.",
+      "spoken_voiceover": "हळू शिक्षक-मॉडेल विद्यार्थ्याला मोठ्या उड्या शिकवतो. स्टेबिलिटी एआयच्या मते, दोन हजार तेवीसचं एसडीएक्सएल टर्बो: पन्नास पायऱ्यांवरून — फक्त एक! ए शंभर जीपीयूवर पाचशे बारा बाय पाचशे बारा चित्र — दोनशे सात मिलिसेकंदांत.",
+      "voice_override": {
+        "rate": "-3%"
+      },
+      "params": {
+        "name": "SDXL Turbo",
+        "maker": "Stability AI चा दावा (२०२३)",
+        "kind": "ai",
+        "badge": "१ पायरी",
+        "stats": [
+          {
+            "icon": "target",
+            "label": "पायऱ्या",
+            "value": "५० → १"
+          },
+          {
+            "icon": "clock",
+            "label": "५१२×५१२ चित्र",
+            "value": "२०७ ms"
+          },
+          {
+            "icon": "chip",
+            "label": "GPU",
+            "value": "A100"
+          }
+        ],
+        "host": {
+          "mode": "half",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Limits",
+      "template": "list_reveal",
+      "seconds": 11,
+      "ost": "मर्यादा: अक्षरं, चेहरे",
+      "voiceover": "पण मर्यादा आहेत. Stable Diffusion v1 च्या model card नुसार ते वाचता येणारी अक्षरं काढू शकत नव्हतं, चेहरेही बिघडू शकत. SD3 च्या पेपरने अक्षरांत सुधारणा दाखवली.",
+      "spoken_voiceover": "पण मर्यादा आहेत. स्टेबल डिफ्युजन व्ही वनच्या मॉडेल कार्डनुसार ते वाचता येणारी अक्षरं काढू शकत नव्हतं, चेहरेही बिघडू शकत. एसडी थ्रीच्या पेपरने अक्षरांत सुधारणा दाखवली.",
+      "params": {
+        "title": "मर्यादा",
+        "points": [
+          "SD v1: वाचता येणारी अक्षरं नाहीत",
+          "SD v1: चेहरे बिघडू शकतात",
+          "SD3 पेपर: अक्षरं सुधारली"
+        ],
+        "icons": [
+          "text",
+          "user",
+          "check"
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "template": "denoise_steps",
+      "seconds": 10,
+      "ost": "आजचं सार",
+      "voiceover": "थोडक्यात: खरखर साफ करणारं जाळं. प्रॉम्प्ट म्हणजे वाटाड्या. आधी छोटं स्केच, मग मोठं चित्र. आणि ते चित्रं कापून-चिकटवत नाही — बहुतेक वेळा शिकलेल्या नमुन्यांतून नवं बनवतं.",
+      "spoken_voiceover": "थोडक्यात: खरखर साफ करणारं जाळं. प्रॉम्प्ट म्हणजे वाटाड्या. आधी छोटं स्केच, मग मोठं चित्र. आणि ते चित्रं कापून-चिकटवत नाही — बहुतेक वेळा शिकलेल्या नमुन्यांतून नवं बनवतं.",
+      "params": {
+        "mode": "reverse",
+        "picture": "cat",
+        "latent": true,
+        "label": "छोटं स्केच → मोठं चित्र",
+        "host": {
+          "mode": "corner",
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 8,
+      "ost": "शून्य ते AI — भाग १३",
+      "voiceover": "शून्य ते AI, भाग 13. पुढचा भाग लवकरच — फॉलो करा! कारण पुढचं चित्रही सुरू होईल… फक्त खरखरीतून.",
+      "spoken_voiceover": "शून्य ते एआय, भाग तेरा. पुढचा भाग लवकरच — फॉलो करा! कारण पुढचं चित्रही सुरू होईल… फक्त खरखरीतून.",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग १३: Diffusion",
+        "icons": [
+          "image",
+          "brain",
+          "chip"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      }
+    }
+  ]
+}
