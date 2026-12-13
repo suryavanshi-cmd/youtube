@@ -14,7 +14,7 @@ from explainer.engines import blender_engine
 from explainer.paths import BLENDER, ROOT
 from explainer.templates import registry
 
-STUDIO = ["studio_gate", "studio_switch", "studio_chip"]
+STUDIO = ["studio_gate", "studio_switch", "studio_chip", "studio_pc"]
 BENCH = ROOT / "explainers" / "studio-benchmark-15s" / "brief.json"
 EP2 = ROOT / "explainers" / "zero-to-ai-02-logic-gates" / "brief.json"
 HAS_BPY = importlib.util.find_spec("bpy") is not None
@@ -118,7 +118,8 @@ class StudioStyleTests(unittest.TestCase):
     @unittest.skipUnless(HAS_BPY, "needs the bpy module (pip install bpy==5.2.*)")
     def test_every_studio_template_renders_a_frame(self):
         with tempfile.TemporaryDirectory() as d:
-            for name, params in (("studio_gate", {"gate": "adder"}), ("studio_switch", {}), ("studio_chip", {"count_to": 1000})):
+            for name, params in (("studio_gate", {"gate": "adder"}), ("studio_switch", {}), ("studio_chip", {"count_to": 1000}),
+                                 ("studio_pc", {"focus": "flow"})):
                 with self.subTest(name=name):
                     job = _job(params, name)
                     job.update(out=str(Path(d) / name), only_frame=20)

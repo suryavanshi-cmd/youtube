@@ -1,0 +1,127 @@
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from factory import cloud_scheduler as cs
+
+
+class CloudSchedulerTests(unittest.TestCase):
+    def test_pick_next_skips_completed_and_disabled(self):
+        schedule = {
+            "queue": [
+                {"id": "vid-1", "brief": "explainers/zero-to-ai", "enabled": True},
+                {"id": "vid-2", "brief": "explainers/zero-to-ai", "enabled": False},
+                {"id": "vid-3", "brief": "explainers/zero-to-ai", "enabled": True},
+            ]
+        }
+        ledger = {"entries": [{"id": "vid-1", "status": "uploaded_private"}]}
+        nxt = cs.pick_next_item(schedule, ledger)
+        self.assertIsNotNone(nxt)
+        self.assertEqual(nxt["id"], "vid-3")
+
+    def test_build_private_upload_args_enforces_private_only(self):
+        with tempfile.TemporaryDirectory() as td:
+            meta = Path(td) / "demo.json"
+            meta.write_text(json.dumps({
+                "file": "videos/demo.mp4",
+                "title": "Demo Marathi Title",
+                "description": "Demo desc",
+                "tags": ["मराठी", "AI"],
+                "category": "27",
+                "made_for_kids": False,
+                "channel": "marathi_sense",
+            }), encoding="utf-8")
+            args = cs.build_private_upload_args(meta)
+            self.assertIn("--privacy", args)
+            self.assertEqual(args[args.index("--privacy") + 1], "private")
+            self.assertIn("--not-made-for-kids", args)
+            self.assertNotIn("--approve-publish", args)
+            self.assertNotIn("--publish-at", args)
+            self.assertNotIn("public", args)
+            self.assertNotIn("unlisted", args)
+
+            # Secondary channel adds --channel flag
+            args_ch = cs.build_private_upload_args(meta, channel="fakt_60_seconds")
+            self.assertIn("--channel", args_ch)
+            self.assertEqual(args_ch[args_ch.index("--channel") + 1], "fakt_60_seconds")
+
+    def test_run_item_full_mocked_r2_and_youtube_private_draft(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            bid = "demo-cloud"
+            (root / "explainers" / bid).mkdir(parents=True)
+            (root / "explainers" / bid / "brief.json").write_text("{}", encoding="utf-8")
+            (root / "build" / bid / "qa").mkdir(parents=True)
+            (root / "build" / bid / "qa" / "report.json").write_text(
+                json.dumps({"ok": True, "seconds": 62.5, "lufs": -14.1}), encoding="utf-8"
+            )
+            (root / "build" / bid / "qa" / "contact.jpg").write_bytes(b"jpg")
+            (root / "videos").mkdir(parents=True)
+            (root / "videos" / f"{bid}.mp4").write_bytes(b"mp4data")
+            (root / "videos" / f"{bid}.jpg").write_bytes(b"jpg")
+            (root / "videos" / f"{bid}.json").write_text(json.dumps({
+                "file": f"videos/{bid}.mp4",
+                "title": "Cloud Demo",
+                "description": "Desc",
+                "tags": ["AI"],
+                "category": "27",
+                "made_for_kids": False,
+                "channel": "marathi_sense",
+            }), encoding="utf-8")
+            ledger_path = root / "factory" / "published_ledger.json"
+
+            calls = []
+            def _fake_run(cmd, *, env=None):
+                calls.append(cmd)
+                res = mock.MagicMock()
+                if any("upload.py" in str(c) for c in cmd):
+                    res.stdout = "Upload accepted: https://www.youtube.com/watch?v=AbCdEf12345\nVisibility: private\n"
+                else:
+                    res.stdout = "OK\n"
+                return res
+
+            r2_uploads = []
+            def _fake_r2(path, key=None, **kw):
+                r2_uploads.append((Path(path).name, key, kw.get("dry_run")))
+                return {"url": f"https://r2.example.com/{key}"}
+
+            sched = {"default_voice_provider": "google", "default_voice": "mr-IN-Chirp3-HD-Charon", "queue": []}
+            ledger = {"entries": []}
+            item = {"id": bid, "brief": f"explainers/{bid}", "channel": "marathi_sense"}
+
+            with mock.patch.object(cs, "ROOT", root), \
+                 mock.patch.object(cs, "_run_cmd", side_effect=_fake_run), \
+                 mock.patch.object(cs.storage, "r2_ready", return_value=(True, [])), \
+                 mock.patch.object(cs.storage, "upload_to_r2", side_effect=_fake_r2), \
+                 mock.patch.dict(os.environ, {"YOUTUBE_TOKEN_JSON": "{}"}, clear=False):
+                entry = cs.run_item(item, schedule=sched, ledger=ledger, ledger_path=ledger_path)
+
+            self.assertEqual(entry["status"], "uploaded_private")
+            self.assertEqual(entry["youtube_id"], "AbCdEf12345")
+            self.assertEqual(entry["studio_url"], "https://studio.youtube.com/video/AbCdEf12345/edit")
+            self.assertIn(f"/{bid}.mp4", entry["r2_url"])
+            self.assertEqual(len(r2_uploads), 3)
+            self.assertTrue(ledger_path.is_file())
+            saved = json.loads(ledger_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(saved["entries"]), 1)
+
+    def test_schedule_and_workflow_files_valid(self):
+        sched = cs.load_schedule()
+        self.assertEqual(sched["runs_per_day"], 2)
+        self.assertGreaterEqual(len(sched["queue"]), 1)
+        for item in sched["queue"]:
+            self.assertTrue((cs.ROOT / item["brief"] / "brief.json").is_file(), item)
+
+        wf = (cs.ROOT / ".github" / "workflows" / "daily-factory.yml").read_text(encoding="utf-8")
+        self.assertIn("cron: '30 3 * * *'", wf)
+        self.assertIn("cron: '30 14 * * *'", wf)
+        self.assertIn("factory.cloud_scheduler", wf)
+        self.assertNotIn("--approve-publish", wf)
+        self.assertNotIn("--privacy public", wf)
+
+
+if __name__ == "__main__":
+    unittest.main()

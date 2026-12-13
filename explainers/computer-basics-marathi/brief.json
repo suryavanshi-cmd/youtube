@@ -1,0 +1,486 @@
+{
+  "id": "computer-basics-marathi",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "एका टॅपमागे ६ भागांची टीम! CPU, GPU, RAM, SSD सोप्या मराठीत #Shorts",
+  "description": "संगणक म्हणजे एक घर: CPU आचारी, RAM कामाचं टेबल, स्टोरेज गोडाऊन, GPU हजारो मदतनीस. फोटोवर टॅप केल्यावर आत काय घडतं, सोप्या चित्रात.\nRAM आणि स्टोरेज यातला फरक समजला, तर पुढचा लॅपटॉप-फोन घेताना चूक होणार नाही. (माहिती डिसेंबर २०२६ पर्यंतची)\n\n#मराठी #Marathi #CPU #GPU #संगणक #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "संगणक",
+    "computer basics",
+    "CPU",
+    "GPU",
+    "RAM",
+    "SSD",
+    "Shorts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Random-access_memory",
+    "https://en.wikipedia.org/wiki/Computer_data_storage",
+    "https://en.wikipedia.org/wiki/Central_processing_unit",
+    "https://en.wikipedia.org/wiki/Clock_rate",
+    "https://en.wikipedia.org/wiki/Multi-core_processor",
+    "https://www.apple.com/macbook-air/specs/",
+    "https://store.steampowered.com/hwsurvey/",
+    "https://en.wikipedia.org/wiki/Solid-state_drive",
+    "https://en.wikipedia.org/wiki/Hard_disk_drive",
+    "https://en.wikipedia.org/wiki/Graphics_processing_unit",
+    "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+    "https://en.wikipedia.org/wiki/GeForce_RTX_50_series",
+    "https://en.wikipedia.org/wiki/Motherboard",
+    "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)",
+    "https://www.tomshardware.com/features/ssd-vs-hdd-hard-drive-difference/2"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "blender",
+      "template": "studio_pc",
+      "seconds": 3,
+      "ost": "एक टॅप, ६ भाग!",
+      "voiceover": "एक टॅप — आणि आत सहा भाग धावू लागतात!",
+      "voice_override": {
+        "rate": "+6%"
+      },
+      "params": {
+        "focus": "all"
+      }
+    },
+    {
+      "name": "House map",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 9,
+      "ost": "संगणक = एक घर",
+      "voiceover": "संगणक म्हणजे सहा भागांची टीम, अगदी एका घरासारखी. शेवटी पाहू, फोटो उघडताना ही टीम काय करते.",
+      "params": {
+        "items": [
+          {
+            "icon": "chip",
+            "label": "CPU: आचारी"
+          },
+          {
+            "icon": "book",
+            "label": "RAM: टेबल"
+          },
+          {
+            "icon": "database",
+            "label": "स्टोरेज: गोडाऊन"
+          },
+          {
+            "icon": "users",
+            "label": "GPU: मदतनीस"
+          },
+          {
+            "icon": "gear",
+            "label": "मदरबोर्ड: रस्ते"
+          },
+          {
+            "icon": "bolt",
+            "label": "पॉवर: वीज"
+          }
+        ],
+        "cols": 2,
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "CPU chef",
+      "engine": "blender",
+      "template": "studio_pc",
+      "seconds": 9,
+      "ost": "CPU = आचारी",
+      "voiceover": "CPU म्हणजे घरातला आचारी. तो पाककृतीतली एक-एक पायरी, खूप वेगाने पूर्ण करतो. पण त्याचा वेग मोजतात कसा?",
+      "spoken_voiceover": "सीपीयू म्हणजे घरातला आचारी. तो पाककृतीतली एक-एक पायरी, खूप वेगाने पूर्ण करतो. पण त्याचा वेग मोजतात कसा?",
+      "params": {
+        "focus": "cpu"
+      }
+    },
+    {
+      "name": "Clock GHz",
+      "engine": "html",
+      "template": "clock_tick",
+      "seconds": 10,
+      "ost": "३ GHz = ३०० कोटी टिक",
+      "voiceover": "CPU च्या आत एक घड्याळ टिक-टिक करतं. 3 GHz म्हणजे? — सेकंदाला 300 कोटी टिक! पण जास्त टिक म्हणजे नेहमी जास्त वेग नाही.",
+      "spoken_voiceover": "सीपीयूच्या आत एक घड्याळ टिक-टिक करतं. तीन गिगाहर्ट्झ म्हणजे? — सेकंदाला तीनशे कोटी टिक! पण जास्त टिक म्हणजे नेहमी जास्त वेग नाही.",
+      "params": {
+        "ghz": 3,
+        "big": "३०० कोटी",
+        "label": "टिक / सेकंद",
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Cores",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 9,
+      "ost": "कोअर = आणखी आचारी",
+      "voiceover": "एकाच वेळी काम करणारे आचारी म्हणजे कोअर. आजच्या लॅपटॉपमध्ये साधारण 6 ते 16 कोअर. पण प्रत्येक काम सगळे आचारी वापरत नाही.",
+      "spoken_voiceover": "एकाच वेळी काम करणारे आचारी म्हणजे कोअर. आजच्या लॅपटॉपमध्ये साधारण सहा ते सोळा कोअर. पण प्रत्येक काम सगळे आचारी वापरत नाही.",
+      "params": {
+        "value": 16,
+        "prefix": "६–",
+        "suffix": "",
+        "label": "कोअर (लॅपटॉप, साधारण)",
+        "sub": "कोअर = एकाच वेळी काम करणारे आचारी",
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "RAM table",
+      "engine": "blender",
+      "template": "studio_pc",
+      "seconds": 9,
+      "ost": "RAM = कामाचं टेबल",
+      "voiceover": "RAM म्हणजे आचाऱ्याचं कामाचं टेबल. आत्ता वापरातलं सगळं इथे, जवळ आणि खूप वेगवान. पण या टेबलचं एक गुपित आहे!",
+      "spoken_voiceover": "रॅम म्हणजे आचाऱ्याचं कामाचं टेबल. आत्ता वापरातलं सगळं इथे, जवळ आणि खूप वेगवान. पण या टेबलचं एक गुपित आहे!",
+      "params": {
+        "focus": "ram"
+      }
+    },
+    {
+      "name": "RAM forgets",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 10,
+      "ost": "वीज गेली, टेबल रिकामं!",
+      "voiceover": "वीज गेली की हे टेबल रिकामं होतं! म्हणून सेव्ह न केलेलं काम हरवू शकतं. लॅपटॉपमध्ये साधारण 8 ते 16 GB RAM असते.",
+      "spoken_voiceover": "वीज गेली की हे टेबल रिकामं होतं! म्हणून सेव्ह न केलेलं काम हरवू शकतं. लॅपटॉपमध्ये साधारण आठ ते सोळा जीबी रॅम असते.",
+      "voice_override": {
+        "rate": "-3%"
+      },
+      "params": {
+        "left": {
+          "title": "वीज चालू",
+          "icon": "bolt",
+          "items": [
+            "टेबलवर सामान",
+            "ॲप्स उघडे"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "वीज बंद",
+          "icon": "cross",
+          "items": [
+            "टेबल रिकामं",
+            "न सेव्ह केलेलं गेलं"
+          ],
+          "good": false
+        },
+        "vs": "→",
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Storage godown",
+      "engine": "html",
+      "template": "memory_shelves",
+      "seconds": 10,
+      "ost": "स्टोरेज = गोडाऊन",
+      "voiceover": "स्टोरेज म्हणजे घराचं गोडाऊन. फोटो, ॲप्स इथे राहतात, वीज बंद असली तरी. फोनवरचे 128 GB बहुतेक वेळा स्टोरेजचे, RAM चे नाही!",
+      "spoken_voiceover": "स्टोरेज म्हणजे घराचं गोडाऊन. फोटो, ॲप्स इथे राहतात, वीज बंद असली तरी. फोनवरचे एकशे अठ्ठावीस जीबी बहुतेक वेळा स्टोरेजचे, रॅमचे नाही!",
+      "params": {
+        "items": [
+          {
+            "name": "RAM",
+            "what": "कामाचं टेबल",
+            "time": "खूप जलद, तात्पुरतं",
+            "icon": "bolt"
+          },
+          {
+            "name": "स्टोरेज",
+            "what": "गोडाऊन",
+            "time": "कायम राहतं",
+            "icon": "database"
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "SSD vs HDD",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 11,
+      "ost": "SSD विरुद्ध HDD",
+      "voiceover": "HDD मध्ये फिरणारी तबकडी असते; SSD मध्ये हलणारा भाग नाही, म्हणून ती कित्येक पट वेगवान. आणि आता येतात — हजारो मदतनीस!",
+      "spoken_voiceover": "एचडीडीमध्ये फिरणारी तबकडी असते; एसएसडीमध्ये हलणारा भाग नाही, म्हणून ती कित्येक पट वेगवान. आणि आता येतात — हजारो मदतनीस!",
+      "params": {
+        "left": {
+          "title": "HDD",
+          "icon": "gear",
+          "items": [
+            "फिरणारी तबकडी",
+            "१००–३०० MB/s"
+          ],
+          "good": false
+        },
+        "right": {
+          "title": "SSD",
+          "icon": "chip",
+          "items": [
+            "हलणारा भाग नाही",
+            "~५०० MB/s ते जास्त"
+          ],
+          "good": true
+        },
+        "vs": "VS",
+        "host": {
+          "mode": "corner",
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "GPU helpers",
+      "engine": "html",
+      "template": "cpu_vs_gpu",
+      "seconds": 10,
+      "ost": "GPU = हजारो मदतनीस",
+      "voiceover": "GPU म्हणजे हजारो छोटे मदतनीस. प्रत्येकाचं काम छोटं आणि सोपं, पण सगळे एकाच वेळी. स्क्रीनचे लाखो पिक्सेल रंगवायला हेच हवेत.",
+      "spoken_voiceover": "जीपीयू म्हणजे हजारो छोटे मदतनीस. प्रत्येकाचं काम छोटं आणि सोपं, पण सगळे एकाच वेळी. स्क्रीनचे लाखो पिक्सेल रंगवायला हेच हवेत.",
+      "params": {
+        "phase": "race",
+        "cpu_label": "CPU",
+        "gpu_label": "GPU",
+        "note": "एकाच वेळी हजारो कामं",
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "RTX 5090 cores",
+      "engine": "blender",
+      "template": "studio_chip",
+      "seconds": 9,
+      "ost": "२१,७६० मदतनीस!",
+      "voiceover": "उदाहरण? NVIDIA च्या मते RTX 5090 मध्ये — 21,760 कोअर! पण हे कोअर छोटे, साधे असतात, CPU सारखे नाहीत.",
+      "spoken_voiceover": "उदाहरण? एनव्हिडियाच्या मते आरटीएक्स पन्नास नव्वद मध्ये — एकवीस हजार सातशे साठ कोअर! पण हे कोअर छोटे, साधे असतात, सीपीयूसारखे नाहीत.",
+      "voice_override": {
+        "rate": "-3%"
+      },
+      "params": {
+        "count_to": 21760,
+        "label": "RTX 5090"
+      }
+    },
+    {
+      "name": "Roads power doors",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 11,
+      "ost": "रस्ते • वीज • दारं",
+      "voiceover": "मदरबोर्ड म्हणजे घरातले रस्ते, सगळे भाग जोडतात. पॉवर सप्लाय म्हणजे वीज जोडणी. कीबोर्ड-माउस आत येण्याचं दार, स्क्रीन बाहेर पाहण्याची खिडकी.",
+      "params": {
+        "items": [
+          {
+            "icon": "gear",
+            "label": "मदरबोर्ड: रस्ते"
+          },
+          {
+            "icon": "bolt",
+            "label": "पॉवर सप्लाय: वीज"
+          },
+          {
+            "icon": "book",
+            "label": "कीबोर्ड-माउस: दार"
+          },
+          {
+            "icon": "phone",
+            "label": "स्क्रीन: खिडकी"
+          }
+        ],
+        "cols": 2,
+        "host": {
+          "mode": "corner",
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "Photo walk 1",
+      "engine": "blender",
+      "template": "studio_pc",
+      "seconds": 10,
+      "ost": "फोटो उघडताना: १",
+      "voiceover": "फोटोवर टॅप केल्यावर काय होतं? सोपं चित्र पाहू. गोडाऊनमधून फोटो निघतो, आणि RAM च्या टेबलवर येतो.",
+      "spoken_voiceover": "फोटोवर टॅप केल्यावर काय होतं? सोपं चित्र पाहू. गोडाऊनमधून फोटो निघतो, आणि रॅमच्या टेबलवर येतो.",
+      "params": {
+        "focus": "flow"
+      }
+    },
+    {
+      "name": "Photo walk 2",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 11,
+      "ost": "फोटो उघडताना: २",
+      "voiceover": "CPU पायऱ्या ठरवतो. GPU लाखो पिक्सेल एकाच वेळी रंगवतो. आणि स्क्रीनवर फोटो, सेकंदाच्या छोट्या भागात! पण AI ला GPU च का लागतो?",
+      "spoken_voiceover": "सीपीयू पायऱ्या ठरवतो. जीपीयू लाखो पिक्सेल एकाच वेळी रंगवतो. आणि स्क्रीनवर फोटो, सेकंदाच्या छोट्या भागात! पण एआयला जीपीयूच का लागतो?",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "chip",
+            "label": "CPU: पायऱ्या"
+          },
+          {
+            "icon": "users",
+            "label": "GPU: पिक्सेल"
+          },
+          {
+            "icon": "phone",
+            "label": "स्क्रीन"
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Why GPU for AI",
+      "engine": "html",
+      "template": "matrix_multiply",
+      "seconds": 11,
+      "ost": "AI = हजारो गुणाकार",
+      "voiceover": "कारण AI म्हणजे — अगणित साधे गुणाकार, एकाच वेळी. हेच तर हजारो मदतनीसांचं काम! छोटी AI कामं CPU पण करतो, मोठ्यांसाठी GPU.",
+      "spoken_voiceover": "कारण एआय म्हणजे — अगणित साधे गुणाकार, एकाच वेळी. हेच तर हजारो मदतनीसांचं काम! छोटी एआय कामं सीपीयू पण करतो, मोठ्यांसाठी जीपीयू.",
+      "voice_override": {
+        "rate": "-3%"
+      },
+      "params": {
+        "phase": "parallel",
+        "note": "सगळे गुणाकार एकाच वेळी",
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 10,
+      "ost": "एका नजरेत घर",
+      "voiceover": "थोडक्यात: CPU आचारी, RAM टेबल, स्टोरेज गोडाऊन, GPU मदतनीस, मदरबोर्ड रस्ते, आणि पॉवर सप्लाय वीज.",
+      "spoken_voiceover": "थोडक्यात: सीपीयू आचारी, रॅम टेबल, स्टोरेज गोडाऊन, जीपीयू मदतनीस, मदरबोर्ड रस्ते, आणि पॉवर सप्लाय वीज.",
+      "params": {
+        "title": "संगणक = घर",
+        "points": [
+          "CPU: आचारी",
+          "RAM: टेबल",
+          "स्टोरेज: गोडाऊन",
+          "GPU: मदतनीस",
+          "मदरबोर्ड: रस्ते",
+          "पॉवर: वीज"
+        ],
+        "icons": [
+          "chip",
+          "bolt",
+          "database",
+          "users",
+          "gear",
+          "bolt"
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "engine": "html",
+      "template": "host_talk",
+      "seconds": 7,
+      "ost": "एक टॅप, एक टीम",
+      "voiceover": "पुढच्या वेळी फोटो उघडताना ही टीम आठवा. अशाच सोप्या माहितीसाठी फॉलो करा! आणि लक्षात ठेवा — एक टॅप…",
+      "spoken_voiceover": "पुढच्या वेळी फोटो उघडताना ही टीम आठवा. अशाच सोप्या माहितीसाठी फॉलो करा! आणि लक्षात ठेवा — एक टॅप!",
+      "params": {
+        "title": "संगणक कसा चालतो?",
+        "sub": "फॉलो करा",
+        "icons": [
+          "chip",
+          "bulb"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      }
+    }
+  ]
+}

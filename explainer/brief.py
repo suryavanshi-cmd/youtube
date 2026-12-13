@@ -35,12 +35,13 @@ class Format(BaseModel):
 class Voice(BaseModel):
     provider: Literal["sarvam", "google", "edge", "elevenlabs", "file", "none"] = "edge"
     # sarvam: shubh | manan (male), shreya | ishita (female)   — SARVAM_API_KEY
-    # google: mr-IN-Chirp3-HD-<Name> e.g. mr-IN-Chirp3-HD-Charon — GOOGLE_TTS_API_KEY
+    # google: mr-IN-Chirp3-HD-<Name> e.g. mr-IN-Chirp3-HD-Aoede — GOOGLE_TTS_API_KEY or gcloud ADC
     # edge:   mr-IN-AarohiNeural | mr-IN-ManoharNeural (free)
     voice: str = "mr-IN-AarohiNeural"
     rate: str = "+6%"
     pitch: str = "+0Hz"
     model: str = ""  # sarvam: bulbul:v3 (default) | bulbul:v4-flash ; elevenlabs: eleven_v3
+    project: str | None = None  # optional GCP quota project for Google Cloud TTS ADC
     temperature: float | None = Field(default=None, ge=0.01, le=2.0)  # sarvam expressiveness
     loudness: float | None = Field(default=None, ge=0.5, le=2.0)  # sarvam output gain
     enable_preprocessing: bool = True  # sarvam number/date/acronym normalization
@@ -66,13 +67,14 @@ class Music(BaseModel):
     file: str | None = None  # licensed track when source == "file"
     bpm: int = 120
     key: Literal["A minor", "C minor", "D minor", "E minor", "G major", "C major"] = "A minor"
-    mood: Literal["pulse", "calm", "epic", "playful"] = "pulse"
+    mood: Literal["pulse", "calm", "epic", "playful", "lofi"] = "pulse"  # lofi = swung jazzy bed + vinyl (archive style)
     volume: float = Field(0.32, ge=0.0, le=1.0)
     duck: bool = True
 
 
 class Theme(BaseModel):
-    style: Literal["neon", "cartoon"] = "neon"  # cartoon = white paper, ink outlines, hand-drawn wobble
+    style: Literal["neon", "cartoon", "archive"] = "neon"  # cartoon = white paper, ink outlines, hand-drawn wobble;
+    # archive = paper/void canvases, 3 colours, 12fps boil, grain, hard cuts (docs/styles/ARCHIVE_STYLE.md)
     ink: str = "#1D1D24"  # outline / text colour in cartoon style
     bg: str = "#05070D"
     primary: str = "#00D4FF"
@@ -124,7 +126,7 @@ class Cue(BaseModel):
     word: str
     occurrence: int = Field(default=1, ge=1)
     action: str = "highlight"
-    sfx: Literal["pop", "tick", "whoosh", "ding", "buzz", "key"] | None = None
+    sfx: Literal["pop", "tick", "whoosh", "ding", "buzz", "key", "scribble", "paper", "shutter", "thud"] | None = None
 
 
 class Scene(BaseModel):
@@ -303,12 +305,15 @@ def load(path: str | Path) -> Brief:
         raise ValueError(f"{p}: invalid JSON: {e}") from e
     import os
 
-    if os.environ.get("MX_VOICE_PROVIDER"):  # e.g. MX_VOICE_PROVIDER=none|edge for previews
+    if os.environ.get("MX_VOICE_PROVIDER"):  # e.g. MX_VOICE_PROVIDER=none|edge|google
         prov = os.environ["MX_VOICE_PROVIDER"]
         v = data.setdefault("voice", {})
         v["provider"] = prov
-        if prov == "edge" and not os.environ.get("MX_VOICE") and not str(v.get("voice", "")).endswith("Neural"):
+        cur_voice = str(v.get("voice", ""))
+        if prov == "edge" and not os.environ.get("MX_VOICE") and not cur_voice.endswith("Neural"):
             v["voice"] = "mr-IN-ManoharNeural"
+        elif prov == "google" and not os.environ.get("MX_VOICE") and "-Chirp" not in cur_voice and "-Wavenet" not in cur_voice and "-Neural2" not in cur_voice:
+            v["voice"] = "mr-IN-Chirp3-HD-Aoede"
     if os.environ.get("MX_VOICE"):
         data.setdefault("voice", {})["voice"] = os.environ["MX_VOICE"]
     if os.environ.get("MX_VOICE_RATE"):

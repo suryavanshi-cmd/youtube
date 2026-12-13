@@ -16,7 +16,9 @@
   let canvas, ctx, layer, lctx, grain, hostLayer, hctx;
   let brief = null, theme = null, timing = null;
   let cur = null; // {index, scene, start, dur, total, state, tpl}
-  let CARTOON = false, INK = '#1D1D24', GT = 0; // style flags + global time (for line boil)
+  let CARTOON = false, ARCHIVE = false, INK = '#1D1D24', GT = 0; // style flags + global time (for line boil)
+  let paperTex = null; // archive style: paper fibre texture (built once, seeded)
+  const BOIL = () => (ARCHIVE ? 12 : 8); // line boil per second (archive = on 2s at 24fps)
 
   // ---------- math / easing ----------
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -63,7 +65,7 @@
   // ---------- fonts ----------
   const DEV = /[ऀ-ॿ]/;
   function font(size, weight = 800, family) {
-    const fam = family || (CARTOON ? "'Baloo 2', 'Mukta', sans-serif" : "'Mukta', 'Archivo', sans-serif");
+    const fam = family || (ARCHIVE ? "'Archivo', 'Mukta', sans-serif" : CARTOON ? "'Baloo 2', 'Mukta', sans-serif" : "'Mukta', 'Archivo', sans-serif");
     return `${weight} ${size}px ${fam}`;
   }
   const MONO = "'IBM Plex Mono', monospace";
@@ -72,7 +74,7 @@
   // ---------- hand-drawn (rough) paths for cartoon style ----------
   // Lines "boil" (re-jitter) 8x per second like hand-drawn animation.
   function roughPts(pts, seed, amp) {
-    const r = rng(seed + Math.floor(GT * 8) * 7919);
+    const r = rng(seed + Math.floor(GT * BOIL()) * 7919);
     return pts.map(([x, y]) => [x + (r() - 0.5) * amp, y + (r() - 0.5) * amp]);
   }
   function strokePts(c, pts, closed) {
@@ -106,7 +108,12 @@
       theme, brief,
       stage: { x: 90, y: 470, w: 900, h: 910, cx: 540, cy: 925 },
       wide: W > H,
-      HAND, cartoon: CARTOON, ink: INK,
+      HAND, cartoon: CARTOON, ink: INK, archive: ARCHIVE,
+      /** archive style: canvas colour of this scene ('paper' | 'void' | 'red' | '#hex') and the ink that reads on it */
+      canvasOf: (p) => canvasColor(p && p.canvas),
+      inkOn: (p) => inkFor(p && p.canvas),
+      /** time quantised to `fps` steps: hand-made, stepped motion (on 2s = 12) */
+      step: (t, fps = 12) => Math.floor(t * fps + 1e-6) / fps,
       glow(color, blur) { if (CARTOON) return; c.shadowColor = color; c.shadowBlur = blur; },
       noGlow() { c.shadowBlur = 0; c.shadowColor = 'transparent'; },
       text(str, x, y, o = {}) {
@@ -339,7 +346,89 @@
     for (let i = 0; i < img.data.length; i += 4) { const v = r() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 14; }
     x.putImageData(img, 0, 0); return n;
   }
+  // ---------- archive style (paper / void canvas, tactile grime) ----------
+  function canvasColor(name) {
+    if (!name || name === 'paper') return theme.bg;
+    if (name === 'void') return '#0A0A0B';
+    if (name === 'red') return theme.accent;
+    return /^#[0-9A-Fa-f]{6}$/.test(name) ? name : theme.bg;
+  }
+  function inkFor(name) {
+    const col = canvasColor(name); const n = parseInt(col.slice(1), 16);
+    const lum = 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
+    return lum < 120 ? theme.bg : INK;
+  }
+  function makePaper() {
+    const n = document.createElement('canvas'); n.width = 540; n.height = 960;
+    const x = n.getContext('2d'); const r = rng(4242);
+    for (let i = 0; i < 1400; i++) { // soft mottling
+      const px = r() * 540, py = r() * 960, rad = 4 + r() * 26;
+      x.fillStyle = `rgba(${r() < 0.5 ? '0,0,0' : '255,255,255'},${0.004 + r() * 0.008})`;
+      x.beginPath(); x.arc(px, py, rad, 0, Math.PI * 2); x.fill();
+    }
+    x.lineCap = 'round';
+    for (let i = 0; i < 900; i++) { // fibres
+      const px = r() * 540, py = r() * 960, a = r() * Math.PI, L = 3 + r() * 14;
+      x.strokeStyle = `rgba(0,0,0,${0.05 + r() * 0.08})`; x.lineWidth = 0.4 + r() * 0.7;
+      x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(a) * L * 0.5 + (r() - 0.5) * 4, py + Math.sin(a) * L * 0.5, px + Math.cos(a) * L, py + Math.sin(a) * L); x.stroke();
+    }
+    return n;
+  }
+  function archiveBackground(c, gt) {
+    const p = (cur && cur.p) || {}; const col = canvasColor(p.canvas);
+    c.fillStyle = col; c.fillRect(0, 0, W, H);
+    const st = Math.floor(gt * 12); const r = rng(st * 31 + 5); // texture boils on 2s
+    const dark = inkFor(p.canvas) !== INK;
+    c.save(); c.globalAlpha = dark ? 0.18 : 0.9; c.globalCompositeOperation = dark ? 'screen' : 'multiply';
+    c.drawImage(paperTex, -r() * 6, -r() * 6, W + 12, H + 12); c.restore();
+    const v = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.8);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${dark ? 0.5 : 0.10})`);
+    c.fillStyle = v; c.fillRect(0, 0, W, H);
+  }
+  function archiveChrome(c, gt) {
+    const st = Math.floor(gt * 12); const r = rng(st + 77); const p = (cur && cur.p) || {};
+    const ink = inkFor(p.canvas);
+    c.save(); c.globalCompositeOperation = 'overlay';
+    c.drawImage(grain, -r() * 256, -r() * 256, W + 512, H + 512); c.drawImage(grain, -r() * 256, -r() * 256, W + 512, H + 512); c.restore();
+    c.fillStyle = rgba(ink, 0.022); for (let y = (st % 2) * 2; y < H; y += 4) c.fillRect(0, y, W, 1); // faint scanlines
+    for (let i = 0; i < 26; i++) { // dust specks, new set every 2 frames
+      const x = r() * W, y = r() * H, s = 0.8 + r() * 2.6;
+      c.fillStyle = rgba(ink, 0.10 + r() * 0.25); c.beginPath(); c.ellipse(x, y, s, s * (0.4 + r() * 0.6), r() * 3, 0, Math.PI * 2); c.fill();
+    }
+    const k = clamp(gt / (cur?.total || 1));
+    c.fillStyle = rgba(ink, 0.12); c.fillRect(70, W > H ? 32 : 92, W - 140, 3);
+    c.fillStyle = ink; c.fillRect(70, W > H ? 32 : 92, (W - 140) * k, 3);
+    if (cur && brief?.chrome?.chip !== false) {
+      c.save(); c.font = font(24, 600, MONO); c.fillStyle = rgba(ink, 0.55); c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.fillText(`${String(cur.index + 1).padStart(2, '0')} — ${String(brief.scenes.length).padStart(2, '0')}`, 70, W > H ? 58 : 122); c.restore();
+    }
+    // optional Jordan-style animated editorial sidebar / left bar
+    if (cur && p.sidebar) {
+      const sb = typeof p.sidebar === 'object' ? p.sidebar : { side: 'left', label: String(p.sidebar) };
+      const isRight = sb.side === 'right';
+      const lt = Math.max(0, gt - cur.start);
+      const ks = prog(lt, 0, 0.24, E.outCubic);
+      const bw = 46, bx = isRight ? W - bw * ks : -bw * (1 - ks);
+      const barBg = p.canvas === 'red' ? '#141416' : (ink !== INK ? (theme.primary || '#FFD400') : (theme.accent || '#D62828'));
+      const barFg = barBg === (theme.primary || '#FFD400') ? '#141416' : '#FAF6EB';
+      c.save();
+      c.fillStyle = barBg; c.fillRect(bx, 0, bw, H);
+      c.strokeStyle = rgba(barFg, 0.45); c.lineWidth = 2;
+      const tickOff = (st % 4) * 6;
+      for (let ty = 180 + tickOff; ty < H - 220; ty += 36) {
+        const len = (ty % 72 === 0) ? 16 : 9;
+        c.beginPath(); c.moveTo(isRight ? bx : bx + bw - len, ty); c.lineTo(isRight ? bx + len : bx + bw, ty); c.stroke();
+      }
+      if (sb.label) {
+        c.translate(bx + bw / 2, H * 0.5); c.rotate(isRight ? Math.PI / 2 : -Math.PI / 2);
+        c.font = font(22, 700, MONO); c.fillStyle = barFg; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(String(sb.label).toUpperCase(), 0, 0);
+      }
+      c.restore();
+    }
+  }
   function background(c, gt, sceneIdx) {
+    if (ARCHIVE) return archiveBackground(c, gt);
     c.fillStyle = theme.bg; c.fillRect(0, 0, W, H);
     if (CARTOON) {
       if (theme.grid) { c.fillStyle = rgba(INK, 0.06); for (let y = 30; y < H; y += 48) for (let x = 30; x < W; x += 48) c.fillRect(x, y, 3, 3); }
@@ -364,6 +453,7 @@
     c.fillStyle = v; c.fillRect(0, 0, W, H);
   }
   function chrome(c, gt) {
+    if (ARCHIVE) return archiveChrome(c, gt);
     if (CARTOON) {
       const k = clamp(gt / (cur?.total || 1));
       c.fillStyle = rgba(INK, 0.08); c.fillRect(0, 0, W, 10);
@@ -578,12 +668,12 @@
       MX.W = W; MX.H = H;
       computeStages();
       theme = Object.assign({ bg: '#05070D', primary: '#00D4FF', accent: '#FF6B00', good: '#3DFFA2', text: '#F4F6FB', muted: '#7C8BA6', grid: true, style: 'neon', ink: '#1D1D24' }, b.theme || {});
-      CARTOON = theme.style === 'cartoon'; INK = theme.ink;
+      ARCHIVE = theme.style === 'archive'; CARTOON = theme.style === 'cartoon' || ARCHIVE; INK = theme.ink;
       if (CARTOON) { theme.text = INK; if (!b.theme || !b.theme.muted) theme.muted = '#6B6F80'; }
       hostLayer = document.createElement('canvas'); hostLayer.width = W; hostLayer.height = H; hctx = hostLayer.getContext('2d');
       canvas = document.getElementById('stage'); canvas.width = W; canvas.height = H; ctx = canvas.getContext('2d');
       layer = document.createElement('canvas'); layer.width = W; layer.height = H; lctx = layer.getContext('2d');
-      grain = makeGrain();
+      grain = makeGrain(); paperTex = ARCHIVE ? makePaper() : null;
       return true;
     },
     /** load every params.src / params.images[] image so frames stay synchronous */
@@ -660,11 +750,35 @@
         drawHost(hg, t, dur, h, cur.hostMode, cur.words, p);
       }
       // enter / exit transition on the whole layer
-      const kin = CARTOON ? prog(t, 0, 0.4, E.outBack) : prog(t, 0, 0.45, E.outExpo);
-      const kout = prog(t, dur - (CARTOON ? 0.15 : 0.22), dur, E.inCubic);
-      const sc = (CARTOON ? lerp(0.92, 1, kin) : lerp(1.06, 1, kin)) * lerp(1, 0.97, kout);
+      const kin = ARCHIVE ? prog(t, 0, 0.12, E.outCubic) : CARTOON ? prog(t, 0, 0.4, E.outBack) : prog(t, 0, 0.45, E.outExpo);
+      const kout = ARCHIVE ? 0 : prog(t, dur - (CARTOON ? 0.15 : 0.22), dur, E.inCubic);
+      const sc = (ARCHIVE ? lerp(1.045, 1, kin) : CARTOON ? lerp(0.92, 1, kin) : lerp(1.06, 1, kin)) * lerp(1, 0.97, kout);
       ctx.save();
-      ctx.globalAlpha = clamp(CARTOON ? prog(t, 0, 0.2) : kin) * (1 - kout * 0.85);
+      ctx.globalAlpha = ARCHIVE ? 1 : clamp(CARTOON ? prog(t, 0, 0.2) : kin) * (1 - kout * 0.85);
+      // Jordan-style archive wipe / rope-down / center-split transitions
+      const wipe = ARCHIVE && p.wipe ? String(p.wipe) : '';
+      const kw = wipe ? prog(t, 0, 0.26, E.outCubic) : 1;
+      let ropeY = 0;
+      if (wipe === 'left') {
+        ctx.beginPath(); ctx.rect(0, 0, W * kw, H); ctx.clip();
+        ctx.translate(-(1 - kw) * 110, 0);
+      } else if (wipe === 'right') {
+        ctx.beginPath(); ctx.rect(W * (1 - kw), 0, W * kw, H); ctx.clip();
+        ctx.translate((1 - kw) * 110, 0);
+      } else if (wipe === 'down') {
+        ctx.beginPath(); ctx.rect(0, 0, W, H * kw); ctx.clip();
+        ctx.translate(0, -(1 - kw) * 95);
+      } else if (wipe === 'up') {
+        ctx.beginPath(); ctx.rect(0, H * (1 - kw), W, H * kw); ctx.clip();
+        ctx.translate(0, (1 - kw) * 95);
+      } else if (wipe === 'center') {
+        ctx.beginPath(); ctx.rect(W * 0.5 * (1 - kw), H * 0.5 * (1 - kw), W * kw, H * kw); ctx.clip();
+        const cs = lerp(1.16, 1, kw); ctx.translate(W / 2, H / 2); ctx.scale(cs, cs); ctx.translate(-W / 2, -H / 2);
+      } else if (wipe === 'rope') {
+        const kr = prog(t, 0, 0.34, E.outBack);
+        ropeY = -(1 - kr) * H * 0.55;
+        ctx.translate(0, ropeY);
+      }
       ctx.translate(W / 2, H / 2); ctx.scale(sc, sc); ctx.translate(-W / 2, -H / 2);
       if (kin < 1 && !CARTOON) { ctx.filter = `blur(${(1 - kin) * 14}px)`; }
       if (shrink !== 1) {
@@ -676,6 +790,28 @@
       } else ctx.drawImage(layer, 0, 0);
       ctx.filter = 'none';
       ctx.restore();
+      // draw leading edge for wipe / hand-drawn boiling ropes for rope-down
+      if (wipe && kw < 0.99 && (wipe === 'left' || wipe === 'right' || wipe === 'down' || wipe === 'up')) {
+        ctx.save(); ctx.fillStyle = theme.accent || '#D62828';
+        if (wipe === 'left') ctx.fillRect(W * kw - 10, 0, 14, H);
+        else if (wipe === 'right') ctx.fillRect(W * (1 - kw) - 4, 0, 14, H);
+        else if (wipe === 'down') ctx.fillRect(0, H * kw - 10, W, 14);
+        else if (wipe === 'up') ctx.fillRect(0, H * (1 - kw) - 4, W, 14);
+        ctx.restore();
+      } else if (wipe === 'rope' && t < 0.85) {
+        const ra = 1 - prog(t, 0.45, 0.85, E.linear);
+        const rr = rng(Math.floor(gt * 12) * 19 + 3);
+        const endY = Math.max(120, H * 0.27 + ropeY);
+        ctx.save(); ctx.strokeStyle = rgba(theme.accent || '#D62828', 0.92 * ra); ctx.lineWidth = 7; ctx.lineCap = 'round';
+        [W * 0.24, W * 0.76].forEach((rx) => {
+          ctx.beginPath(); ctx.moveTo(rx, 0);
+          for (let y = 40; y <= endY; y += 40) ctx.lineTo(rx + (rr() - 0.5) * 6, y);
+          ctx.stroke();
+          ctx.fillStyle = rgba(theme.accent || '#D62828', 0.95 * ra);
+          ctx.beginPath(); ctx.arc(rx, endY, 13, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      }
       ctx.drawImage(hostLayer, 0, 0); // host stays put across cuts (continuity)
       // light flash on cut
       const fl = 1 - prog(t, 0, 0.18, E.linear);

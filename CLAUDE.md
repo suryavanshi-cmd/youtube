@@ -4,6 +4,7 @@
 
 ## Workflows
 - Make, script, render or fix an explainer video: use the `marathi-explainer` skill. A whole new video from a topic: `/make-video <topic>`.
+- Hand-made "archive" look (Jordan-style) or analysing a reference reel: `archive-style` skill.
 - Roles live in `.claude/agents/`: topic-researcher → marathi-scriptwriter → fact-checker → scene-director →
   blender-artist (only for new 3D) → render-qa → publisher. You orchestrate; subagents don't start other subagents.
 - The fact-checker gets only the brief path. Its PASS is needed before a final render.

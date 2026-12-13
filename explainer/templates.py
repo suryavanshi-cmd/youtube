@@ -178,6 +178,33 @@ T: dict[str, dict] = {
         "use": "High-contrast reference cheat-sheet card with SAVE badge engineered for Instagram Saves and DM Sends.",
         "params": {"title": "CHEAT SHEET", "badge": "SAVE 📌", "rows": [{"tag": "01", "title": "Tokens", "detail": "~0.75 words", "icon": "text"}]},
     },
+    # ---------------------------------------------------- html, archive style (theme.style = "archive"; docs/styles/ARCHIVE_STYLE.md)
+    "html:archive_type": {
+        "use": "Archive kinetic type: words hard-snap in, marker circle/underline/strike on one word, handwritten note, blinking cursor. Hooks and punchlines.",
+        "params": {"lines": ["तुम्ही ते", "सांगत नाही."], "circle": "सांगत", "underline": "", "strike": "", "note": "हेच गुपित", "cursor": True,
+                   "canvas": "paper|void|red", "align": "left|center"},
+    },
+    "html:archive_sketch": {
+        "use": "Red-marker construction drawing, stroke by stroke, labels stamped in: rule grid, wheel, golden spiral, step flow, or a data curve (points; review=True draws a sawtooth of reviews).",
+        "params": {"mode": "grid|wheel|spiral|steps|curve", "title": "३ नियम", "items": ["आठवा", "पुन्हा", "शिकवा"], "mark": 1, "links": [[0, 2]], "loop": True, "canvas": "paper",
+                   "points": [{"x": "२० मि", "y": 58}], "ylabel": "वाचलेली मेहनत", "unit": "%", "start": "शिकलं", "review": False},
+    },
+    "html:archive_thermal": {
+        "use": "Thermal/heat-map subject on black with an orbiting ring and short side text. params.src = your own photo (gradient-mapped); without it a drawn head profile.",
+        "params": {"src": "explainers/<id>/assets/me.jpg (optional)", "words": ["तुम्ही सांगत", "नाही."], "side": "right|left", "ring": True, "threshold": 0.12},
+    },
+    "html:archive_pixels": {
+        "use": "8-bit sprite wheel whip-spins on paper, then hard cuts on black: one pixel sprite + one word each with sparkle and cursor. Lists of 2-5 ideas.",
+        "params": {"title": "...", "items": [{"sprite": "camera|heart|book|bulb|coin|star|chip|pencil|globe", "word": "कृती"}]},
+    },
+    "html:archive_duo": {
+        "use": "Two original silhouette mascots on red (idea blob vs logic block): labels, speech bubbles, blink/bob on 2s, fist-bump. Any 'two sides' idea.",
+        "params": {"left": {"label": "कल्पना", "say": "..."}, "right": {"label": "शिस्त", "say": "..."}, "bump": 0.72},
+    },
+    "html:archive_3d": {
+        "use": "Deterministic 3D perspective & isometric flow-diagram template for archive style: rotating 3D core with orbiting tool nodes ('cube_core'), multi-stage 3D extruded flow diagram with retry loop ('flow_3d'), or 3D VS comparison ('split_3d').",
+        "params": {"mode": "cube_core|flow_3d|split_3d", "title": "...", "core": "AI", "nodes": ["Web", "Code", "Mail"], "steps": [{"label": "1. Goal", "sub": "..."}], "loop": True, "canvas": "void|paper|#FFD400"},
+    },
     # --------------------------------------------------------------- blender
     "blender:chip_flythrough": {
         "use": "3D dive over a glowing circuit board to a central chip; pulses race along traces.",
@@ -215,6 +242,10 @@ T: dict[str, dict] = {
     "blender:studio_chip": {
         "use": "Hero macro of a real-looking GPU package (die, gold capacitors), slow push-in, optional count-up number.",
         "params": {"count_to": 92200000000, "label": "GPU", "suffix": ""},
+    },
+    "blender:studio_pc": {
+        "use": "One realistic PC motherboard for many shots: CPU (heat spreader), 2 RAM sticks, M.2 SSD, GPU card, copper buses. focus frames one part with a rim glow; 'flow' runs a data pulse SSD->RAM->CPU->GPU.",
+        "params": {"focus": "all", "label": ""},
     },
 }
 

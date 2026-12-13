@@ -1,0 +1,49 @@
+# Zero-Mac Cloud Video Factory Scheduler
+
+Runs **twice daily** (`09:00 IST` and `20:00 IST`) in **GitHub Actions (`ubuntu-latest`)**, archives every rendered MP4 + cover + QA contact sheet to **Cloudflare R2**, and uploads directly to **YouTube Studio as a `PRIVATE` draft** so you can watch and approve publishing in YouTube Studio with zero Mac dependency.
+
+## Architecture
+1. **Trigger:** `.github/workflows/daily-factory.yml` native twice-daily cron (`30 3 * * *` and `30 14 * * *` UTC) + optional exact-minute Cloudflare Worker Cron (`cloudflare/scheduler-worker/`).
+2. **Queue & Deduplication:** `factory/schedule.json` lists upcoming briefs/generators; `factory/published_ledger.json` records completed runs (committed back to GitHub automatically) so no video is duplicated.
+3. **Pipeline (`python -m factory.cloud_scheduler run`):**
+   - `validate` + `audit`
+   - `build` (Google Cloud Chirp 3 HD `mr-IN-Chirp3-HD-Charon` + Playwright Chromium + ffmpeg/libass + procedural music + karaoke captions)
+   - `qa` gate (aborts upload if `qa/report.json` is not `ok: true`)
+   - **Cloudflare R2** archive via `explainer/storage.py` (`<channel>/<YYYY-MM-DD>/<id>.mp4`, `.jpg`, `_contact.jpg`)
+   - **YouTube Private Draft Upload** via `upload.py --privacy private` (never `public`, `unlisted`, or `publish_at`)
+   - GitHub Actions Job Summary with direct **YouTube Studio** review link + **R2** URL.
+
+## Required GitHub Secrets (`Settings -> Secrets and variables -> Actions`)
+| Secret | Purpose |
+|---|---|
+| `YOUTUBE_TOKEN_JSON` | OAuth token for `marathi_sense` YouTube private draft upload |
+| `FAKT_60_SECONDS_YOUTUBE_TOKEN_JSON` | Optional per-channel OAuth token for `fakt_60_seconds` |
+| `GOOGLE_TTS_API_KEY` | Google Cloud Text-to-Speech (`mr-IN-Chirp3-HD-Charon`) |
+| `MX_R2_ACCOUNT_ID` | Cloudflare R2 Account ID |
+| `MX_R2_ACCESS_KEY_ID` | Cloudflare R2 S3 Access Key ID |
+| `MX_R2_SECRET_ACCESS_KEY` | Cloudflare R2 S3 Secret Access Key |
+| `MX_R2_BUCKET` | Cloudflare R2 bucket name (e.g. `marathi-sense-videos`) |
+| `MX_R2_PUBLIC_BASE_URL` | Optional custom R2 public domain |
+
+Set secrets directly from your terminal (never paste values into chat):
+```bash
+gh secret set GOOGLE_TTS_API_KEY -R suryavanshi-cmd/youtube
+gh secret set MX_R2_ACCOUNT_ID -R suryavanshi-cmd/youtube
+gh secret set MX_R2_ACCESS_KEY_ID -R suryavanshi-cmd/youtube
+gh secret set MX_R2_SECRET_ACCESS_KEY -R suryavanshi-cmd/youtube
+gh secret set MX_R2_BUCKET -R suryavanshi-cmd/youtube
+```
+
+## Managing the Queue
+```bash
+python -m factory.cloud_scheduler status
+python -m factory.cloud_scheduler add <brief_id> --channel marathi_sense
+python -m factory.cloud_scheduler run --dry-run
+```
+
+## Optional Cloudflare Worker Exact-Minute Trigger
+```bash
+cd cloudflare/scheduler-worker
+npx wrangler secret put GITHUB_PAT
+npx wrangler deploy
+```

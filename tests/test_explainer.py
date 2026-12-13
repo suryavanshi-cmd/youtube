@@ -642,6 +642,78 @@ class ExplainerTests(unittest.TestCase):
         rt = (ROOT / "explainer" / "html" / "runtime.js").read_text(encoding="utf-8")
         self.assertIn("cameraAt:", rt)
 
+    def test_google_chirp3_adc_api_key_chunking_and_env_override(self):
+        import base64
+        import io
+        import os
+        import wave
+        from unittest import mock
+        from explainer import tts
+        from factory.strategies import GOOGLE_MARATHI_VOICES, scaffold_strategy
+
+        self.assertEqual(len(GOOGLE_MARATHI_VOICES), 6)
+        self.assertEqual(tts._google_voice_lang("mr-IN-Chirp3-HD-Charon", "en-IN"), "mr-IN")
+        self.assertEqual(tts._google_voice_lang("en-IN-Chirp3-HD-Aoede", "mr-IN"), "en-IN")
+        self.assertEqual(tts._google_voice_lang("custom-voice", "mr-IN"), "mr-IN")
+
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(24000)
+            wf.writeframes(b"\x00\x00" * 2400)
+        wav_b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+
+        calls = []
+        def _fake_post(url, body, headers=None):
+            calls.append((url, body, dict(headers or {})))
+            return {"audioContent": wav_b64}
+
+        v_en = B.Voice(provider="google", voice="en-IN-Chirp3-HD-Aoede", rate="+2%", project="festive-ray-517309-v9")
+        with tempfile.TemporaryDirectory() as td:
+            out_wav = Path(td) / "adc.wav"
+            env = {k: val for k, val in os.environ.items() if k not in ("GOOGLE_TTS_API_KEY",)}
+            env["GOOGLE_TTS_ACCESS_TOKEN"] = "ya29.fake-token"
+            with mock.patch.dict(os.environ, env, clear=True), \
+                 mock.patch.object(tts, "_post_json", side_effect=_fake_post):
+                marks = tts.google("चाचणी वाक्य एक.", v_en, out_wav, lang="mr-IN")
+                self.assertEqual(marks, [])
+                self.assertTrue(out_wav.exists())
+                self.assertEqual(len(calls), 1)
+                url, body, headers = calls[0]
+                self.assertEqual(url, "https://texttospeech.googleapis.com/v1/text:synthesize")
+                self.assertEqual(headers.get("Authorization"), "Bearer ya29.fake-token")
+                self.assertEqual(headers.get("x-goog-user-project"), "festive-ray-517309-v9")
+                self.assertEqual(body["voice"]["languageCode"], "en-IN")
+                self.assertEqual(body["audioConfig"]["audioEncoding"], "LINEAR16")
+                self.assertEqual(body["audioConfig"]["sampleRateHertz"], 24000)
+
+            calls.clear()
+            v_mr = B.Voice(provider="google", voice="mr-IN-Chirp3-HD-Charon", rate="+2%")
+            long_text = "मराठी चाचणी वाक्य आहे. " * 90
+            self.assertGreater(len(long_text), 1200)
+            env_key = {k: val for k, val in os.environ.items() if k not in ("GOOGLE_TTS_ACCESS_TOKEN",)}
+            env_key["GOOGLE_TTS_API_KEY"] = "AIza-fake-key"
+            with mock.patch.dict(os.environ, env_key, clear=True), \
+                 mock.patch.object(tts, "_post_json", side_effect=_fake_post):
+                tts.google(long_text, v_mr, Path(td) / "key.wav", lang="mr-IN")
+                self.assertGreaterEqual(len(calls), 2)
+                for url, body, headers in calls:
+                    self.assertIn("?key=AIza-fake-key", url)
+                    self.assertNotIn("Authorization", headers)
+                    self.assertLessEqual(len(body["input"]["text"]), 1200)
+                    self.assertEqual(body["voice"]["languageCode"], "mr-IN")
+
+        with mock.patch.dict(os.environ, {"MX_VOICE_PROVIDER": "google"}, clear=False):
+            os.environ.pop("MX_VOICE", None)
+            loaded = B.load(ROOT / "explainers" / "llm-inference-marathi" / "brief.json")
+            self.assertEqual(loaded.voice.provider, "google")
+            self.assertEqual(loaded.voice.voice, "mr-IN-Chirp3-HD-Aoede")
+
+        fs = scaffold_strategy("demo-orus", strategy="fireship_speedrun", topic="CPU", sources=["https://example.com"])
+        self.assertEqual(fs["voice"]["provider"], "google")
+        self.assertEqual(fs["voice"]["voice"], "mr-IN-Chirp3-HD-Orus")
+
 
 if __name__ == "__main__":
     unittest.main()

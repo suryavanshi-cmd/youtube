@@ -1,0 +1,184 @@
+{
+  "id": "gpu-deep-dive-60s",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "GPU इतका खास का? ६० सेकंदात #Shorts",
+  "description": "गेम्स, व्हिडिओ आणि ChatGPT — सगळ्यामागे GPU. पिक्सेल, CPU विरुद्ध GPU, ग्राफिक्स पाइपलाइन, SM, वॉर्प, मेमरी बँडविड्थ, मॅट्रिक्स गुणाकार आणि टेन्सर कोअर्स — बेसिक्सपासून खोलवर.\n\n#मराठी #GPU #AI #Marathi #Shorts",
+  "tags": [
+    "GPU",
+    "मराठी",
+    "Marathi",
+    "NVIDIA",
+    "CUDA",
+    "AI",
+    "Computer Science",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.computer.org/publications/tech-news/chasing-pixels/nvidias-geforce-256",
+    "https://blogs.nvidia.com/blog/first-gpu-gaming-ai/",
+    "https://en.wikipedia.org/wiki/AlexNet",
+    "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html",
+    "https://cvw.cac.cornell.edu/cuda-intro/gpu-performance-topics/thread_div",
+    "https://www.nvidia.com/en-in/data-center/h100/",
+    "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 65
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "mr-IN-AarohiNeural",
+    "rate": "+6%",
+    "pitch": "+0Hz"
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "C major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#2F6BFF",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "corner"
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "host_talk",
+      "seconds": 6,
+      "ost": "GPU म्हणजे काय?",
+      "voiceover": "गेम्स, व्हिडिओ, आणि चॅटजीपीटी — या सगळ्यामागे एक खास चिप आहे. जीपीयू! पण ती एवढी खास का?",
+      "params": {
+        "title": "हजारो मेंदूंची चिप!",
+        "icons": [
+          "chip",
+          "video",
+          "robot",
+          "brain"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "CPU",
+      "template": "cpu_vs_gpu",
+      "seconds": 6,
+      "ost": "CPU: काही हुशार कोअर्स",
+      "voiceover": "सीपीयू म्हणजे काही हुशार प्रोफेसर. कोणतंही अवघड काम करतात, पण एका वेळी थोडीच.",
+      "params": {
+        "phase": "cpu",
+        "cpu_label": "CPU",
+        "note": "हुशार, पण थोडे",
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "GPU",
+      "template": "cpu_vs_gpu",
+      "seconds": 6,
+      "ost": "GPU: हजारो साधे कोअर्स",
+      "voiceover": "जीपीयू म्हणजे हजारो विद्यार्थी. प्रत्येकजण साधी बेरीज करतो, पण सगळे एकाच वेळी!",
+      "params": {
+        "phase": "gpu",
+        "gpu_label": "GPU",
+        "note": "साधे, पण हजारो!",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "MatMul",
+      "template": "matrix_multiply",
+      "seconds": 7,
+      "ost": "AI = Matrix Multiply",
+      "voiceover": "आता एआय. न्यूरल नेटवर्कचं मुख्य काम म्हणजे मॅट्रिक्सचा गुणाकार. गुणाकार करा, बेरीज करा, पुन्हा पुन्हा.",
+      "params": {
+        "phase": "dot",
+        "host": {
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "Tensor",
+      "template": "matrix_multiply",
+      "seconds": 6,
+      "ost": "Tensor Core",
+      "voiceover": "टेन्सर कोअर तर छोट्या मॅट्रिक्सचा अख्खा गुणाकार एका झटक्यात करतो. म्हणूनच एआय एवढं वेगानं शिकतं.",
+      "params": {
+        "phase": "tensor",
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "template": "list_reveal",
+      "seconds": 7,
+      "ost": "थोडक्यात",
+      "voiceover": "थोडक्यात: एकसारखी सोपी कामं, प्रचंड प्रमाणात, आणि एकाच वेळी. तिथे जीपीयू राजा!",
+      "params": {
+        "points": [
+          "एकसारखी, सोपी कामं",
+          "हजारो कोअर्स — एकाच वेळी",
+          "रुंद मेमरी रस्ता"
+        ],
+        "icons": [
+          "gear",
+          "users",
+          "bolt"
+        ],
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 5,
+      "ost": "मराठी सेन्स",
+      "voiceover": "आवडलं तर फॉलो करा, आणि पुढचा प्रश्न कमेंटमध्ये विचारा!",
+      "params": {
+        "host": {
+          "mode": "full",
+          "pose": "wave",
+          "say": "तुमचा प्रश्न कमेंटमध्ये विचारा!"
+        }
+      }
+    }
+  ]
+}

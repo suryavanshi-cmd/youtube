@@ -122,3 +122,14 @@ Duration ≤ max, stream sanity (matching `brief.format` width×height, audio pr
 - **Dual-Aspect Rendering (`9:16` & `16:9`):** `runtime.js`, `runtime.html`, `html_engine.py`, `blender_engine.py`, `lib.py`, `captions.py` (including side-aware `CapHalf` margins), `qa.py`, `explainer new --aspect 16:9`, and `factory.strategies` (`--aspect 16:9` / `longform_documentary`) adapt stages, Gappu host placement, speech bubbles, ASS subtitle baselines (`ost_v = 305` for IG Reels `4:5` crop; scaled `1920×1080` layout for widescreen), and optional `MX_VIDEO_CODEC` (`libx264` / `h264_nvenc` / `h264_videotoolbox`), while `assemble.py` generates 3 A/B cover frames (`.jpg`, `_mid.jpg`, `_climax.jpg`).
 - `workers/colab_tpu_worker.py` + `explainer/analytics.py` provide JAX/NumPy character 3-gram cosine deduplication (`threshold = 0.82`), Studio/Insights CSV ingestion into `logs/studio.sqlite3`, and Thompson-Sampling strategy selection (`Beta(wins+1, losses+1)`).
 - `explainer/storage.py` (zero-dependency AWS SigV4 Cloudflare R2 uploader/presigner) + `explainer/instagram.py` implement HTTPS URL staging and the 3-step Meta Graph API Reels container flow behind `publish-preflight` and `approve_publish=True`.
+
+## Archive style (ADR 0006)
+- Boil: rough paths re-seed every `floor(GT * 12)` (archive) instead of `floor(GT * 8)`; `g.step(t, fps)` quantises motion.
+- Background: canvas colour from `params.canvas` (paper = theme.bg, void = #0A0A0B, red = theme.accent); seeded paper-fibre
+  texture built once, offset jittered per 12 fps step (multiply on light, screen at 18 % on dark).
+- Chrome: grain overlay twice, 1 px scanlines every 4 px at 2.2 % ink, 26 dust specks re-seeded per step; ink progress line.
+- Cuts: no fade; layer scales 1.045 → 1 over 0.12 s.
+- Music `lofi`: rhodes 7ths per bar, walking upright on beats, swung hats (0.62), kick/snare boom-bap, vinyl bed;
+  bass and drums mute in the 0.32 s before each scene boundary; thud + paper on the boundary.
+- reel_lab cut detection: HSV-histogram jump (adaptive threshold) OR large mean diff OR edge-layout overlap < 0.5
+  (edge maps dilated 7 px so line boil does not count as a cut).

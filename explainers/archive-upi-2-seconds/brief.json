@@ -1,0 +1,331 @@
+{
+  "id": "archive-upi-2-seconds",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "UPI २ सेकंदांत पैसे कसे पाठवतं? GPay नाही तर ही System काम करते! #Shorts",
+  "description": "तुम्ही ₹२० चा चहा QR Scan करता आणि २ सेकंदांत पैसे पोहोचतात — पण GPay किंवा PhonePe तुमचे पैसे पाठवतच नाहीत! मग नेमकं काय घडतं? App → तुमची Bank → NPCI Switch → दुकानदाराची Bank. नोव्हेंबर २०२६ मध्ये NPCI च्या आकडेवारीनुसार ७६३ बँका जोडून २,४७१ कोटी व्यवहार (~९,५०० पेमेंट्स/सेकंद) झाले.\n\n(माहिती डिसेंबर २०२६ पर्यंतची)\n\n#मराठी #UPI #NPCI #TechMarathi #Marathi #Shorts #KasaChalta",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "UPI",
+    "NPCI",
+    "GPay",
+    "PhonePe",
+    "how UPI works",
+    "कसं चालतं",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.npci.org.in/product/upi/product-statistics",
+    "https://en.wikipedia.org/wiki/Unified_Payments_Interface"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Orus",
+    "rate": "+14%",
+    "pitch": "+0Hz",
+    "lead": 0.08,
+    "tail": 0.14
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 102,
+    "key": "C major",
+    "mood": "lofi",
+    "volume": 0.23
+  },
+  "theme": {
+    "style": "archive",
+    "bg": "#FAF6EB",
+    "ink": "#141416",
+    "primary": "#FFD400",
+    "accent": "#D62828",
+    "good": "#FFD400",
+    "text": "#141416",
+    "muted": "#5C5B57",
+    "grid": false
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "max_chars": 18,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "archive_type",
+      "seconds": 5.0,
+      "voiceover": "तुम्ही वीस रुपयांचा चहा स्कॅन करता, आणि दोन सेकंदांत पैसे जातात. पण जीपे पैसे पाठवतच नाही!",
+      "cues": [
+        {
+          "id": "wrong",
+          "word": "नाही",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "lines": [
+          "GPay तुमचे पैसे",
+          "पाठवतं का?"
+        ],
+        "strike": "पाठवतं",
+        "note": "चूक!",
+        "canvas": "#FFD400",
+        "wipe": "center",
+        "sidebar": { "side": "left", "label": "01 · SCAN" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.6, 0.48, 0.5, 1.07], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "Reveal",
+      "template": "archive_thermal",
+      "seconds": 5.0,
+      "voiceover": "मग दोन सेकंदांत पैसे पोहोचतात कसे? ही जादू नाही, तर भारताची सुपरफास्ट सिस्टीम आहे!",
+      "cues": [
+        {
+          "id": "sys",
+          "word": "सिस्टीम",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "words": [
+          "२ सेकंद.",
+          "जादू नाही,",
+          "Smart System!"
+        ],
+        "side": "right",
+        "canvas": "void",
+        "wipe": "rope",
+        "cam": [[0, 0.5, 0.5, 0.98], [0.65, 0.53, 0.48, 1.08], [1, 0.5, 0.5, 1.04]]
+      }
+    },
+    {
+      "name": "Postman",
+      "template": "archive_type",
+      "seconds": 5.5,
+      "voiceover": "फोनपे किंवा जीपे म्हणजे पैशाचं पाकीट नाही. ते फक्त बँकांना निरोप देणारे सुपरफास्ट पोस्टमन आहेत!",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "पोस्टमन",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "lines": [
+          "UPI Apps =",
+          "Wallet नाही,",
+          "Superfast Postman!"
+        ],
+        "circle": "Postman",
+        "underline": "Wallet",
+        "canvas": "paper",
+        "wipe": "left",
+        "sidebar": { "side": "right", "label": "03 · PSP APP" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.6, 0.5, 0.52, 1.06], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "FourSteps",
+      "template": "archive_sketch",
+      "seconds": 6.5,
+      "voiceover": "बघा चार स्टेप्स: तुमचं अ‍ॅप, तुमची बँक, एनपीसीआय स्विच, आणि दुकानदाराची बँक!",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "स्विच",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "steps",
+        "title": "२ सेकंदांचा प्रवास",
+        "items": [
+          "१. तुमचं UPI App",
+          "२. तुमची Bank",
+          "३. NPCI Switch",
+          "४. दुकानदाराची Bank"
+        ],
+        "mark": 2,
+        "loop": true,
+        "canvas": "#FFD400",
+        "wipe": "down",
+        "sidebar": { "side": "left", "label": "04 · 4 HOPS" },
+        "cam": [[0, 0.5, 0.5, 0.99], [0.55, 0.5, 0.5, 1.04], [1, 0.5, 0.5, 1.01]]
+      }
+    },
+    {
+      "name": "Security",
+      "template": "archive_pixels",
+      "seconds": 6.5,
+      "voiceover": "तुम्ही पिन टाकताच एनक्रिप्टेड मेसेज जातो, बँक बॅलन्स तपासते, आणि एका क्षणात पेमेंट व्हेरिफाय होतं!",
+      "cues": [
+        {
+          "id": "a",
+          "word": "पिन",
+          "action": "highlight",
+          "sfx": "shutter"
+        },
+        {
+          "id": "b",
+          "word": "बॅलन्स",
+          "action": "highlight",
+          "sfx": "paper"
+        },
+        {
+          "id": "c",
+          "word": "व्हेरिफाय",
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "title": "PIN ते Payment!",
+        "canvas": "paper",
+        "wipe": "right",
+        "items": [
+          { "sprite": "chip", "word": "PIN लॉक" },
+          { "sprite": "coin", "word": "Balance चेक" },
+          { "sprite": "star", "word": "Verified!" }
+        ]
+      }
+    },
+    {
+      "name": "NPCIWheel",
+      "template": "archive_sketch",
+      "seconds": 5.5,
+      "voiceover": "मध्ये असतो एनपीसीआय चा ट्रॅफिक पोलीस, जो आज भारताच्या सातशे त्रेसष्ट बँकांना जोडतो!",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "त्रेसष्ट",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "wheel",
+        "title": "७६३ Banks Live!",
+        "items": ["SBI", "HDFC", "ICICI", "Axis", "Kotak", "BOI"],
+        "links": [[0, 3], [1, 4], [2, 5]],
+        "canvas": "paper",
+        "wipe": "rope",
+        "sidebar": { "side": "right", "label": "06 · NPCI HUB" },
+        "cam": [[0, 0.5, 0.5, 0.98], [0.6, 0.5, 0.5, 1.08], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "Scale",
+      "template": "archive_type",
+      "seconds": 6.0,
+      "voiceover": "नोव्हेंबर दोन हजार सव्वीस मध्ये दोन हजार चारशे एकाहत्तर कोटी व्यवहार झाले. म्हणजे दर सेकंदाला नऊ हजार पाचशे पेमेंट्स!",
+      "cues": [
+        {
+          "id": "study",
+          "word": "पाचशे",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "lines": [
+          "Nov 2026 Scale:",
+          "२,४७१ कोटी Txns!",
+          "~९,५०० / सेकंद!"
+        ],
+        "circle": "९,५००",
+        "underline": "२,४७१",
+        "canvas": "#FFD400",
+        "wipe": "center",
+        "sidebar": { "side": "left", "label": "07 · LIVE SCALE" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.6, 0.5, 0.54, 1.08], [1, 0.5, 0.5, 1.04]]
+      }
+    },
+    {
+      "name": "Growth",
+      "template": "archive_sketch",
+      "seconds": 5.5,
+      "voiceover": "दोन हजार सोळा मध्ये फक्त एकवीस बँका होत्या. आज भारताचे चौऱ्याऐंशी टक्के डिजिटल पेमेंट्स एकटं यूपीआय करतं!",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "चौऱ्याऐंशी",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "spiral",
+        "title": "UPI ची झेप!",
+        "items": [
+          "२०१६: २१ Banks",
+          "७६३ Banks",
+          "८४% Share!",
+          "₹३१ लाख Cr"
+        ],
+        "mark": 2,
+        "canvas": "paper",
+        "wipe": "down",
+        "cam": [[0, 0.5, 0.5, 1.0], [0.65, 0.54, 0.48, 1.07], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "LedgerSwap",
+      "template": "archive_duo",
+      "seconds": 5.5,
+      "voiceover": "रोख पैसे कुठेच हलत नाहीत. फक्त दोन बँकांच्या खात्यातले आकडे दोन सेकंदांत अपडेट होतात!",
+      "cues": [
+        {
+          "id": "bump",
+          "word": "अपडेट",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "left": { "label": "तुम्ही", "say": "- ₹२० कट!" },
+        "right": { "label": "दुकानदार", "say": "+ ₹२० जमा!" },
+        "bump": 0.72,
+        "canvas": "red",
+        "wipe": "left",
+        "sidebar": { "side": "right", "label": "09 · ZERO CASH" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.7, 0.5, 0.52, 1.08], [1, 0.5, 0.5, 1.04]]
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "archive_type",
+      "seconds": 5.5,
+      "voiceover": "म्हणूनच चहावाला लगेच म्हणतो, आले पैसे! अशा स्मार्ट मराठी व्हिडिओसाठी आता फॉलो करा, कसं चालतं!",
+      "params": {
+        "lines": [
+          "आले पैसे!",
+          "Smart मराठी Tech:",
+          "Follow: कसं चालतं?"
+        ],
+        "underline": "कसं",
+        "canvas": "#FFD400",
+        "align": "center",
+        "wipe": "rope",
+        "cam": [[0, 0.5, 0.5, 0.98], [0.5, 0.5, 0.5, 1.07], [1, 0.5, 0.5, 1.03]]
+      }
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "id": "archive-forgetting-curve",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "आपण इतक्या लवकर का विसरतो? विसरण्याचा वक्र #Shorts",
+  "description": "१८८५ मध्ये हर्मन एबिंगहॉस यांनी स्वतःवर प्रयोग करून 'विसरण्याचा वक्र' मांडला: शिकल्यानंतर पहिल्या काही तासांत सर्वात वेगाने विसरतो. २०१५ मध्ये हा प्रयोग पुन्हा केला आणि निकाल जवळपास तसाच आला. उपाय: अंतराने उजळणी आणि पुस्तक न उघडता आठवून पाहणं.\n\nआकडे 'सेव्हिंग्ज' म्हणजे पुन्हा पाठ करताना वाचलेली मेहनत आहेत (एबिंगहॉस, १८८५). उजळणीचा आलेख प्रतीकात्मक आहे.\n\n#मराठी #शिक्षण #Marathi #Shorts #StudyTips",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शिक्षण",
+    "अभ्यास",
+    "forgetting curve",
+    "Ebbinghaus",
+    "spaced repetition",
+    "study tips",
+    "Shorts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Forgetting_curve",
+    "https://en.wikipedia.org/wiki/Hermann_Ebbinghaus",
+    "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0120644",
+    "https://psychclassics.yorku.ca/Ebbinghaus/index.htm",
+    "https://en.wikipedia.org/wiki/Spacing_effect",
+    "https://en.wikipedia.org/wiki/Testing_effect"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 75
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "mr-IN-AarohiNeural",
+    "rate": "+6%",
+    "pitch": "+0Hz",
+    "lead": 0.12,
+    "tail": 0.25
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 86,
+    "key": "A minor",
+    "mood": "lofi",
+    "volume": 0.2
+  },
+  "theme": {
+    "style": "archive",
+    "bg": "#ECEBE7",
+    "ink": "#121111",
+    "primary": "#FF6B00",
+    "accent": "#B81D24",
+    "good": "#EBB036",
+    "text": "#121111",
+    "muted": "#6B6A66",
+    "grid": false
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "max_chars": 18,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "archive_type",
+      "seconds": 4.5,
+      "voiceover": "आज तुम्ही जे शिकलात, त्यातलं बरंच उद्यापर्यंत निसटून जाईल. हे कोणी सिद्ध केलं?",
+      "cues": [
+        {
+          "id": "c",
+          "word": "बरंच",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "lines": [
+          "आज जे शिकलात,",
+          "त्यातलं बरंच",
+          "उद्या विसराल."
+        ],
+        "circle": "बरंच",
+        "canvas": "paper"
+      }
+    },
+    {
+      "name": "Who",
+      "template": "archive_thermal",
+      "seconds": 5,
+      "voiceover": "जर्मन मानसशास्त्रज्ञ हर्मन एबिंगहॉस यांनी स्वतःवरच प्रयोग केला, आणि अठराशे पंच्याऐंशी मध्ये तो छापला.",
+      "cues": [
+        {
+          "id": "y",
+          "word": "पंच्याऐंशी",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "words": [
+          "१८८५.",
+          "एक माणूस,",
+          "स्वतःवर प्रयोग."
+        ],
+        "side": "right",
+        "canvas": "void"
+      }
+    },
+    {
+      "name": "Method",
+      "template": "archive_pixels",
+      "seconds": 7,
+      "voiceover": "त्यांनी अर्थ नसलेले शब्द पाठ केले. काही वेळाने तेच पुन्हा पाठ केले. आणि मोजलं, किती मेहनत वाचली.",
+      "cues": [
+        {
+          "id": "a",
+          "word": "अर्थ",
+          "action": "highlight",
+          "sfx": "shutter"
+        },
+        {
+          "id": "b",
+          "word": "पुन्हा",
+          "action": "highlight",
+          "sfx": "paper"
+        },
+        {
+          "id": "d",
+          "word": "मोजलं",
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "title": "अर्थहीन शब्दांचा प्रयोग",
+        "items": [
+          {
+            "sprite": "book",
+            "word": "पाठ करा"
+          },
+          {
+            "sprite": "pencil",
+            "word": "पुन्हा पाठ"
+          },
+          {
+            "sprite": "coin",
+            "word": "वाचलेली मेहनत"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Curve",
+      "template": "archive_sketch",
+      "seconds": 8,
+      "voiceover": "वीस मिनिटांनी अठ्ठावन्न टक्के मेहनत वाचली. एका दिवसानंतर फक्त चौतीस टक्के. आणि महिन्यानंतर एकवीस टक्के.",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "चौतीस",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "curve",
+        "title": "विसरण्याचा वक्र",
+        "ylabel": "वाचलेली मेहनत",
+        "start": "शिकलं",
+        "points": [
+          {
+            "x": "२० मि",
+            "y": 58,
+            "label": "५८%"
+          },
+          {
+            "x": "१ तास",
+            "y": 44,
+            "label": "४४%"
+          },
+          {
+            "x": "१ दिवस",
+            "y": 34,
+            "label": "३४%"
+          },
+          {
+            "x": "६ दिवस",
+            "y": 25,
+            "label": "२५%"
+          },
+          {
+            "x": "३१ दिवस",
+            "y": 21,
+            "label": "२१%"
+          }
+        ],
+        "mark": 2,
+        "canvas": "paper"
+      }
+    },
+    {
+      "name": "Replicated",
+      "template": "archive_type",
+      "seconds": 5.5,
+      "voiceover": "म्हणजे सुरुवातीच्या काही तासांतच सर्वात वेगाने विसरतो. दोन हजार पंधरा मध्ये हा प्रयोग पुन्हा केला, निकाल जवळपास तसाच.",
+      "cues": [
+        {
+          "id": "r",
+          "word": "तसाच",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "lines": [
+          "पहिल्या तासांत",
+          "सर्वात वेगाने.",
+          "२०१५: पुन्हा सिद्ध."
+        ],
+        "underline": "सर्वात",
+        "canvas": "void",
+        "circle": "सिद्ध"
+      }
+    },
+    {
+      "name": "Review",
+      "template": "archive_sketch",
+      "seconds": 7,
+      "voiceover": "उपाय? थोड्या थोड्या वाढत्या अंतराने उजळणी करा. प्रत्येक उजळणीनंतर आठवण जास्त काळ टिकते.",
+      "cues": [
+        {
+          "id": "u",
+          "word": "उजळणी",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "curve",
+        "review": true,
+        "title": "उजळणी केली तर?",
+        "ylabel": "आठवण (प्रतीकात्मक)",
+        "items": [
+          "उद्या",
+          "३ दिवस",
+          "आठवडा",
+          "महिना"
+        ],
+        "canvas": "paper"
+      }
+    },
+    {
+      "name": "Duo",
+      "template": "archive_duo",
+      "seconds": 5.5,
+      "voiceover": "विसरणं हा मेंदूचा स्वभाव आहे. पण पुस्तक बंद करून आठवून पाहिलं, की आठवण पक्की होते.",
+      "cues": [
+        {
+          "id": "bump",
+          "word": "पक्की",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "left": {
+          "label": "मेंदू",
+          "say": "मी विसरतो!"
+        },
+        "right": {
+          "label": "उजळणी",
+          "say": "मी आठवण देतो."
+        },
+        "bump": 0.78
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "archive_type",
+      "seconds": 5,
+      "voiceover": "आज रात्री, पुस्तक न उघडता एकदा आठवून बघा. अशा गोष्टींसाठी फॉलो करा, मराठी सेन्स.",
+      "params": {
+        "lines": [
+          "आज रात्री,",
+          "एकदा आठवून बघा."
+        ],
+        "underline": "आठवून",
+        "canvas": "void",
+        "align": "center"
+      }
+    }
+  ]
+}

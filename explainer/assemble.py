@@ -148,9 +148,12 @@ def write_upload_meta(brief: Brief, timing: dict, out: Path, covers: list[Path] 
         "seconds": timing["total"],
         "channel": brief.channel,
     }
-    cmd = ["python", "upload.py", "--file", meta["file"], "--title", meta["title"],
-           "--description", meta["description"], "--category", "27",
-           "--made-for-kids" if brief.made_for_kids else "--not-made-for-kids"]
+    cmd = ["python", "upload.py"]
+    if brief.channel and brief.channel != "marathi_sense":
+        cmd += ["--channel", brief.channel]
+    cmd += ["--file", meta["file"], "--title", meta["title"],
+            "--description", meta["description"], "--category", "27",
+            "--made-for-kids" if brief.made_for_kids else "--not-made-for-kids"]
     if brief.tags:
         cmd += ["--tags", *brief.tags]
     meta["upload_command"] = shlex.join(cmd)

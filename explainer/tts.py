@@ -271,10 +271,12 @@ def forced_align(wav: Path, spoken_text: str, lang: str = "mr") -> list[dict]:
 async def _edge(text: str, voice: str, rate: str, pitch: str, mp3: Path) -> list[dict]:
     import edge_tts
 
+    # aiohttp ignores HTTPS_PROXY, so pass the environment's proxy explicitly (behind corporate/sandbox proxies).
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
     try:
-        com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+        com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary", proxy=proxy)
     except TypeError:  # edge-tts < 7
-        com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
+        com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, proxy=proxy)
     words = []
     with open(mp3, "wb") as f:
         async for ch in com.stream():
@@ -398,18 +400,79 @@ def sarvam(text: str, v, wav: Path, lang: str = "mr-IN") -> list[dict]:
     return []
 
 
+def _gcloud_adc_auth(project_override: str | None = None) -> tuple[str, str | None] | None:
+    """Return (bearer_token, quota_project) from env or `gcloud auth application-default`."""
+    tok = os.environ.get("GOOGLE_TTS_ACCESS_TOKEN", "").strip()
+    if not tok and shutil.which("gcloud"):
+        res = subprocess.run(["gcloud", "auth", "application-default", "print-access-token"],
+                             capture_output=True, text=True, timeout=15)
+        if res.returncode == 0 and res.stdout.strip():
+            tok = res.stdout.strip()
+    if not tok:
+        return None
+    proj = (
+        (project_override or "").strip()
+        or os.environ.get("GOOGLE_TTS_PROJECT", "").strip()
+        or os.environ.get("GOOGLE_CLOUD_PROJECT", "").strip()
+    )
+    if not proj and shutil.which("gcloud"):
+        res = subprocess.run(["gcloud", "config", "get-value", "project"], capture_output=True, text=True, timeout=10)
+        val = res.stdout.strip()
+        if res.returncode == 0 and val and val != "(unset)":
+            proj = val
+    return tok, (proj or None)
+
+
+def _google_voice_lang(voice_name: str, fallback: str) -> str:
+    m = re.match(r"^([a-z]{2}-[A-Z]{2})-", (voice_name or "").strip())
+    return m.group(1) if m else fallback
+
+
 def google(text: str, v, wav: Path, lang: str = "mr-IN") -> list[dict]:
-    """Google Cloud TTS (Chirp 3 HD Marathi voices) via REST + API key."""
+    """Google Cloud TTS (Chirp 3 HD Marathi voices) via API key or gcloud ADC Bearer auth."""
     key = os.environ.get("GOOGLE_TTS_API_KEY")
-    if not key:
-        raise RuntimeError("GOOGLE_TTS_API_KEY not set (Google Cloud console -> APIs -> Text-to-Speech)")
-    body = {"input": {"text": text}, "voice": {"languageCode": lang, "name": v.voice},
-            "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SAMPLE_RATE, "speakingRate": _rate_to_pace(v.rate)}}
-    data = _post_json(f"https://texttospeech.googleapis.com/v1/text:synthesize?key={key}", body, {})
-    raw = wav.with_suffix(".src.wav")
-    raw.write_bytes(base64.b64decode(data["audioContent"]))
-    to_wav(raw, wav)
-    raw.unlink(missing_ok=True)
+    headers: dict[str, str] = {}
+    if key:
+        url = f"https://texttospeech.googleapis.com/v1/text:synthesize?key={key}"
+    else:
+        adc = _gcloud_adc_auth(getattr(v, "project", None))
+        if not adc:
+            raise RuntimeError(
+                "Google TTS credentials not found: set GOOGLE_TTS_API_KEY or run `gcloud auth application-default login`"
+            )
+        tok, proj = adc
+        url = "https://texttospeech.googleapis.com/v1/text:synthesize"
+        headers["Authorization"] = f"Bearer {tok}"
+        if proj:
+            headers["x-goog-user-project"] = proj
+
+    voice_lang = _google_voice_lang(v.voice, lang)
+    chunks = _split_chunks(text, limit=1200)
+    part_wavs: list[Path] = []
+    for idx, chunk in enumerate(chunks):
+        body = {
+            "input": {"text": chunk},
+            "voice": {"languageCode": voice_lang, "name": v.voice},
+            "audioConfig": {
+                "audioEncoding": "LINEAR16",
+                "sampleRateHertz": 24000,
+                "speakingRate": _rate_to_pace(v.rate),
+            },
+        }
+        data = _post_json(url, body, headers)
+        raw = wav.with_suffix(f".src{idx}.wav")
+        raw.write_bytes(base64.b64decode(data["audioContent"]))
+        part = wav.with_suffix(f".part{idx}.wav") if len(chunks) > 1 else wav
+        to_wav(raw, part)
+        raw.unlink(missing_ok=True)
+        part_wavs.append(part)
+    if len(part_wavs) > 1:
+        lst = wav.with_suffix(".concat.txt")
+        lst.write_text("".join(f"file '{p.name}'\n" for p in part_wavs), encoding="utf-8")
+        run([ffmpeg_bin(), "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(wav)])
+        lst.unlink(missing_ok=True)
+        for p in part_wavs:
+            p.unlink(missing_ok=True)
     return []
 
 

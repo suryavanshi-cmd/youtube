@@ -9,4 +9,5 @@
 | 0003 | Sarvam Bulbul is the default realistic Marathi voice; Edge for free drafts |
 | 0004 | Uploads are private; a human publishes from YouTube Studio |
 | 0005 | Shared agent instructions live in AGENTS.md; CLAUDE.md imports it |
+| 0006 | "archive" hand-made style is a third theme (runtime background/grain/cuts), not a fork of cartoon |
 | 0008 | "studio" realistic look is per-scene Blender templates + render profiles + a content-addressed scene cache |

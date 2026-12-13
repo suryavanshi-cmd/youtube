@@ -129,8 +129,13 @@ def cmd_setup(a):
     except ImportError:
         log("  edge-tts MISSING")
     import os
-    for k, what in (("SARVAM_API_KEY", "Sarvam Bulbul (best Marathi)"), ("GOOGLE_TTS_API_KEY", "Google Chirp 3 HD"), ("ELEVENLABS_API_KEY", "ElevenLabs")):
-        log(f"  {k:20s} {'set' if os.environ.get(k) else 'not set'}  ({what})")
+    for k, what in (("SARVAM_API_KEY", "Sarvam Bulbul (best Marathi)"), ("GOOGLE_TTS_API_KEY", "Google Chirp 3 HD (or gcloud ADC)"), ("ELEVENLABS_API_KEY", "ElevenLabs")):
+        if k == "GOOGLE_TTS_API_KEY" and not os.environ.get(k):
+            adc = tts._gcloud_adc_auth()
+            status = f"OK via gcloud ADC (project: {adc[1] or 'unset'})" if adc else "not set"
+            log(f"  {k:20s} {status}  ({what})")
+        else:
+            log(f"  {k:20s} {'set' if os.environ.get(k) else 'not set'}  ({what})")
     try:
         from .engines.blender_engine import find_blender
         log(f"  blender  OK {find_blender()[0]}")
@@ -200,9 +205,21 @@ def cmd_voice(a):
     return tm
 
 
+DEFAULT_SAMPLE_VOICES = {
+    "sarvam": "shubh,manan,shreya,ishita",
+    "google": "mr-IN-Chirp3-HD-Charon,mr-IN-Chirp3-HD-Orus,mr-IN-Chirp3-HD-Puck,mr-IN-Chirp3-HD-Aoede,mr-IN-Chirp3-HD-Kore,mr-IN-Chirp3-HD-Leda",
+    "edge": "mr-IN-ManoharNeural,mr-IN-AarohiNeural",
+    "elevenlabs": "",
+}
+
+
 def cmd_voice_samples(a):
     b = B.load(a.brief)
-    outs = tts.samples(b, a.provider, [x.strip() for x in a.voices.split(",") if x.strip()], a.scene - 1, log)
+    raw = a.voices if a.voices is not None else DEFAULT_SAMPLE_VOICES.get(a.provider, "")
+    voices = [x.strip() for x in raw.split(",") if x.strip()]
+    if not voices:
+        raise SystemExit(f"pass --voices for provider '{a.provider}'")
+    outs = tts.samples(b, a.provider, voices, a.scene - 1, log)
     for o in outs:
         log(o.relative_to(ROOT))
 
@@ -372,7 +389,7 @@ def main(argv=None):
     sub.add_parser("setup").set_defaults(f=cmd_setup)
     s = sub.add_parser("templates"); s.add_argument("--engine", choices=["html", "blender"]); s.set_defaults(f=cmd_templates)  # noqa: E702
     sub.add_parser("schema").set_defaults(f=cmd_schema)
-    s = sub.add_parser("voice-samples"); s.add_argument("brief"); s.add_argument("--provider", default="sarvam", choices=["sarvam", "google", "edge", "elevenlabs"]); s.add_argument("--voices", default="shubh,manan,shreya,ishita"); s.add_argument("--scene", type=int, default=1); s.set_defaults(f=cmd_voice_samples)  # noqa: E702
+    s = sub.add_parser("voice-samples"); s.add_argument("brief"); s.add_argument("--provider", default="sarvam", choices=["sarvam", "google", "edge", "elevenlabs"]); s.add_argument("--voices", default=None); s.add_argument("--scene", type=int, default=1); s.set_defaults(f=cmd_voice_samples)  # noqa: E702
     s = sub.add_parser("new"); s.add_argument("id"); s.add_argument("--channel", default="marathi_sense"); s.add_argument("--title"); s.add_argument("--aspect", default="9:16", choices=["9:16", "16:9"]); s.set_defaults(f=cmd_new)  # noqa: E702
     an = sub.add_parser("analytics"); an_sub = an.add_subparsers(dest="action", required=True)
     an_imp = an_sub.add_parser("import"); an_imp.add_argument("--channel", required=True); an_imp.add_argument("--csv", required=True); an_imp.add_argument("--day"); an_imp.set_defaults(f=cmd_analytics)

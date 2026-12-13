@@ -1,0 +1,865 @@
+{
+  "id": "transformer-vector-db-marathi",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "strategy": "longform_documentary",
+  "platform": "youtube",
+  "title": "Transformer, Vector DB, Attention आणि FFNN — आत नेमकं काय घडतं?",
+  "title_variants": [
+    "ChatGPT आतून कसं विचार करतो? Transformer + Vector DB + FFNN",
+    "Vector DB, Self-Attention आणि FFNN — AI ची संपूर्ण मेमरी यंत्रणा",
+    "प्रत्येक शब्दामागे Q·K·V आणि 4× FFNN! सखोल मराठी विश्लेषण"
+  ],
+  "description": "Transformer आर्किटेक्चरचं सखोल मराठी स्पष्टीकरण: Tokenization, Word Embeddings, Vector DB (Cosine Similarity, HNSW, RAG), Positional Encoding, Multi-Head Self-Attention (Q, K, V व Matrix Multiply), Residual + LayerNorm, FFNN (MLP 4× विस्तार व Key-Value Memory), KV Cache आणि Softmax Decode.\n\n#मराठी #Transformer #VectorDB #Attention #FFNN #AI #Marathi",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "Transformer",
+    "Vector DB",
+    "Self-Attention",
+    "FFNN",
+    "MLP",
+    "RAG",
+    "HNSW",
+    "KV Cache",
+    "AI",
+    "LLM"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/1706.03762",
+    "https://arxiv.org/abs/2005.11401",
+    "https://arxiv.org/abs/1603.09320",
+    "https://arxiv.org/abs/2012.14913"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "max_seconds": 900.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+2%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "pronunciation": {
+    "AI": "एआय",
+    "LLM": "एलएलएम",
+    "LLMs": "एलएलएम्स",
+    "CPU": "सीपीयू",
+    "GPU": "जीपीयू",
+    "VRAM": "व्ही-रॅम",
+    "RAM": "रॅम",
+    "SSD": "एसएसडी",
+    "KV": "के-व्ही",
+    "API": "एपीआय",
+    "FP16": "एफपी सोळा",
+    "INT4": "इंट चार",
+    "BPE": "बीपीई",
+    "GB": "जीबी",
+    "TB": "टीबी",
+    "TTFT": "टीटीएफटी",
+    "ChatGPT": "चॅट-जीपीटी",
+    "FFNN": "एफ-एफ-एन-एन",
+    "MLP": "एम-एल-पी",
+    "RAG": "रॅग",
+    "HNSW": "एच-एन-एस-डब्ल्यू",
+    "DB": "डीबी",
+    "NLP": "एन-एल-पी",
+    "RoPE": "रोप",
+    "ReLU": "रेल्यू"
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 102,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.24
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "mode": "half",
+    "side": "left",
+    "shirt": "#FF7A1A"
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 26,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 4.0,
+      "ost": "Transformer आत काय?",
+      "voiceover": "ChatGPT प्रश्नांची उत्तरं देत नाही — आत Vector DB, Attention आणि FFNN ची वेगवान साखळी धावते!",
+      "params": {
+        "big": "Transformer?",
+        "sub": "Vector DB • Attention • FFNN",
+        "icons": [
+          "database",
+          "brain",
+          "network",
+          "bolt"
+        ],
+        "host": {
+          "mode": "off"
+        }
+      },
+      "spoken_voiceover": "चॅट-जीपीटी प्रश्नांची उत्तरं देत नाही — आत व्हेक्टर डीबी, अटेन्शन आणि एफ-एफ-एन-एन ची वेगवान साखळी धावते!",
+      "voice_override": {
+        "rate": "+8%"
+      },
+      "cues": [
+        {
+          "id": "hook_attn",
+          "word": "Attention",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "PipelineZoom",
+      "engine": "html",
+      "template": "macro_zoom",
+      "seconds": 9.2,
+      "ost": "संपूर्ण AI पाइपलाइन",
+      "voiceover": "तुमचा प्रश्न आधी Vector DB मधून संदर्भ आणतो आणि मग Transformer च्या Attention आणि FFNN थरांमधून पुढचा शब्द घडवतो.",
+      "params": {
+        "layers": [
+          {
+            "label": "१. टोकन व एम्बेडिंग",
+            "sub": "Text → Vectors",
+            "icon": "text"
+          },
+          {
+            "label": "२. Vector DB (RAG)",
+            "sub": "External Long-Term Memory",
+            "icon": "database"
+          },
+          {
+            "label": "३. Self-Attention",
+            "sub": "Q · Kᵀ Context Linking",
+            "icon": "network"
+          },
+          {
+            "label": "४. FFNN + Softmax",
+            "sub": "4× MLP Knowledge → Token",
+            "icon": "brain"
+          }
+        ],
+        "host": {
+          "mode": "half",
+          "side": "left",
+          "pose": "explain",
+          "say": "४ टप्प्यांचं संपूर्ण इंजिन!"
+        }
+      },
+      "spoken_voiceover": "तुमचा प्रश्न आधी व्हेक्टर डीबी मधून संदर्भ आणतो आणि मग ट्रान्सफॉर्मर च्या अटेन्शन आणि एफ-एफ-एन-एन थरांमधून पुढचा शब्द घडवतो.",
+      "cues": [
+        {
+          "id": "zoom_vdb",
+          "word": "Vector",
+          "occurrence": 1,
+          "action": "zoom",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "name": "WordEmbeddings",
+      "engine": "html",
+      "template": "word_map",
+      "seconds": 7.4,
+      "ost": "शब्दांचा नकाशा: Embeddings",
+      "voiceover": "संगणक अक्षरं समजत नाही; प्रत्येक टोकन शेकडो संख्यांच्या Vector मध्ये बदलून अर्थाच्या नकाशावर बसवला जातो.",
+      "params": {
+        "groups": [
+          "राजेशाही",
+          "शहरं"
+        ],
+        "words": [
+          {
+            "w": "पुरुष",
+            "x": 0.18,
+            "y": 0.28,
+            "g": 0
+          },
+          {
+            "w": "राजा",
+            "x": 0.36,
+            "y": 0.22,
+            "g": 0
+          },
+          {
+            "w": "स्त्री",
+            "x": 0.2,
+            "y": 0.58,
+            "g": 0
+          },
+          {
+            "w": "राणी",
+            "x": 0.38,
+            "y": 0.52,
+            "g": 0
+          },
+          {
+            "w": "मुंबई",
+            "x": 0.72,
+            "y": 0.32,
+            "g": 1
+          },
+          {
+            "w": "दिल्ली",
+            "x": 0.8,
+            "y": 0.54,
+            "g": 1
+          }
+        ],
+        "arrows": [
+          [
+            "पुरुष",
+            "राजा"
+          ],
+          [
+            "स्त्री",
+            "राणी"
+          ]
+        ],
+        "note": "समान अर्थ = नकाशावर जवळचे Vectors!",
+        "host": {
+          "mode": "corner",
+          "side": "left",
+          "pose": "point"
+        },
+        "cam": [
+          [
+            0.0,
+            0.5,
+            0.5,
+            1.0
+          ],
+          [
+            0.5,
+            0.44,
+            0.44,
+            1.06
+          ],
+          [
+            0.92,
+            0.5,
+            0.5,
+            1.0
+          ]
+        ]
+      },
+      "spoken_voiceover": "संगणक अक्षरं समजत नाही; प्रत्येक टोकन शेकडो संख्यांच्या व्हेक्टर मध्ये बदलून अर्थाच्या नकाशावर बसवला जातो.",
+      "cues": [
+        {
+          "id": "vec_map",
+          "word": "Vector",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "KeywordVsVectorDB",
+      "engine": "html",
+      "template": "bug_vs_fix",
+      "seconds": 9.6,
+      "ost": "साधा सर्च का अडकतो?",
+      "voiceover": "साधा Keyword Search शब्द न जुळल्यास अपयशी ठरतो; पण Vector DB दोन वाक्यांमधला अर्थ आणि कोन मोजून अचूक संदर्भ शोधतो.",
+      "params": {
+        "bad": {
+          "title": "Keyword SQL Search",
+          "code": "WHERE text LIKE '%प्रोसेसर गरम%'",
+          "stat": "0 RESULTS ('CPU heat' चुकला!)"
+        },
+        "good": {
+          "title": "Vector DB (Cosine Sim)",
+          "code": "cos(query_vec, doc_vec) = 0.94",
+          "stat": "अचूक अर्थ लगेच सापडला!"
+        },
+        "fix_cue": "fix_vdb",
+        "host": {
+          "mode": "corner",
+          "side": "right",
+          "pose": "point"
+        }
+      },
+      "spoken_voiceover": "साधा की-वर्ड सर्च शब्द न जुळल्यास अपयशी ठरतो; पण व्हेक्टर डीबी दोन वाक्यांमधला अर्थ आणि कोन मोजून अचूक संदर्भ शोधतो.",
+      "cues": [
+        {
+          "id": "fix_vdb",
+          "word": "Vector",
+          "occurrence": 1,
+          "action": "pop",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "VectorDBArchitecture",
+      "engine": "html",
+      "template": "system_arch",
+      "seconds": 8.7,
+      "ost": "Vector DB व HNSW (RAG)",
+      "voiceover": "Vector DB कोट्यवधी Vectors मध्ये शोधण्यासाठी HNSW हा बहुस्तरीय ग्राफ वापरतो — त्यामुळे RAG ताज्या फाईल्स आणून देतो.",
+      "params": {
+        "load": "RAG Pipeline • O(log N) Retrieval",
+        "nodes": [
+          {
+            "id": "q",
+            "icon": "phone",
+            "label": "Prompt",
+            "sub": "User Query",
+            "role": "client"
+          },
+          {
+            "id": "emb",
+            "icon": "code",
+            "label": "Embedder",
+            "sub": "Dense Vector",
+            "role": "gateway"
+          },
+          {
+            "id": "idx",
+            "icon": "database",
+            "label": "Vector DB",
+            "sub": "HNSW Graph",
+            "role": "compute",
+            "cue": "hnsw_hit"
+          },
+          {
+            "id": "llm",
+            "icon": "brain",
+            "label": "Transformer",
+            "sub": "RAG Context",
+            "role": "db",
+            "cue": "rag_go"
+          }
+        ],
+        "branch": {
+          "from": 2,
+          "label": "COSINE + HNSW",
+          "hit": "Top-5 Docs",
+          "cue": "hnsw_hit"
+        },
+        "host": {
+          "mode": "corner",
+          "side": "left",
+          "pose": "explain"
+        }
+      },
+      "spoken_voiceover": "व्हेक्टर डीबी कोट्यवधी व्हेक्टर्स मध्ये शोधण्यासाठी एच-एन-एस-डब्ल्यू हा बहुस्तरीय ग्राफ वापरतो — त्यामुळे रॅग ताज्या फाईल्स आणून देतो.",
+      "cues": [
+        {
+          "id": "hnsw_hit",
+          "word": "HNSW",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        },
+        {
+          "id": "rag_go",
+          "word": "RAG",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "HNSWSearchRace",
+      "engine": "html",
+      "template": "algo_race",
+      "seconds": 6.6,
+      "ost": "Linear Scan vs HNSW वेग",
+      "voiceover": "लाखो Vectors एकेक तपासण्यापेक्षा HNSW ग्राफ महामार्गाच्या शॉर्टकटप्रमाणे काही मिलिसेकंदात नेमका पत्ता गाठतो.",
+      "params": {
+        "slow": {
+          "title": "Flat Brute-Force Scan",
+          "sub": "O(N) 10M vectors"
+        },
+        "fast": {
+          "title": "HNSW Graph Index",
+          "sub": "O(log N) Multi-Layer"
+        },
+        "tokens": 20,
+        "badge": "प्रचंड वेगवान संदर्भ शोध!",
+        "host": {
+          "mode": "corner",
+          "side": "left",
+          "pose": "wow"
+        }
+      },
+      "spoken_voiceover": "लाखो व्हेक्टर्स एकेक तपासण्यापेक्षा एच-एन-एस-डब्ल्यू ग्राफ महामार्गाच्या शॉर्टकटप्रमाणे काही मिलिसेकंदात नेमका पत्ता गाठतो.",
+      "cues": [
+        {
+          "id": "hnsw_fast",
+          "word": "मिलिसेकंदात",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "PositionalEntry",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 8.3,
+      "ost": "शब्दांचा क्रम: Positional Encoding",
+      "voiceover": "Transformer सगळे शब्द एकाच वेळी वाचतो; म्हणून Positional Encoding प्रत्येक वेक्टरवर त्या शब्दाच्या जागेचा अनोखा ठसा उमटवतो.",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "text",
+            "label": "Tokens + RAG"
+          },
+          {
+            "icon": "chip",
+            "label": "Token Vector"
+          },
+          {
+            "icon": "clock",
+            "label": "Position Wave",
+            "cue": "pos_tag"
+          },
+          {
+            "icon": "network",
+            "label": "Ordered Input"
+          }
+        ],
+        "host": {
+          "mode": "off"
+        }
+      },
+      "spoken_voiceover": "ट्रान्सफॉर्मर सगळे शब्द एकाच वेळी वाचतो; म्हणून पोझिशनल एन्कोडिंग प्रत्येक व्हेक्टरवर त्या शब्दाच्या जागेचा अनोखा ठसा उमटवतो.",
+      "cues": [
+        {
+          "id": "pos_tag",
+          "word": "Positional",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "AttentionQKV",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 8.7,
+      "ost": "Attention चे ३ स्तंभ: Q, K, V",
+      "voiceover": "Self-Attention मध्ये प्रत्येक टोकन तीन रूपांत येतो: Query विचारते, Key ओळख सांगते आणि Value योग्य माहिती पुढे देते.",
+      "params": {
+        "title": "Q · K · V = संदर्भ जोडणी",
+        "points": [
+          "Query (Q): 'मला कोणत्या शब्दांचा संदर्भ हवा?'",
+          "Key (K): 'माझ्याकडे कोणती ओळख व विषय आहे?'",
+          "Value (V): 'जुळल्यास मला कोणता अर्थ द्यायचा?'"
+        ],
+        "icons": [
+          "search",
+          "lock",
+          "bulb"
+        ],
+        "host": {
+          "mode": "corner",
+          "side": "left",
+          "pose": "explain"
+        }
+      },
+      "spoken_voiceover": "सेल्फ अटेन्शन मध्ये प्रत्येक टोकन तीन रूपांत येतो: क्वेरी विचारते, की ओळख सांगते आणि व्हॅल्यू योग्य माहिती पुढे देते.",
+      "cues": [
+        {
+          "id": "q_cue",
+          "word": "Query",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        },
+        {
+          "id": "v_cue",
+          "word": "Value",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "AttentionDotMatrix",
+      "engine": "html",
+      "template": "matrix_multiply",
+      "seconds": 8.7,
+      "ost": "Q × Kᵀ आणि GPU Tensor Cores",
+      "voiceover": "प्रत्येक शब्दाची Query इतर सगळ्या Keys सोबत गुणाकार करते; आधुनिक GPU वर ही प्रचंड मॅट्रिक्स एका झटक्यात सुटते.",
+      "params": {
+        "phase": "tensor",
+        "note": "Attention(Q,K,V) = softmax(Q·Kᵀ / √d_k) · V",
+        "host": {
+          "mode": "corner",
+          "side": "left",
+          "pose": "point"
+        }
+      },
+      "spoken_voiceover": "प्रत्येक शब्दाची क्वेरी इतर सगळ्या कीज सोबत गुणाकार करते; आधुनिक जीपीयू वर ही प्रचंड मॅट्रिक्स एका झटक्यात सुटते.",
+      "cues": [
+        {
+          "id": "qk_dot",
+          "word": "Query",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "MultiHeadAttention",
+      "engine": "html",
+      "template": "tokens_attention",
+      "seconds": 8.7,
+      "ost": "Multi-Head Self-Attention",
+      "voiceover": "उदाहरणात 'राजा' आणि 'सिंहासनावर' यांच्यात मजबूत Attention जोडणी होते — असे ८ समांतर Heads एकाच वेळी संदर्भ वाचतात.",
+      "params": {
+        "tokens": [
+          "राजा",
+          "सिंहासनावर",
+          "शांतपणे",
+          "जाऊन"
+        ],
+        "focus": 0,
+        "next": [
+          {
+            "tok": "बसला",
+            "p": 0.78
+          },
+          {
+            "tok": "बोलला",
+            "p": 0.14
+          },
+          {
+            "tok": "निघाला",
+            "p": 0.05
+          }
+        ],
+        "host": {
+          "mode": "off"
+        }
+      },
+      "spoken_voiceover": "उदाहरणात 'राजा' आणि 'सिंहासनावर' यांच्यात मजबूत अटेन्शन जोडणी होते — असे आठ समांतर हेड्स एकाच वेळी संदर्भ वाचतात.",
+      "cues": [
+        {
+          "id": "attention",
+          "word": "Attention",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        },
+        {
+          "id": "next",
+          "word": "वाचतात",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "FFNNArchitecture",
+      "engine": "html",
+      "template": "neural_net",
+      "seconds": 9.2,
+      "ost": "FFNN: जिथे ज्ञान साठवलेलं असतं",
+      "voiceover": "Attention ने संदर्भ जोडल्यावर प्रत्येक टोकन स्वतंत्रपणे FFNN मधून जातो — इथे आकार चौपट होऊन मॉडेलचं ज्ञान जागं होतं.",
+      "params": {
+        "layers": [
+          3,
+          6,
+          3
+        ],
+        "inputs": [
+          "d=512",
+          "Attn",
+          "x"
+        ],
+        "outputs": [
+          "4× d_ff",
+          "2048",
+          "Fact Out"
+        ],
+        "backprop": false,
+        "loss": false,
+        "host": {
+          "mode": "off"
+        }
+      },
+      "spoken_voiceover": "अटेन्शन ने संदर्भ जोडल्यावर प्रत्येक टोकन स्वतंत्रपणे एफ-एफ-एन-एन मधून जातो — इथे आकार चौपट होऊन मॉडेलचं ज्ञान जागं होतं.",
+      "cues": [
+        {
+          "id": "ffnn_fire",
+          "word": "FFNN",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "AttentionVsFFNN",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 7.4,
+      "ost": "Attention विरुद्ध FFNN भूमिका",
+      "voiceover": "Attention शब्दांमधला संवाद घडवतो, तर एकूण पॅरामीटर्सपैकी सुमारे दोन-तृतीयांश भाग FFNN मध्ये Key-Value स्मृती जपतो.",
+      "params": {
+        "vs": "+",
+        "left": {
+          "title": "Self-Attention",
+          "icon": "network",
+          "good": true,
+          "color": "#2F6BFF",
+          "items": [
+            "शब्दांत संवाद (Token ↔ Token)",
+            "Q, K, V ने संदर्भ जोडणी",
+            "वाक्यात कोण कोणाबद्दल ते ओळखतं"
+          ]
+        },
+        "right": {
+          "title": "FFNN (MLP Layer)",
+          "icon": "brain",
+          "good": true,
+          "color": "#FF7A1A",
+          "items": [
+            "प्रत्येक टोकनवर स्वतंत्र विचार",
+            "५१२ → २०४८ चौपट विस्तार",
+            "~२/३ वजने Key-Value स्मृती जपतात"
+          ]
+        },
+        "host": {
+          "mode": "corner",
+          "side": "right",
+          "pose": "point"
+        }
+      },
+      "spoken_voiceover": "अटेन्शन शब्दांमधला संवाद घडवतो, तर एकूण पॅरामीटर्सपैकी सुमारे दोन-तृतीयांश भाग एफ-एफ-एन-एन मध्ये की-व्हॅल्यू स्मृती जपतो.",
+      "cues": [
+        {
+          "id": "ffnn_kv",
+          "word": "FFNN",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "ResidualAndFFNNNeuron",
+      "engine": "html",
+      "template": "neuron_math",
+      "seconds": 8.3,
+      "ost": "Residual बायपास व FFNN न्यूरॉन",
+      "voiceover": "प्रत्येक ब्लॉकमध्ये Residual बायपास मूळ अर्थ जपतो, तर LayerNorm आणि FFNN न्यूरॉन योग्य तथ्य सिग्नल पुढे पाठवतात.",
+      "params": {
+        "inputs": [
+          {
+            "label": "संदर्भ (Q·K)",
+            "x": 0.9,
+            "w": 2.0
+          },
+          {
+            "label": "FFNN Key",
+            "x": 0.8,
+            "w": 1.6
+          },
+          {
+            "label": "Residual x",
+            "x": 0.7,
+            "w": 1.0
+          }
+        ],
+        "bias": -1.0,
+        "question": "अचूक तथ्य सक्रिय?",
+        "yes": "होय (Pass)",
+        "no": "थांबवा",
+        "host": {
+          "mode": "corner",
+          "side": "left",
+          "pose": "explain"
+        }
+      },
+      "spoken_voiceover": "प्रत्येक ब्लॉकमध्ये रेसिड्युअल बायपास मूळ अर्थ जपतो, तर लेअर-नॉर्म आणि एफ-एफ-एन-एन न्यूरॉन योग्य तथ्य सिग्नल पुढे पाठवतात.",
+      "cues": [
+        {
+          "id": "res_bypass",
+          "word": "Residual",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "ThreeTierMemory",
+      "engine": "html",
+      "template": "memory_shelves",
+      "seconds": 8.7,
+      "ost": "AI चे ३ मेमरी थर एकत्र",
+      "voiceover": "KV Cache चालू संवादाचा वेग सांभाळतो, FFNN जुनं प्रशिक्षण ज्ञान जपतो, आणि Vector DB ताज्या माहितीचं गोडाऊन जोडतो.",
+      "params": {
+        "items": [
+          {
+            "name": "KV Cache (Attention)",
+            "what": "चालू संवादाचे जुने Keys व Values (O(n))",
+            "time": "क्षणात",
+            "icon": "bolt"
+          },
+          {
+            "name": "FFNN (MLP Weights)",
+            "what": "ट्रेनिंगमधील पॅरामेट्रिक स्मृती (~२/३ भाग)",
+            "time": "स्थिर",
+            "icon": "brain"
+          },
+          {
+            "name": "Vector DB (RAG)",
+            "what": "कधीही अपडेट होणारं बाह्य गोडाऊन",
+            "time": "HNSW",
+            "icon": "database"
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "side": "left",
+          "pose": "point"
+        }
+      },
+      "spoken_voiceover": "के-व्ही कॅशे चालू संवादाचा वेग सांभाळतो, एफ-एफ-एन-एन जुनं प्रशिक्षण ज्ञान जपतो, आणि व्हेक्टर डीबी ताज्या माहितीचं गोडाऊन जोडतो.",
+      "cues": [
+        {
+          "id": "tier_kv",
+          "word": "KV",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        },
+        {
+          "id": "tier_vdb",
+          "word": "Vector",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "TransformerCheatSheet",
+      "engine": "html",
+      "template": "cheat_sheet",
+      "seconds": 7.9,
+      "ost": "संपूर्ण Transformer चीट शीट",
+      "voiceover": "थोडक्यात: Embeddings, Vector DB, Positional Order, Q-K-V Attention आणि FFNN हे सगळे मिलिसेकंदात एक-एक शब्द घडवतात.",
+      "params": {
+        "title": "TRANSFORMER + VECTOR DB + FFNN",
+        "badge": "SAVE & REWATCH 📌",
+        "rows": [
+          {
+            "tag": "०१",
+            "title": "Embeddings + Vector DB",
+            "detail": "अर्थ Vectors → HNSW व RAG ने ताजा संदर्भ",
+            "icon": "database"
+          },
+          {
+            "tag": "०२",
+            "title": "Positional + Residual Norm",
+            "detail": "शब्दांचा क्रम + सिग्नल स्थिर ठेवणारा बायपास",
+            "icon": "clock"
+          },
+          {
+            "tag": "०३",
+            "title": "Multi-Head Attention",
+            "detail": "softmax(Q·Kᵀ / √d) · V ने शब्दांत जोडणी",
+            "icon": "network"
+          },
+          {
+            "tag": "०४",
+            "title": "FFNN (4× MLP) + KV Cache",
+            "detail": "५१२→२०४८ ज्ञान शोध → Softmax ने पुढचा टोकन",
+            "icon": "brain",
+            "cue": "cs_done"
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "side": "right",
+          "pose": "thumbs"
+        }
+      },
+      "spoken_voiceover": "थोडक्यात: एम्बेडिंग्ज, व्हेक्टर डीबी, पोझिशनल ऑर्डर, क्वेरी-की-व्हॅल्यू अटेन्शन आणि एफ-एफ-एन-एन हे सगळे मिलिसेकंदात एक-एक शब्द घडवतात.",
+      "cues": [
+        {
+          "id": "cs_done",
+          "word": "मिलिसेकंदात",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "OutroSubscribe",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 4.5,
+      "ost": "पुढचा भाग नक्की पहा!",
+      "voiceover": "आता Vector DB पासून FFNN पर्यंत Transformer चं अख्खं इंजिन स्पष्ट झालं — अशाच सखोल मराठी टेक व्हिडिओसाठी सबस्क्राईब करा!",
+      "params": {
+        "channel": "मराठी सेन्स",
+        "line": "Transformers, Vector DB, Systems & Hardware — सखोल मराठीत",
+        "button": "SUBSCRIBE",
+        "icon": "bulb",
+        "host": {
+          "mode": "off"
+        }
+      },
+      "spoken_voiceover": "आता व्हेक्टर डीबी पासून एफ-एफ-एन-एन पर्यंत ट्रान्सफॉर्मर चं अख्खं इंजिन स्पष्ट झालं — अशाच सखोल मराठी टेक व्हिडिओसाठी सबस्क्राईब करा!",
+      "cues": [
+        {
+          "id": "cta_sub",
+          "word": "सबस्क्राईब",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    }
+  ]
+}

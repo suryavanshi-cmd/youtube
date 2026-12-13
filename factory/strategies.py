@@ -44,6 +44,23 @@ DEFAULT_PRONUNCIATION: dict[str, str] = {
 }
 
 
+# Best Google Cloud Chirp 3 HD Marathi voices (mr-IN), matched by creator style/pacing.
+GOOGLE_MARATHI_VOICES: dict[str, str] = {
+    "mr-IN-Chirp3-HD-Charon": "Male: calm, deep, authoritative — tech, finance, educational explainers",
+    "mr-IN-Chirp3-HD-Orus": "Male: crisp, clear, energetic — fast-paced YouTube narration & tutorials",
+    "mr-IN-Chirp3-HD-Puck": "Male: warm, conversational, approachable — storytelling & casual walkthroughs",
+    "mr-IN-Chirp3-HD-Aoede": "Female: smooth, articulate, expressive — best all-around female explainer narrator",
+    "mr-IN-Chirp3-HD-Kore": "Female: steady, confident, neutral — structured tutorials & product demos",
+    "mr-IN-Chirp3-HD-Leda": "Female: gentle, clear, engaging — step-by-step guides & educational content",
+}
+
+DEFAULT_VOICES_BY_PROVIDER: dict[str, str] = {
+    "google": "mr-IN-Chirp3-HD-Charon",
+    "edge": "mr-IN-ManoharNeural",
+    "sarvam": "shubh",
+}
+
+
 @dataclass(frozen=True)
 class StrategySpec:
     name: str
@@ -55,6 +72,7 @@ class StrategySpec:
     key: str
     beat_templates: tuple[str, ...]
     hook_rate: str = "+10%"
+    google_voice: str = "mr-IN-Chirp3-HD-Charon"
 
 
 STRATEGIES: dict[str, StrategySpec] = {
@@ -68,6 +86,7 @@ STRATEGIES: dict[str, StrategySpec] = {
         key="G major",
         beat_templates=("hook_burst", "bug_vs_fix", "code_typing", "algo_race", "outro_cta"),
         hook_rate="+12%",
+        google_voice="mr-IN-Chirp3-HD-Orus",
     ),
     "bytebytego_arch": StrategySpec(
         name="bytebytego_arch",
@@ -79,6 +98,7 @@ STRATEGIES: dict[str, StrategySpec] = {
         key="G major",
         beat_templates=("hook_burst", "system_arch", "bug_vs_fix", "compare_split", "cheat_sheet", "outro_cta"),
         hook_rate="+10%",
+        google_voice="mr-IN-Chirp3-HD-Charon",
     ),
     "branch_macro_micro": StrategySpec(
         name="branch_macro_micro",
@@ -90,6 +110,7 @@ STRATEGIES: dict[str, StrategySpec] = {
         key="G major",
         beat_templates=("hook_burst", "macro_zoom", "neural_net", "memory_highway", "outro_cta"),
         hook_rate="+8%",
+        google_voice="mr-IN-Chirp3-HD-Puck",
     ),
     "veritasium_paradox": StrategySpec(
         name="veritasium_paradox",
@@ -101,6 +122,7 @@ STRATEGIES: dict[str, StrategySpec] = {
         key="C major",
         beat_templates=("hook_burst", "compare_split", "algo_race", "counter_stat", "outro_cta"),
         hook_rate="+8%",
+        google_voice="mr-IN-Chirp3-HD-Charon",
     ),
     "ig_save_cheatsheet": StrategySpec(
         name="ig_save_cheatsheet",
@@ -112,6 +134,7 @@ STRATEGIES: dict[str, StrategySpec] = {
         key="G major",
         beat_templates=("hook_burst", "system_arch", "algo_race", "cheat_sheet", "outro_cta"),
         hook_rate="+10%",
+        google_voice="mr-IN-Chirp3-HD-Orus",
     ),
     "longform_documentary": StrategySpec(
         name="longform_documentary",
@@ -123,8 +146,35 @@ STRATEGIES: dict[str, StrategySpec] = {
         key="G major",
         beat_templates=("hook_burst", "macro_zoom", "system_arch", "bug_vs_fix", "algo_race", "compare_split", "counter_stat", "cheat_sheet", "outro_cta"),
         hook_rate="+6%",
+        google_voice="mr-IN-Chirp3-HD-Charon",
     ),
 }
+
+
+def default_voice_config(
+    provider: str = "google",
+    voice_name: str | None = None,
+    *,
+    strategy: str = "bytebytego_arch",
+    rate: str | None = None,
+) -> dict[str, Any]:
+    """Return a clean Voice config dict honoring strategy-tuned Chirp 3 HD defaults."""
+    spec = STRATEGIES.get(strategy)
+    resolved_voice = voice_name
+    if not resolved_voice:
+        if provider == "google" and spec is not None:
+            resolved_voice = spec.google_voice
+        else:
+            resolved_voice = DEFAULT_VOICES_BY_PROVIDER.get(provider, "mr-IN-Chirp3-HD-Charon")
+    resolved_rate = rate or ("+2%" if provider == "google" else "+5%")
+    return {
+        "provider": provider,
+        "voice": resolved_voice,
+        "rate": resolved_rate,
+        "pitch": "+0Hz",
+        "lead": 0.15,
+        "tail": 0.35,
+    }
 
 
 def estimate_seconds(voiceover: str, min_s: float = 2.8, max_s: float = 18.0) -> float:
@@ -226,7 +276,7 @@ def make_brief(
         "made_for_kids": made_for_kids,
         "synthetic_media_reviewed": synthetic_media_reviewed,
         "format": {"width": W, "height": H, "fps": 30, "max_seconds": resolved_max},
-        "voice": voice or {"provider": "edge", "voice": "mr-IN-ManoharNeural", "rate": "+5%", "pitch": "+0Hz", "lead": 0.15, "tail": 0.35},
+        "voice": voice or default_voice_config("google", strategy=strategy),
         "pronunciation": merged_pron,
         "music": music or {"source": "procedural", "bpm": spec.bpm, "key": spec.key, "mood": spec.mood, "volume": 0.24},
         "theme": theme,
@@ -255,6 +305,8 @@ def scaffold_strategy(
     topic: str,
     sources: list[str],
     aspect: str | None = None,
+    voice_provider: str = "google",
+    voice_name: str | None = None,
     rights_confirmed: bool = True,
     synthetic_media_reviewed: bool = True,
 ) -> dict[str, Any]:
@@ -333,6 +385,7 @@ def scaffold_strategy(
         description=f"{topic} सोप्या मराठीत — {spec.goal}\n\n#मराठी #Tech #AI #Marathi" + ("" if is_long else " #Shorts"),
         sources=sources,
         scenes=scenes,
+        voice=default_voice_config(voice_provider, voice_name, strategy=strategy),
         rights_confirmed=rights_confirmed,
         synthetic_media_reviewed=synthetic_media_reviewed,
     )
@@ -348,12 +401,22 @@ def main(argv=None):
     sc.add_argument("--topic", required=True)
     sc.add_argument("--source", action="append", required=True)
     sc.add_argument("--aspect", choices=["9:16", "16:9"], default=None)
+    sc.add_argument("--voice-provider", choices=["google", "sarvam", "edge"], default="google")
+    sc.add_argument("--voice", default=None)
     a = p.parse_args(argv)
     if a.cmd == "list":
         for k, s in STRATEGIES.items():
             print(f"{k:22s} [{s.style}/{s.platform}] {' -> '.join(s.beat_templates)}")
         return
-    b = scaffold_strategy(a.id, strategy=a.strategy, topic=a.topic, sources=a.source, aspect=a.aspect)
+    b = scaffold_strategy(
+        a.id,
+        strategy=a.strategy,
+        topic=a.topic,
+        sources=a.source,
+        aspect=a.aspect,
+        voice_provider=a.voice_provider,
+        voice_name=a.voice,
+    )
     out = write_brief(b)
     print(f"wrote {out.relative_to(ROOT)} ({len(b['scenes'])} scenes, strategy={a.strategy})")
 

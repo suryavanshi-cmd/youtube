@@ -1,0 +1,256 @@
+{
+  "id": "archive-reels-dopamine-trap",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "कंटाळा आला तरी तुम्ही रील्स का स्वाइप करता? मेंदूचा डोपामिन सापळा #Shorts",
+  "description": "लोक म्हणतात रील्स पाहून डोपामिनमुळे आनंद मिळतो — पण ते अर्धसत्य आहे! डोपामिन हे आनंदाचं नाही, तर अंदाज आणि आश्चर्याचं (Reward Prediction Error) सिग्नल आहे. २०२५ च्या Psychological Bulletin मधील अभ्यासात जास्त शॉर्ट-फॉर्म व्हिडिओ आणि कमी एकाग्रता व आत्मसंयम यांचा संबंध आढळला.\n\n(माहिती डिसेंबर २०२६ पर्यंतची)\n\n#मराठी #मेंदू #डोपामिन #Marathi #Shorts #KasaChalta",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "डोपामिन",
+    "रील्स",
+    "dopamine",
+    "reels addiction",
+    "brain science",
+    "कसं चालतं",
+    "Shorts"
+  ],
+  "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/27069377/",
+    "https://pubmed.ncbi.nlm.nih.gov/41231585/",
+    "https://en.wikipedia.org/wiki/Dopamine#Reward"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Orus",
+    "rate": "+16%",
+    "pitch": "+0Hz",
+    "lead": 0.08,
+    "tail": 0.14
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 102,
+    "key": "C major",
+    "mood": "lofi",
+    "volume": 0.24
+  },
+  "theme": {
+    "style": "archive",
+    "bg": "#FAF6EB",
+    "ink": "#141416",
+    "primary": "#FFD400",
+    "accent": "#D62828",
+    "good": "#FFD400",
+    "text": "#141416",
+    "muted": "#5C5B57",
+    "grid": false
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "max_chars": 18,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "archive_type",
+      "seconds": 3.5,
+      "voiceover": "रील्स पाहून आनंद मिळतो? बिलकुल चूक!",
+      "cues": [
+        {
+          "id": "wrong",
+          "word": "चूक",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "lines": [
+          "रील्स पाहून",
+          "आनंद मिळतो?"
+        ],
+        "strike": "आनंद",
+        "note": "चूक!",
+        "canvas": "#FFD400",
+        "cam": [[0, 0.5, 0.5, 1.0], [0.55, 0.48, 0.5, 1.08], [1, 0.5, 0.5, 1.04]]
+      }
+    },
+    {
+      "name": "PredictionError",
+      "template": "archive_thermal",
+      "seconds": 4.0,
+      "voiceover": "डोपामिन आनंद नाही, तर आश्चर्याचं सिग्नल आहे!",
+      "cues": [
+        {
+          "id": "surprise",
+          "word": "आश्चर्याचं",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "words": [
+          "डोपामिन =",
+          "आनंद नाही,",
+          "आश्चर्य!"
+        ],
+        "side": "right",
+        "canvas": "void",
+        "cam": [[0, 0.5, 0.5, 0.98], [0.6, 0.53, 0.48, 1.08], [1, 0.5, 0.5, 1.04]]
+      }
+    },
+    {
+      "name": "SlotLoop",
+      "template": "archive_sketch",
+      "seconds": 5.0,
+      "voiceover": "एक कंटाळवाणी रील, मग अचानक भारी रील — लगेच डोपामिनचा स्फोट!",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "स्फोट",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "steps",
+        "title": "लॉटरीचा सापळा",
+        "items": [
+          "१. कंटाळवाणी रील",
+          "२. अचानक भारी रील",
+          "३. डोपामिनचा स्फोट!"
+        ],
+        "mark": 2,
+        "loop": true,
+        "canvas": "paper",
+        "cam": [[0, 0.5, 0.42, 1.02], [0.55, 0.5, 0.52, 1.05], [1, 0.5, 0.6, 1.08]]
+      }
+    },
+    {
+      "name": "SwipeWheel",
+      "template": "archive_pixels",
+      "seconds": 5.5,
+      "voiceover": "पुढे काय? हास्य? शॉक? की नवीन काही? मेंदू पुढच्या स्वाइपमागे धावतो!",
+      "cues": [
+        {
+          "id": "a",
+          "word": "हास्य",
+          "action": "highlight",
+          "sfx": "shutter"
+        },
+        {
+          "id": "b",
+          "word": "शॉक",
+          "action": "highlight",
+          "sfx": "paper"
+        },
+        {
+          "id": "c",
+          "word": "नवीन",
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "title": "पुढच्या स्वाइपला काय?",
+        "canvas": "#FFD400",
+        "items": [
+          {
+            "sprite": "star",
+            "word": "हास्य?"
+          },
+          {
+            "sprite": "heart",
+            "word": "शॉक?"
+          },
+          {
+            "sprite": "bulb",
+            "word": "नवीन काही?"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Study2025",
+      "template": "archive_type",
+      "seconds": 4.5,
+      "voiceover": "दोन हजार पंचवीसच्या अभ्यासात, जास्त रील्सने एकाग्रता आणि आत्मसंयम कमी आढळले.",
+      "cues": [
+        {
+          "id": "study",
+          "word": "एकाग्रता",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "lines": [
+          "२०२५ चा अभ्यास:",
+          "जास्त रील्स =",
+          "कमी एकाग्रता."
+        ],
+        "circle": "एकाग्रता",
+        "underline": "२०२५",
+        "canvas": "paper",
+        "cam": [[0, 0.5, 0.5, 1.0], [0.65, 0.48, 0.54, 1.07], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "TwoForces",
+      "template": "archive_duo",
+      "seconds": 4.5,
+      "voiceover": "दोन आवाज लढतात: आणखी एक रील, की मेंदूचा ब्रेक?",
+      "cues": [
+        {
+          "id": "bump",
+          "word": "ब्रेक",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "left": {
+          "label": "स्वाइप",
+          "say": "आणखी एक रील!"
+        },
+        "right": {
+          "label": "ब्रेक",
+          "say": "आता पुरे."
+        },
+        "bump": 0.72,
+        "canvas": "red",
+        "cam": [[0, 0.5, 0.5, 1.0], [0.7, 0.5, 0.52, 1.09], [1, 0.5, 0.5, 1.04]]
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "archive_type",
+      "seconds": 4.0,
+      "voiceover": "आता पाच मिनिटं फोन बाजूला ठेवा! फॉलो करा, कसं चालतं!",
+      "params": {
+        "lines": [
+          "आता ५ मिनिटं",
+          "फोन बाजूला ठेवा.",
+          "फॉलो: कसं चालतं?"
+        ],
+        "underline": "कसं",
+        "canvas": "#FFD400",
+        "align": "center",
+        "cam": [[0, 0.5, 0.5, 0.98], [0.5, 0.5, 0.5, 1.07], [1, 0.5, 0.5, 1.03]]
+      }
+    }
+  ]
+}
