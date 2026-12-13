@@ -229,18 +229,22 @@ def run_item(
     cover_path = ROOT / "videos" / f"{bid}.jpg"
     contact_path = ROOT / "build" / bid / "qa" / "contact.jpg"
 
-    # 5. Archive to Cloudflare R2 (when configured and not skipped)
+    # 5. Archive to Cloudflare R2 (non-blocking warning on transient TLS/network error so YouTube draft still runs)
     r2_ok, r2_missing = storage.r2_ready()
     if not skip_r2 and r2_ok:
         day_prefix = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        mp4_res = storage.upload_to_r2(mp4_path, key=f"{entry['channel']}/{day_prefix}/{bid}.mp4", dry_run=False)
-        entry["r2_url"] = mp4_res["url"]
-        if cover_path.is_file():
-            cov_res = storage.upload_to_r2(cover_path, key=f"{entry['channel']}/{day_prefix}/{bid}.jpg", dry_run=False)
-            entry["r2_cover_url"] = cov_res["url"]
-        if contact_path.is_file():
-            storage.upload_to_r2(contact_path, key=f"{entry['channel']}/{day_prefix}/{bid}_contact.jpg", dry_run=False)
-        entry["status"] = "archived_r2"
+        try:
+            mp4_res = storage.upload_to_r2(mp4_path, key=f"{entry['channel']}/{day_prefix}/{bid}.mp4", dry_run=False)
+            entry["r2_url"] = mp4_res["url"]
+            if cover_path.is_file():
+                cov_res = storage.upload_to_r2(cover_path, key=f"{entry['channel']}/{day_prefix}/{bid}.jpg", dry_run=False)
+                entry["r2_cover_url"] = cov_res["url"]
+            if contact_path.is_file():
+                storage.upload_to_r2(contact_path, key=f"{entry['channel']}/{day_prefix}/{bid}_contact.jpg", dry_run=False)
+            entry["status"] = "archived_r2"
+        except Exception as exc:  # noqa: BLE001
+            print(f"[r2] warning: archive failed ({exc}); continuing to YouTube private draft upload.", file=sys.stderr, flush=True)
+            entry["r2_error"] = str(exc)[:300]
     elif not skip_r2:
         print(f"[r2] skipped (missing env: {', '.join(r2_missing)})", flush=True)
 

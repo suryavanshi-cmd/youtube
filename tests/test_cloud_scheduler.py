@@ -122,6 +122,13 @@ class CloudSchedulerTests(unittest.TestCase):
         self.assertNotIn("--approve-publish", wf)
         self.assertNotIn("--privacy public", wf)
 
+    def test_r2_account_id_normalization(self):
+        from explainer import storage
+        self.assertEqual(
+            storage._normalize_account_id("https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com/"),
+            "0123456789abcdef0123456789abcdef",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
