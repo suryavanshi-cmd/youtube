@@ -1,0 +1,243 @@
+{
+  "id": "qr-code-short",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "QR code कसा काम करतो? सोप्या मराठीत #Shorts",
+  "description": "UPI पेमेंट करताना स्कॅन करतो तो QR code आतून कसा काम करतो? तीन कोपऱ्यांचे चौकोन, काळे-पांढरे ठिपके आणि चुका सुधारणारी गणिती युक्ती.\n\n#मराठी #QRcode #Marathi #Shorts",
+  "tags": [
+    "QR code",
+    "मराठी",
+    "Marathi",
+    "UPI",
+    "Technology",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.qrcode.com/en/history/",
+    "https://en.wikipedia.org/wiki/QR_code",
+    "https://www.iso.org/standard/62021.html"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "none"
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "C major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#2F6BFF",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "corner"
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "hook_burst",
+      "seconds": 4,
+      "ost": "QR code म्हणजे काय?",
+      "voiceover": "फोन समोर धरला, आणि पेमेंट झालं! हा चौकोनी चित्रासारखा QR code नेमका काय असतो?",
+      "params": {
+        "big": "QR",
+        "sub": "काळे-पांढरे चौकोन = माहिती",
+        "icons": [
+          "bolt",
+          "chip"
+        ]
+      }
+    },
+    {
+      "name": "History",
+      "template": "timeline",
+      "seconds": 6,
+      "ost": "१९९४ — जपान",
+      "voiceover": "एकोणीसशे चौऱ्याण्णवला जपानच्या डेन्सो कंपनीनं तो बनवला, गाड्यांचे सुटे भाग पटकन ओळखण्यासाठी.",
+      "params": {
+        "events": [
+          {
+            "year": "1994",
+            "label": "डेन्सो (जपान): गाड्यांचे भाग ओळखायला"
+          },
+          {
+            "year": "आज",
+            "label": "पेमेंट, तिकीट, मेनू — सगळीकडे"
+          }
+        ],
+        "host": {
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "Bits",
+      "template": "binary_bits",
+      "seconds": 6,
+      "ost": "काळा = 1, पांढरा = 0",
+      "voiceover": "आतलं गुपित सोपं आहे. माहितीचा प्रत्येक काळा चौकोन म्हणजे एक, आणि पांढरा म्हणजे शून्य.",
+      "params": {
+        "bits": "01001101",
+        "label": "काळा/पांढरा = 1/0",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Corners",
+      "template": "icon_grid",
+      "seconds": 6,
+      "ost": "३ कोपऱ्यांचे मोठे चौकोन",
+      "voiceover": "तीन कोपऱ्यांतले मोठे चौकोन कॅमेऱ्याला सांगतात, कोड कुठे आहे आणि कसा फिरवलाय.",
+      "params": {
+        "cols": 3,
+        "items": [
+          {
+            "icon": "eye",
+            "label": "शोधा"
+          },
+          {
+            "icon": "gear",
+            "label": "दिशा"
+          },
+          {
+            "icon": "bolt",
+            "label": "स्कॅन"
+          }
+        ],
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Flow",
+      "template": "flow_chain",
+      "seconds": 7,
+      "ost": "स्कॅन → डिकोड → उघडा",
+      "voiceover": "कॅमेरा ठिपके वाचतो, फोन त्यांना अक्षरांत बदलतो, आणि लिंक किंवा पेमेंट स्क्रीन उघडते.",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "video",
+            "label": "कॅमेरा"
+          },
+          {
+            "icon": "chip",
+            "label": "डिकोड"
+          },
+          {
+            "icon": "text",
+            "label": "लिंक"
+          }
+        ],
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Repair",
+      "template": "counter_stat",
+      "seconds": 7,
+      "ost": "मजबूत कोड: ३०% खराब तरी चालतो",
+      "voiceover": "आणि गंमत म्हणजे, कोड थोडा फाटला किंवा मळला, तरी चुका सुधारणाऱ्या गणितामुळे वाचता येतो. सगळ्यात मजबूत कोड तीस टक्के खराब झाला तरी चालतो.",
+      "params": {
+        "value": 30,
+        "suffix": "%",
+        "label": "जास्तीत जास्त नुकसान (सर्वोच्च स्तर)",
+        "sub": "चुका सुधारणारी गणिती पद्धत",
+        "ring": 0.3,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Offline",
+      "template": "quote_card",
+      "seconds": 6,
+      "ost": "माहिती कोडमध्येच असते",
+      "voiceover": "साध्या QR मध्ये माहिती कोडमध्येच लिहिलेली असते, म्हणून तो वाचायला इंटरनेट लागत नाही.",
+      "params": {
+        "text": "माहिती चित्रातच साठवलेली!",
+        "highlight": [
+          "चित्रातच"
+        ],
+        "host": {
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "template": "list_reveal",
+      "seconds": 6,
+      "ost": "थोडक्यात",
+      "voiceover": "थोडक्यात: ठिपक्यांत माहिती, कोपऱ्यांत दिशा, आणि गणितात चुकांची दुरुस्ती.",
+      "params": {
+        "title": "QR चे ३ गुपित",
+        "points": [
+          "काळे-पांढरे ठिपके = माहिती",
+          "तीन चौकोन = दिशा",
+          "गणित = चुकांची दुरुस्ती"
+        ],
+        "icons": [
+          "chip",
+          "eye",
+          "shield"
+        ],
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "outro_cta",
+      "seconds": 4,
+      "ost": "मराठी सेन्स",
+      "voiceover": "आवडलं तर फॉलो करा, आणि पुढचा प्रश्न कमेंटमध्ये विचारा!",
+      "params": {
+        "channel": "मराठी सेन्स",
+        "line": "अशाच माहितीसाठी फॉलो करा",
+        "button": "FOLLOW",
+        "icon": "bulb"
+      }
+    }
+  ]
+}
