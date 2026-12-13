@@ -83,6 +83,9 @@ class Theme(BaseModel):
     text: str = "#F4F6FB"
     muted: str = "#7C8BA6"
     grid: bool = True
+    # opt-in camera (runtime.js cameraFor): {"fill": true, "zoom": 1.08, "host_scale": 0.6, "max_scale": 2.4}
+    # scene params.camera overrides it (False/{"fill": false} turns it off for one scene)
+    camera: dict = {}
 
     @model_validator(mode="after")
     def _hex(self) -> "Theme":
