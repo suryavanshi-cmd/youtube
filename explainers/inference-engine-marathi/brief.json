@@ -8,7 +8,7 @@
     "Model ≠ Engine! AI ला चालवतं कोण? #Shorts",
     "एका GPU वर अनेक users कसे? Inference Engine #Shorts"
   ],
-  "description": "AI model म्हणजे फक्त recipe. ते अनेक लोकांना एकाच वेळी उत्तर देतं ते Inference Engine मुळे — vLLM, TensorRT-LLM, llama.cpp. Continuous Batching, PagedAttention, Quantization आणि Speculative Decoding सोप्या मराठीत.\n\nSources:\nhttps://arxiv.org/abs/2309.06180\nhttps://www.usenix.org/conference/osdi22/presentation/yu\nhttps://developer.nvidia.com/blog/tensorrt-llm-speculative-decoding-boosts-inference-throughput-by-up-to-3-6x/\nhttps://github.com/ggml-org/llama.cpp\n\n#मराठी #AI #LLM #vLLM #Marathi #Shorts",
+  "description": "AI model म्हणजे फक्त recipe. ते अनेक लोकांना एकाच वेळी उत्तर देतं ते Inference Engine मुळे — vLLM, TensorRT-LLM, llama.cpp. Continuous Batching, PagedAttention, Quantization आणि Speculative Decoding सोप्या मराठीत.\n\nSources:\nhttps://arxiv.org/abs/2309.06180\nhttps://www.usenix.org/conference/osdi22/presentation/yu\nhttps://developer.nvidia.com/blog/tensorrt-llm-speculative-decoding-boosts-inference-throughput-by-up-to-3-6x/\nhttps://github.com/ggml-org/llama.cpp\nhttps://www.anyscale.com/blog/continuous-batching-llm-inference\nhttps://www.nvidia.com/en-in/data-center/h100/\n\n#मराठी #AI #LLM #vLLM #Marathi #Shorts",
   "tags": ["मराठी", "Marathi", "AI", "LLM", "Inference Engine", "vLLM", "llama.cpp", "TensorRT-LLM", "GPU", "Shorts"],
   "sources": [
     "https://arxiv.org/abs/2309.06180",
@@ -87,7 +87,7 @@
      "ost": "H100 SXM: फक्त 80 GB",
      "voiceover": "एका H100 SXM GPU मध्ये फक्त 80 GB memory असते. ती पुरवून वापरणं हेच Engine चं खरं काम.",
      "spoken_voiceover": "एका एच-हंड्रेड एस-एक्स-एम जीपीयू मध्ये फक्त ऐंशी जीबी मेमरी असते. ती पुरवून वापरणं हेच इंजिन चं खरं काम.",
-     "params": {"count_to": 80, "label": "H100", "suffix": " GB"}},
+     "params": {"count_to": 80, "label": "H100 SXM", "suffix": " GB"}},
     {"name": "ContinuousBatching", "engine": "html", "template": "algo_race", "seconds": 7.5,
      "ost": "Trick १: Continuous Batching",
      "voiceover": "जुन्या batch मध्ये सगळे सर्वात मोठ्या उत्तराची वाट बघायचे. Continuous batching मध्ये एक request संपली की लगेच नवी आत!",
@@ -107,7 +107,7 @@
      "ost": "Trick ३: 4-bit Quantization",
      "voiceover": "llama.cpp सारखे engines model ला 4-bit मध्ये दाबतात. म्हणून सोळा GB चा model चार-पाच GB वर येतो आणि laptop वर चालतो.",
      "params": {"left": {"title": "FP16", "icon": "database", "items": ["8B ≈ 16 GB", "मोठा GPU हवा"], "good": false},
-                "right": {"title": "INT4", "icon": "bolt", "items": ["8B ≈ 4–5 GB", "Laptop वर चालतो"], "good": true}, "vs": "३–४×"}},
+                "right": {"title": "INT4", "icon": "bolt", "items": ["8B ≈ 4–5 GB", "३–४× कमी memory", "Laptop वर चालतो"], "good": true}, "vs": "VS"}},
     {"name": "Speculative", "engine": "html", "template": "flow_chain", "seconds": 8.0,
      "ost": "Trick ४: Speculative Decoding",
      "voiceover": "Speculative decoding मध्ये छोटा model पुढचे शब्द अंदाजाने लिहितो, आणि मोठा model ते एकदम तपासतो. NVIDIA नुसार throughput ३.६ पटीपर्यंत वाढतो.",
