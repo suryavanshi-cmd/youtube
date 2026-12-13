@@ -3,9 +3,8 @@ name: Daily शून्य ते AI video
 # Claude writes + fact-checks the brief -> Google Chirp voice -> 2D canvas render -> Cloudflare R2 -> YouTube PRIVATE.
 # Nothing here publishes publicly. Scheduled workflows run only from the default branch (main).
 on:
-  schedule:
-    - cron: '30 0 * * *'    # 06:00 IST
-    - cron: '30 12 * * *'   # 18:00 IST
+  # Schedule moved to .github/workflows/daily-factory.yml (deterministic Python runner; no claude-code-action dependency).
+  # Keep workflow_dispatch here for manual runs.
   workflow_dispatch:
     inputs:
       youtube_upload:

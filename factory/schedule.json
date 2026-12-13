@@ -92,6 +92,12 @@
       "enabled": true
     },
     {
+      "id": "zero-to-ai-07-llm-training",
+      "brief": "explainers/zero-to-ai-07-llm-training",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
       "id": "fastest-cpu-gpu-2026",
       "brief": "explainers/fastest-cpu-gpu-2026",
       "channel": "marathi_sense",
