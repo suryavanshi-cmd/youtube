@@ -96,61 +96,50 @@
     },
     {
       "name": "Transistor",
-      "template": "switches",
+      "engine": "blender",
+      "template": "studio_switch",
       "seconds": 12,
       "ost": "ट्रान्झिस्टर = विजेचं बटण",
       "voiceover": "संगणकातलं बटण हाताने दाबत नाहीत. ते वीज दाबते. अशा छोट्या बटणाला म्हणतात ट्रान्झिस्टर. एका तारेत वीज आली, की दुसऱ्या तारेतून वीज वाहू लागते.",
       "params": {
-        "count": "ट्रान्झिस्टर",
-        "caption": "वीज बटण दाबते",
-        "host": {
-          "pose": "explain"
-        }
+        "press_at": 0.62,
+        "label": "GATE"
       }
     },
     {
       "name": "NOT",
-      "template": "logic_gates",
+      "engine": "blender",
+      "template": "studio_gate",
       "seconds": 12,
       "ost": "NOT — उलटं करणारा",
       "voiceover": "पहिला सोपा गेट: नॉट. तो उलटं करतो. आत शून्य आलं तर बाहेर एक. आत एक आलं तर बाहेर शून्य. जसा हट्टी मुलगा: तुम्ही हो म्हणा, तो नाही म्हणतो!",
       "params": {
         "gate": "NOT",
-        "title": "नाही (NOT)",
-        "rule": "जे येईल त्याच्या उलट",
-        "host": {
-          "pose": "point"
-        }
+        "hold": 2.5
       }
     },
     {
       "name": "AND",
-      "template": "logic_gates",
+      "engine": "blender",
+      "template": "studio_gate",
       "seconds": 12,
       "ost": "AND — दोन्ही हवेत",
       "voiceover": "दुसरा गेट: अँड. यात दोन बटणं आहेत. दिवा तेव्हाच लागतो, जेव्हा दोन्ही बटणं चालू असतात. जसं घरातून बाहेर पडायला चप्पल आणि चावी, दोन्ही हवेत.",
       "params": {
         "gate": "AND",
-        "title": "आणि (AND)",
-        "rule": "दोन्ही चालू तरच दिवा",
-        "host": {
-          "pose": "point"
-        }
+        "hold": 2.5
       }
     },
     {
       "name": "OR",
-      "template": "logic_gates",
+      "engine": "blender",
+      "template": "studio_gate",
       "seconds": 11,
       "ost": "OR — एक पुरे",
       "voiceover": "तिसरा गेट: ऑर. यात कोणतंही एक बटण चालू असलं तरी दिवा लागतो. जसं घराला दोन दारं: कोणत्याही दारातून आलं, तरी घरात पोहोचतो.",
       "params": {
         "gate": "OR",
-        "title": "किंवा (OR)",
-        "rule": "एक चालू, तरी दिवा",
-        "host": {
-          "pose": "point"
-        }
+        "hold": 2.0
       }
     },
     {
@@ -225,32 +214,40 @@
     },
     {
       "name": "XOR",
-      "template": "logic_gates",
+      "engine": "blender",
+      "template": "studio_gate",
       "seconds": 10,
       "ost": "XOR — फक्त एकच",
       "voiceover": "बेरजेचा अंक काढायला एक खास गेट लागतो: एक्सऑर. फक्त एकच बटण चालू असेल तर एक. दोन्ही चालू किंवा दोन्ही बंद, तर शून्य.",
       "params": {
         "gate": "XOR",
-        "title": "फक्त एक (XOR)",
-        "rule": "फक्त एकच चालू तर दिवा",
-        "host": {
-          "pose": "point"
-        }
+        "hold": 2.0
       }
     },
     {
       "name": "Adder",
-      "template": "logic_gates",
+      "engine": "blender",
+      "template": "studio_gate",
       "seconds": 14,
       "ost": "बेरीज यंत्र तयार!",
       "voiceover": "आता जादू बघा. एक्सऑर देतो बेरजेचा अंक, आणि अँड देतो हातचा. दोन गेट्स जोडले, की तयार झालं छोटं बेरीज यंत्र. एक अधिक एक: बेरीज शून्य, हातचा एक. म्हणजे एक शून्य!",
       "params": {
         "gate": "adder",
-        "title": "बेरीज यंत्र",
-        "rule": "XOR = बेरीज, AND = हातचा",
-        "host": {
-          "pose": "wow"
-        }
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "hold": 3.0
       }
     },
     {
@@ -282,18 +279,14 @@
     },
     {
       "name": "Billions",
-      "template": "counter_stat",
+      "engine": "blender",
+      "template": "studio_chip",
       "seconds": 12,
       "ost": "अब्जावधी ट्रान्झिस्टर",
       "voiceover": "आणि आजच्या चिपमध्ये किती ट्रान्झिस्टर असतात? एनव्हिडियाच्या आरटीएक्स पन्नास नव्वद मध्ये सुमारे बाण्णव अब्ज! सगळे मिळून हेच छोटे गेट्स बनवतात.",
       "params": {
-        "value": 92200000000,
-        "label": "ट्रान्झिस्टर — RTX 5090",
-        "sub": "सुमारे ९२ अब्ज",
-        "ring": 1,
-        "host": {
-          "pose": "wow"
-        }
+        "count_to": 92200000000,
+        "label": "RTX 5090"
       }
     },
     {

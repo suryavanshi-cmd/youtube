@@ -56,7 +56,7 @@ def main():
         ctx = Ctx(job)
         lib.world_color(ctx.theme["bg"], 1.0)
         tpl.build(ctx)
-        lib.bloom()
+        lib.bloom(**getattr(tpl, "BLOOM", {}))  # studio_* templates keep bloom off the white floor
         return ctx
 
     ctx = setup(engine)

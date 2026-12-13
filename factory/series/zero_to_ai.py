@@ -10,6 +10,11 @@ def S(name, tpl, ost, vo, params=None, pose='explain', host=None):
     p.setdefault('host', host or {'pose': pose})
     secs = max(5, min(20, round(len(vo) / 12.5 + 1)))
     return {'name': name, 'template': tpl, 'seconds': secs, 'ost': ost, 'voiceover': vo, 'params': p}
+def S3(name, tpl, ost, vo, params=None):
+    """Realistic Blender 'studio' scene (docs/styles/STUDIO_STYLE.md): Latin/digit params only, no cartoon host."""
+    sc = S(name, tpl, ost, vo, params)
+    sc['params'].pop('host', None)
+    return {'name': sc['name'], 'engine': 'blender', **{k: v for k, v in sc.items() if k != 'name'}}
 def hook(title, sub, icons, vo, ost):
     return S('Hook', 'host_talk', ost, vo, {'title': title, 'sub': sub, 'icons': icons}, host={'mode': 'full', 'pose': 'wow'})
 def outro(nextp, vo):
@@ -85,18 +90,18 @@ brief('zero-to-ai-02-logic-gates', '२', 'बटणं विचार कश�
  [
   hook('शून्य ते AI', 'भाग २: लॉजिक गेट्स', ['bulb', 'gear', 'chip', 'brain'],
        'मागच्या भागात आपण पाहिलं, सगळं काही शून्य आणि एक आहे. पण नुसती बटणं विचार कशी करतात? बेरीज कशी करतात? आज अगदी हळू, एक-एक पाऊल समजून घेऊ.', 'बटणं बेरीज कशी करतात?'),
-  S('Transistor', 'switches', 'ट्रान्झिस्टर = विजेचं बटण',
+  S3('Transistor', 'studio_switch', 'ट्रान्झिस्टर = विजेचं बटण',
     'संगणकातलं बटण हाताने दाबत नाहीत. ते वीज दाबते. अशा छोट्या बटणाला म्हणतात ट्रान्झिस्टर. एका तारेत वीज आली, की दुसऱ्या तारेतून वीज वाहू लागते.',
-    {'count': 'ट्रान्झिस्टर', 'caption': 'वीज बटण दाबते'}),
-  S('NOT', 'logic_gates', 'NOT — उलटं करणारा',
+    {'press_at': 0.62, 'label': 'GATE'}),
+  S3('NOT', 'studio_gate', 'NOT — उलटं करणारा',
     'पहिला सोपा गेट: नॉट. तो उलटं करतो. आत शून्य आलं तर बाहेर एक. आत एक आलं तर बाहेर शून्य. जसा हट्टी मुलगा: तुम्ही हो म्हणा, तो नाही म्हणतो!',
-    {'gate': 'NOT', 'title': 'नाही (NOT)', 'rule': 'जे येईल त्याच्या उलट'}, pose='point'),
-  S('AND', 'logic_gates', 'AND — दोन्ही हवेत',
+    {'gate': 'NOT', 'hold': 2.5}),
+  S3('AND', 'studio_gate', 'AND — दोन्ही हवेत',
     'दुसरा गेट: अँड. यात दोन बटणं आहेत. दिवा तेव्हाच लागतो, जेव्हा दोन्ही बटणं चालू असतात. जसं घरातून बाहेर पडायला चप्पल आणि चावी, दोन्ही हवेत.',
-    {'gate': 'AND', 'title': 'आणि (AND)', 'rule': 'दोन्ही चालू तरच दिवा'}, pose='point'),
-  S('OR', 'logic_gates', 'OR — एक पुरे',
+    {'gate': 'AND', 'hold': 2.5}),
+  S3('OR', 'studio_gate', 'OR — एक पुरे',
     'तिसरा गेट: ऑर. यात कोणतंही एक बटण चालू असलं तरी दिवा लागतो. जसं घराला दोन दारं: कोणत्याही दारातून आलं, तरी घरात पोहोचतो.',
-    {'gate': 'OR', 'title': 'किंवा (OR)', 'rule': 'एक चालू, तरी दिवा'}, pose='point'),
+    {'gate': 'OR', 'hold': 2.0}),
   S('Table', 'list_reveal', 'नियमांचा तक्ता',
     'या गेट्सचे नियम एका तक्त्यात लिहितात. आत काय आलं, आणि बाहेर काय गेलं. याला ट्रुथ टेबल म्हणतात. गेटचं संपूर्ण वागणं त्या छोट्या तक्त्यात असतं.',
     {'title': 'तिन्ही गेट्स', 'points': ['NOT: उलटं करतो', 'AND: दोन्ही हवेत', 'OR: एक पुरे'], 'icons': ['cross', 'check', 'star']}, pose='talk'),
@@ -107,18 +112,18 @@ brief('zero-to-ai-02-logic-gates', '२', 'बटणं विचार कश�
     'हे शाळेतल्या बेरजेसारखंच आहे. पाच अधिक सात म्हणजे बारा: दोन लिहायचे, आणि एक हातचा. बायनरीत फक्त दोन झाले की हातचा येतो.',
     {'left': {'title': 'दशांश', 'good': True, 'icon': 'book', 'items': ['५ + ७ = १२', '२ लिहा', '१ हातचा']},
      'right': {'title': 'बायनरी', 'icon': 'chip', 'items': ['१ + १ = १०', '० लिहा', '१ हातचा']}}, pose='explain'),
-  S('XOR', 'logic_gates', 'XOR — फक्त एकच',
+  S3('XOR', 'studio_gate', 'XOR — फक्त एकच',
     'बेरजेचा अंक काढायला एक खास गेट लागतो: एक्सऑर. फक्त एकच बटण चालू असेल तर एक. दोन्ही चालू किंवा दोन्ही बंद, तर शून्य.',
-    {'gate': 'XOR', 'title': 'फक्त एक (XOR)', 'rule': 'फक्त एकच चालू तर दिवा'}, pose='point'),
-  S('Adder', 'logic_gates', 'बेरीज यंत्र तयार!',
+    {'gate': 'XOR', 'hold': 2.0}),
+  S3('Adder', 'studio_gate', 'बेरीज यंत्र तयार!',
     'आता जादू बघा. एक्सऑर देतो बेरजेचा अंक, आणि अँड देतो हातचा. दोन गेट्स जोडले, की तयार झालं छोटं बेरीज यंत्र. एक अधिक एक: बेरीज शून्य, हातचा एक. म्हणजे एक शून्य!',
-    {'gate': 'adder', 'title': 'बेरीज यंत्र', 'rule': 'XOR = बेरीज, AND = हातचा'}, pose='wow'),
+    {'gate': 'adder', 'rows': [[1, 0], [0, 1], [1, 1]], 'hold': 3.0}),
   S('Chain', 'flow_chain', 'यंत्रं जोडा, मोठी बेरीज',
     'आता या यंत्रात मागून आलेला हातचाही घेण्याची सोय करा. अशी पूर्ण बेरीज यंत्रं एका रांगेत जोडा, एकाचा हातचा पुढच्याला. आठ जोडली तर आठ बिटच्या संख्यांची बेरीज. चौसष्ट जोडली तर प्रचंड मोठ्या संख्या!',
     {'direction': 'horizontal', 'nodes': [{'icon': 'gear', 'label': 'यंत्र १'}, {'icon': 'gear', 'label': 'यंत्र २'}, {'icon': 'gear', 'label': 'यंत्र ३'}]}),
-  S('Billions', 'counter_stat', 'अब्जावधी ट्रान्झिस्टर',
+  S3('Billions', 'studio_chip', 'अब्जावधी ट्रान्झिस्टर',
     'आणि आजच्या चिपमध्ये किती ट्रान्झिस्टर असतात? एनव्हिडियाच्या आरटीएक्स पन्नास नव्वद मध्ये सुमारे बाण्णव अब्ज! सगळे मिळून हेच छोटे गेट्स बनवतात.',
-    {'value': 92200000000, 'label': 'ट्रान्झिस्टर — RTX 5090', 'sub': 'सुमारे ९२ अब्ज', 'ring': 1}, pose='wow'),
+    {'count_to': 92200000000, 'label': 'RTX 5090'}),
   S('Recap', 'flow_chain', 'आजचं सार',
     'आजचं सार: ट्रान्झिस्टर म्हणजे विजेचं बटण. बटणं जोडून गेट्स. गेट्स जोडून बेरीज यंत्र. पण हा हिशोब एका मागोमाग एक कोण चालवतो? तो आहे सीपीयू, पुढच्या भागात.',
     {'direction': 'vertical', 'nodes': [{'icon': 'bulb', 'label': 'ट्रान्झिस्टर'}, {'icon': 'gear', 'label': 'गेट्स'}, {'icon': 'chip', 'label': 'बेरीज यंत्र'}]}, pose='thumbs'),

@@ -5,6 +5,7 @@ the `bpy` pip module (pip install bpy — must match your Python version).
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import os
@@ -38,31 +39,59 @@ def _run(job: dict, log=print) -> None:
         raise RuntimeError(f"Blender render failed:\n{tail}")
 
 
+def scene_key(job: dict) -> str:
+    """Content address of a scene render: job inputs + the Blender code that draws it + engine choice."""
+    h = hashlib.sha256()
+    h.update(json.dumps({k: v for k, v in job.items() if k != "out"}, sort_keys=True, ensure_ascii=False).encode())
+    tpl = BLENDER / "templates" / f"{job['scene']['template']}.py"
+    for f in (tpl, BLENDER / "lib.py", BLENDER / "studio.py", BLENDER / "render_scene.py"):
+        if f.exists():
+            h.update(f.read_bytes())
+    for var, default in (("MX_BLENDER_ENGINE", "eevee"), ("MX_RENDER_PROFILE", "preview")):
+        h.update(os.environ.get(var, default).encode())
+    return h.hexdigest()
+
+
 def render_scenes(brief_json: dict, timing: dict, indices: list[int], outdir: Path, fps: int,
                   scale: float = 1.0, samples: int | None = None, stride: int = 1, log=print) -> list[Path]:
     """stride > 1 renders every Nth frame and holds it (draft speed-up)."""
     stride = int(os.environ.get("MX_BLENDER_STRIDE", stride))
+    # MX_BLENDER_SCALE=0.5 renders a quarter of the pixels and lanczos-upscales at encode:
+    # measured on an M4 (EEVEE, preview profile) 0.70 -> 0.25 s/frame. Part of the cache key via width/height.
+    scale = float(os.environ.get("MX_BLENDER_SCALE", scale))
     outs = []
     for i in indices:
         sc = brief_json["scenes"][i]
         dur = timing["scenes"][i]["seconds"]
         n = max(1, round(dur * fps))
         fdir = build_dir(brief_json["id"]) / "blender" / f"{i + 1:02d}"
+        job = {"scene": sc, "theme": brief_json.get("theme", {}), "frames": n, "fps": fps,
+               "width": int(brief_json["format"]["width"] * scale) // 2 * 2,
+               "height": int(brief_json["format"]["height"] * scale) // 2 * 2,
+               "cues": timing["scenes"][i].get("cues", []),
+               "samples": samples, "stride": stride, "out": str(fdir)}
+        out = outdir / f"{i + 1:02d}.mp4"
+        key_file = out.with_suffix(".key")
+        key = scene_key(job)
+        if out.exists() and key_file.exists() and key_file.read_text().strip() == f"{key} {out.stat().st_size}" and not os.environ.get("MX_NO_CACHE"):
+            log(f"  [blender] scene {i + 1} {sc['name']}: unchanged, reusing {out.name}")
+            outs.append(out)
+            continue
         if fdir.exists():
             shutil.rmtree(fdir)
         log(f"  [blender] scene {i + 1} {sc['name']}: {n} frames ({sc['template']}, stride {stride})")
-        _run({"scene": sc, "theme": brief_json.get("theme", {}), "frames": n, "fps": fps,
-              "width": int(brief_json["format"]["width"] * scale) // 2 * 2,
-              "height": int(brief_json["format"]["height"] * scale) // 2 * 2,
-              "cues": timing["scenes"][i].get("cues", []),
-              "samples": samples, "stride": stride, "out": str(fdir)}, log)
-        out = outdir / f"{i + 1:02d}.mp4"
+        _run(job, log)
         outdir.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_name(f".{out.stem}.tmp.mp4")
         subprocess.run([ffmpeg_bin(), "-hide_banner", "-loglevel", "error", "-y", "-framerate", f"{fps}/{stride}",
                         "-i", str(fdir / "f_%04d.png"), "-frames:v", str(n),
-                        "-vf", f"scale={brief_json['format']['width']}:{brief_json['format']['height']}:flags=lanczos,fps={fps},tpad=stop_mode=clone:stop_duration=1",
-                        "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
-                        "-r", str(fps), str(out)], check=True)
+                        "-vf", f"scale={brief_json['format']['width']}:{brief_json['format']['height']}:flags=lanczos,fps={fps},tpad=stop_mode=clone:stop_duration=1,scale=out_range=pc",
+                        # Same full-range yuvj420p as the html engine's clips: a range change mid-concat
+                        # made the final ffmpeg assemble hang forever at the first html->blender cut.
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuvj420p",
+                        "-r", str(fps), str(tmp)], check=True)
+        os.replace(tmp, out)  # atomic: a crash never leaves a half-written scene behind
+        key_file.write_text(f"{key} {out.stat().st_size}")  # size guards against another engine overwriting NN.mp4
         outs.append(out)
     return outs
 
