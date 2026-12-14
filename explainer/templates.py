@@ -166,6 +166,14 @@ T: dict[str, dict] = {
         "params": {"bad": {"title": "O(n²) Recompute", "code": "for t in tokens: recompute_all()", "stat": "SLOW"},
                    "good": {"title": "KV Cache Reuse", "code": "cache.append(k, v)  # O(n)", "stat": "10× FAST"}, "fix_cue": "fix"},
     },
+    "html:pause_question": {
+        "use": "Long-lesson retrieval check: question + options, viewer countdown, then the right answer glows with a reason.",
+        "params": {"label": "थांबा! विचार करा", "question": "...?", "options": ["A", "B", "C"], "answer": 1, "why": "कारण ...", "think": 5},
+    },
+    "html:recap_quiz": {
+        "use": "End-of-lesson 3-question recap quiz, answers revealed one by one, plus a comment prompt.",
+        "params": {"title": "३ प्रश्नांची उजळणी", "items": [{"q": "...?", "a": "..."}], "prompt": "Comment मध्ये मित्राला २ वाक्यांत समजवा"},
+    },
     "html:algo_race": {
         "use": "Live head-to-head algorithm/inference speed simulation racing two strategies with token counters.",
         "params": {"slow": {"title": "No Cache", "sub": "O(n²)"}, "fast": {"title": "KV Cache", "sub": "O(n)"}, "tokens": 18, "badge": "10× वेगवान!"},
