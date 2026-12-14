@@ -2,17 +2,16 @@
   "timezone": "Asia/Kolkata",
   "runs_per_day": 1,
   "cadence": {
-    "note": "ADR 0009, chosen by Gaurav 2026-12-14: 1 long-form lesson + 3-5 Shorts per week (IST weeks, Mon-Sun)",
+    "note": "ADR 0009, chosen by Gaurav 2026-12-14: 1 long-form lesson + 3-5 Shorts per week (IST weeks Mon-Sun). Days match the Mac launchd runner (PR 7): lesson Sun, Shorts Tue/Thu/Sat.",
     "longform_per_week": 1,
     "longform_days": [
-      "sat"
+      "sun"
     ],
-    "shorts_per_week": 4,
+    "shorts_per_week": 3,
     "shorts_days": [
-      "mon",
       "tue",
       "thu",
-      "fri"
+      "sat"
     ]
   },
   "schedule_ist": [

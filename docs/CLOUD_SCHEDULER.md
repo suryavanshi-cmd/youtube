@@ -1,6 +1,6 @@
 # Zero-Mac Cloud Video Factory Scheduler
 
-Runs **once a day** (`09:00 IST`) under a **weekly cadence** (ADR 0009: 1 long-form lesson on Saturday + 4 Shorts on Mon/Tue/Thu/Fri; set in `factory/schedule.json` → `cadence`) in **GitHub Actions (`ubuntu-latest`)**, archives every rendered MP4 + cover + QA contact sheet to **Cloudflare R2**, and uploads directly to **YouTube Studio as a `PRIVATE` draft** so you can watch and approve publishing in YouTube Studio with zero Mac dependency.
+Runs **once a day** (`09:00 IST`) under a **weekly cadence** (ADR 0009: 1 long-form lesson on Sunday + 3 Shorts on Tue/Thu/Sat; set in `factory/schedule.json` → `cadence`) in **GitHub Actions (`ubuntu-latest`)**, archives every rendered MP4 + cover + QA contact sheet to **Cloudflare R2**, and uploads directly to **YouTube Studio as a `PRIVATE` draft** so you can watch and approve publishing in YouTube Studio with zero Mac dependency.
 
 ## Architecture
 1. **Trigger:** `.github/workflows/daily-factory.yml` native daily cron (`30 3 * * *` UTC; rest days and quotas come from `cadence`, at most one build per day) + optional exact-minute Cloudflare Worker Cron (`cloudflare/scheduler-worker/`).
