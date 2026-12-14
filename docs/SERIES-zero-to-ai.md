@@ -6,7 +6,7 @@ A slow, deep, beginner Marathi series. It expands each step of the 60-second `ze
 | Part | id | Topic | New templates |
 |---|---|---|---|
 | १ | `zero-to-ai-01-bits` | ० आणि १: bit, byte, letters/pixels/sound → numbers | `binary_count` |
-| २ | `zero-to-ai-02-logic-gates` | transistor, NOT/AND/OR/XOR, half adder (१+१=१०) | `logic_gates`; 7 scenes in the realistic studio style (`studio_switch`, `studio_gate`, `studio_chip`, ADR 0008) |
+| २ | `zero-to-ai-02-logic-gates` | transistor, NOT/AND/OR/XOR, half adder (१+१=१०) | `logic_gates`; 7 scenes in the realistic studio style (`studio_switch`, `studio_gate`, `studio_chip`, ADR 0009) |
 | ३ | `zero-to-ai-03-cpu` | program, fetch→decode→execute→store, clock, cache, cores | — |
 | ४ | `zero-to-ai-04-machine-learning` | rules vs examples, line fit, loss, gradient descent, test set, overfitting | `learn_line` |
 | ५ | `zero-to-ai-05-neural-networks` | neuron (weights, sum, bias, sigmoid), layers, backprop, GPU | `neuron_math` |

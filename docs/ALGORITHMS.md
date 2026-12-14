@@ -99,7 +99,7 @@ because a colour-range change inside the concat list also stalls the encode. Thr
 - `lib.camera()` uses `sensor_fit = "VERTICAL"` (`sensor_height = 48.0`) when `resolution_x > resolution_y` so `16:9` landscape renders preserve full vertical framing; `blender_engine.still()` honors `brief["format"]`.
 - Bloom via compositor Glare (node-group API on Blender 5, `scene.node_tree` on 4.x).
 - EEVEE first, automatic Cycles fallback; `--draft` renders every 2nd frame at half resolution and holds frames.
-- Studio style (ADR 0008, `studio.py`): AgX view, seamless floor + world in the backdrop colour, key/fill/rim area
+- Studio style (ADR 0009, `studio.py`): AgX view, seamless floor + world in the backdrop colour, key/fill/rim area
   lights aimed at the subject, DOF focused on the orbit target every frame. Camera `orbit()`: angle eases across
   `swing_deg`, radius shrinks by `push`·out_cubic(u), plus a 25 % dolly-in during the first 0.9 s.
   `studio_gate` splits `[hold, 0.94·dur]` evenly over the truth-table rows; per row: lever flip 0–0.3 s,

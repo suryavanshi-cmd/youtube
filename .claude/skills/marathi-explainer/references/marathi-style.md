@@ -17,8 +17,12 @@
 - Direct question: "फक्त ० आणि १ पासून एआय कशी बनली?"
 - Never start with "नमस्कार मित्रांनो" — it costs the first second.
 
-## TTS-safe spelling (edge mr-IN voices)
-| On screen (ost) | In voiceover |
+## TTS-safe spelling
+`voiceover` (captions) keeps English tech words and digits as the viewer should read them (GPU, token, 2024).
+For TTS, add each term once to the brief's `pronunciation` map (`{"GPU": "जीपीयू"}`), which the voice step expands in every
+scene; for a one-off line, write the whole phonetic line in that scene's `spoken_voiceover`:
+
+| On screen / `voiceover` | In `spoken_voiceover` |
 |---|---|
 | AI | एआय |
 | CPU / GPU / RAM | सीपीयू / जीपीयू / रॅम |

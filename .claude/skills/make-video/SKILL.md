@@ -20,7 +20,8 @@ and check gates. Keep the user posted in one line per stage. Read `docs/STRATEGY
 Gate: `explainers/<id>/research.md` has ≥ 5 sourced facts and 3 hooks. Otherwise re-run with the gaps listed.
 
 ## 2. Script → `marathi-scriptwriter`
-Gate: `python -m explainer validate explainers/<id>` passes; scenes 8–20; every scene has an analogy or a number.
+Gate: `python -m explainer validate explainers/<id>` passes; `python -m explainer audit explainers/<id>` has no errors;
+scenes 8–20; every scene has an analogy or a number; every process has a flow/diagram scene.
 
 ## 3. Fact-check → `fact-checker` (independent; give it only the brief path)
 Gate: verdict PASS. On FAIL, send the fixes to `marathi-scriptwriter`, then fact-check again (max 2 loops).
@@ -29,7 +30,8 @@ Gate: verdict PASS. On FAIL, send the fixes to `marathi-scriptwriter`, then fact
 Gate: validate passes; the director looked at a `still` of every scene; no template repeats back-to-back.
 
 ## 5. Voice
-If no realistic voice is configured, run the `pick-voice` skill or ask the user once which voice; never guess API keys.
+Default: the series voice (Google Chirp 3 HD Charon, ADR 0010). If its key is missing or the user wants another voice,
+run the `pick-voice` skill; never guess API keys. A real voice run is paid: confirm once with the user.
 Then `python -m explainer voice explainers/<id>`; if total > `max_seconds`, send the longest lines back to the scriptwriter.
 
 ## 6. Build + QA → `render-qa`

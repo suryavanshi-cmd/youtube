@@ -1,4 +1,4 @@
-# "Studio" style — realistic Blender scenes (ADR 0008)
+# "Studio" style — realistic Blender scenes (ADR 0009)
 
 Real-looking objects on a seamless light backdrop, like product photography: PBR materials (copper, gold, chrome,
 solder mask, glass), three soft area lights, AgX tone mapping, shallow depth of field, a slow cinematic orbit with a

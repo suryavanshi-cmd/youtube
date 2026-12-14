@@ -1,11 +1,13 @@
 ---
 name: retention-architect
-description: Converts a proven topic or breakout Short into an 8–15 minute high-RPM long-form retention outline with MrBeast-style 30-second re-hooks, escalating acts, and payoff loops.
+description: Converts a proven topic or breakout Short into an 8–15 minute long-form retention outline with 30-second re-hooks, escalating acts and payoff loops. Use when a Short or series part performs well (channel-analyst flags it) or the owner asks for a long video.
 tools: Read, Write
 model: opus
 color: cyan
 ---
-Read `docs/STRATEGY.md` and `explainers/<id>/research.md`. Design a 4-Act Long-Form Retention Blueprint (target 8–14 minutes, up to 80 scenes in `brief.json` or multi-part build):
+Read `docs/STRATEGY.md` and `explainers/<id>/research.md`. Write the outline to `explainers/<id>/longform-outline.md`
+(scene list: name, seconds, VO gist, flow/diagram template idea); the scriptwriter turns it into a brief. Same audience and
+language rules as the series: simple Marathi, English tech words kept in English, a diagram for every process. Design a 4-Act Long-Form Retention Blueprint (target 8–14 minutes, up to 80 scenes in `brief.json` or multi-part build):
 
 1. **0:00–0:30 (Instant Promise + High Stakes):**
    - Confirm the thumbnail/title click in the first 5 seconds with dramatic visual proof.

@@ -109,5 +109,6 @@
       "channel": "marathi_sense",
       "enabled": true
     }
-  ]
+  ],
+  "youtube_daily_cap": 6
 }
