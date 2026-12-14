@@ -121,14 +121,15 @@ class CloudSchedulerTests(unittest.TestCase):
 
     def test_schedule_and_workflow_files_valid(self):
         sched = cs.load_schedule()
-        self.assertEqual(sched["runs_per_day"], 24)
+        self.assertEqual(sched["runs_per_day"], 2)
         self.assertEqual(sched["youtube_daily_cap"], 6)
         self.assertGreaterEqual(len(sched["queue"]), 1)
         for item in sched["queue"]:
             self.assertTrue((cs.ROOT / item["brief"] / "brief.json").is_file(), item)
 
         wf = (cs.ROOT / ".github" / "workflows" / "daily-factory.yml").read_text(encoding="utf-8")
-        self.assertIn("cron: '30 * * * *'", wf)   # hourly
+        self.assertIn("cron: '30 3 * * *'", wf)
+        self.assertIn("cron: '30 14 * * *'", wf)
         self.assertIn("series-episode", wf)       # refills the queue when empty
         self.assertIn("factory.cloud_scheduler", wf)
         self.assertNotIn("--approve-publish", wf)

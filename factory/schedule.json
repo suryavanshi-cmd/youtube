@@ -1,8 +1,9 @@
 {
   "timezone": "Asia/Kolkata",
-  "runs_per_day": 24,
+  "runs_per_day": 2,
   "schedule_ist": [
-    "every hour at :30 UTC (:00 IST)"
+    "09:00",
+    "20:00"
   ],
   "default_voice_provider": "google",
   "default_voice": "mr-IN-Chirp3-HD-Charon",
@@ -109,6 +110,5 @@
       "enabled": true
     }
   ],
-  "youtube_daily_cap": 6,
-  "refill": "When the queue has nothing left, the workflow has Claude write the next factory/daily_queue.json topic (series-episode skill) and adds it here."
+  "youtube_daily_cap": 6
 }

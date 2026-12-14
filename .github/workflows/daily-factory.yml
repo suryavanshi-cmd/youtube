@@ -1,11 +1,10 @@
-name: Video Factory (hourly Cloud Scheduler)
+name: Daily Video Factory (2x/day Cloud Scheduler)
 
-# One video every hour (owner's choice, 2026-12-14). YouTube private uploads are capped at
-# schedule.json "youtube_daily_cap" (API quota ~6/day); the rest go to R2 + the run artifact.
-# When factory/schedule.json has nothing left, Claude writes the next factory/daily_queue.json topic.
 on:
   schedule:
-    - cron: '30 * * * *'    # every hour at :30 UTC = :00 IST
+    # Twice daily in IST (UTC+5:30): 09:00 IST (03:30 UTC) and 20:00 IST (14:30 UTC)
+    - cron: '30 3 * * *'
+    - cron: '30 14 * * *'
   workflow_dispatch:
     inputs:
       brief_id:

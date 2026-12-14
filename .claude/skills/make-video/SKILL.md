@@ -30,7 +30,7 @@ Gate: verdict PASS. On FAIL, send the fixes to `marathi-scriptwriter`, then fact
 Gate: validate passes; the director looked at a `still` of every scene; no template repeats back-to-back.
 
 ## 5. Voice
-Default: the series voice (Google Chirp 3 HD Charon, ADR 0009). If its key is missing or the user wants another voice,
+Default: the series voice (Google Chirp 3 HD Charon, ADR 0010). If its key is missing or the user wants another voice,
 run the `pick-voice` skill; never guess API keys. A real voice run is paid: confirm once with the user.
 Then `python -m explainer voice explainers/<id>`; if total > `max_seconds`, send the longest lines back to the scriptwriter.
 

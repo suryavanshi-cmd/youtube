@@ -22,7 +22,7 @@ python -m explainer build    explainers/<id> [--draft]  # everything + QA
 python -m explainer qa       explainers/<id>            # report + build/<id>/qa/contact.jpg
 python -m explainer upload-cmd explainers/<id>          # prints private upload.py command
 ```
-Series voice (ADR 0009): `"voice": {"provider": "google", "voice": "mr-IN-Chirp3-HD-Charon"}` + `GOOGLE_TTS_API_KEY`;
+Series voice (ADR 0010): `"voice": {"provider": "google", "voice": "mr-IN-Chirp3-HD-Charon"}` + `GOOGLE_TTS_API_KEY`;
 alternative `{"provider": "sarvam", "voice": "shubh"}` + `SARVAM_API_KEY`.
 (compare voices: `python -m explainer voice-samples explainers/<id> --voices shubh,manan,shreya,ishita`).
 Offline dry run (no TTS network): `MX_VOICE_PROVIDER=none python -m explainer build ... --draft`.

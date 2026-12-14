@@ -1,4 +1,4 @@
-# 0009 — Google Chirp 3 HD as the voice for the शून्य ते AI series and daily cloud videos
+# 0010 — Google Chirp 3 HD as the voice for the शून्य ते AI series and daily cloud videos
 
 Status: accepted · Date: 2026-12-10 · Refines: 0003
 

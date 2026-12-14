@@ -7,7 +7,7 @@ argument-hint: "[<video id> | next]"
 # /series-episode — one series episode, ready to build
 
 Target: $ARGUMENTS (default `next` = first `todo` item of `factory/daily_queue.json`).
-The hourly cloud factory (`.github/workflows/daily-factory.yml`) runs this same procedure unattended whenever
+The factory runner (Mac: `scripts/local-factory.sh`; cloud: `.github/workflows/daily-factory.yml`) runs this same procedure unattended whenever
 `factory/schedule.json` has nothing left to build; keep both in step. `python -m factory.daily next` skips ids already in schedule.json.
 
 ## 0. Pick the episode

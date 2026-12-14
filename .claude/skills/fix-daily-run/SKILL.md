@@ -1,12 +1,13 @@
 ---
 name: fix-daily-run
-description: Diagnose and fix a failed or skipped run of the hourly cloud video factory (GitHub Actions daily-factory.yml → Chirp TTS → R2 → private YouTube). Use when the owner says today's video didn't come, a run is red, or R2/YouTube didn't get the file.
+description: Diagnose and fix a failed or skipped run of the video factory (Mac launchd job or GitHub Actions daily-factory.yml → Chirp TTS → R2 → private YouTube). Use when the owner says today's video didn't come, a run is red, or R2/YouTube didn't get the file.
 argument-hint: "[run id or url]"
 ---
 
 # /fix-daily-run
 
-Run: $ARGUMENTS (default: the latest `daily-factory.yml` run; `daily-video.yml` is the older, manual-only path).
+Run: $ARGUMENTS (default: the latest run). On the Mac (launchd, `deploy/macos/install-factory.sh`) read
+`~/youtube-automation/logs/factory-YYYY-MM.log` first; in the cloud, the latest `daily-factory.yml` run.
 
 1. Find the run and the failing step (REST only):
    `gh api "repos/{owner}/{repo}/actions/workflows/daily-factory.yml/runs?per_page=5" --jq '.workflow_runs[] | "\(.id) \(.event) \(.conclusion) \(.created_at)"'`

@@ -9,7 +9,7 @@ argument-hint: "<explainers/id>"
 Brief: $ARGUMENTS
 
 1. Check keys: `python -m explainer setup` (shows which of SARVAM_API_KEY / GOOGLE_TTS_API_KEY / ELEVENLABS_API_KEY are set).
-2. Recommend in this order (ADR 0009; `docs/STRATEGY.md` §8):
+2. Recommend in this order (ADR 0010; `docs/STRATEGY.md` §8):
    - `google` — Chirp 3 HD, the owner's chosen series voice `mr-IN-Chirp3-HD-Charon` (series/daily videos always use it).
    - `sarvam` — Bulbul, built for Indian languages; voices `shubh`, `manan` (male), `shreya`, `ishita` (female).
    - `file` — the user's own recordings (most authentic), `edge` — free drafts.
