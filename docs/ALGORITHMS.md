@@ -133,3 +133,17 @@ Duration ≤ max, stream sanity (matching `brief.format` width×height, audio pr
   bass and drums mute in the 0.32 s before each scene boundary; thud + paper on the boundary.
 - reel_lab cut detection: HSV-histogram jump (adaptive threshold) OR large mean diff OR edge-layout overlap < 0.5
   (edge maps dilated 7 px so line boil does not count as a cut).
+
+## 17. Growth & profit engine — `growth/` (spec 003, ADR 0009)
+- **Ledger**: JSON Lines in `growth/data/` (`costs`, `revenue`, `videos`, `metrics`). Append-only; an `invoice` cost
+  replaces `estimate` rows with the same (video, category, provider); a re-synced `youtube_analytics` revenue row replaces
+  the previous one for the same (video, stream, period).
+- **P&L**: cost = variable entries + fixed monthly costs split evenly over videos published that month. RPM = real
+  (revenue / views x 1000) when revenue exists, else the assumption in `pricing.json` (flagged `rpm_is_real: false`).
+  Break-even views = ceil(cost / RPM x 1000); undefined when RPM is 0.
+- **Policy gate**: similarity = 0.6 x Jaccard of voiceover character 4-grams + 0.4 x difflib ratio of scene-template
+  sequences, against the channel's 30 most recent briefs; >= 0.80 BLOCKs (WARN if declared `variant_of`). Word lists
+  (EN + Marathi) use word boundaries for Latin terms and substrings for Devanagari.
+- **Review**: thresholds per format (`review.THRESHOLDS`); the biggest fall of `audienceWatchRatio` after 30 s is mapped
+  to a scene by cumulative planned scene seconds.
+- **Topic EV**: see the formula in `growth/topics.py`; all assumptions are returned with each row.

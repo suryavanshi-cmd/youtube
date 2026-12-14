@@ -15,7 +15,7 @@ Read by Claude Code (via `@AGENTS.md` in CLAUDE.md), Codex and other coding agen
 
 ## Codebase map
 `explainer/` pipeline code · `explainers/<id>/` one video each · `factory/` drafts + `channels.json` ·
-`tests/` · `docs/` (STRATEGY, ALGORITHMS, decisions/, styles/) · `specs/` requirements · `codex/` GPT/Codex handoff · `upload.py` ·
+`growth/` business engine (costs, revenue, policy gate, review, topic ranking; spec 003) · `tests/` · `docs/` (STRATEGY, ALGORITHMS, decisions/, styles/) · `specs/` requirements · `codex/` GPT/Codex handoff · `upload.py` ·
 `tools/reel_lab/` reference-reel analyzer (cuts, palette, boil, sound sync).
 
 ## Non-obvious
@@ -33,6 +33,8 @@ Read by Claude Code (via `@AGENTS.md` in CLAUDE.md), Codex and other coding agen
 - `theme.style: "archive"` (docs/styles/ARCHIVE_STYLE.md) implies cartoon helpers, boils at 12/s and hard-cuts; `params.canvas` picks paper/void/red per scene.
 
 ## Safety
+- Before anything goes public/unlisted/scheduled: `python -m growth gate explainers/<id>` must not BLOCK (ADR 0009).
+- Record real spend with `python -m growth cost add ...`. Premium gen-AI only if `python -m growth premium-check` says ok.
 - Never run `upload.py` without the owner asking in the current conversation. Uploads are private. Public, unlisted or
   scheduled publishing needs the owner's explicit approval for that video.
 - Never read or commit `.env*` (except `.env.example`), `client_secret*.json`, `token*.json`. Keys only from env vars:

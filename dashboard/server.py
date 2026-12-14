@@ -12,7 +12,7 @@ import os
 import shutil
 import threading
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -66,6 +66,18 @@ def state() -> dict:
     }
 
 
+def policy_gate(v: dict) -> dict:
+    """growth.policy gate for a library video before it may go public / unlisted / scheduled (spec 003 AC-15)."""
+    from growth import policy
+    folder = Path(v["folder"])
+    brief_dir = folder if (folder / "brief.json").exists() else config.EXPLAINERS / v["brief_id"]
+    since = (datetime.now(config.IST) - timedelta(hours=24)).isoformat(timespec="seconds")
+    recent_public = db.q("SELECT count(*) n FROM videos WHERE channel=? AND status IN ('public','scheduled','unlisted') "
+                         "AND approved_at >= ?", (v["channel"], since))[0]["n"]
+    return policy.gate_brief_dir(brief_dir, root=config.ROOT, public_last_24h=recent_public,
+                                 synthetic_declared=bool(config.settings().get("contains_synthetic_media", True))).to_dict()
+
+
 def approve(key: str, mode: str, publish_at: str | None) -> dict:
     v = db.q("SELECT * FROM videos WHERE key=?", (key,))
     if not v:
@@ -73,6 +85,10 @@ def approve(key: str, mode: str, publish_at: str | None) -> dict:
     v = v[0]
     if not v["youtube_id"]:
         raise RuntimeError("Upload the private draft first.")
+    gate = policy_gate(v)
+    if gate["status"] == "BLOCK":
+        db.event("policy", key, "policy gate BLOCK: " + "; ".join(gate["block"]))
+        raise RuntimeError("Policy gate BLOCK (spec 003): " + "; ".join(gate["block"]))
     now = datetime.now(config.IST).isoformat(timespec="seconds")
     db.update_video(key, status="approved", approved_at=now)
     db.event("approve", key, f"owner approved: {mode} {publish_at or ''}")
