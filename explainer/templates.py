@@ -216,6 +216,24 @@ T: dict[str, dict] = {
         "use": "Hero macro of a real-looking GPU package (die, gold capacitors), slow push-in, optional count-up number.",
         "params": {"count_to": 92200000000, "label": "GPU", "suffix": ""},
     },
+    # ------------------------------------------- manim (code-driven animation; explainer/manim/, docs/decisions/0009)
+    "manim:code_trace": {
+        "use": "Real code executes step by step: current line lights up, variables panel updates, output prints. Use for any algorithm/loop the VO walks through.",
+        "params": {"title": "generate.py", "code": ["cache = []", "for step in range(3):", "    cache.append(kv)", "    print(step)"],
+                   "steps": [{"line": 1, "at": 0.1, "vars": {"cache": "[]"}}, {"line": 4, "at": {"word": "print"}, "out": "0"}]},
+    },
+    "manim:kv_cache": {
+        "use": "Two panels generate the same tokens: recompute all K/V each step (1+2+3...) vs KV cache (new one only).",
+        "params": {"tokens": ["मी", "शाळेत", "गेलो", "आणि"], "top": "Without cache", "bottom": "With KV cache"},
+    },
+    "manim:paged_kv": {
+        "use": "GPU memory grid: reserve-max contiguous KV (red waste) then PagedAttention blocks + block table.",
+        "params": {"requests": [{"name": "A", "len": 5, "max": 12}, {"name": "B", "len": 9, "max": 12}], "block": 4, "mode": "both", "switch_at": 0.5},
+    },
+    "manim:batching": {
+        "use": "Static vs continuous batching as two GPU timelines with idle slots and 'all done at step N'.",
+        "params": {"requests": [3, 8, 4, 6, 2, 5, 7, 3], "slots": 4},
+    },
 }
 
 

@@ -136,6 +136,11 @@ def cmd_setup(a):
         log(f"  blender  OK {find_blender()[0]}")
     except RuntimeError as e:
         log(f"  blender  optional — {e}")
+    try:
+        from .engines.manim_engine import find_manim_python
+        log(f"  manim    OK {find_manim_python()}")
+    except RuntimeError as e:
+        log(f"  manim    optional — {e}")
     log("ready" if ok else "fix the MISSING items above")
 
 
@@ -213,12 +218,16 @@ def _render(b: B.Brief, tm: dict, idx: list[int], draft: bool):
     fps = b.format.fps
     html_idx = [i for i in idx if b.scenes[i].engine == "html"]
     bl_idx = [i for i in idx if b.scenes[i].engine == "blender"]
+    mn_idx = [i for i in idx if b.scenes[i].engine == "manim"]
     if html_idx:
         from .engines import html_engine
         html_engine.render_scenes(bj, tm, html_idx, sd, fps, quality=0.8 if draft else 0.93, crf=23 if draft else 17, log=log)
     if bl_idx:
         from .engines import blender_engine
         blender_engine.render_scenes(bj, tm, bl_idx, sd, fps, scale=0.5 if draft else 1.0, samples=8 if draft else None, stride=2 if draft else 1, log=log)
+    if mn_idx:
+        from .engines import manim_engine
+        manim_engine.render_scenes(bj, tm, mn_idx, sd, fps, scale=0.5 if draft else 1.0, log=log)
 
 
 def cmd_render(a):
@@ -239,6 +248,9 @@ def cmd_still(a):
     if b.scenes[i].engine == "html":
         from .engines import html_engine
         html_engine.still(bj, tm, i, a.t, out)
+    elif b.scenes[i].engine == "manim":
+        from .engines import manim_engine
+        manim_engine.still(bj, tm, i, a.t, out)
     else:
         from .engines import blender_engine
         blender_engine.still(bj, i, a.t, b.format.fps, tm["scenes"][i]["seconds"], out)
@@ -370,7 +382,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="python -m explainer", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("setup").set_defaults(f=cmd_setup)
-    s = sub.add_parser("templates"); s.add_argument("--engine", choices=["html", "blender"]); s.set_defaults(f=cmd_templates)  # noqa: E702
+    s = sub.add_parser("templates"); s.add_argument("--engine", choices=["html", "blender", "manim"]); s.set_defaults(f=cmd_templates)  # noqa: E702
     sub.add_parser("schema").set_defaults(f=cmd_schema)
     s = sub.add_parser("voice-samples"); s.add_argument("brief"); s.add_argument("--provider", default="sarvam", choices=["sarvam", "google", "edge", "elevenlabs"]); s.add_argument("--voices", default="shubh,manan,shreya,ishita"); s.add_argument("--scene", type=int, default=1); s.set_defaults(f=cmd_voice_samples)  # noqa: E702
     s = sub.add_parser("new"); s.add_argument("id"); s.add_argument("--channel", default="marathi_sense"); s.add_argument("--title"); s.add_argument("--aspect", default="9:16", choices=["9:16", "16:9"]); s.set_defaults(f=cmd_new)  # noqa: E702

@@ -23,6 +23,7 @@ Read by Claude Code (via `@AGENTS.md` in CLAUDE.md), Codex and other coding agen
   After changing a brief's voiceover, voice or fps, run `voice` again before `render`.
 - Sarvam and Google return no word timings; caption and lip timing are estimates. Edge/ElevenLabs timings are aligned.
 - Blender cannot shape Devanagari. Marathi text goes in captions (libass) or canvas templates; Blender params stay Latin/digits.
+- `engine: "manim"` (ADR 0009) runs Manim from `.venv-manim/` or `$MX_MANIM_PYTHON`; Pango shapes Marathi there. Code walkthroughs: `manim:code_trace`.
 - Chrome refuses fonts over `file://`; the html engine serves the repo over local HTTP. Keep it that way.
 - A new canvas template needs three things: `explainer/html/templates/<name>.js`, its name in `templates/index.json`,
   and an entry in `explainer/templates.py`. A test enforces it.

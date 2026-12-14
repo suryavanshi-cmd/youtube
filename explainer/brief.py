@@ -129,7 +129,7 @@ class Cue(BaseModel):
 
 class Scene(BaseModel):
     name: str
-    engine: Literal["html", "blender"] = "html"
+    engine: Literal["html", "blender", "manim"] = "html"  # manim: Pango shapes Devanagari
     template: str
     seconds: float = Field(ge=2.0, le=45.0)  # minimum; grows to fit VO
     ost: str = ""  # on-screen headline (short; English tech terms allowed)

@@ -83,6 +83,8 @@ change (one scene, one line) just do it directly. Each agent's file says exactly
 - Canvas 1080×1920. Stage (visuals) y 470–1380; OST headline at top (~y 190); captions bottom (~y 1480–1560).
   Bottom 330px and right 150px are covered by Shorts UI — templates already respect this.
 - Mix engines: mostly `html` templates (fast, crisp Marathi) + 1–3 `blender` scenes for "wow" 3D moments.
+- Technical topics: show each process with `manim` scenes (code that runs line by line, KV cache, batching, memory
+  grids). See the `code-animation` skill.
 - Every scene must *show* what the VO *says* (concrete numbers, icons, diagrams), never generic b-roll.
 - Prefer existing templates (`python -m explainer templates`). New template → see `references/templates-howto.md`.
 

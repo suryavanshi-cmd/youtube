@@ -122,3 +122,18 @@ Duration ≤ max, stream sanity (matching `brief.format` width×height, audio pr
 - **Dual-Aspect Rendering (`9:16` & `16:9`):** `runtime.js`, `runtime.html`, `html_engine.py`, `blender_engine.py`, `lib.py`, `captions.py` (including side-aware `CapHalf` margins), `qa.py`, `explainer new --aspect 16:9`, and `factory.strategies` (`--aspect 16:9` / `longform_documentary`) adapt stages, Gappu host placement, speech bubbles, ASS subtitle baselines (`ost_v = 305` for IG Reels `4:5` crop; scaled `1920×1080` layout for widescreen), and optional `MX_VIDEO_CODEC` (`libx264` / `h264_nvenc` / `h264_videotoolbox`), while `assemble.py` generates 3 A/B cover frames (`.jpg`, `_mid.jpg`, `_climax.jpg`).
 - `workers/colab_tpu_worker.py` + `explainer/analytics.py` provide JAX/NumPy character 3-gram cosine deduplication (`threshold = 0.82`), Studio/Insights CSV ingestion into `logs/studio.sqlite3`, and Thompson-Sampling strategy selection (`Beta(wins+1, losses+1)`).
 - `explainer/storage.py` (zero-dependency AWS SigV4 Cloudflare R2 uploader/presigner) + `explainer/instagram.py` implement HTTPS URL staging and the 3-step Meta Graph API Reels container flow behind `publish-preflight` and `approve_publish=True`.
+
+## 17. Manim scenes — `explainer/engines/manim_engine.py`, `explainer/manim/` (ADR 0009)
+- Subprocess like Blender: interpreter from `$MX_MANIM_PYTHON` or `.venv-manim/` in the repo or any parent.
+  `render_scene.py` reads `job.json` (seconds, fps, width×height·scale, words, cues, index/total, params) and runs
+  `templates/<name>.Template` under `tempconfig` (frame height 16 units, 1 unit = 120 px at 1080×1920).
+- `lib.MX` keeps a scene clock: `anim(t, ...)` waits until `t` then plays; `until(dur)` pads the end. Time specs:
+  fraction, `"2.5s"`, `{"cue": id}`, `{"word": w, "n": k}` (k-th match in the lead-adjusted timing words).
+- `batching` uses `plan.static_plan` (requests in waves of `slots`, each wave lasts its longest request) and
+  `plan.continuous_plan` (each request starts in the lane that frees first). Both pure, tested.
+- `paged_kv` scatters blocks with a fixed stride over the grid (deterministic, no RNG).
+- Normalisation: ffmpeg scale to brief size, fps, `tpad` clone of the last frame, `scale=out_range=pc`,
+  `-frames:v n` with n = round(seconds·fps), yuvj420p, CRF 17, so concat with html/Blender clips never drifts.
+- Cache: `scene_key` = sha256(job without `out` + template, lib, render_scene sources); `NN.key` holds "key size".
+  `--draft` renders at scale 0.5 (`MX_MANIM_SCALE` overrides) and upscales.
+
