@@ -12,3 +12,4 @@ Agents read the spec by path; it is never `@import`ed. Copy `000-template/` to s
 | `001-audio-sync` | proposed — from `codex/ROADMAP_AND_QA.md` (MS-01…MS-10) |
 | `002-video-done` | active — definition of done for every published video |
 | `003-growth-engine` | active — growth & profit engine: ledger, unit economics, policy gate, review, topic ranking |
+| `004-packaging-and-outliers` | active — hook/title/thumbnail checks, competitor outliers, search phrases, next-part polls |

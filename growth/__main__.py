@@ -14,6 +14,11 @@
   review <video>                  diagnose CTR / retention / conversion from synced metrics
   sync <channel> [--revenue]      pull YouTube Analytics (on the Mac, needs dashboard OAuth)
   ypp <subs> <watch_hours_365d> <shorts_views_90d>
+  outliers --query Q | --handle @h [--shorts]   competitor videos far above their own channel's median (Mac)
+  lift                            our own videos' lift vs our median per format (from synced metrics)
+  keywords --seed S [--seed S]    real search phrases from YouTube suggestions (Mac)
+  package <brief_dir>             hook / title / thumbnail checks (WARN only), reads packaging.json
+  poll <youtube_id> --option A --option B   count next-part votes in comments (Mac, read-only)
 """
 from __future__ import annotations
 
@@ -23,13 +28,20 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from . import economics, ledger, policy, review, topics
+from . import economics, ledger, outliers, packaging, policy, review, topics
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def _p(obj) -> None:
     print(json.dumps(obj, ensure_ascii=False, indent=2))
+
+
+def _lift_summary(metrics: dict, vids: dict) -> dict:
+    """Our top / bottom videos by lift (views / our median per format), so reviews compare ideas, not channel size."""
+    rows = outliers.own_lift(metrics, vids)
+    slim = lambda r: {"video": r["video"], "format": r["format"], "views": r["views"], "lift": r["lift"]}
+    return {"top": [slim(r) for r in rows[:3]], "bottom": [slim(r) for r in rows[-3:][::-1]] if len(rows) > 3 else []}
 
 
 def build_report(data_dir: Path | None = None, today: str | None = None) -> dict:
@@ -67,7 +79,7 @@ def build_report(data_dir: Path | None = None, today: str | None = None) -> dict
     return {"as_of": today, "videos": len(ids), "total_cost_inr": total_cost, "total_revenue_inr": total_rev,
             "operating_profit_inr": round(total_rev - total_cost, 2),
             "by_format": economics.rollup("format", data_dir), "by_provider": economics.rollup("provider", data_dir),
-            "videos_pnl": pnl, "reviews_needing_action": reviews, "next_topics": ranked, "missing_data": missing}
+            "videos_pnl": pnl, "lift": _lift_summary(metrics, vids), "reviews_needing_action": reviews, "next_topics": ranked, "missing_data": missing}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -98,6 +110,14 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("sync"); s.add_argument("channel"); s.add_argument("--revenue", action="store_true")
     s.add_argument("--days", type=int, default=90)
     y = sub.add_parser("ypp"); y.add_argument("subs", type=int); y.add_argument("hours", type=float); y.add_argument("shorts", type=int)
+    o = sub.add_parser("outliers"); o.add_argument("--query", action="append", default=[])
+    o.add_argument("--handle", action="append", default=[]); o.add_argument("--channel", default="marathi_sense")
+    o.add_argument("--shorts", action="store_true", default=None); o.add_argument("--min-lift", type=float, default=2.0)
+    sub.add_parser("lift")
+    k = sub.add_parser("keywords"); k.add_argument("--seed", action="append", required=True); k.add_argument("--hl", default="mr")
+    sub.add_parser("package").add_argument("brief_dir")
+    pl = sub.add_parser("poll"); pl.add_argument("youtube_id"); pl.add_argument("--option", action="append", required=True)
+    pl.add_argument("--channel", default="marathi_sense")
     a = ap.parse_args(argv)
 
     if a.cmd == "report":
@@ -147,6 +167,21 @@ def main(argv: list[str] | None = None) -> int:
         _p(analytics_sync.sync(a.channel, days=a.days, with_revenue=a.revenue))
     elif a.cmd == "ypp":
         _p(economics.ypp_progress(a.subs, a.hours, a.shorts, date.today().isoformat()))
+    elif a.cmd == "outliers":
+        _p(outliers.run(a.channel, a.query, a.handle, shorts=a.shorts, min_lift=a.min_lift))
+    elif a.cmd == "lift":
+        from . import analytics_sync
+        _p(outliers.own_lift(analytics_sync.latest_metrics(), economics.videos()))
+    elif a.cmd == "keywords":
+        from . import keywords
+        rows = keywords.run(a.seed, hl=a.hl)
+        _p(rows[:25])
+    elif a.cmd == "package":
+        res = packaging.check_dir(a.brief_dir)
+        _p(res)
+    elif a.cmd == "poll":
+        from . import poll
+        _p(poll.run(a.channel, a.youtube_id, a.option))
     return 0
 
 

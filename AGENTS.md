@@ -15,7 +15,7 @@ Read by Claude Code (via `@AGENTS.md` in CLAUDE.md), Codex and other coding agen
 
 ## Codebase map
 `explainer/` pipeline code · `explainers/<id>/` one video each · `factory/` drafts + `channels.json` ·
-`growth/` business engine (costs, revenue, policy gate, review, topic ranking; spec 003) · `tests/` · `docs/` (STRATEGY, ALGORITHMS, decisions/, styles/) · `specs/` requirements · `codex/` GPT/Codex handoff · `upload.py` ·
+`growth/` business engine (costs, revenue, policy gate, review, topic ranking, outliers, packaging; specs 003–004) · `tests/` · `docs/` (STRATEGY, ALGORITHMS, decisions/, styles/) · `specs/` requirements · `codex/` GPT/Codex handoff · `upload.py` ·
 `tools/reel_lab/` reference-reel analyzer (cuts, palette, boil, sound sync).
 
 ## Non-obvious
