@@ -20,7 +20,7 @@ MX.template('bar_chart', {
       c.save(); g.glow(col, hl ? 40 : 16);
       const gr = c.createLinearGradient(bx, 0, bx + bwMax, 0); gr.addColorStop(0, g.mix(col, T.bg, 0.35)); gr.addColorStop(1, col);
       g.rrect(bx, y + rowH * 0.42, Math.max(14, w), rowH * 0.34, 12, gr); c.restore();
-      g.text(g.fmt(b.value * k, b.value % 1 ? 1 : 0) + (p.unit || ''), bx + w + 18, y + rowH * 0.59, { size: 44, family: g.MONO, weight: 600, align: 'left', color: hl ? T.accent : T.text, alpha: g.clamp(k * 3) });
+      g.text(g.fmt(b.value * k, p.decimals != null ? p.decimals : (b.value % 1 ? 1 : 0)) + (p.unit || ''), bx + w + 18, y + rowH * 0.59, { size: 44, family: g.MONO, weight: 600, align: 'left', color: hl ? T.accent : T.text, alpha: g.clamp(k * 3) });
       if (hl && k >= 1) g.circle(bx + w, y + rowH * 0.59, 18 + Math.sin(t * 6) * 4, null, g.rgba(T.accent, 0.8), 3);
     });
   },

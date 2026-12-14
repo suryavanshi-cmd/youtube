@@ -26,7 +26,7 @@ MX.template('orbit_fusion', {
     const gr = c.createRadialGradient(S.cx, cy, 0, S.cx, cy, core);
     gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.35, T.primary); gr.addColorStop(1, g.rgba(T.accent, 0.4));
     g.circle(S.cx, cy, core, gr); c.restore();
-    g.text(p.center || 'AI', S.cx, cy + 4, { size: 70 + 30 * kc, color: T.bg, weight: 800, family: g.devanagari(p.center) ? null : "'Archivo', 'Mukta'" });
+    g.text(p.center || 'AI', S.cx, cy + 4, { size: 70 + 30 * kc, color: T.bg, weight: 800, maxWidth: core * 1.7, family: g.devanagari(p.center) ? null : "'Archivo', 'Mukta'" });
     if (t > tf) {
       const sw = g.prog(t, tf, tf + 0.8, E.outCubic); g.circle(S.cx, cy, core + sw * 520, null, g.rgba(T.text, 0.6 * (1 - sw)), 5);
       g.burst(77, S.cx, cy, t, tf, { n: 50, speed: 600 });
@@ -37,8 +37,9 @@ MX.template('orbit_fusion', {
         const a = (i / outs.length) * Math.PI * 2 - Math.PI / 2;
         const k = g.prog(t, tf + 0.4 + i * 0.12, tf + 0.8 + i * 0.12, E.outBack);
         const x = S.cx + Math.cos(a) * 330 * k, y = cy + Math.sin(a) * 300 * k;
-        g.rrect(x - 130, y - 40, 260, 80, 40, g.rgba(T.bg, 0.85 * k), g.rgba(T.good, k), 3);
-        g.text(o, x, y + 2, { size: 36, weight: 700, alpha: k, maxWidth: 240 });
+        const pw = Math.min(680, Math.max(260, g.measure(o, 36, 700) + 50)), px = g.clamp(x, S.x + pw / 2, S.x + S.w - pw / 2);
+        g.rrect(px - pw / 2, y - 40, pw, 80, 40, g.rgba(T.bg, 0.85 * k), g.rgba(T.good, k), 3);
+        g.text(o, px, y + 2, { size: 36, weight: 700, alpha: k, maxWidth: pw - 30 });
       });
     }
   },

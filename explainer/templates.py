@@ -48,6 +48,10 @@ T: dict[str, dict] = {
         "use": "Diffusion: picture dissolves into noise (forward), noise clears into a picture (reverse), or 3 seeds -> 3 pictures.",
         "params": {"mode": "reverse", "picture": "house", "steps_from": 1000, "steps_to": 0, "label": "खरखर → चित्र", "latent": False},
     },
+    "html:sound_wave": {
+        "use": "Voice AI: sound as a wave, samples (numbers), spectrogram, vocoder (picture -> sound), audio tokens. params.mode picks one.",
+        "params": {"mode": "wave", "label": "हवेची थरथर → रेषा", "caption": "", "count_to": 16000, "slices": "२५ ms", "rows_label": "८० Mel पट्टे", "vocoder": "वोकोडर"},
+    },
     "html:cycle_loop": {
         "use": "Repeating cycle / feedback loop (water cycle, agent loop, habit loop).",
         "params": {"steps": ["Goal", "Plan", "Act", "Verify"], "center": "Agent", "center_icon": "robot", "laps": 1.5},

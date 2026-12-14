@@ -1,0 +1,537 @@
+{
+  "id": "zero-to-ai-14-voice-ai",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "हा आवाज माणसाचा नाही! AI ऐकतं-बोलतं कसं? शून्य ते AI भाग १४: Voice AI #Shorts",
+  "description": "YouTube चे मराठी captions, WhatsApp transcript, Gemini Live, ChatGPT चा व्हॉइस मोड — AI ऐकतं कसं आणि बोलतं कसं? आवाज → आकडे → आवाजाचं चित्र (spectrogram) → transformer; आणि उलटं: शब्द → चित्र → vocoder → आवाज. या चॅनलचा आवाजही AI आहे (Google Chirp 3 HD).\nआकडे: OpenAI Whisper पेपर (६,८०,००० तास, 16 kHz), Tacotron 2 (२०१७, इंग्रजी चाचणी), VALL-E संशोधन (२०२३), OpenAI चा दावा (व्हॉइस वेळ, मे २०२४), Google (Gemini Live, Chirp 3 HD), Sarvam docs, AI4Bharat IndicVoices, YouTube मदत पान, तमिळनाडू पोलीस सल्ला. (माहिती डिसेंबर २०२६ पर्यंतची)\n\nमालिका: शून्य ते AI — ० आणि १ पासून ChatGPT आणि AI आवाजापर्यंत.\n\n#मराठी #AI #Marathi #VoiceAI #Whisper #Shorts\n\nसायबर फसवणूक झाली? 1930 वर फोन करा.",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "Voice AI",
+    "AI आवाज",
+    "Whisper",
+    "text to speech",
+    "voice cloning",
+    "Shorts"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2212.04356",
+    "https://ar5iv.labs.arxiv.org/html/2212.04356",
+    "https://openai.com/index/whisper/",
+    "https://en.wikipedia.org/wiki/Mel_scale",
+    "https://arxiv.org/abs/1712.05884",
+    "https://arxiv.org/abs/1609.03499",
+    "https://arxiv.org/abs/2301.02111",
+    "https://openai.com/index/hello-gpt-4o/",
+    "https://openai.com/index/gpt-4o-system-card/",
+    "https://help.openai.com/en/articles/8400625-voice-mode-faq",
+    "https://blog.google/intl/en-in/company-news/outreach-initiatives/google-for-india-2024-bringing-ai-to-every-indian-across-our-products/",
+    "https://blog.google/products/gemini/gemini-audio-model-updates/",
+    "https://blog.whatsapp.com/introducing-voice-message-transcripts",
+    "https://support.google.com/youtube/answer/6373554?hl=en",
+    "https://arxiv.org/abs/2403.01926",
+    "https://docs.sarvam.ai/api-reference-docs/getting-started/models.md",
+    "https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd",
+    "https://inc42.com/?p=454767"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "hook_burst",
+      "seconds": 3,
+      "ost": "माणूस की मशीन?",
+      "voiceover": "हा आवाज माणसाचा नाही!",
+      "spoken_voiceover": "हा आवाज माणसाचा नाही!",
+      "params": {
+        "big": "AI?",
+        "sub": "हा आवाज कुणाचा?",
+        "icons": [
+          "audio",
+          "robot"
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      },
+      "voice_override": {
+        "rate": "+6%"
+      }
+    },
+    {
+      "name": "MetaReveal",
+      "template": "spec_card",
+      "seconds": 8,
+      "ost": "या चॅनलचा आवाज = AI",
+      "voiceover": "होय — या चॅनलचा आवाज AI आहे: Google चा Chirp 3 HD. मग AI ऐकतं कसं? आणि बोलतं कसं?",
+      "spoken_voiceover": "होय — या चॅनलचा आवाज एआय आहे: गूगलचा चर्प थ्री एचडी. मग एआय ऐकतं कसं? आणि बोलतं कसं?",
+      "params": {
+        "name": "Chirp 3: HD",
+        "maker": "Google Cloud TTS",
+        "kind": "ai",
+        "badge": "AI आवाज",
+        "stats": [
+          {
+            "icon": "audio",
+            "label": "भाषा",
+            "value": "मराठी (mr-IN)"
+          },
+          {
+            "icon": "users",
+            "label": "आवाज",
+            "value": "३०"
+          },
+          {
+            "icon": "eye",
+            "label": "या व्हिडिओत",
+            "value": "AI निवेदन"
+          }
+        ],
+        "host": {
+          "mode": "half",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Everyday",
+      "template": "icon_grid",
+      "seconds": 10,
+      "ost": "रोजचे AI कान-तोंड",
+      "voiceover": "कीबोर्डचं माइक, YouTube चे मराठी captions, WhatsApp चं transcript, Gemini Live हिंदीत, ChatGPT चा व्हॉइस मोड — दोनच युक्त्या: कान आणि तोंड! पण AI ला कान कुठेत?",
+      "spoken_voiceover": "कीबोर्डचं माइक, यूट्यूबचे मराठी कॅप्शन्स, व्हॉट्सॲपचं ट्रान्सक्रिप्ट, जेमिनी लाइव्ह हिंदीत, चॅटजीपीटीचा व्हॉइस मोड — दोनच युक्त्या: कान आणि तोंड! पण एआयला कान कुठेत?",
+      "params": {
+        "items": [
+          {
+            "icon": "mic",
+            "label": "माइक टायपिंग"
+          },
+          {
+            "icon": "video",
+            "label": "YouTube captions"
+          },
+          {
+            "icon": "text",
+            "label": "WhatsApp transcript"
+          },
+          {
+            "icon": "star",
+            "label": "Gemini Live"
+          },
+          {
+            "icon": "robot",
+            "label": "ChatGPT व्हॉइस"
+          },
+          {
+            "icon": "audio",
+            "label": "मराठी AI आवाज"
+          }
+        ],
+        "cols": 2,
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "SoundWave",
+      "template": "sound_wave",
+      "seconds": 8,
+      "ost": "आवाज = हवेची थरथर",
+      "voiceover": "आवाज म्हणजे हवेची थरथर — पाण्यातल्या लहरींसारखी. माइकचा पातळ पडदा ती पकडतो, आणि बनते नागमोडी रेषा.",
+      "spoken_voiceover": "आवाज म्हणजे हवेची थरथर — पाण्यातल्या लहरींसारखी. माइकचा पातळ पडदा ती पकडतो, आणि बनते नागमोडी रेषा.",
+      "params": {
+        "mode": "wave",
+        "label": "हवा → पडदा → रेषा",
+        "host": {
+          "mode": "corner",
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "Sampling",
+      "template": "counter_stat",
+      "seconds": 10,
+      "ost": "१ सेकंद = १६,००० आकडे",
+      "voiceover": "Whisper साठी ही रेषा दर सेकंदाला — 16,000 वेळा मोजतात. प्रत्येक माप एक आकडा — भाग एकचे bits! 30 सेकंद = 4,80,000 आकडे!",
+      "spoken_voiceover": "व्हिस्परसाठी ही रेषा दर सेकंदाला — सोळा हजार वेळा मोजतात. प्रत्येक माप एक आकडा — भाग एकचे बिट्स! तीस सेकंद म्हणजे — चार लाख ऐंशी हजार आकडे!",
+      "params": {
+        "value": 16000,
+        "suffix": "",
+        "label": "माप / सेकंद",
+        "sub": "३० सेकंद = ४,८०,००० आकडे · Whisper (16 kHz)",
+        "ring": 1,
+        "indian": true,
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Spectrogram",
+      "template": "sound_wave",
+      "seconds": 11,
+      "ost": "आवाजाचा फोटो: Spectrogram",
+      "voiceover": "इतके कच्चे आकडे? म्हणून 25 मिलिसेकंदाचे तुकडे. प्रत्येकात — कोणता सूर किती जोरात? रचले की — आवाजाचं चित्र, spectrogram! AI ते वाचतं कसं?",
+      "spoken_voiceover": "इतके कच्चे आकडे? म्हणून पंचवीस मिलिसेकंदाचे तुकडे. प्रत्येकात — कोणता सूर किती जोरात? रचले की — आवाजाचं चित्र, स्पेक्ट्रोग्राम! एआय ते वाचतं कसं?",
+      "params": {
+        "mode": "spectrogram",
+        "slices": "२५ ms",
+        "rows_label": "८० Mel पट्टे",
+        "label": "आवाजाचं चित्र",
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "WhisperEar",
+      "template": "tokens_attention",
+      "seconds": 11,
+      "ost": "कान = Transformer",
+      "voiceover": "हे चित्र जातं transformer मध्ये — भाग सहाचं attention! तो शब्द टोकन-टोकन लिहितो. OpenAI चा Whisper शिकला — 6,80,000 तासांच्या आवाज-लिखाण जोड्यांवर!",
+      "spoken_voiceover": "हे चित्र जातं ट्रान्सफॉर्मरमध्ये — भाग सहाचं अटेन्शन! तो शब्द टोकन-टोकन लिहितो. ओपन एआयचा व्हिस्पर शिकला — सहा लाख ऐंशी हजार तासांच्या आवाज-लिखाण जोड्यांवर!",
+      "params": {
+        "tokens": [
+          "आज",
+          "पाऊस",
+          "पडेल"
+        ],
+        "focus": 2,
+        "next": [
+          {
+            "tok": "का",
+            "p": 0.62
+          },
+          {
+            "tok": "?",
+            "p": 0.21
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "MarathiEar",
+      "template": "compare_split",
+      "seconds": 11,
+      "ost": "मराठी कान: अवघड!",
+      "voiceover": "मराठी कान अवघड: कमी डेटा, बोली, इंग्रजी मिसळ, गोंगाट. YouTube च सांगतं — auto-captions चुकू शकतात. उपाय: AI4Bharat चं IndicVoices: 22 भाषा, 7,000 हून जास्त तास!",
+      "spoken_voiceover": "मराठी कान अवघड: कमी डेटा, बोली, इंग्रजी मिसळ, गोंगाट. यूट्यूबच सांगतं — ऑटो कॅप्शन्स चुकू शकतात. उपाय: एआय फॉर भारतचं इंडिक व्हॉइसेस: बावीस भाषा, सात हजारांहून जास्त तास!",
+      "params": {
+        "left": {
+          "title": "अडचणी",
+          "icon": "question",
+          "items": [
+            "कमी डेटा, बोली",
+            "मराठी + English",
+            "गोंगाट"
+          ],
+          "good": false
+        },
+        "right": {
+          "title": "IndicVoices",
+          "icon": "mic",
+          "items": [
+            "२२ भाषा, १४५ जिल्हे",
+            "७,३४८ तास बोलणं",
+            "AI4Bharat (२०२४)"
+          ],
+          "good": true
+        },
+        "vs": "→",
+        "host": {
+          "mode": "corner",
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "TextToSay",
+      "template": "flow_chain",
+      "seconds": 9,
+      "ost": "तोंड = TTS",
+      "voiceover": "आता तोंड — TTS. आधी ₹500, UPI सारखं सगळं बोलण्याजोग्या शब्दांत. मग ध्वनी, आणि उलट्या दिशेने — आवाजाचं चित्र! पण चित्रातून आवाज कसा?",
+      "spoken_voiceover": "आता तोंड — टीटीएस. आधी पाचशे रुपये, यूपीआयसारखं सगळं बोलण्याजोग्या शब्दांत. मग ध्वनी, आणि उलट्या दिशेने — आवाजाचं चित्र! पण चित्रातून आवाज कसा?",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "text",
+            "label": "₹५०० चं UPI"
+          },
+          {
+            "icon": "book",
+            "label": "पाचशे रुपयांचं यूपीआय"
+          },
+          {
+            "icon": "audio",
+            "label": "ध्वनी"
+          },
+          {
+            "icon": "image",
+            "label": "आवाजाचं चित्र"
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Vocoder",
+      "template": "bar_chart",
+      "seconds": 10,
+      "ost": "Vocoder: चित्र → आवाज",
+      "voiceover": "हे काम vocoder चं — वादक स्वरलिपीतून गाणं वाजवतो तसं. 2017 च्या Tacotron 2 च्या इंग्रजी चाचणीत गुण — 4.53; खऱ्या रेकॉर्डिंगला 4.58!",
+      "spoken_voiceover": "हे काम व्होकोडरचं — वादक स्वरलिपीतून गाणं वाजवतो तसं. दोन हजार सतराच्या टॅकोट्रॉन टूच्या इंग्रजी चाचणीत गुण — चार पूर्णांक पाच तीन; खऱ्या रेकॉर्डिंगला — चार पूर्णांक पाच आठ!",
+      "params": {
+        "title": "ऐकणाऱ्यांचे गुण (५ पैकी, इंग्रजी, २०१७)",
+        "bars": [
+          {
+            "label": "Tacotron 2",
+            "value": 4.53
+          },
+          {
+            "label": "खरं रेकॉर्डिंग",
+            "value": 4.58
+          }
+        ],
+        "unit": "",
+        "max": 5,
+        "highlight": 0,
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        },
+        "decimals": 2
+      },
+      "voice_override": {
+        "rate": "-3%"
+      }
+    },
+    {
+      "name": "AudioTokens",
+      "template": "sound_wave",
+      "seconds": 10,
+      "ost": "आवाजाचेही टोकन!",
+      "voiceover": "आवाजाचेही टोकन! भाग सहात पुढचा शब्द ओळखला, तसा पुढचा आवाज-तुकडा. 2023 च्या VALL-E संशोधनात — 3 सेकंदाच्या नमुन्यावरून तसाच आवाज!",
+      "spoken_voiceover": "आवाजाचेही टोकन! भाग सहात पुढचा शब्द ओळखला, तसा पुढचा आवाज-तुकडा. दोन हजार तेवीसच्या व्हॉल-ई संशोधनात — तीन सेकंदाच्या नमुन्यावरून तसाच आवाज!",
+      "params": {
+        "mode": "tokens",
+        "label": "पुढचा आवाज-तुकडा?",
+        "next": "?",
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "MarathiVoices",
+      "template": "list_reveal",
+      "seconds": 9,
+      "ost": "मराठी AI आवाज",
+      "voiceover": "मराठी आवाज? Google चा Chirp 3 HD, Sarvam चा Bulbul — दोघांच्या यादीत मराठी. पण लय, इंग्रजी शब्द, आकडे अजून कठीण. आणि AI गप्पा मारतं तेव्हा?",
+      "spoken_voiceover": "मराठी आवाज? गूगलचा चर्प थ्री एचडी, सर्वमचा बुलबुल — दोघांच्या यादीत मराठी. पण लय, इंग्रजी शब्द, आकडे अजून कठीण. आणि एआय गप्पा मारतं तेव्हा?",
+      "params": {
+        "title": "मराठी बोलणारे AI",
+        "points": [
+          "Google Chirp 3 HD: mr-IN",
+          "Sarvam Bulbul: मराठी",
+          "अवघड: लय, English, आकडे"
+        ],
+        "icons": [
+          "audio",
+          "audio",
+          "question"
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "OldPipeline",
+      "template": "flow_chain",
+      "seconds": 10,
+      "ost": "जुनी पद्धत: ३ मॉडेल्स",
+      "voiceover": "जुनी पद्धत: कान, मेंदू, तोंड — तीन मॉडेल्स रांगेत. OpenAI नुसार, जुन्या व्हॉइस मोडला सरासरी — 2.8 ते 5.4 सेकंद!",
+      "spoken_voiceover": "जुनी पद्धत: कान, मेंदू, तोंड — तीन मॉडेल्स रांगेत. ओपन एआयनुसार, जुन्या व्हॉइस मोडला सरासरी — दोन पूर्णांक आठ ते पाच पूर्णांक चार सेकंद!",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "mic",
+            "label": "कान (STT)"
+          },
+          {
+            "icon": "brain",
+            "label": "मेंदू (LLM)"
+          },
+          {
+            "icon": "audio",
+            "label": "तोंड (TTS)"
+          },
+          {
+            "icon": "clock",
+            "label": "२.८–५.४ से."
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "NativeAudio",
+      "template": "orbit_fusion",
+      "seconds": 11,
+      "ost": "एकच मॉडेल: ०.३२ से.!",
+      "voiceover": "नवी पद्धत: एकच मॉडेल — आवाज आत, आवाज बाहेर. OpenAI चा दावा, मे 2024: सरासरी — 320 मिलिसेकंद! Google नुसार, Gemini Live मध्येही native-audio मॉडेल आणायला सुरुवात झाली आहे.",
+      "spoken_voiceover": "नवी पद्धत: एकच मॉडेल — आवाज आत, आवाज बाहेर. ओपन एआयचा दावा, मे दोन हजार चोवीस: सरासरी — तीनशे वीस मिलिसेकंद! गूगलनुसार, जेमिनी लाइव्हमध्येही नेटिव्ह ऑडिओ मॉडेल आणायला सुरुवात झाली आहे.",
+      "params": {
+        "center": "मॉडेल",
+        "items": [
+          {
+            "icon": "mic",
+            "label": "कान"
+          },
+          {
+            "icon": "brain",
+            "label": "मेंदू"
+          },
+          {
+            "icon": "audio",
+            "label": "तोंड"
+          }
+        ],
+        "fuse_at": 0.45,
+        "outputs": [
+          "सरासरी ०.३२ से. (OpenAI दावा, मे २०२४)"
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      },
+      "voice_override": {
+        "rate": "-3%"
+      }
+    },
+    {
+      "name": "CloneScam",
+      "template": "list_reveal",
+      "seconds": 12,
+      "ost": "आवाज ओळखीचा, फोन खोटा?",
+      "voiceover": "आता धोका: घरच्या माणसाच्या आवाजात फोन — ‘अडचणीत आहे, पैसे पाठव!’ तमिळनाडू पोलिसांचा सल्ला: घाई नको, ओळखीच्या नंबरवर परत फोन करा. आणि आपला उपाय — घरात एक कोड-वर्ड ठेवा!",
+      "spoken_voiceover": "आता धोका: घरच्या माणसाच्या आवाजात फोन — अडचणीत आहे, पैसे पाठव! तमिळनाडू पोलिसांचा सल्ला: घाई नको, ओळखीच्या नंबरवर परत फोन करा. आणि आपला उपाय — घरात एक कोड-वर्ड ठेवा!",
+      "params": {
+        "title": "AI आवाज-फसवणूक: ३ नियम",
+        "points": [
+          "घाई नको, पैसे थांबवा",
+          "ओळखीच्या नंबरवर परत फोन",
+          "घरचा कोड-वर्ड"
+        ],
+        "icons": [
+          "clock",
+          "phone",
+          "lock"
+        ],
+        "host": {
+          "mode": "half",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 9,
+      "ost": "शून्य ते AI — भाग १४",
+      "voiceover": "थोडक्यात: कान आवाजाचं चित्र वाचतो, तोंड चित्रातून आवाज बनवतं. शून्य ते AI, भाग 14 — फॉलो करा! कारण… हा आवाज माणसाचा नाही!",
+      "spoken_voiceover": "थोडक्यात: कान आवाजाचं चित्र वाचतो, तोंड चित्रातून आवाज बनवतं. शून्य ते एआय, भाग चौदा — फॉलो करा! कारण… हा आवाज माणसाचा नाही!",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग १४: AI आवाज",
+        "icons": [
+          "mic",
+          "brain",
+          "audio"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      }
+    }
+  ]
+}
