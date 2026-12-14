@@ -60,6 +60,14 @@ def main():
         return ctx
 
     ctx = setup(engine)
+    if job.get("save_blend"):
+        # Freeze the scene at one moment and save it, for inspection in Blender (rust-blender-mcp, ADR 0012).
+        f = int(job.get("only_frame") or 1)
+        bpy.context.scene.frame_set(f)
+        tpl.update(ctx, (f - 1) / ctx.fps)
+        bpy.ops.wm.save_as_mainfile(filepath=job["save_blend"], check_existing=False)
+        print("MX_DONE", flush=True)
+        return
     stride = max(1, int(job.get("stride", 1)))
     frames = [job["only_frame"]] if job.get("only_frame") else range(1, ctx.frames + 1, stride)
     sc = bpy.context.scene

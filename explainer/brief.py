@@ -111,10 +111,13 @@ class Host(BaseModel):
     pants: str = "#2B2D42"
     side: Literal["left", "right"] = "left"
     mode: Literal["corner", "half", "full", "off"] = "corner"
+    look: Literal["flat", "shaded"] = "flat"  # shaded = soft light, gradients, iris, nose (more realistic)
+    backdrop: Literal["none", "circle"] = "none"  # circle = round colour badge behind the presenter
+    backdrop_color: str = "#FFD43B"
 
     @model_validator(mode="after")
     def _hex(self) -> "Host":
-        for k in ("skin", "hair", "shirt", "pants"):
+        for k in ("skin", "hair", "shirt", "pants", "backdrop_color"):
             if not HEX.match(getattr(self, k)):
                 raise ValueError(f"host.{k} must be #RRGGBB")
         return self

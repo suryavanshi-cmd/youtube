@@ -96,6 +96,23 @@ def render_scenes(brief_json: dict, timing: dict, indices: list[int], outdir: Pa
     return outs
 
 
+def blend_job(brief_json: dict, index: int, t: float, fps: int, seconds: float, out: Path) -> dict:
+    """Job that builds scene `index` at time t (full size) and saves it as a .blend instead of rendering."""
+    n = max(1, round(seconds * fps))
+    return {"scene": brief_json["scenes"][index], "theme": brief_json.get("theme", {}), "frames": n, "fps": fps,
+            "width": int(brief_json["format"]["width"]), "height": int(brief_json["format"]["height"]),
+            "samples": None, "out": str(out.parent / f"_blend_{index + 1:02d}"),
+            "only_frame": min(n, int(t * fps) + 1), "save_blend": str(out.resolve())}
+
+
+def save_blend(brief_json: dict, index: int, t: float, fps: int, seconds: float, out: Path) -> Path:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    job = blend_job(brief_json, index, t, fps, seconds, out)
+    _run(job)
+    shutil.rmtree(job["out"], ignore_errors=True)
+    return out
+
+
 def still(brief_json: dict, index: int, t: float, fps: int, seconds: float, out: Path, scale: float = 0.5) -> Path:
     sc = brief_json["scenes"][index]
     fdir = out.parent / f"_still_{index + 1:02d}"

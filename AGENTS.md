@@ -8,6 +8,8 @@ Read by Claude Code (via `@AGENTS.md` in CLAUDE.md), Codex and other coding agen
 - All tests: `python -m unittest discover -s tests -v`
 - Validate one video brief: `python -m explainer validate explainers/<id>`
 - One frame to look at (fast): `python -m explainer still explainers/<id> --scene 3 --t 1.5`
+- Look at / tweak a Blender scene in the real app (rust-blender-mcp, ADR 0012): `python -m explainer blend explainers/<id> --scene 3 --t 1.5`,
+  then MCP `session action=launch headless=true file=<that .blend>`. Check setup: `python -m explainer mcp-doctor`.
 - Offline draft build (no TTS network, silent): `MX_VOICE_PROVIDER=none python -m explainer build explainers/<id> --draft`
 - Real build: `python -m explainer build explainers/<id>` (TTS may cost money: ask first)
 - Setup: `pip install -r requirements.txt -r explainer/requirements.txt && python -m playwright install chromium && python -m explainer setup`

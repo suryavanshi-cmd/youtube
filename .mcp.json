@@ -3,6 +3,14 @@
     "sarvam-docs": {
       "type": "http",
       "url": "https://docs.sarvam.ai/_mcp/server"
+    },
+    "blender": {
+      "command": "${HOME}/Library/Application Support/rust-blender-mcp/bin/rust-blender-mcp",
+      "args": [],
+      "env": {
+        "BLENDER_PATH": "${HOME}/Applications/Blender.app/Contents/MacOS/Blender",
+        "BMCP_EXEC": "guarded"
+      }
     }
   }
 }

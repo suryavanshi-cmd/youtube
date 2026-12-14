@@ -7,6 +7,8 @@
   python -m explainer voice    explainers/<id>      TTS + timing.json
   python -m explainer voice-samples explainers/<id> --provider sarvam --voices shubh,manan,shreya,ishita
   python -m explainer still    explainers/<id> --scene 3 --t 1.5
+  python -m explainer blend    explainers/<id> --scene 3 --t 1.5   Blender scene -> .blend for the MCP
+  python -m explainer mcp-doctor                     check rust-blender-mcp + Blender app
   python -m explainer preview  explainers/<id>      live scrub player in your browser
   python -m explainer render   explainers/<id> [--scenes 2,5] [--draft]
   python -m explainer assemble explainers/<id>      music + captions + mix -> videos/<id>.mp4
@@ -275,6 +277,29 @@ def cmd_still(a):
     log(out)
 
 
+def cmd_blend(a):
+    """Freeze a Blender scene at time t into build/<id>/blend/ for rust-blender-mcp (ADR 0012)."""
+    from .engines import blender_engine
+    b = B.load(a.brief)
+    i = a.scene - 1
+    if b.scenes[i].engine != "blender":
+        raise ValueError(f"scene {a.scene} uses the {b.scenes[i].engine} engine; only blender scenes make a .blend")
+    tm = tts.load_timing(b) or tts.planned_timing(b)
+    out = build_dir(b.id) / "blend" / f"scene_{a.scene:02d}_{a.t:.2f}.blend"
+    blender_engine.save_blend(json.loads(b.model_dump_json()), i, a.t, b.format.fps, tm["scenes"][i]["seconds"], out)
+    log(out)
+    log(f'MCP: session action=launch headless=true file="{out.resolve()}"')
+
+
+def cmd_mcp_doctor(a):
+    from . import blender_mcp
+    checks = blender_mcp.doctor()
+    for ok, msg in checks:
+        log(("ok   " if ok else "FAIL ") + msg)
+    if not all(ok for ok, _ in checks):
+        raise RuntimeError("Blender MCP is not ready")
+
+
 def cmd_preview(a):
     from .engines import html_engine
     p = Path(a.brief)
@@ -402,6 +427,7 @@ def main(argv=None):
     sub.add_parser("setup").set_defaults(f=cmd_setup)
     s = sub.add_parser("templates"); s.add_argument("--engine", choices=["html", "blender", "manim"]); s.set_defaults(f=cmd_templates)  # noqa: E702
     sub.add_parser("schema").set_defaults(f=cmd_schema)
+    sub.add_parser("mcp-doctor", help="check rust-blender-mcp + Blender app").set_defaults(f=cmd_mcp_doctor)
     s = sub.add_parser("voice-samples"); s.add_argument("brief"); s.add_argument("--provider", default="sarvam", choices=["sarvam", "google", "edge", "elevenlabs"]); s.add_argument("--voices", default=None); s.add_argument("--scene", type=int, default=1); s.set_defaults(f=cmd_voice_samples)  # noqa: E702
     s = sub.add_parser("new"); s.add_argument("id"); s.add_argument("--channel", default="marathi_sense"); s.add_argument("--title"); s.add_argument("--aspect", default="9:16", choices=["9:16", "16:9"]); s.set_defaults(f=cmd_new)  # noqa: E702
     an = sub.add_parser("analytics"); an_sub = an.add_subparsers(dest="action", required=True)
@@ -409,7 +435,7 @@ def main(argv=None):
     an_rep = an_sub.add_parser("report"); an_rep.add_argument("--channel"); an_rep.set_defaults(f=cmd_analytics)
     r2 = sub.add_parser("r2-upload"); r2.add_argument("brief"); r2.add_argument("--upload", action="store_true", help="perform actual R2 PUT (dry-run by default)"); r2.add_argument("--expires", type=int, default=86400); r2.set_defaults(f=cmd_r2_upload)
     for name, f in (("validate", cmd_validate), ("audit", cmd_audit), ("publish-preflight", cmd_publish_preflight), ("voice", cmd_voice), ("render", cmd_render), ("assemble", cmd_assemble),
-                    ("build", cmd_build), ("qa", cmd_qa), ("upload-cmd", cmd_upload_cmd), ("still", cmd_still), ("preview", cmd_preview)):
+                    ("build", cmd_build), ("qa", cmd_qa), ("upload-cmd", cmd_upload_cmd), ("still", cmd_still), ("blend", cmd_blend), ("preview", cmd_preview)):
         s = sub.add_parser(name)
         s.add_argument("brief")
         s.set_defaults(f=f)
@@ -417,7 +443,7 @@ def main(argv=None):
             s.add_argument("--scenes", help="e.g. 1,3-5")
         if name in ("render", "build"):
             s.add_argument("--draft", action="store_true", help="faster, lower quality")
-        if name == "still":
+        if name in ("still", "blend"):
             s.add_argument("--scene", type=int, required=True)
             s.add_argument("--t", type=float, default=1.5)
         if name == "preview":
