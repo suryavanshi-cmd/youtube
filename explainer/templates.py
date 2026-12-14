@@ -77,6 +77,10 @@ T: dict[str, dict] = {
         "use": "A real photo/diagram you own or licensed, slow pan-zoom. Put file in explainers/<id>/assets/.",
         "params": {"src": "explainers/<id>/assets/photo.jpg", "label": "...", "credit": "Photo: ... (CC BY)", "zoom": [1.0, 1.15], "pan": [-0.03, 0.03]},
     },
+    "html:image_seq": {
+        "use": "Play pre-rendered frames full-bleed (Codex/Blender render, AI frames). Holds the last frame. Files <dir>/0001.jpg...",
+        "params": {"seq": {"dir": "explainers/<id>/assets/clip", "count": 210, "ext": "jpg", "pad": 4, "fps": 30}, "label": "...", "credit": "..."},
+    },
     "html:outro_cta": {
         "use": "Last scene: channel + subscribe/follow CTA, loops nicely.",
         "params": {"channel": "मराठी सेन्स", "line": "अशाच माहितीसाठी फॉलो करा", "button": "SUBSCRIBE", "icon": "bulb"},
