@@ -18,7 +18,9 @@ esac
 command -v claude >/dev/null || echo "note: 'claude' not on PATH; new episodes won't be written when the queue runs out"
 FFDIR="$(dirname "$(command -v ffmpeg || echo /opt/homebrew/bin/ffmpeg)")"
 CLDIR="$(dirname "$(command -v claude || echo "$HOME/.local/bin/claude")")"
-SCRIPT="$ROOT/scripts/local-factory.sh"
+# Copy the runner out of the shared checkout, so switching branches there can't break the schedule.
+SCRIPT="$HOME/Library/Application Support/marathisense/local-factory.sh"
+mkdir -p "$(dirname "$SCRIPT")"; cp "$ROOT/scripts/local-factory.sh" "$SCRIPT"; chmod +x "$SCRIPT"
 mkdir -p "$ROOT/logs" "$HOME/Library/LaunchAgents"
 cat > "$PLIST" <<PL
 <?xml version="1.0" encoding="UTF-8"?>
