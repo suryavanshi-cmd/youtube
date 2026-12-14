@@ -38,6 +38,9 @@ Read by Claude Code (via `@AGENTS.md` in CLAUDE.md), Codex and other coding agen
 ## Safety
 - Before anything goes public/unlisted/scheduled: `python -m growth gate explainers/<id>` must not BLOCK (ADR 0009).
 - Record real spend with `python -m growth cost add ...`. Premium gen-AI only if `python -m growth premium-check` says ok.
+- The scheduled factory runner (`factory/cloud_scheduler.py`) uploads videos that pass QA + the policy gate as scheduled
+  public (first 18:00 IST ≥ 24 h later, owner can cancel in Studio; ADR 0013, spec 006). That standing approval is for
+  the runner only. Turn it off with `"publish": {"mode": "private"}` in `factory/schedule.json`.
 - Never run `upload.py` without the owner asking in the current conversation. Uploads are private. Public, unlisted or
   scheduled publishing needs the owner's explicit approval for that video.
 - Never read or commit `.env*` (except `.env.example`), `client_secret*.json`, `token*.json`. Keys only from env vars:

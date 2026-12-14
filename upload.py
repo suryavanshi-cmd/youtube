@@ -71,6 +71,8 @@ def upload(args):
         if date.tzinfo is None or date <= datetime.now(timezone.utc):
             raise ValueError("Schedule must be a future timezone-aware timestamp")
         status.update(privacyStatus="private", publishAt=date.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"))
+    if getattr(args, "synthetic_media", False):
+        status["containsSyntheticMedia"] = True  # YouTube altered/synthetic content disclosure
     if (args.privacy != "private" or args.publish_at) and not args.approve_publish:
         raise ValueError("Use --approve-publish to authorize nonprivate or scheduled publication")
     request = authenticate(channel=getattr(args, "channel", None)).videos().insert(
@@ -110,6 +112,7 @@ def main():
     p.add_argument("--privacy", choices=["private","unlisted","public"], default="private")
     p.add_argument("--publish-at")
     p.add_argument("--approve-publish", action="store_true")
+    p.add_argument("--synthetic-media", action="store_true", help="declare altered/synthetic content (AI voice/visuals)")
     audience = p.add_mutually_exclusive_group(required=True)
     audience.add_argument("--made-for-kids", action="store_true")
     audience.add_argument("--not-made-for-kids", dest="made_for_kids", action="store_false")

@@ -22,7 +22,7 @@
   "standing_approvals": {
     "rights_confirmed": true,
     "synthetic_media_reviewed": true,
-    "youtube_privacy": "private"
+    "youtube_privacy": "scheduled_public"
   },
   "queue": [
     {
@@ -71,43 +71,50 @@
       "id": "zero-to-ai-01-bits",
       "brief": "explainers/zero-to-ai-01-bits",
       "channel": "marathi_sense",
-      "enabled": true
+      "enabled": false,
+      "note": "Disabled 2026-12-14: parts 1-11 were already uploaded via tools/upload_pending_parts.py; re-uploading would make public duplicates (spec 006)."
     },
     {
       "id": "zero-to-ai-02-logic-gates",
       "brief": "explainers/zero-to-ai-02-logic-gates",
       "channel": "marathi_sense",
-      "enabled": true
+      "enabled": false,
+      "note": "Disabled 2026-12-14: parts 1-11 were already uploaded via tools/upload_pending_parts.py; re-uploading would make public duplicates (spec 006)."
     },
     {
       "id": "zero-to-ai-03-cpu",
       "brief": "explainers/zero-to-ai-03-cpu",
       "channel": "marathi_sense",
-      "enabled": true
+      "enabled": false,
+      "note": "Disabled 2026-12-14: parts 1-11 were already uploaded via tools/upload_pending_parts.py; re-uploading would make public duplicates (spec 006)."
     },
     {
       "id": "zero-to-ai-04-machine-learning",
       "brief": "explainers/zero-to-ai-04-machine-learning",
       "channel": "marathi_sense",
-      "enabled": true
+      "enabled": false,
+      "note": "Disabled 2026-12-14: parts 1-11 were already uploaded via tools/upload_pending_parts.py; re-uploading would make public duplicates (spec 006)."
     },
     {
       "id": "zero-to-ai-05-neural-networks",
       "brief": "explainers/zero-to-ai-05-neural-networks",
       "channel": "marathi_sense",
-      "enabled": true
+      "enabled": false,
+      "note": "Disabled 2026-12-14: parts 1-11 were already uploaded via tools/upload_pending_parts.py; re-uploading would make public duplicates (spec 006)."
     },
     {
       "id": "zero-to-ai-06-chatgpt",
       "brief": "explainers/zero-to-ai-06-chatgpt",
       "channel": "marathi_sense",
-      "enabled": true
+      "enabled": false,
+      "note": "Disabled 2026-12-14: parts 1-11 were already uploaded via tools/upload_pending_parts.py; re-uploading would make public duplicates (spec 006)."
     },
     {
       "id": "zero-to-ai-07-llm-training",
       "brief": "explainers/zero-to-ai-07-llm-training",
       "channel": "marathi_sense",
-      "enabled": true
+      "enabled": false,
+      "note": "Disabled 2026-12-14: parts 1-11 were already uploaded via tools/upload_pending_parts.py; re-uploading would make public duplicates (spec 006)."
     },
     {
       "id": "fastest-cpu-gpu-2026",
@@ -122,5 +129,11 @@
       "enabled": true
     }
   ],
-  "youtube_daily_cap": 6
+  "youtube_daily_cap": 6,
+  "publish": {
+    "mode": "scheduled_public",
+    "time_ist": "18:00",
+    "cancel_window_hours": 24,
+    "note": "ADR 0013 / spec 006, chosen by Gaurav 2026-12-14: videos passing QA + growth policy gate go public at the first 18:00 IST >= 24 h after upload; cancel in YouTube Studio. Set mode to \"private\" to stop."
+  }
 }

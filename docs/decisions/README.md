@@ -15,3 +15,4 @@
 | 0010 | Google Chirp 3 HD (Charon) is the voice for the series and daily cloud videos (refines 0003) |
 | 0011 | Manim as a third scene engine (`engine: "manim"`) for code and process animation |
 | 0012 | rust-blender-mcp (Blender 5.2.5 app) is for look-development and inspection; headless bpy stays the renderer |
+| 0013 | Factory videos that pass QA + policy gate are uploaded as scheduled public (18:00 IST, ≥24 h later) so the owner can cancel |
