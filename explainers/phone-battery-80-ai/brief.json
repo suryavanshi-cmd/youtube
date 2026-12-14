@@ -1,0 +1,478 @@
+{
+  "id": "phone-battery-80-ai",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "तुमचा फोन ८०% वर चार्जिंग का थांबवतो? Battery Health चं खरं विज्ञान! #Shorts",
+  "description": "रात्रभर चार्जिंगने फोनची बॅटरी खराब होते? हे पूर्ण सत्य नाही! आधुनिक फोन १००% वर आपोआप चार्जिंग थांबवतात. बॅटरीचा खरा शत्रू म्हणजे जास्त Voltage (१००% वर ताण) + ३५°C पेक्षा जास्त उष्णता! यामुळे आतून SEI थर वाढतो आणि Battery Health कमी होते. म्हणूनच नवे फोन ८०% Limit वापरतात.\n\nकाही दृश्ये AI (Gemini) ने बनवलेली आहेत.\n\n(माहिती डिसेंबर २०२६ पर्यंतची)\n\n#मराठी #BatteryHealth #TechMarathi #SmartphoneTips #Marathi #Shorts #KasaChalta",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "phone battery",
+    "80 percent charging",
+    "battery health",
+    "smartphone tips marathi",
+    "Li-ion battery",
+    "कसं चालतं",
+    "Shorts"
+  ],
+  "sources": [
+    "https://support.apple.com/en-in/108055",
+    "https://www.batteryuniversity.com/article/bu-808-how-to-prolong-lithium-based-batteries",
+    "https://en.wikipedia.org/wiki/Lithium-ion_battery"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+11%",
+    "pitch": "+0Hz",
+    "lead": 0.08,
+    "tail": 0.14
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 98,
+    "key": "C major",
+    "mood": "lofi",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "archive",
+    "bg": "#FAF6EB",
+    "ink": "#141416",
+    "primary": "#FFD400",
+    "accent": "#D62828",
+    "good": "#FFD400",
+    "text": "#141416",
+    "muted": "#5C5B57",
+    "grid": false
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "max_chars": 18,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "image_kenburns",
+      "seconds": 4.3,
+      "voiceover": "रात्रभर चार्जिंगने फोन खराब होतो? बिलकुल चूक! खरं कारण वेगळंच!",
+      "cues": [
+        {
+          "id": "wrong",
+          "word": "चूक",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "src": "explainers/phone-battery-80-ai/assets/gemini_phone_80.png",
+        "label": "रात्रभर Charging = खराब?",
+        "credit": "AI image (Gemini)",
+        "zoom": [
+          1.0,
+          1.18
+        ],
+        "pan": [
+          -0.02,
+          0.02
+        ]
+      }
+    },
+    {
+      "name": "Compare3D",
+      "template": "archive_3d",
+      "seconds": 5.0,
+      "voiceover": "शंभर टक्के आणि उष्णता बॅटरी लवकर संपवते. वीस ते ऐंशी टक्के आणि थंड फोन बॅटरी जास्त टिकवतो!",
+      "cues": [
+        {
+          "id": "vs",
+          "word": "ऐंशी",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "mode": "split_3d",
+        "title": "100% vs 80% Rule",
+        "left": {
+          "title": "100% + Heat",
+          "items": [
+            "High Voltage",
+            ">35°C गरम",
+            "Fast Decay"
+          ]
+        },
+        "right": {
+          "title": "20%–80% Cool",
+          "items": [
+            "Low Stress",
+            "Cool Temp",
+            "Long Life!"
+          ]
+        },
+        "canvas": "paper",
+        "wipe": "left",
+        "sidebar": {
+          "side": "right",
+          "label": "02 · 3D COMPARE"
+        }
+      }
+    },
+    {
+      "name": "Analogy",
+      "template": "archive_duo",
+      "seconds": 4.5,
+      "voiceover": "सोप्या भाषेत: बॅटरी म्हणजे रबर बँड — शंभर टक्के ताणून ठेवला तर लवकर ढिला पडतो!",
+      "cues": [
+        {
+          "id": "bump",
+          "word": "ढिला",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "left": {
+          "label": "100%",
+          "say": "फुल ताण!"
+        },
+        "right": {
+          "label": "80%",
+          "say": "आरामशीर!"
+        },
+        "bump": 0.72,
+        "canvas": "red",
+        "wipe": "rope",
+        "sidebar": {
+          "side": "left",
+          "label": "03 · ANALOGY"
+        },
+        "cam": [
+          [
+            0,
+            0.5,
+            0.5,
+            1.0
+          ],
+          [
+            0.7,
+            0.5,
+            0.52,
+            1.07
+          ],
+          [
+            1,
+            0.5,
+            0.5,
+            1.03
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Cell3D",
+      "template": "archive_3d",
+      "seconds": 5.3,
+      "voiceover": "फोनमध्ये लिथियम आयन सेल असतो. जास्त व्होल्टेज आणि उष्णता आतून रासायनिक ताण वाढवते!",
+      "cues": [
+        {
+          "id": "core",
+          "word": "ताण",
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "mode": "cube_core",
+        "title": "Li-ion 3D Cell Core",
+        "core": "Li+",
+        "nodes": [
+          "Voltage",
+          "Heat >35°C",
+          "SEI Layer",
+          "Cycles"
+        ],
+        "caption": "High Voltage + Heat = Aging!",
+        "canvas": "void",
+        "wipe": "down",
+        "sidebar": {
+          "side": "right",
+          "label": "04 · 3D CELL"
+        }
+      }
+    },
+    {
+      "name": "FullFlow3D",
+      "template": "archive_3d",
+      "seconds": 6.0,
+      "voiceover": "शंभर टक्के चार्ज, वरून पस्तीस डिग्रीपेक्षा जास्त उष्णता — आतून एसईआय थर जाड होतो, आणि बॅटरी हेल्थ घसरते!",
+      "cues": [
+        {
+          "id": "loop",
+          "word": "घसरते",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "flow_3d",
+        "title": "Battery Damage Flow",
+        "steps": [
+          {
+            "label": "१. 100% Charge",
+            "sub": "जास्त Voltage ताण"
+          },
+          {
+            "label": "२. >35°C Heat",
+            "sub": "उन्हाळा / Gaming"
+          },
+          {
+            "label": "३. SEI Layer वाढतो",
+            "sub": "Lithium अडकतं"
+          },
+          {
+            "label": "४. Battery Health ↓",
+            "sub": "कायमचं नुकसान!"
+          }
+        ],
+        "loop": true,
+        "loopLabel": "DAILY DAMAGE",
+        "canvas": "#FFD400",
+        "wipe": "right",
+        "sidebar": {
+          "side": "left",
+          "label": "05 · FLOW DIAGRAM"
+        }
+      }
+    },
+    {
+      "name": "Killers2D",
+      "template": "archive_pixels",
+      "seconds": 5.3,
+      "voiceover": "बॅटरीचे तीन मोठे शत्रू: उन्हात चार्जिंग, गेम खेळत चार्जिंग, आणि गरम कव्हरमध्ये शंभर टक्के!",
+      "cues": [
+        {
+          "id": "a",
+          "word": "उन्हात",
+          "action": "highlight",
+          "sfx": "shutter"
+        },
+        {
+          "id": "b",
+          "word": "गेम",
+          "action": "highlight",
+          "sfx": "paper"
+        },
+        {
+          "id": "c",
+          "word": "कव्हरमध्ये",
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "title": "३ मोठे Battery Killers!",
+        "canvas": "paper",
+        "wipe": "left",
+        "items": [
+          {
+            "sprite": "bulb",
+            "word": "उन्हात Charge"
+          },
+          {
+            "sprite": "chip",
+            "word": "Gaming + Charge"
+          },
+          {
+            "sprite": "heart",
+            "word": "गरम Case!"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SmartRules",
+      "template": "image_seq",
+      "seconds": 5.3,
+      "voiceover": "आधुनिक फोन ओव्हरचार्ज होत नाहीत. म्हणूनच नवे फोन स्वतः ऐंशी टक्के वर चार्जिंग थांबवतात!",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "थांबवतात",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "seq": {
+          "dir": "explainers/phone-battery-80-ai/assets/codex_battery",
+          "count": 210,
+          "ext": "jpg",
+          "pad": 4,
+          "fps": 30
+        },
+        "credit": "3D: Blender"
+      }
+    },
+    {
+      "name": "HeatZone",
+      "template": "archive_thermal",
+      "seconds": 4.5,
+      "voiceover": "महाराष्ट्राच्या उन्हाळ्यात पस्तीस डिग्रीपेक्षा जास्त उष्णता हाच फोनचा खरा शत्रू!",
+      "cues": [
+        {
+          "id": "heat",
+          "word": "उष्णता",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "words": [
+          ">35°C Heat",
+          "= बॅटरीचा",
+          "खरा शत्रू!"
+        ],
+        "side": "right",
+        "canvas": "void",
+        "wipe": "down",
+        "cam": [
+          [
+            0,
+            0.5,
+            0.5,
+            0.98
+          ],
+          [
+            0.65,
+            0.53,
+            0.48,
+            1.07
+          ],
+          [
+            1,
+            0.5,
+            0.5,
+            1.03
+          ]
+        ]
+      }
+    },
+    {
+      "name": "TipsWheel",
+      "template": "archive_sketch",
+      "seconds": 4.5,
+      "voiceover": "लक्षात ठेवा: ऐंशी टक्के लिमिट, थंड जागा, नो गेमिंग, आणि ओरिजिनल चार्जर!",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "चार्जर",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "wheel",
+        "title": "Battery वाचवा!",
+        "items": [
+          "80% Limit",
+          "Cool Spot",
+          "No Gaming",
+          "Original",
+          "20%–80%",
+          "No Case"
+        ],
+        "links": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "canvas": "#FFD400",
+        "wipe": "center",
+        "sidebar": {
+          "side": "left",
+          "label": "09 · TIPS"
+        },
+        "cam": [
+          [
+            0,
+            0.5,
+            0.5,
+            0.99
+          ],
+          [
+            0.6,
+            0.5,
+            0.5,
+            1.06
+          ],
+          [
+            1,
+            0.5,
+            0.5,
+            1.02
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "archive_type",
+      "seconds": 4.3,
+      "voiceover": "आजच सेटिंग्जमध्ये ऐंशी टक्के लिमिट ऑन करा! फॉलो करा, कसं चालतं!",
+      "params": {
+        "lines": [
+          "आजच 80% Limit",
+          "ON करा!",
+          "Follow: कसं चालतं?"
+        ],
+        "underline": "80%",
+        "canvas": "#FFD400",
+        "align": "center",
+        "wipe": "rope",
+        "cam": [
+          [
+            0,
+            0.5,
+            0.5,
+            0.98
+          ],
+          [
+            0.5,
+            0.5,
+            0.5,
+            1.06
+          ],
+          [
+            1,
+            0.5,
+            0.5,
+            1.02
+          ]
+        ]
+      }
+    }
+  ]
+}
