@@ -169,3 +169,6 @@ suggestions; phrase score = Σ(10 − rank) over queries, plus how many distinct
 - Cache: `scene_key` = sha256(job without `out` + template, lib, render_scene sources); `NN.key` holds "key size".
   `--draft` renders at scale 0.5 (`MX_MANIM_SCALE` overrides) and upscales.
 
+## Cinematic three.js templates (`cine_*`)
+- `runtime.html` imports the vendored three.js r170 (`explainer/html/vendor/three.module.min.js`, MIT) into `window.THREE` before templates load.
+- A `cine_*` template builds its scene once in `init` (seeded with `g.rng`), sets every transform from `t` in `render`, renders into one shared offscreen `WebGLRenderer` (`preserveDrawingBuffer`), then `drawImage`s it full-frame onto the 2D canvas. Glow is additive sprites, not post-processing, so headless SwiftShader renders it (~6 fps at 1920×1080 on 4 CPU cores).

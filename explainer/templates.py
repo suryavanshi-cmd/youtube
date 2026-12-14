@@ -178,6 +178,10 @@ T: dict[str, dict] = {
         "params": {"bad": {"title": "O(n²) Recompute", "code": "for t in tokens: recompute_all()", "stat": "SLOW"},
                    "good": {"title": "KV Cache Reuse", "code": "cache.append(k, v)  # O(n)", "stat": "10× FAST"}, "fix_cue": "fix"},
     },
+    "html:cine_globe": {
+        "use": "Cinematic dark 3D Earth (three.js): wire shell, glowing city arcs with light pulses, slow dolly. Hooks, 'connected world', internet/data/AI scale.",
+        "params": {"seed": 7, "arcs": 14, "label": "जग जोडलेलं आहे", "sub": "Data • Network", "orbit": 0.06, "dolly": [6.4, 4.6], "color": "#5BC8FF", "accent": "#FFB547"},
+    },
     "html:pause_question": {
         "use": "Long-lesson retrieval check: question + options, viewer countdown, then the right answer glows with a reason.",
         "params": {"label": "थांबा! विचार करा", "question": "...?", "options": ["A", "B", "C"], "answer": 1, "why": "कारण ...", "think": 5},

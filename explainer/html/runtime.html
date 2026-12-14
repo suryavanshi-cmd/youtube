@@ -47,6 +47,8 @@
 <script>
   // Load every template listed in templates/index.json, then signal ready.
   window.MX_READY = (async () => {
+    // three.js (MIT, vendored r170) for cinematic 3D templates (cine_*): exposed as window.THREE before templates load.
+    try { window.THREE = await import('/explainer/html/vendor/three.module.min.js'); } catch (e) { console.warn('three.js not loaded', e); }
     const list = await (await fetch('/explainer/html/templates/index.json')).json();
     for (const name of list) {
       await new Promise((ok, bad) => { const s = document.createElement('script'); s.src = `/explainer/html/templates/${name}.js`; s.onload = ok; s.onerror = () => bad(new Error('template load failed: ' + name)); document.head.appendChild(s); });
