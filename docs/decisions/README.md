@@ -13,3 +13,4 @@
 | 0008 | "studio" realistic look is per-scene Blender templates + render profiles + a content-addressed scene cache |
 | 0009 | Profit and policy over volume: weekly long-form lesson + 3 Shorts (accepted); every release passes the growth policy gate |
 | 0010 | Google Chirp 3 HD (Charon) is the voice for the series and daily cloud videos (refines 0003) |
+| 0011 | Manim as a third scene engine (`engine: "manim"`) for code and process animation |

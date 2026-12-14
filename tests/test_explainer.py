@@ -29,7 +29,7 @@ class ExplainerTests(unittest.TestCase):
                 self.assertIn(name, idx)
                 self.assertTrue((ROOT / f"explainer/html/templates/{name}.js").exists(), key)
             else:
-                self.assertTrue((ROOT / f"explainer/blender/templates/{name}.py").exists(), key)
+                self.assertTrue((ROOT / f"explainer/{eng}/templates/{name}.py").exists(), key)
         self.assertEqual(sorted(idx), sorted(k.split(":")[1] for k in registry() if k.startswith("html:")))
 
     def test_cartoon_example_valid(self):

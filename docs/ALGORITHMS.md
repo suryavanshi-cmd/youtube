@@ -99,7 +99,7 @@ because a colour-range change inside the concat list also stalls the encode. Thr
 - `lib.camera()` uses `sensor_fit = "VERTICAL"` (`sensor_height = 48.0`) when `resolution_x > resolution_y` so `16:9` landscape renders preserve full vertical framing; `blender_engine.still()` honors `brief["format"]`.
 - Bloom via compositor Glare (node-group API on Blender 5, `scene.node_tree` on 4.x).
 - EEVEE first, automatic Cycles fallback; `--draft` renders every 2nd frame at half resolution and holds frames.
-- Studio style (ADR 0009, `studio.py`): AgX view, seamless floor + world in the backdrop colour, key/fill/rim area
+- Studio style (ADR 0008, `studio.py`): AgX view, seamless floor + world in the backdrop colour, key/fill/rim area
   lights aimed at the subject, DOF focused on the orbit target every frame. Camera `orbit()`: angle eases across
   `swing_deg`, radius shrinks by `push`·out_cubic(u), plus a 25 % dolly-in during the first 0.9 s.
   `studio_gate` splits `[hold, 0.94·dur]` evenly over the truth-table rows; per row: lever flip 0–0.3 s,
@@ -154,3 +154,18 @@ Duration ≤ max, stream sanity (matching `brief.format` width×height, audio pr
 old; skip a format with < 4 such videos; lift = views ÷ baseline (huge ≥ 5, strong ≥ 2, mild ≥ 1.5). Our own videos use
 the same function on synced metrics. `growth/keywords.py`: each seed × Marathi/English question words → YouTube
 suggestions; phrase score = Σ(10 − rank) over queries, plus how many distinct queries returned it.
+
+## 18. Manim scenes — `explainer/engines/manim_engine.py`, `explainer/manim/` (ADR 0011)
+- Subprocess like Blender: interpreter from `$MX_MANIM_PYTHON` or `.venv-manim/` in the repo or any parent.
+  `render_scene.py` reads `job.json` (seconds, fps, width×height·scale, words, cues, index/total, params) and runs
+  `templates/<name>.Template` under `tempconfig` (frame height 16 units, 1 unit = 120 px at 1080×1920).
+- `lib.MX` keeps a scene clock: `anim(t, ...)` waits until `t` then plays; `until(dur)` pads the end. Time specs:
+  fraction, `"2.5s"`, `{"cue": id}`, `{"word": w, "n": k}` (k-th match in the lead-adjusted timing words).
+- `batching` uses `plan.static_plan` (requests in waves of `slots`, each wave lasts its longest request) and
+  `plan.continuous_plan` (each request starts in the lane that frees first). Both pure, tested.
+- `paged_kv` scatters blocks with a fixed stride over the grid (deterministic, no RNG).
+- Normalisation: ffmpeg scale to brief size, fps, `tpad` clone of the last frame, `scale=out_range=pc`,
+  `-frames:v n` with n = round(seconds·fps), yuvj420p, CRF 17, so concat with html/Blender clips never drifts.
+- Cache: `scene_key` = sha256(job without `out` + template, lib, render_scene sources); `NN.key` holds "key size".
+  `--draft` renders at scale 0.5 (`MX_MANIM_SCALE` overrides) and upscales.
+
