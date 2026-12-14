@@ -1,0 +1,9 @@
+{
+  "images": [
+    {"out": "assets/gemini_phone_80.png", "aspect": "9:16", "provider": "auto",
+     "prompt": "a vertical 9:16 illustration of a glowing smartphone battery icon at 80% charge on a dark desk, cinematic lighting"}
+  ],
+  "blender": [
+    {"job": "blender_jobs/s07_smart80.md", "frames": "assets/codex_battery", "count": 210}
+  ]
+}

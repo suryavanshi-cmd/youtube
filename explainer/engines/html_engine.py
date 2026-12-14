@@ -30,6 +30,7 @@ def serve(port: int = 0):
     """Serve the repo root over http (Chrome refuses @font-face from file://)."""
     handler = functools.partial(_Quiet, directory=str(ROOT))
     socketserver.TCPServer.allow_reuse_address = True
+    socketserver.TCPServer.request_queue_size = 128  # default 5 refuses connections when a frame sequence preloads
     with socketserver.ThreadingTCPServer(("127.0.0.1", port), handler) as httpd:
         th = threading.Thread(target=httpd.serve_forever, daemon=True)
         th.start()

@@ -762,18 +762,24 @@
       grain = makeGrain(); paperTex = ARCHIVE ? makePaper() : null;
       return true;
     },
-    /** load every params.src / params.images[] image so frames stay synchronous */
+    /** path of frame k (1-based) of a params.seq frame sequence: <dir>/<k padded>.<ext> */
+    seqSrc(q, k) { return q.dir.replace(/\/$/, '') + '/' + String(k).padStart(q.pad || 4, '0') + '.' + (q.ext || 'jpg'); },
+    /** load every params.src / params.images[] / params.seq image so frames stay synchronous */
     async preload() {
       const srcs = new Set();
       for (const s of brief.scenes) {
         const p = s.params || {};
         if (p.src) srcs.add(p.src);
         (p.images || []).forEach((x) => srcs.add(typeof x === 'string' ? x : x.src));
+        if (p.seq && p.seq.dir) for (let k = 1; k <= (p.seq.count | 0); k++) srcs.add(MX.seqSrc(p.seq, k));
       }
-      await Promise.all([...srcs].map((src) => new Promise((ok, bad) => {
+      const load = (src, tries = 3) => new Promise((ok, bad) => {
         const im = new Image(); im.onload = () => { IMAGES[src] = im; ok(); };
-        im.onerror = () => bad(new Error('image not found: ' + src)); im.src = src.startsWith('/') || src.startsWith('http') ? src : '/' + src;
-      })));
+        im.onerror = () => (tries > 1 ? load(src, tries - 1).then(ok, bad) : bad(new Error('image not found: ' + src)));
+        im.src = src.startsWith('/') || src.startsWith('http') ? src : '/' + src;
+      });
+      const all = [...srcs];  // batches of 16: frame sequences add hundreds of files and the local server drops some
+      for (let i = 0; i < all.length; i += 16) await Promise.all(all.slice(i, i + 16).map((src) => load(src)));
       return srcs.size;
     },
     durations() {
