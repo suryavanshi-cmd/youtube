@@ -1,0 +1,1 @@
+- [Long-form lesson briefs](longform_lesson_briefs.md) — lowercase id vs L01 folder, seconds estimate rate, Latin 5 in hex OSTs

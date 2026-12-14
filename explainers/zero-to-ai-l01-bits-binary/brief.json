@@ -1,0 +1,1841 @@
+{
+  "id": "zero-to-ai-l01-bits-binary",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "strategy": "longform_lesson",
+  "platform": "youtube",
+  "title": "एका मराठी 'क' ला 3 bytes, English 'A' ला फक्त 1! 0 आणि 1 ची भाषा | शून्य ते AI • Lesson 1",
+  "title_variants": [
+    "1 TB drive मध्ये फक्त 931 GB? Bits, Bytes आणि Binary सोप्या मराठीत | Lesson 1",
+    "Computer ला 'क' कळतच नाही! मग मराठी कसं दिसतं? | शून्य ते AI • Lesson 1",
+    "फक्त 0 आणि 1 ने अक्षरं, फोटो, गाणी आणि AI कसं बनतं? | Bits & Binary मराठीत"
+  ],
+  "description": "Computer ला अक्षरं, फोटो आणि गाणी थेट समजतात? नाही! त्याला फक्त 0 आणि 1, म्हणजे वीज चालू-बंद कळते.\nया lesson मध्ये: bit, byte, binary मोजणी, KB विरुद्ध KiB (1 TB = 931 GB का दिसतं), ASCII, Unicode आणि UTF-8 (मराठी 'क' = 3 bytes), फोटोचे pixels, CD चा आवाज आणि AI weights (FP16 / INT4).\nमध्ये दोन pause प्रश्न आणि शेवटी 3 प्रश्नांची उजळणी आहे, म्हणून वही-पेन घेऊन बसा.\nमालिका: शून्य ते AI • पुढचा भाग: Lesson 2: Logic Gates.\n\nChapters: (timestamps added after render)\n\nस्रोत: Wikipedia (Bit, Binary number, Byte, ASCII, UTF-8, Binary prefix, Color depth, CD audio, Half-precision), NIST binary prefixes, Unicode Devanagari chart, Hugging Face quantization guide, Tom's Hardware; पूर्ण links खाली.\n\n#मराठी #Marathi #ComputerScience #Binary #शून्यतेAI",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "binary",
+    "बायनरी",
+    "bits and bytes",
+    "Unicode",
+    "UTF-8",
+    "computer basics marathi",
+    "AI"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Digital_electronics",
+    "https://en.wikipedia.org/wiki/Binary_number",
+    "https://www.tomshardware.com/pc-components/gpus/nvidia-geforce-rtx-5090-review",
+    "https://en.wikipedia.org/wiki/Bit",
+    "https://www.dcs.gla.ac.uk/~wpc/grcs/shannon1948.pdf",
+    "https://en.wikipedia.org/wiki/Byte",
+    "https://www.physics.nist.gov/cgi-bin/cuu/Info/Units/binary.html",
+    "https://en.wikipedia.org/wiki/Binary_prefix",
+    "https://en.wikipedia.org/wiki/ASCII",
+    "https://en.wikipedia.org/wiki/UTF-8",
+    "https://www.unicode.org/charts/PDF/U0900.pdf",
+    "https://en.wikipedia.org/wiki/Devanagari_(Unicode_block)",
+    "https://codepoints.net/U+0915",
+    "https://en.wikipedia.org/wiki/Color_depth",
+    "https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio",
+    "https://en.wikipedia.org/wiki/Half-precision_floating-point_format",
+    "https://huggingface.co/docs/optimum/concept_guides/quantization",
+    "https://www.historyofinformation.com/detail.php?id=395"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "max_seconds": 900.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "pronunciation": {
+    "AI": "एआय",
+    "Computer": "कॉम्प्युटर",
+    "computer": "कॉम्प्युटर",
+    "bit": "बिट",
+    "bits": "बिट्स",
+    "Bit": "बिट",
+    "byte": "बाइट",
+    "bytes": "बाइट्स",
+    "Byte": "बाइट",
+    "binary": "बायनरी",
+    "Binary": "बायनरी",
+    "ASCII": "ॲस्की",
+    "Unicode": "युनिकोड",
+    "UTF-8": "यूटीएफ आठ",
+    "U+0915": "यू प्लस शून्य नऊ एक पाच",
+    "transistor": "ट्रान्झिस्टर",
+    "transistors": "ट्रान्झिस्टर्स",
+    "chip": "चिप",
+    "voltage": "व्होल्टेज",
+    "noise": "नॉइज",
+    "levels": "लेव्हल्स",
+    "high": "हाय",
+    "low": "लो",
+    "nibble": "निबल",
+    "KB": "केबी",
+    "KiB": "किबिबाइट",
+    "MiB": "मेबिबाइट",
+    "GiB": "गिबिबाइट",
+    "GB": "जीबी",
+    "TB": "टीबी",
+    "MB": "एमबी",
+    "kilobyte": "किलोबाइट",
+    "megabyte": "मेगाबाइट",
+    "gigabyte": "गिगाबाइट",
+    "terabyte": "टेराबाइट",
+    "Windows": "विंडोज",
+    "drive": "ड्राइव्ह",
+    "code point": "कोड पॉइंट",
+    "code": "कोड",
+    "codes": "कोड्स",
+    "pixel": "पिक्सेल",
+    "pixels": "पिक्सेल्स",
+    "Full HD": "फुल एचडी",
+    "CD": "सीडी",
+    "weights": "वेट्स",
+    "FP16": "एफपी सोळा",
+    "INT4": "इंट चार",
+    "GPU": "जीपीयू",
+    "RTX 5090": "आरटीएक्स पन्नास नव्वद",
+    "ChatGPT": "चॅट-जीपीटी",
+    "WhatsApp": "व्हॉट्सॲप",
+    "Leibniz": "लायबनिझ",
+    "John Tukey": "जॉन टुकी",
+    "Claude Shannon": "क्लॉड शॅनन",
+    "Chapter": "चॅप्टर",
+    "Lesson": "लेसन",
+    "Logic Gates": "लॉजिक गेट्स",
+    "subscribe": "सबस्क्राइब",
+    "Comment": "कमेंट",
+    "pause": "पॉज",
+    "video": "व्हिडिओ",
+    "English": "इंग्लिश",
+    "internet": "इंटरनेट",
+    "IBM": "आयबीएम",
+    "System/360": "सिस्टिम तीनशे साठ",
+    "standard": "स्टँडर्ड"
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 26,
+    "karaoke": false,
+    "ost": true
+  },
+  "lesson": {
+    "misconception": "Computer ला अक्षरं, फोटो आणि गाणी थेट समजतात.",
+    "key_terms": [
+      "bit",
+      "byte",
+      "binary",
+      "ASCII / Unicode",
+      "UTF-8"
+    ],
+    "chapters": [
+      "0 आणि 1 का?",
+      "Bits ने मोजणी: Binary",
+      "अक्षरं, फोटो, गाणी आणि AI"
+    ],
+    "next_episode": "Lesson 2: Logic Gates"
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 8.8,
+      "ost": "'क' = ३ बाइट्स!",
+      "voiceover": "आजच्या internet वर, एका मराठी क ला 3 bytes लागतात, आणि English A ला फक्त 1! पण computer ला तर क कळतच नाही… मग हे कसं?",
+      "spoken_voiceover": "आजच्या इंटरनेटवर, एका मराठी क ला — तीन बाइट्स लागतात, आणि इंग्लिश ए ला फक्त एक! पण कॉम्प्युटरला तर क कळतच नाही… मग हे कसं?",
+      "params": {
+        "big": "क = ३ बाइट",
+        "sub": "English A = फक्त १ बाइट",
+        "icons": [
+          "text",
+          "chip"
+        ],
+        "host": {
+          "pose": "wow"
+        }
+      },
+      "voice_override": {
+        "rate": "+6%"
+      }
+    },
+    {
+      "name": "Stakes",
+      "engine": "html",
+      "template": "orbit_fusion",
+      "seconds": 12.6,
+      "ost": "सगळं bits मध्ये मोजतात",
+      "voiceover": "तुमच्या phone चं storage, data pack, WhatsApp वरचा फोटो, आणि ChatGPT सुद्धा — सगळं bits मध्ये मोजलं जातं. हे एकदा समजलं की पुढचे AI चे धडे खूप सोपे होतात.",
+      "spoken_voiceover": "तुमच्या फोनचं स्टोरेज, डेटा पॅक, व्हॉट्सॲपवरचा फोटो, आणि चॅट-जीपीटी सुद्धा — सगळं बिट्समध्ये मोजलं जातं. हे एकदा समजलं की पुढचे एआयचे धडे खूप सोपे होतात.",
+      "params": {
+        "center": "बिट्स",
+        "items": [
+          {
+            "icon": "phone",
+            "label": "फोन"
+          },
+          {
+            "icon": "wifi",
+            "label": "डेटा पॅक"
+          },
+          {
+            "icon": "image",
+            "label": "फोटो"
+          },
+          {
+            "icon": "robot",
+            "label": "चॅट-जीपीटी"
+          }
+        ],
+        "fuse_at": 0.55,
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Roadmap",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 12.6,
+      "ost": "आजचे ३ भाग",
+      "voiceover": "आज तीन भाग. एक: computer ला फक्त 0 आणि 1 च का कळतं? दोन: bits ने मोजणी, म्हणजे binary. तीन: अक्षरं, फोटो, गाणी आणि AI हे सगळं bits मध्ये कसं बसतं.",
+      "spoken_voiceover": "आज तीन भाग. एक: कॉम्प्युटरला फक्त शून्य आणि एक च का कळतं? दोन: बिट्सने मोजणी, म्हणजे बायनरी. तीन: अक्षरं, फोटो, गाणी आणि एआय हे सगळं बिट्समध्ये कसं बसतं.",
+      "params": {
+        "title": "आजचे ३ भाग",
+        "points": [
+          "० आणि १ च का?",
+          "बिट्सने मोजणी (binary)",
+          "अक्षरं, फोटो, गाणी, AI"
+        ],
+        "icons": [
+          "bolt",
+          "chart",
+          "brain"
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Misconception",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 9.6,
+      "ost": "अनेकांना वाटतं…",
+      "voiceover": "अनेकांना वाटतं, computer ला अक्षरं, फोटो आणि गाणी थेट समजतात. स्क्रीनवर क दिसतो, म्हणजे आतसुद्धा क च असणार, बरोबर?",
+      "spoken_voiceover": "अनेकांना वाटतं, कॉम्प्युटरला अक्षरं, फोटो आणि गाणी थेट समजतात. स्क्रीनवर क दिसतो, म्हणजे आतसुद्धा क च असणार, बरोबर?",
+      "params": {
+        "text": "कॉम्प्युटरला अक्षरं, फोटो, गाणी थेट समजतात",
+        "highlight": [
+          "थेट"
+        ],
+        "by": "— अनेकांचा गैरसमज",
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "YourGuess",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 12.5,
+      "ost": "तुमचा अंदाज?",
+      "voiceover": "थांबा, आधी तुमचा अंदाज ठरवा. computer च्या आत क कसा साठवला जातो? चित्र म्हणून? आवाज म्हणून? की आणखी काहीतरी? उत्तर मनात पक्कं करा — शेवटी आपण ते तपासू.",
+      "spoken_voiceover": "थांबा, आधी तुमचा अंदाज ठरवा. कॉम्प्युटरच्या आत क कसा साठवला जातो? चित्र म्हणून? आवाज म्हणून? की आणखी काहीतरी? उत्तर मनात पक्कं करा — शेवटी आपण ते तपासू.",
+      "params": {
+        "cols": 3,
+        "items": [
+          {
+            "icon": "image",
+            "label": "चित्र म्हणून?"
+          },
+          {
+            "icon": "audio",
+            "label": "आवाज म्हणून?"
+          },
+          {
+            "icon": "question",
+            "label": "आणखी काहीतरी?"
+          }
+        ],
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Clue",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 9.8,
+      "ost": "Captions = फक्त आकडे?",
+      "voiceover": "एक clue देतो: तुम्ही आत्ता वाचताय ती captions सुद्धा computer साठी फक्त आकडे आहेत. पण कसले आकडे? खरी गंमत तिथेच आहे.",
+      "spoken_voiceover": "एक क्लू देतो: तुम्ही आत्ता वाचताय ती कॅप्शन्स सुद्धा कॉम्प्युटरसाठी फक्त आकडे आहेत. पण कसले आकडे? खरी गंमत तिथेच आहे.",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "eye",
+            "label": "तुम्ही वाचताय"
+          },
+          {
+            "icon": "text",
+            "label": "कॅप्शन्स"
+          },
+          {
+            "icon": "question",
+            "label": "फक्त आकडे?"
+          }
+        ],
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "TermsBitByte",
+      "engine": "html",
+      "template": "binary_bits",
+      "seconds": 8.6,
+      "ost": "Bit • Byte",
+      "voiceover": "आधी आजचे पाच शब्द ओळखून घेऊ. Bit म्हणजे एक दिवा: चालू किंवा बंद. Byte म्हणजे अशा आठ दिव्यांची एक रांग.",
+      "spoken_voiceover": "आधी आजचे पाच शब्द ओळखून घेऊ. बिट म्हणजे एक दिवा: चालू किंवा बंद. बाइट म्हणजे अशा आठ दिव्यांची एक रांग.",
+      "params": {
+        "bits": "01001101",
+        "label": "८ बिट = १ बाइट",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "TermBinary",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 9.3,
+      "ost": "Binary = दोनची भाषा",
+      "voiceover": "Binary म्हणजे फक्त 0 आणि 1 वापरून मोजायची पद्धत. आपण 0 ते 9 असे दहा अंक वापरतो, computer फक्त दोन.",
+      "spoken_voiceover": "बायनरी म्हणजे फक्त शून्य आणि एक वापरून मोजायची पद्धत. आपण शून्य ते नऊ असे दहा अंक वापरतो, कॉम्प्युटर फक्त दोन.",
+      "params": {
+        "left": {
+          "title": "आपण",
+          "icon": "book",
+          "items": [
+            "दहा अंक",
+            "० ते ९"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "कॉम्प्युटर",
+          "icon": "chip",
+          "items": [
+            "फक्त दोन अंक",
+            "० आणि १"
+          ],
+          "good": true
+        },
+        "vs": "VS",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "TermUnicode",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 10.5,
+      "ost": "Unicode • UTF-8",
+      "voiceover": "आणि Unicode म्हणजे प्रत्येक अक्षराला दिलेला एक नंबर. UTF-8 म्हणजे तो नंबर bytes मध्ये बांधायची पद्धत. चला, Chapter 1 सुरू.",
+      "spoken_voiceover": "आणि युनिकोड म्हणजे प्रत्येक अक्षराला दिलेला एक नंबर. यूटीएफ आठ म्हणजे तो नंबर बाइट्समध्ये बांधायची पद्धत. चला, चॅप्टर एक सुरू.",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "text",
+            "label": "अक्षर 'क'"
+          },
+          {
+            "icon": "star",
+            "label": "युनिकोड = नंबर"
+          },
+          {
+            "icon": "database",
+            "label": "UTF-8 = bytes"
+          }
+        ],
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Ch1Title",
+      "engine": "html",
+      "template": "host_talk",
+      "seconds": 7.6,
+      "ost": "भाग १: ० आणि १ का?",
+      "voiceover": "Chapter 1: 0 आणि 1 च का? सुरुवात करूया तुमच्या घरातल्या एका अगदी साध्या गोष्टीपासून.",
+      "spoken_voiceover": "चॅप्टर एक: शून्य आणि एक च का? सुरुवात करूया तुमच्या घरातल्या एका अगदी साध्या गोष्टीपासून.",
+      "params": {
+        "title": "भाग १: ० आणि १ का?",
+        "sub": "दिवा • बटण • बिट",
+        "icons": [
+          "bulb",
+          "chip"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      }
+    },
+    {
+      "name": "LightSwitch",
+      "engine": "html",
+      "template": "binary_count",
+      "seconds": 10.8,
+      "ost": "दिवा: चालू = १, बंद = ०",
+      "voiceover": "घरातलं लाईटचं बटण बघा. दिवा एकतर चालू, किंवा बंद. मधलं काही नाही. चालू म्हणजे 1, बंद म्हणजे 0. हीच computer ची संपूर्ण भाषा.",
+      "spoken_voiceover": "घरातलं लाईटचं बटण बघा. दिवा एकतर चालू, किंवा बंद. मधलं काही नाही. चालू म्हणजे एक, बंद म्हणजे शून्य. हीच कॉम्प्युटरची संपूर्ण भाषा.",
+      "params": {
+        "mode": "count",
+        "bits": 1,
+        "to": 1,
+        "label": "चालू = १ • बंद = ०",
+        "place_label": "",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Transistor",
+      "engine": "html",
+      "template": "switches",
+      "seconds": 10.3,
+      "ost": "Transistor = विजेचं बटण",
+      "voiceover": "Computer च्या chip मध्ये अशीच बटणं असतात, त्यांना म्हणतात transistor. फरक एवढाच: ती हाताने नाही, तर विजेने चालू-बंद होतात.",
+      "spoken_voiceover": "कॉम्प्युटरच्या चिपमध्ये अशीच बटणं असतात, त्यांना म्हणतात ट्रान्झिस्टर. फरक एवढाच: ती हाताने नाही, तर विजेने चालू-बंद होतात.",
+      "params": {
+        "count": "अब्जावधी बटणं",
+        "caption": "ट्रान्झिस्टर",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "HowMany",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 12.3,
+      "ost": "९२ अब्ज बटणं!",
+      "voiceover": "आणि ही बटणं किती? RTX 5090 या GPU च्या एका chip मध्ये — सुमारे 92 अब्ज transistors! प्रत्येक बटण एकाच वेळी फक्त 0 किंवा 1.",
+      "spoken_voiceover": "आणि ही बटणं किती? आरटीएक्स पन्नास नव्वद या जीपीयूच्या एका चिपमध्ये — सुमारे ब्याण्णव अब्ज ट्रान्झिस्टर्स! प्रत्येक बटण एकाच वेळी फक्त शून्य किंवा एक.",
+      "params": {
+        "value": 92,
+        "suffix": " अब्ज",
+        "label": "ट्रान्झिस्टर्स",
+        "sub": "आरटीएक्स ५०९० जीपीयूच्या एका चिपमध्ये (सुमारे)",
+        "ring": 0.92,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Voltage",
+      "engine": "html",
+      "template": "binary_bits",
+      "seconds": 10.1,
+      "ost": "High = १ • Low = ०",
+      "voiceover": "पण chip ला चालू कसं कळतं? तारेतली वीज, म्हणजे voltage, जास्त असेल तर 1, कमी असेल तर 0. फक्त दोन पातळ्या: high आणि low.",
+      "spoken_voiceover": "पण चिपला चालू कसं कळतं? तारेतली वीज, म्हणजे व्होल्टेज, जास्त असेल तर एक, कमी असेल तर शून्य. फक्त दोन पातळ्या: हाय आणि लो.",
+      "params": {
+        "bits": "10110010",
+        "label": "high = १ • low = ०",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Noise",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 11.5,
+      "ost": "Noise आला तरी ओळख",
+      "voiceover": "आता गडबड अशी: तारेत नेहमी थोडा noise असतो, म्हणजे वीज थोडी थरथरते. पण पातळ्या दोनच असतील, तर थोडी हलली तरी, हा high की low, हे सहज ओळखता येतं.",
+      "spoken_voiceover": "आता गडबड अशी: तारेत नेहमी थोडा नॉइज असतो, म्हणजे वीज थोडी थरथरते. पण पातळ्या दोनच असतील, तर थोडी हलली तरी, हा हाय की लो, हे सहज ओळखता येतं.",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "bolt",
+            "label": "वीज थरथरते"
+          },
+          {
+            "icon": "chip",
+            "label": "high की low?"
+          },
+          {
+            "icon": "check",
+            "label": "बरोबर ओळखतो"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "TenLevels",
+      "engine": "html",
+      "template": "bug_vs_fix",
+      "seconds": 12.5,
+      "ost": "१० levels = जास्त चुका",
+      "voiceover": "समजा आपण 0 ते 9 असे दहा levels ठेवले. मग दोन levels मधलं अंतर खूप कमी. थोडासा noise आला, आणि 7 चा 8 झाला! म्हणून दोन levels सगळ्यात सुरक्षित.",
+      "spoken_voiceover": "समजा आपण शून्य ते नऊ असे दहा लेव्हल्स ठेवले. मग दोन लेव्हल्समधलं अंतर खूप कमी. थोडासा नॉइज आला, आणि सातचा आठ झाला! म्हणून दोन लेव्हल्स सगळ्यात सुरक्षित.",
+      "params": {
+        "bad": {
+          "title": "१० levels",
+          "code": "7 → 8 ?!",
+          "stat": "चुका"
+        },
+        "good": {
+          "title": "२ levels",
+          "code": "1 → 1",
+          "stat": "बरोबर"
+        },
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "DarkRoom",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 10.9,
+      "ost": "चालू/बंद लांबूनही कळतं",
+      "voiceover": "असं समजा: अंधाऱ्या खोलीत दिवा चालू की बंद, हे लांबूनही कळतं. पण प्रकाश दहापैकी नेमका किती, हे सांगणं अवघड. पर्याय कमी, तर चुका कमी.",
+      "spoken_voiceover": "असं समजा: अंधाऱ्या खोलीत दिवा चालू की बंद, हे लांबूनही कळतं. पण प्रकाश दहापैकी नेमका किती, हे सांगणं अवघड. पर्याय कमी, तर चुका कमी.",
+      "params": {
+        "cols": 2,
+        "items": [
+          {
+            "icon": "bulb",
+            "label": "दिवा चालू की बंद? लांबूनही कळतं"
+          },
+          {
+            "icon": "eye",
+            "label": "दहापैकी किती प्रकाश? अवघड"
+          }
+        ],
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Loop1",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 8.4,
+      "ost": "एक दिवा पुरेल?",
+      "voiceover": "पण फक्त चालू-बंद ने क कसा लिहिणार? एक दिवा नक्कीच पुरणार नाही. उत्तराकडे जाण्याआधी, एक छोटा इतिहास.",
+      "spoken_voiceover": "पण फक्त चालू-बंद ने क कसा लिहिणार? एक दिवा नक्कीच पुरणार नाही. उत्तराकडे जाण्याआधी, एक छोटा इतिहास.",
+      "params": {
+        "text": "एक दिवा पुरेल? 'क' कसा लिहिणार?",
+        "highlight": [
+          "पुरेल?"
+        ],
+        "by": "— आधी थोडा इतिहास",
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Leibniz",
+      "engine": "html",
+      "template": "timeline",
+      "seconds": 12.2,
+      "ost": "१७०३: Leibniz",
+      "voiceover": "ही कल्पना नवी नाही. 1703 मध्ये गणितज्ञ Leibniz यांनी फक्त 0 आणि 1 वापरून गणित कसं करायचं, हे एका लेखात मांडलं. म्हणजे computer येण्याच्या खूप आधी.",
+      "spoken_voiceover": "ही कल्पना नवी नाही. सतराशे तीन मध्ये गणितज्ञ लायबनिझ यांनी फक्त शून्य आणि एक वापरून गणित कसं करायचं, हे एका लेखात मांडलं. म्हणजे कॉम्प्युटर येण्याच्या खूप आधी.",
+      "params": {
+        "events": [
+          {
+            "year": "१७०३",
+            "label": "लायबनिझ: फक्त ० आणि १ चं गणित",
+            "icon": "book"
+          },
+          {
+            "year": "१९४७",
+            "label": "'बिट' शब्द (जॉन टुकी)",
+            "icon": "text"
+          },
+          {
+            "year": "१९४८",
+            "label": "क्लॉड शॅनन: छापील लेख",
+            "icon": "book"
+          }
+        ],
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "BitWord",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 14.8,
+      "ost": "bit = binary digit",
+      "voiceover": "आणि bit हा शब्द? binary digit चं छोटं रूप. त्याचं श्रेय John Tukey यांना दिलं जातं, 1947. आणि 1948 मध्ये Claude Shannon यांनी तो पहिल्यांदा छापील लेखात वापरला.",
+      "spoken_voiceover": "आणि बिट हा शब्द? बायनरी डिजिटचं छोटं रूप. त्याचं श्रेय जॉन टुकी यांना दिलं जातं, एकोणीसशे सत्तेचाळीस. आणि एकोणीसशे अठ्ठेचाळीस मध्ये क्लॉड शॅनन यांनी तो पहिल्यांदा छापील लेखात वापरला.",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "text",
+            "label": "binary digit"
+          },
+          {
+            "icon": "bulb",
+            "label": "बिट (१९४७)"
+          },
+          {
+            "icon": "book",
+            "label": "शॅनन (१९४८)"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "OneBit",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 9.0,
+      "ost": "१ bit = २ उत्तरं",
+      "voiceover": "तर एक bit म्हणजे एक दिवा, म्हणजे दोन उत्तरं: हो किंवा नाही, 0 किंवा 1. एका bit मध्ये एवढीच माहिती बसते.",
+      "spoken_voiceover": "तर एक बिट म्हणजे एक दिवा, म्हणजे दोन उत्तरं: हो किंवा नाही, शून्य किंवा एक. एका बिटमध्ये एवढीच माहिती बसते.",
+      "params": {
+        "value": 2,
+        "suffix": " उत्तरं",
+        "label": "१ बिट = एक दिवा",
+        "sub": "० किंवा १ • हो किंवा नाही",
+        "ring": 0.5,
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Ch1Recap",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 9.6,
+      "ost": "भाग १ चं सार",
+      "voiceover": "Chapter 1 चं सार: chip मध्ये अब्जावधी बटणं, प्रत्येक बटण फक्त चालू किंवा बंद, आणि दोनच levels, कारण ते noise मध्येही ओळखता येतात.",
+      "spoken_voiceover": "चॅप्टर एक चं सार: चिपमध्ये अब्जावधी बटणं, प्रत्येक बटण फक्त चालू किंवा बंद, आणि दोनच लेव्हल्स, कारण ते नॉइजमध्येही ओळखता येतात.",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "chip",
+            "label": "अब्जावधी बटणं"
+          },
+          {
+            "icon": "bulb",
+            "label": "बटण: चालू किंवा बंद"
+          },
+          {
+            "icon": "bolt",
+            "label": "दोनच levels"
+          },
+          {
+            "icon": "shield",
+            "label": "noise मध्येही ओळख"
+          }
+        ],
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Pause1",
+      "engine": "html",
+      "template": "pause_question",
+      "seconds": 20,
+      "ost": "थांबा! विचार करा",
+      "voiceover": "आता तुमची पाळी. तारेत noise असेल, तर कुठली पद्धत कमी चुका करते: दोन levels, की दहा levels? video pause करा आणि विचार करा… उत्तर: दोन levels! कारण वीज थोडी हलली तरी high की low हे ओळखता येतं.",
+      "spoken_voiceover": "आता तुमची पाळी. तारेत नॉइज असेल, तर कुठली पद्धत कमी चुका करते: दोन लेव्हल्स, की दहा लेव्हल्स? व्हिडिओ पॉज करा आणि विचार करा… उत्तर: दोन लेव्हल्स! कारण वीज थोडी हलली तरी हाय की लो हे ओळखता येतं.",
+      "params": {
+        "label": "थांबा! विचार करा",
+        "question": "तारेत noise असेल, तर कुठली पद्धत कमी चुका करते?",
+        "options": [
+          "दोन levels (० / १)",
+          "दहा levels (० ते ९)",
+          "दोन्ही सारख्याच"
+        ],
+        "answer": 0,
+        "why": "दोनच पातळ्या: वीज थोडी हलली तरी high की low ओळखता येतं",
+        "think": 5
+      }
+    },
+    {
+      "name": "Ch2Title",
+      "engine": "html",
+      "template": "host_talk",
+      "seconds": 7.0,
+      "ost": "भाग २: Bits ने मोजणी",
+      "voiceover": "Chapter 2: bits ने मोजणी. एका दिव्याने दोन उत्तरं मिळतात. मग दोन दिव्यांनी किती?",
+      "spoken_voiceover": "चॅप्टर दोन: बिट्सने मोजणी. एका दिव्याने दोन उत्तरं मिळतात. मग दोन दिव्यांनी किती?",
+      "params": {
+        "title": "भाग २: Bits ने मोजणी",
+        "sub": "दिवे • बेरीज • बाइट",
+        "icons": [
+          "bulb",
+          "chart"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      }
+    },
+    {
+      "name": "TwoBulbs",
+      "engine": "html",
+      "template": "binary_count",
+      "seconds": 10.4,
+      "ost": "२ दिवे = ४ प्रकार",
+      "voiceover": "दोन दिवे: दोन्ही बंद, फक्त उजवा चालू, फक्त डावा चालू, दोन्ही चालू. म्हणजे 00, 01, 10, 11. चार प्रकार.",
+      "spoken_voiceover": "दोन दिवे: दोन्ही बंद, फक्त उजवा चालू, फक्त डावा चालू, दोन्ही चालू. म्हणजे शून्य शून्य, शून्य एक, एक शून्य, एक एक. चार प्रकार.",
+      "params": {
+        "mode": "count",
+        "bits": 2,
+        "to": 3,
+        "label": "४ प्रकार: ००, ०१, १०, ११",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Doubling",
+      "engine": "html",
+      "template": "binary_count",
+      "seconds": 12.4,
+      "ost": "प्रत्येक दिवा = दुप्पट",
+      "voiceover": "तिसरा दिवा जोडला, की प्रत्येक जुन्या प्रकारासोबत तो चालू किंवा बंद. म्हणजे आठ प्रकार. प्रत्येक नवा दिवा प्रकार दुप्पट करतो: 2, 4, 8, 16, 32…",
+      "spoken_voiceover": "तिसरा दिवा जोडला, की प्रत्येक जुन्या प्रकारासोबत तो चालू किंवा बंद. म्हणजे आठ प्रकार. प्रत्येक नवा दिवा प्रकार दुप्पट करतो: दोन, चार, आठ, सोळा, बत्तीस…",
+      "params": {
+        "mode": "count",
+        "bits": 3,
+        "to": 7,
+        "label": "८ प्रकार",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "TwoPowN",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 9.1,
+      "ost": "n bits = २ⁿ प्रकार",
+      "voiceover": "म्हणून नियम सोपा: n bits असतील, तर n वेळा दोन घेऊन ते एकमेकांशी गुणायचे: 2 × 2 × 2… दहा bits असतील तर — 1024 प्रकार!",
+      "spoken_voiceover": "म्हणून नियम सोपा: एन बिट्स असतील, तर एन वेळा दोन घेऊन ते एकमेकांशी गुणायचे: दोन गुणिले दोन गुणिले दोन… दहा बिट्स असतील तर — एक हजार चोवीस प्रकार!",
+      "params": {
+        "title": "n bits = २ⁿ प्रकार",
+        "points": [
+          "१ bit = २ प्रकार",
+          "३ bits = ८ प्रकार",
+          "१० bits = १०२४ प्रकार"
+        ],
+        "icons": [
+          "bulb",
+          "bolt",
+          "star"
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "PlaceValue",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 13.0,
+      "ost": "किंमत: ८ • ४ • २ • १",
+      "voiceover": "आता मोजणी. आपल्या आकड्यांत जागेची किंमत 1, 10, 100 अशी वाढते. Binary मध्ये ती दुप्पट होते: उजवीकडून 1, 2, 4, 8. प्रत्येक दिव्याखाली त्याची किंमत लिहा.",
+      "spoken_voiceover": "आता मोजणी. आपल्या आकड्यांत जागेची किंमत एक, दहा, शंभर अशी वाढते. बायनरीमध्ये ती दुप्पट होते: उजवीकडून एक, दोन, चार, आठ. प्रत्येक दिव्याखाली त्याची किंमत लिहा.",
+      "params": {
+        "left": {
+          "title": "आपले अंक",
+          "icon": "book",
+          "items": [
+            "१ • १० • १००",
+            "दहापट वाढतं"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "binary",
+          "icon": "chip",
+          "items": [
+            "१ • २ • ४ • ८",
+            "दुप्पट वाढतं"
+          ],
+          "good": true
+        },
+        "vs": "VS",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Thirteen",
+      "engine": "html",
+      "template": "binary_count",
+      "seconds": 9.7,
+      "ost": "१३ = 1101",
+      "voiceover": "13 कसा लिहायचा? 8 चालू, 4 चालू, 2 बंद, 1 चालू. 8 + 4 + 1 = 13. म्हणजे binary मध्ये 1101.",
+      "spoken_voiceover": "तेरा कसा लिहायचा? आठ चालू, चार चालू, दोन बंद, एक चालू. आठ अधिक चार अधिक एक, तेरा. म्हणजे बायनरीमध्ये एक एक शून्य एक.",
+      "params": {
+        "mode": "count",
+        "bits": 4,
+        "to": 13,
+        "label": "८ + ४ + १ = १३",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Five",
+      "engine": "html",
+      "template": "binary_count",
+      "seconds": 9.0,
+      "ost": "५ = 0101",
+      "voiceover": "आणि 5? फक्त 4 आणि 1 चालू, बाकी बंद: 0101. बेरीज करा, 4 + 1 = 5. बस्स, एवढंच गणित!",
+      "spoken_voiceover": "आणि पाच? फक्त चार आणि एक चालू, बाकी बंद: शून्य एक शून्य एक. बेरीज करा, चार अधिक एक, पाच. बस्स, एवढंच गणित!",
+      "params": {
+        "mode": "count",
+        "bits": 4,
+        "to": 5,
+        "label": "४ + १ = ५",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "CountTo15",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 9.6,
+      "ost": "४ bits: ० ते १५",
+      "voiceover": "असे चार दिवे 0 पासून 15 पर्यंत मोजू शकतात, म्हणजे एकूण 16 संख्या. चार bits च्या गटाला nibble असंही म्हणतात.",
+      "spoken_voiceover": "असे चार दिवे शून्य पासून पंधरा पर्यंत मोजू शकतात, म्हणजे एकूण सोळा संख्या. चार बिट्सच्या गटाला निबल असंही म्हणतात.",
+      "params": {
+        "value": 16,
+        "suffix": " संख्या",
+        "label": "४ bits = ० ते १५",
+        "sub": "४ bits च्या गटाला nibble म्हणतात",
+        "ring": 0.4,
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Loop2",
+      "engine": "html",
+      "template": "bar_chart",
+      "seconds": 10.1,
+      "ost": "८ बटणं = २५६ गोष्टी!",
+      "voiceover": "मग आठ दिवे घेतले तर? फक्त आठ बटणांनी 256 गोष्टी! पण क साठी हे पुरेसं आहे का? थांबा, तिथे एक मोठा twist आहे.",
+      "spoken_voiceover": "मग आठ दिवे घेतले तर? फक्त आठ बटणांनी — दोनशे छप्पन्न गोष्टी! पण क साठी हे पुरेसं आहे का? थांबा, तिथे एक मोठा ट्विस्ट आहे.",
+      "params": {
+        "title": "bits वाढले, प्रकार किती?",
+        "bars": [
+          {
+            "label": "१ bit",
+            "value": 2
+          },
+          {
+            "label": "२ bits",
+            "value": 4
+          },
+          {
+            "label": "४ bits",
+            "value": 16
+          },
+          {
+            "label": "८ bits",
+            "value": 256
+          }
+        ],
+        "unit": "",
+        "highlight": 3,
+        "max": 256,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Byte",
+      "engine": "html",
+      "template": "binary_bits",
+      "seconds": 10.3,
+      "ost": "८ bits = १ byte",
+      "voiceover": "आठ bits एकत्र आले, की त्याला म्हणतात एक byte. आज जवळजवळ सगळीकडे byte म्हणजे आठ bits. आठ दिवे, म्हणजे 256 प्रकार.",
+      "spoken_voiceover": "आठ बिट्स एकत्र आले, की त्याला म्हणतात एक बाइट. आज जवळजवळ सगळीकडे बाइट म्हणजे आठ बिट्स. आठ दिवे, म्हणजे दोनशे छप्पन्न प्रकार.",
+      "params": {
+        "bits": "11111111",
+        "label": "८ बिट = १ बाइट",
+        "value": "२५५",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Byte0to255",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 10.4,
+      "ost": "० ते २५५",
+      "voiceover": "म्हणजे एक byte 0 पासून 255 पर्यंत कोणतीही संख्या ठेवू शकतो. शून्य सुद्धा एक संख्या, म्हणून एकूण 256.",
+      "spoken_voiceover": "म्हणजे एक बाइट शून्य पासून दोनशे पंचावन्न पर्यंत कोणतीही संख्या ठेवू शकतो. शून्य सुद्धा एक संख्या, म्हणून एकूण दोनशे छप्पन्न.",
+      "params": {
+        "value": 255,
+        "prefix": "० ते ",
+        "label": "एका बाइटमध्ये कमाल",
+        "sub": "सगळे बंद = ० • सगळे चालू = २५५",
+        "ring": 1.0,
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "WhyByte",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 9.8,
+      "ost": "आठच का?",
+      "voiceover": "आठच का? 1964 च्या IBM System/360 पासून आठ bits चा byte standard झाला. आणि सोयीचं म्हणजे, एका byte मध्ये एक English अक्षर किंवा एका रंगाचं प्रमाण नीट बसतं. हे आपण Chapter 3 मध्ये बघू.",
+      "spoken_voiceover": "आठच का? एकोणीसशे चौसष्टच्या आयबीएम सिस्टिम तीनशे साठ पासून आठ बिट्सचा बाइट स्टँडर्ड झाला. आणि सोयीचं म्हणजे, एका बाइटमध्ये एक इंग्लिश अक्षर किंवा एका रंगाचं प्रमाण नीट बसतं. हे आपण चॅप्टर तीन मध्ये बघू.",
+      "params": {
+        "cols": 2,
+        "items": [
+          {
+            "icon": "text",
+            "label": "English अक्षर = १ बाइट"
+          },
+          {
+            "icon": "image",
+            "label": "एका रंगाचं प्रमाण = १ बाइट"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Ladder",
+      "engine": "html",
+      "template": "cheat_sheet",
+      "seconds": 11.9,
+      "ost": "KB → MB → GB → TB",
+      "voiceover": "आता मोठे आकडे. एक हजार bytes म्हणजे एक kilobyte, दहा लाख म्हणजे megabyte, शंभर कोटी म्हणजे gigabyte, आणि एक लाख कोटी bytes म्हणजे एक terabyte.",
+      "spoken_voiceover": "आता मोठे आकडे. एक हजार बाइट्स म्हणजे एक किलोबाइट, दहा लाख म्हणजे मेगाबाइट, शंभर कोटी म्हणजे गिगाबाइट, आणि एक लाख कोटी बाइट्स म्हणजे एक टेराबाइट.",
+      "params": {
+        "title": "मोठे आकडे",
+        "badge": "लक्षात ठेवा",
+        "rows": [
+          {
+            "tag": "KB",
+            "title": "किलोबाइट",
+            "detail": "१,००० बाइट",
+            "icon": "text"
+          },
+          {
+            "tag": "MB",
+            "title": "मेगाबाइट",
+            "detail": "१० लाख बाइट",
+            "icon": "image"
+          },
+          {
+            "tag": "GB",
+            "title": "गिगाबाइट",
+            "detail": "१०० कोटी बाइट",
+            "icon": "video"
+          },
+          {
+            "tag": "TB",
+            "title": "टेराबाइट",
+            "detail": "१ लाख कोटी बाइट",
+            "icon": "database"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "KiB",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 14.5,
+      "ost": "KB = १०००, KiB = १०२४",
+      "voiceover": "पण काही ठिकाणी kilo म्हणजे 1000 नाही, तर 1024, कारण ते दहा दोनांचा गुणाकार. गोंधळ टाळायला 1998 मध्ये वेगळी नावं ठरली: KiB, MiB, GiB.",
+      "spoken_voiceover": "पण काही ठिकाणी किलो म्हणजे एक हजार नाही, तर एक हजार चोवीस, कारण ते दहा दोनांचा गुणाकार. गोंधळ टाळायला एकोणीसशे अठ्ठ्याण्णव मध्ये वेगळी नावं ठरली: किबिबाइट, मेबिबाइट, गिबिबाइट.",
+      "params": {
+        "left": {
+          "title": "KB",
+          "icon": "database",
+          "items": [
+            "१,००० बाइट",
+            "१० चा हिशोब"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "KiB",
+          "icon": "chip",
+          "items": [
+            "१,०२४ बाइट",
+            "२ चा हिशोब (२¹⁰)"
+          ],
+          "good": true
+        },
+        "vs": "VS",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "KBMyth",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 13.4,
+      "ost": "१ KB नेहमी १०२४? नाही!",
+      "voiceover": "म्हणून 1 KB म्हणजे नेहमी 1024 bytes, हे पूर्ण खरं नाही. KB म्हणजे 1000, KiB म्हणजे 1024. नाव छोटं, पण मोठ्या आकड्यांत फरक मोठा होतो.",
+      "spoken_voiceover": "म्हणून एक केबी म्हणजे नेहमी एक हजार चोवीस बाइट्स, हे पूर्ण खरं नाही. केबी म्हणजे एक हजार, किबिबाइट म्हणजे एक हजार चोवीस. नाव छोटं, पण मोठ्या आकड्यांत फरक मोठा होतो.",
+      "params": {
+        "text": "KB = १०००, KiB = १०२४",
+        "highlight": [
+          "KiB"
+        ],
+        "by": "— नाव छोटं, पण मोठ्या आकड्यांत फरक",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "TBMystery",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 10.6,
+      "ost": "१ TB = ९३१ GB?",
+      "voiceover": "आता रहस्य: 1 TB ची drive घेतली, आणि अनेक Windows आवृत्त्यांत ती दिसते सुमारे — 931 GB! मग 69 GB गेले कुठे?",
+      "spoken_voiceover": "आता रहस्य: एक टीबीची ड्राइव्ह घेतली, आणि अनेक विंडोज आवृत्त्यांत ती दिसते सुमारे — नऊशे एकतीस जीबी! मग एकोणसत्तर जीबी गेले कुठे?",
+      "params": {
+        "value": 931,
+        "suffix": " GB",
+        "label": "१ TB ची ड्राइव्ह Windows मध्ये",
+        "sub": "६९ GB गेले कुठे?",
+        "ring": 0.93,
+        "host": {
+          "pose": "think"
+        }
+      },
+      "voice_override": {
+        "rate": "-3%"
+      }
+    },
+    {
+      "name": "TBSolved",
+      "engine": "html",
+      "template": "bar_chart",
+      "seconds": 17.1,
+      "ost": "काहीच हरवलं नाही",
+      "voiceover": "काहीच गेलं नाही. कंपनी 1000 च्या हिशोबाने मोजते: एक लाख कोटी bytes. Windows त्याच bytes ना 1024 च्या हिशोबाने, म्हणजे GiB मध्ये मोजतो, पण नाव GB लिहितो. उत्तर येतं 931. दोघंही खोटं बोलत नाहीत.",
+      "spoken_voiceover": "काहीच गेलं नाही. कंपनी हजारच्या हिशोबाने मोजते: एक लाख कोटी बाइट्स. विंडोज त्याच बाइट्सना एक हजार चोवीसच्या हिशोबाने, म्हणजे गिबिबाइटमध्ये मोजतो, पण नाव जीबी लिहितो. उत्तर येतं नऊशे एकतीस. दोघंही खोटं बोलत नाहीत.",
+      "params": {
+        "title": "त्याच बाइट्स, दोन हिशोब",
+        "bars": [
+          {
+            "label": "कंपनी (१०००)",
+            "value": 1000
+          },
+          {
+            "label": "Windows (१०२४)",
+            "value": 931
+          }
+        ],
+        "unit": " GB",
+        "highlight": 1,
+        "max": 1000,
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Ch2Recap",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 11.0,
+      "ost": "भाग २ चं सार",
+      "voiceover": "Chapter 2 चं सार: प्रत्येक bit प्रकार दुप्पट करतो. 8 bits म्हणजे 1 byte, म्हणजे 256 प्रकार. आणि KB व KiB वेगळे.",
+      "spoken_voiceover": "चॅप्टर दोन चं सार: प्रत्येक बिट प्रकार दुप्पट करतो. आठ बिट्स म्हणजे एक बाइट, म्हणजे दोनशे छप्पन्न प्रकार. आणि केबी व किबिबाइट वेगळे.",
+      "params": {
+        "title": "भाग २ चं सार",
+        "points": [
+          "प्रत्येक bit = प्रकार दुप्पट",
+          "८ bits = १ byte = २५६ प्रकार",
+          "KB = १०००, KiB = १०२४"
+        ],
+        "icons": [
+          "bulb",
+          "chip",
+          "database"
+        ],
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Pause2",
+      "engine": "html",
+      "template": "pause_question",
+      "seconds": 20,
+      "ost": "थांबा! विचार करा",
+      "voiceover": "पुन्हा pause ची वेळ. पाच bits असतील, तर किती वेगवेगळे प्रकार? दहा, पंचवीस, की बत्तीस? video pause करा… उत्तर: 32! कारण प्रत्येक bit दुप्पट करतो: 2, 4, 8, 16, 32.",
+      "spoken_voiceover": "पुन्हा पॉजची वेळ. पाच बिट्स असतील, तर किती वेगवेगळे प्रकार? दहा, पंचवीस, की बत्तीस? व्हिडिओ पॉज करा… उत्तर: — बत्तीस! कारण प्रत्येक बिट दुप्पट करतो: दोन, चार, आठ, सोळा, बत्तीस.",
+      "params": {
+        "label": "थांबा! विचार करा",
+        "question": "५ bits मध्ये किती वेगवेगळे प्रकार?",
+        "options": [
+          "१०",
+          "२५",
+          "३२"
+        ],
+        "answer": 2,
+        "why": "प्रत्येक bit दुप्पट: २ → ४ → ८ → १६ → ३२",
+        "think": 5
+      }
+    },
+    {
+      "name": "Ch3Title",
+      "engine": "html",
+      "template": "host_talk",
+      "seconds": 6.7,
+      "ost": "भाग ३: अक्षरं, फोटो, AI",
+      "voiceover": "Chapter 3: अक्षरं, फोटो, गाणी आणि AI. आता आपले bits खऱ्या जगात वापरून बघू.",
+      "spoken_voiceover": "चॅप्टर तीन: अक्षरं, फोटो, गाणी आणि एआय. आता आपले बिट्स खऱ्या जगात वापरून बघू.",
+      "params": {
+        "title": "भाग ३: अक्षरं, फोटो, AI",
+        "sub": "आपले bits खऱ्या जगात",
+        "icons": [
+          "text",
+          "image",
+          "brain"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      }
+    },
+    {
+      "name": "RollNumber",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 12.8,
+      "ost": "अक्षर = हजेरी क्रमांक",
+      "voiceover": "अक्षरांसाठी युक्ती सोपी: एक यादी ठरवायची, प्रत्येक अक्षराला एक नंबर. वर्गातल्या हजेरी क्रमांकासारखं: नाव नाही सांगितलं, फक्त नंबर सांगितला, तरी कोण ते कळतं.",
+      "spoken_voiceover": "अक्षरांसाठी युक्ती सोपी: एक यादी ठरवायची, प्रत्येक अक्षराला एक नंबर. वर्गातल्या हजेरी क्रमांकासारखं: नाव नाही सांगितलं, फक्त नंबर सांगितला, तरी कोण ते कळतं.",
+      "params": {
+        "left": {
+          "title": "वर्गात",
+          "icon": "users",
+          "items": [
+            "नाव नाही, फक्त नंबर",
+            "राहुल = १२"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "कॉम्प्युटरमध्ये",
+          "icon": "chip",
+          "items": [
+            "अक्षर → नंबर",
+            "A = ६५"
+          ],
+          "good": true
+        },
+        "vs": "=",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "ASCII",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 12.5,
+      "ost": "ASCII: १२८ codes",
+      "voiceover": "English साठी अशी यादी म्हणजे ASCII. पहिला standard 1963 मध्ये आला. त्यात 7 bits, म्हणजे 128 codes. आणि मोठ्या A चा नंबर 65.",
+      "spoken_voiceover": "इंग्लिशसाठी अशी यादी म्हणजे ॲस्की. पहिला स्टँडर्ड एकोणीसशे त्रेसष्ट मध्ये आला. त्यात सात बिट्स, म्हणजे एकशे अठ्ठावीस कोड्स. आणि मोठ्या ए चा नंबर पासष्ट.",
+      "params": {
+        "value": 128,
+        "suffix": " codes",
+        "label": "ASCII (७ bits)",
+        "sub": "पहिला standard १९६३ • मोठा A = ६५",
+        "ring": 0.5,
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "A65",
+      "engine": "html",
+      "template": "binary_count",
+      "seconds": 12.7,
+      "ost": "A = ६५ = 01000001",
+      "voiceover": "65 म्हणजे 64 + 1. आठ दिव्यांत: 01000001. म्हणजे तुम्ही A टाइप करता, तेव्हा आत फक्त असे आठ दिवे चालू-बंद होतात.",
+      "spoken_voiceover": "पासष्ट म्हणजे चौसष्ट अधिक एक. आठ दिव्यांत: शून्य एक शून्य शून्य शून्य शून्य शून्य एक. म्हणजे तुम्ही ए टाइप करता, तेव्हा आत फक्त असे आठ दिवे चालू-बंद होतात.",
+      "params": {
+        "mode": "letter",
+        "bits": 8,
+        "letter": "A",
+        "code": 65,
+        "word": "A = 65 = 01000001",
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Unicode",
+      "engine": "html",
+      "template": "spec_card",
+      "seconds": 11.5,
+      "ost": "Unicode: मोठी यादी",
+      "voiceover": "पण 128 codes मध्ये मराठी कुठे? म्हणून आली Unicode: जगातल्या बहुतेक लिप्यांसाठी एक मोठी यादी. देवनागरीला तिथे स्वतःचा एक block आहे.",
+      "spoken_voiceover": "पण एकशे अठ्ठावीस कोड्समध्ये मराठी कुठे? म्हणून आली युनिकोड: जगातल्या बहुतेक लिप्यांसाठी एक मोठी यादी. देवनागरीला तिथे स्वतःचा एक ब्लॉक आहे.",
+      "params": {
+        "name": "युनिकोड",
+        "maker": "जगाची अक्षर-यादी",
+        "kind": "cpu",
+        "badge": "मराठी",
+        "stats": [
+          {
+            "icon": "text",
+            "label": "A",
+            "value": "६५"
+          },
+          {
+            "icon": "text",
+            "label": "क",
+            "value": "२३२५"
+          },
+          {
+            "icon": "globe",
+            "label": "देवनागरी",
+            "value": "स्वतःचा block"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "KaNumber",
+      "engine": "html",
+      "template": "bar_chart",
+      "seconds": 12.6,
+      "ost": "क चा नंबर = २३२५",
+      "voiceover": "त्या यादीत क चा नंबर U+0915, म्हणजे दशमानात 2325. हा नंबर 255 पेक्षा मोठा, म्हणून तो एका byte मध्ये बसत नाही.",
+      "spoken_voiceover": "त्या यादीत क चा नंबर यू प्लस शून्य नऊ एक पाच, म्हणजे दशमानात दोन हजार तीनशे पंचवीस. हा नंबर दोनशे पंचावन्न पेक्षा मोठा, म्हणून तो एका बाइटमध्ये बसत नाही.",
+      "params": {
+        "title": "क चा नंबर बाइटमध्ये बसतो का?",
+        "bars": [
+          {
+            "label": "१ बाइटची कमाल",
+            "value": 255
+          },
+          {
+            "label": "'क' = U+0915",
+            "value": 2325
+          }
+        ],
+        "unit": "",
+        "highlight": 1,
+        "max": 2400,
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "UTF8",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 13.3,
+      "ost": "UTF-8: नंबर → bytes",
+      "voiceover": "Unicode नंबर देतं; तो bytes मध्ये कसा बांधायचा, ते ठरवतं UTF-8. English अक्षरं 1 byte मध्येच, अगदी ASCII सारखी. पण देवनागरीचा प्रत्येक code point — 3 bytes!",
+      "spoken_voiceover": "युनिकोड नंबर देतं; तो बाइट्समध्ये कसा बांधायचा, ते ठरवतं यूटीएफ आठ. इंग्लिश अक्षरं एका बाइटमध्येच, अगदी ॲस्की सारखी. पण देवनागरीचा प्रत्येक कोड पॉइंट — तीन बाइट्स!",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "star",
+            "label": "नंबर U+0915"
+          },
+          {
+            "icon": "gear",
+            "label": "UTF-8 पद्धत"
+          },
+          {
+            "icon": "database",
+            "label": "३ बाइट्स"
+          }
+        ],
+        "host": {
+          "pose": "point"
+        }
+      },
+      "voice_override": {
+        "rate": "-3%"
+      }
+    },
+    {
+      "name": "KaBytes",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 8.3,
+      "ost": "क = ३ bytes = २४ दिवे",
+      "voiceover": "क साठी ते तीन bytes आहेत: E0, A4, 95. म्हणजे चोवीस दिवे. आणि English A साठी? फक्त आठ.",
+      "spoken_voiceover": "क साठी ते तीन बाइट्स आहेत: ई शून्य, ए चार, नऊ पाच. म्हणजे चोवीस दिवे. आणि इंग्लिश ए साठी? फक्त आठ.",
+      "params": {
+        "value": 24,
+        "suffix": " दिवे",
+        "label": "'क' = E0 • A4 • 95 (३ बाइट्स)",
+        "sub": "English A = फक्त ८ दिवे",
+        "ring": 0.75,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "MarathiWord",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 11.0,
+      "ost": "'मराठी' = १५ bytes",
+      "voiceover": "आता गंमत: मराठी हा शब्द डोळ्यांना तीन अक्षरं दिसतो. पण आत तो पाच code points: म, र, काना, ठ, वेलांटी. पाच गुणिले तीन — 15 bytes!",
+      "spoken_voiceover": "आता गंमत: मराठी हा शब्द डोळ्यांना तीन अक्षरं दिसतो. पण आत तो पाच कोड पॉइंट्स: म, र, काना, ठ, वेलांटी. पाच गुणिले तीन — पंधरा बाइट्स!",
+      "params": {
+        "cols": 3,
+        "items": [
+          {
+            "icon": "text",
+            "label": "म = ३ बाइट्स"
+          },
+          {
+            "icon": "text",
+            "label": "र = ३ बाइट्स"
+          },
+          {
+            "icon": "text",
+            "label": "काना = ३ बाइट्स"
+          },
+          {
+            "icon": "text",
+            "label": "ठ = ३ बाइट्स"
+          },
+          {
+            "icon": "text",
+            "label": "वेलांटी = ३ बाइट्स"
+          }
+        ],
+        "host": {
+          "pose": "point"
+        }
+      },
+      "voice_override": {
+        "rate": "-3%"
+      }
+    },
+    {
+      "name": "Loop3",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 12.0,
+      "ost": "मराठी message = जास्त bytes",
+      "voiceover": "म्हणजे तितकाच दिसणारा मराठी message, English पेक्षा जास्त bytes घेतो. आता फोटो आणि गाणी… आणि शेवटी, एक AI मॉडेल किती bytes चं? तिथे एक आश्चर्य आहे.",
+      "spoken_voiceover": "म्हणजे तितकाच दिसणारा मराठी मेसेज, इंग्लिशपेक्षा जास्त बाइट्स घेतो. आता फोटो आणि गाणी… आणि शेवटी, एक एआय मॉडेल किती बाइट्सचं? तिथे एक आश्चर्य आहे.",
+      "params": {
+        "left": {
+          "title": "Marathi",
+          "icon": "text",
+          "items": [
+            "७ अक्षरं × १",
+            "= ७ बाइट्स"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "मराठी",
+          "icon": "text",
+          "items": [
+            "५ code points × ३",
+            "= १५ बाइट्स"
+          ],
+          "good": false
+        },
+        "vs": "VS",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Pixel",
+      "engine": "html",
+      "template": "pixel_zoom",
+      "seconds": 13.7,
+      "ost": "Pixel = R • G • B",
+      "voiceover": "फोटो खूप zoom करा: छोटे-छोटे ठिपके दिसतात, म्हणजे pixels. प्रत्येक pixel मध्ये तीन नंबर: लाल किती, हिरवा किती, निळा किती. प्रत्येकी एक byte, 0 ते 255.",
+      "spoken_voiceover": "फोटो खूप झूम करा: छोटे-छोटे ठिपके दिसतात, म्हणजे पिक्सेल्स. प्रत्येक पिक्सेलमध्ये तीन नंबर: लाल किती, हिरवा किती, निळा किती. प्रत्येकी एक बाइट, शून्य ते दोनशे पंचावन्न.",
+      "params": {
+        "res": "१९२० × १०८०",
+        "total": "२०,७३,६०० पिक्सेल",
+        "rgb": [
+          255,
+          200,
+          61
+        ],
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Colours",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 7.1,
+      "ost": "१.६७ कोटी रंग",
+      "voiceover": "तीन bytes म्हणजे 24 bits. त्यातून — एक कोटी सदुसष्ट लाखांहून जास्त रंग बनतात!",
+      "spoken_voiceover": "तीन बाइट्स म्हणजे चोवीस बिट्स. त्यातून — एक कोटी सदुसष्ट लाखांहून जास्त रंग बनतात!",
+      "params": {
+        "value": 16777216,
+        "label": "रंग",
+        "sub": "३ बाइट्स = २४ bits",
+        "indian": true,
+        "ring": 1.0,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Frame",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 21.0,
+      "ost": "१ frame ≈ ६.२ MB (raw)",
+      "voiceover": "एक Full HD frame: 1920 × 1080 = 20,73,600 pixels. गुणिले 3, म्हणजे सुमारे 62 लाख bytes, साधारण 6.2 MB. तेही compress न करता. खरे फोटो आणि video compress होतात, म्हणून खूप लहान असतात.",
+      "spoken_voiceover": "एक फुल एचडी फ्रेम: एकोणीसशे वीस गुणिले एक हजार ऐंशी, म्हणजे वीस लाख त्र्याहत्तर हजार सहाशे पिक्सेल्स. गुणिले तीन, म्हणजे सुमारे — बासष्ट लाख बाइट्स, साधारण सहा पूर्णांक दोन एमबी. तेही कॉम्प्रेस न करता. खरे फोटो आणि व्हिडिओ कॉम्प्रेस होतात, म्हणून खूप लहान असतात.",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "image",
+            "label": "२०,७३,६०० px"
+          },
+          {
+            "icon": "gear",
+            "label": "× ३ बाइट्स"
+          },
+          {
+            "icon": "database",
+            "label": "≈ ६.२ MB (raw)"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Sound",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 14.3,
+      "ost": "आवाज = ४४,१०० मोजमापं/सेकंद",
+      "voiceover": "आवाज म्हणजे हवेतली लाट. CD वर प्रत्येक सेकंदाला 44,100 वेळा त्या लाटेची उंची मोजतात, आणि प्रत्येक मोजमाप 16 bits चा आकडा. गाणं म्हणजे आकड्यांची एक लांब रांग.",
+      "spoken_voiceover": "आवाज म्हणजे हवेतली लाट. सीडीवर प्रत्येक सेकंदाला — चव्वेचाळीस हजार शंभर वेळा त्या लाटेची उंची मोजतात, आणि प्रत्येक मोजमाप सोळा बिट्सचा आकडा. गाणं म्हणजे आकड्यांची एक लांब रांग.",
+      "params": {
+        "value": 44100,
+        "label": "मोजमापं / सेकंद",
+        "sub": "प्रत्येक मोजमाप = १६ bits (सीडी)",
+        "ring": 0.8,
+        "indian": false,
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "AIWeights",
+      "engine": "html",
+      "template": "cheat_sheet",
+      "seconds": 12.6,
+      "ost": "AI = संख्यांचा ढीग",
+      "voiceover": "आणि AI? AI मॉडेल म्हणजे कोट्यवधी weights, म्हणजे फक्त संख्या. आणि त्या संख्यासुद्धा bits मध्येच साठवलेल्या. FP16 मध्ये प्रत्येक संख्येला 16 bits.",
+      "spoken_voiceover": "आणि एआय? एआय मॉडेल म्हणजे कोट्यवधी वेट्स, म्हणजे फक्त संख्या. आणि त्या संख्यासुद्धा बिट्समध्येच साठवलेल्या. एफपी सोळा मध्ये प्रत्येक संख्येला सोळा बिट्स.",
+      "params": {
+        "title": "AI मॉडेल = संख्या",
+        "badge": "FP16",
+        "rows": [
+          {
+            "tag": "w१",
+            "title": "0.7312",
+            "detail": "१६ bits",
+            "icon": "brain"
+          },
+          {
+            "tag": "w२",
+            "title": "-1.2041",
+            "detail": "१६ bits",
+            "icon": "brain"
+          },
+          {
+            "tag": "w३",
+            "title": "0.0457",
+            "detail": "१६ bits",
+            "icon": "brain"
+          },
+          {
+            "tag": "…",
+            "title": "कोट्यवधी weights",
+            "detail": "सगळ्या संख्या",
+            "icon": "database"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "INT4",
+      "engine": "html",
+      "template": "bar_chart",
+      "seconds": 13.1,
+      "ost": "१४ GB → ~३.५ GB",
+      "voiceover": "उदाहरण घेऊ: सात अब्ज weights चं मॉडेल. 16 bits वर सुमारे 14 GB. तेच INT4 मध्ये, 4 bits वर — फक्त weights सुमारे 3.5 GB! जवळपास चार पट लहान. पण अचूकता थोडी कमी होऊ शकते.",
+      "spoken_voiceover": "उदाहरण घेऊ: सात अब्ज वेट्सचं मॉडेल. सोळा बिट्सवर सुमारे चौदा जीबी. तेच इंट चार मध्ये, चार बिट्सवर — फक्त वेट्स सुमारे साडेतीन जीबी! जवळपास चार पट लहान. पण अचूकता थोडी कमी होऊ शकते.",
+      "params": {
+        "title": "७ अब्ज weights चं मॉडेल",
+        "bars": [
+          {
+            "label": "FP16 (१६ bits)",
+            "value": 14
+          },
+          {
+            "label": "INT4 (४ bits)",
+            "value": 3.5
+          }
+        ],
+        "unit": " GB",
+        "highlight": 1,
+        "max": 16,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Resolve1",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 11.1,
+      "ost": "क थेट समजतो? नाही!",
+      "voiceover": "आता सुरुवातीचा प्रश्न: computer ला क थेट समजतो का? नाही! त्याला फक्त high आणि low voltage कळतं. क म्हणजे त्याच्यासाठी एक ठरलेला नंबर.",
+      "spoken_voiceover": "आता सुरुवातीचा प्रश्न: कॉम्प्युटरला क थेट समजतो का? नाही! त्याला फक्त हाय आणि लो व्होल्टेज कळतं. क म्हणजे त्याच्यासाठी एक ठरलेला नंबर.",
+      "params": {
+        "left": {
+          "title": "आपल्याला दिसतं",
+          "icon": "eye",
+          "items": [
+            "अक्षर 'क'"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "आत फक्त",
+          "icon": "bolt",
+          "items": [
+            "high / low voltage"
+          ],
+          "good": true
+        },
+        "vs": "VS",
+        "host": {
+          "pose": "explain"
+        }
+      },
+      "voice_override": {
+        "rate": "-3%"
+      }
+    },
+    {
+      "name": "Resolve2",
+      "engine": "html",
+      "template": "macro_zoom",
+      "seconds": 13.3,
+      "ost": "code → bytes → bits",
+      "voiceover": "तो नंबर U+0915, UTF-8 मध्ये तीन bytes, म्हणजे चोवीस bits, म्हणजे चोवीस बटणं चालू-बंद. फोटो, गाणी, AI, सगळं असंच: आधी ठरलेला code, मग bits.",
+      "spoken_voiceover": "तो नंबर यू प्लस शून्य नऊ एक पाच, यूटीएफ आठ मध्ये तीन बाइट्स, म्हणजे चोवीस बिट्स, म्हणजे चोवीस बटणं चालू-बंद. फोटो, गाणी, एआय, सगळं असंच: आधी ठरलेला कोड, मग बिट्स.",
+      "params": {
+        "layers": [
+          {
+            "label": "अक्षर 'क'",
+            "sub": "स्क्रीनवर",
+            "icon": "text"
+          },
+          {
+            "label": "U+0915",
+            "sub": "युनिकोड नंबर",
+            "icon": "star"
+          },
+          {
+            "label": "३ बाइट्स",
+            "sub": "UTF-8",
+            "icon": "database"
+          },
+          {
+            "label": "२४ बटणं",
+            "sub": "चालू-बंद bits",
+            "icon": "bulb"
+          }
+        ],
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Resolve3",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 10.1,
+      "ost": "समज नाही, ठरलेला code",
+      "voiceover": "म्हणजे computer ला अर्थ समजत नाही; आपण सगळ्यांनी मान्य केलेली code ची यादी तो पाळतो. तुमचा सुरुवातीचा अंदाज बरोबर होता का?",
+      "spoken_voiceover": "म्हणजे कॉम्प्युटरला अर्थ समजत नाही; आपण सगळ्यांनी मान्य केलेली कोडची यादी तो पाळतो. तुमचा सुरुवातीचा अंदाज बरोबर होता का?",
+      "params": {
+        "text": "समज नाही, ठरलेला code",
+        "highlight": [
+          "code"
+        ],
+        "by": "— सगळ्यांनी मान्य केलेली यादी",
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Summary",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 11.4,
+      "ost": "३ चित्रांत सार",
+      "voiceover": "आजचं सार तीन चित्रांत: बटण म्हणजे bit. दिव्यांची रांग म्हणजे binary मोजणी. आणि हजेरी क्रमांकासारखी code ची यादी म्हणजे अक्षरं, रंग आणि आवाज.",
+      "spoken_voiceover": "आजचं सार तीन चित्रांत: बटण म्हणजे बिट. दिव्यांची रांग म्हणजे बायनरी मोजणी. आणि हजेरी क्रमांकासारखी कोडची यादी म्हणजे अक्षरं, रंग आणि आवाज.",
+      "params": {
+        "cols": 3,
+        "items": [
+          {
+            "icon": "bulb",
+            "label": "बटण = bit"
+          },
+          {
+            "icon": "chart",
+            "label": "दिव्यांची रांग = binary मोजणी"
+          },
+          {
+            "icon": "users",
+            "label": "हजेरी क्रमांक = code ची यादी"
+          }
+        ],
+        "host": {
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "RecapQuiz",
+      "engine": "html",
+      "template": "recap_quiz",
+      "seconds": 40,
+      "ost": "३ प्रश्नांची उजळणी",
+      "voiceover": "आता तीन प्रश्नांची उजळणी. एक: 8 bits मध्ये किती values? 256, म्हणजे 0 ते 255. दोन: क चा Unicode नंबर आणि UTF-8 bytes? U+0915, आणि 3 bytes. तीन: computer ला अक्षरं थेट कळतात? नाही! प्रत्येक अक्षराला एक नंबर, आणि तो bits मध्ये.",
+      "spoken_voiceover": "आता तीन प्रश्नांची उजळणी. एक: आठ बिट्समध्ये किती व्हॅल्यूज? दोनशे छप्पन्न, म्हणजे शून्य ते दोनशे पंचावन्न. दोन: क चा युनिकोड नंबर आणि यूटीएफ आठ बाइट्स? यू प्लस शून्य नऊ एक पाच, आणि तीन बाइट्स. तीन: कॉम्प्युटरला अक्षरं थेट कळतात? नाही! प्रत्येक अक्षराला एक नंबर, आणि तो बिट्समध्ये.",
+      "params": {
+        "title": "३ प्रश्नांची उजळणी",
+        "items": [
+          {
+            "q": "८ bits मध्ये किती values?",
+            "a": "२५६ (० ते २५५)"
+          },
+          {
+            "q": "'क' चा Unicode नंबर आणि UTF-8 bytes?",
+            "a": "U+0915 (२३२५) • ३ bytes"
+          },
+          {
+            "q": "Computer ला अक्षरं थेट कळतात?",
+            "a": "नाही: प्रत्येक अक्षराला नंबर, तो bits मध्ये"
+          }
+        ],
+        "prompt": "Comment मध्ये मित्राला २ वाक्यांत समजवा"
+      }
+    },
+    {
+      "name": "CommentPrompt",
+      "engine": "html",
+      "template": "host_talk",
+      "seconds": 11.6,
+      "ost": "मित्राला २ वाक्यांत समजवा",
+      "voiceover": "आता एक छोटं काम: computer क कसा साठवतो, हे मित्राला दोन वाक्यांत समजवा. Comment मध्ये लिहा. स्वतःच्या शब्दांत सांगितलं की ते जास्त पक्कं होतं.",
+      "spoken_voiceover": "आता एक छोटं काम: कॉम्प्युटर क कसा साठवतो, हे मित्राला दोन वाक्यांत समजवा. कमेंटमध्ये लिहा. स्वतःच्या शब्दांत सांगितलं की ते जास्त पक्कं होतं.",
+      "params": {
+        "title": "मित्राला २ वाक्यांत समजवा",
+        "icons": [
+          "users",
+          "text"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Callback",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 9.9,
+      "ost": "प्रत्येक 'क' = २४ बटणं",
+      "voiceover": "तर पुढच्या वेळी मराठीत message पाठवाल, तेव्हा आठवा: प्रत्येक क मागे 3 bytes, म्हणजे चोवीस छोटी बटणं चालू-बंद होतात!",
+      "spoken_voiceover": "तर पुढच्या वेळी मराठीत मेसेज पाठवाल, तेव्हा आठवा: प्रत्येक क मागे — तीन बाइट्स, म्हणजे चोवीस छोटी बटणं चालू-बंद होतात!",
+      "params": {
+        "big": "क = २४ बटणं",
+        "sub": "३ बाइट्स चालू-बंद",
+        "icons": [
+          "bulb",
+          "chip"
+        ],
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "NextEpisode",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 10.1,
+      "ost": "पुढे: Logic Gates",
+      "voiceover": "पण ही बटणं फक्त साठवत नाहीत, ती बेरीजसुद्धा करतात! कशी? ते Lesson 2: Logic Gates मध्ये. पुढचा भाग miss नको, subscribe कर.",
+      "spoken_voiceover": "पण ही बटणं फक्त साठवत नाहीत, ती बेरीजसुद्धा करतात! कशी? ते लेसन दोन: लॉजिक गेट्स मध्ये. पुढचा भाग मिस नको, सबस्क्राइब कर.",
+      "params": {
+        "channel": "शून्य ते AI",
+        "line": "पुढे: लेसन २ — Logic Gates",
+        "button": "SUBSCRIBE",
+        "icon": "bulb",
+        "host": {
+          "pose": "wave"
+        }
+      }
+    }
+  ]
+}
