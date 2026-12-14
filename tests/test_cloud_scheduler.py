@@ -118,8 +118,8 @@ class CloudSchedulerTests(unittest.TestCase):
             self.assertTrue((cs.ROOT / item["brief"] / "brief.json").is_file(), item)
 
         wf = (cs.ROOT / ".github" / "workflows" / "daily-factory.yml").read_text(encoding="utf-8")
-        self.assertIn("cron: '30 3 * * *'", wf)
-        self.assertNotIn("cron: '30 14 * * *'", wf)
+        self.assertNotIn("- cron:", wf)  # manual only: the Mac launchd runner builds daily (ADR 0009)
+        self.assertIn("workflow_dispatch", wf)
         self.assertIn("factory.cloud_scheduler", wf)
         self.assertNotIn("--approve-publish", wf)
         self.assertNotIn("--privacy public", wf)
