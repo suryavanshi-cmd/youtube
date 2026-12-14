@@ -522,6 +522,7 @@
     return [sx + Math.cos(ea) * L1, sy + Math.sin(ea) * L1, sx + dx, sy + dy];
   }
   function drawHost(g, t, dur, h, mode, words, params) {
+    if (h && h.look === 'video') return;   // real presenter video is composited later (stage space stays reserved)
     const c = g.ctx;
     const side = h.side === 'right' ? 'right' : 'left';
     const full = mode === 'full', half = mode === 'half';
