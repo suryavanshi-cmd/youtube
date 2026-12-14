@@ -1,6 +1,6 @@
 # 0009 — Profit and policy over volume: cadence, formats and the publish gate
 
-Status: proposed (cadence) / accepted (gate) · Date: 2026-12-14 · Spec: `specs/003-growth-engine`
+Status: accepted · cadence chosen by Gaurav on 2026-12-14 · Date: 2026-12-14 · Spec: `specs/003-growth-engine`
 
 ## Context and problem
 Gaurav's standing goal (2026-12-14): a profitable educational media business, not a video factory. Facts checked
@@ -30,7 +30,7 @@ inauthentic-content policy targets, while adding Shorts that earn ~nothing befor
 3. Long-form only.
 
 ## Decision outcome
-Recommended: **option 2**, pending Gaurav's choice (it changes PR 7's schedule, so it is his call).
+**Option 2**, chosen by Gaurav on 2026-12-14. Implemented in `factory/schedule.json` → `cadence` (lesson Sat, Shorts Mon/Tue/Thu/Fri, one build a day) and `factory/cloud_scheduler.cadence_slot`.
 Accepted now, independent of cadence: every public / unlisted / scheduled release passes `python -m growth gate`
 (BLOCK stops the dashboard Approve), and costs/revenue are recorded in `growth/data/`.
 Expansion to a second channel only after the first shows: repeatable gate PASS, avg view % at target

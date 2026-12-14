@@ -1,6 +1,7 @@
 """Zero-Mac cloud video factory scheduler: pick next brief -> validate -> build -> QA -> R2 -> YouTube PRIVATE draft.
 
-Designed to run unattended twice daily in GitHub Actions (ubuntu-latest) or via a
+Runs once a day in GitHub Actions; `cadence` in schedule.json decides whether today builds a Short, the weekly
+long-form lesson, or nothing (ADR 0009: 1 lesson + 3-5 Shorts a week, chosen by Gaurav 2026-12-14). Designed to run unattended in GitHub Actions (ubuntu-latest) or via a
 Cloudflare Worker Cron triggering GitHub `workflow_dispatch`.
 
 Safety invariants:
@@ -23,7 +24,7 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -71,13 +72,59 @@ def completed_ids(ledger: dict[str, Any]) -> set[str]:
     }
 
 
+IST = timezone(timedelta(hours=5, minutes=30))
+DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+
+
+def item_format(item: dict[str, Any]) -> str:
+    """'longform' for a landscape brief or one allowed past 3 minutes, else 'shorts'."""
+    if item.get("format") in ("shorts", "longform"):
+        return item["format"]
+    p = ROOT / (item.get("brief") or f"explainers/{item.get('id')}") / "brief.json"
+    try:
+        f = json.loads(p.read_text(encoding="utf-8")).get("format", {})
+    except (OSError, ValueError):
+        return "shorts"
+    wide = int(f.get("width", 1080)) > int(f.get("height", 1920))
+    return "longform" if wide or float(f.get("max_seconds", 0) or 0) > 180 else "shorts"
+
+
+def cadence_slot(schedule: dict[str, Any], ledger: dict[str, Any], now: datetime | None = None) -> str | None:
+    """Which format today's run may build under the weekly cadence, or None (rest day / quota met).
+
+    No `cadence` block in schedule.json means the old behaviour: any format, every run."""
+    cad = schedule.get("cadence")
+    if not cad:
+        return "any"
+    now = (now or datetime.now(timezone.utc)).astimezone(IST)
+    day = DAYS[now.weekday()]
+    week_start = (now - timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    built = {"shorts": 0, "longform": 0}
+    today = now.date()
+    for e in ledger.get("entries", []):
+        try:
+            at = datetime.fromisoformat(str(e.get("built_at", "")).replace("Z", "+00:00")).astimezone(IST)
+        except ValueError:
+            continue
+        if at.date() == today and e.get("status") in ("uploaded_private", "archived_r2", "completed"):
+            return None  # one build per day, even if a second trigger (e.g. the Cloudflare worker) fires
+        if at >= week_start and e.get("status") in ("uploaded_private", "archived_r2", "completed"):
+            built[item_format({"id": e.get("id"), "brief": e.get("brief"), "format": e.get("format")})] += 1
+    if day in cad.get("longform_days", []) and built["longform"] < int(cad.get("longform_per_week", 1)):
+        return "longform"
+    if day in cad.get("shorts_days", []) and built["shorts"] < int(cad.get("shorts_per_week", 4)):
+        return "shorts"
+    return None
+
+
 def pick_next_item(
     schedule: dict[str, Any],
     ledger: dict[str, Any],
     *,
     explicit_id: str | None = None,
+    fmt: str = "any",
 ) -> dict[str, Any] | None:
-    """Select the next enabled, uncompleted item from schedule.json (or explicit_id)."""
+    """Select the next enabled, uncompleted item from schedule.json (or explicit_id), of format `fmt` unless 'any'."""
     queue = schedule.get("queue", [])
     if explicit_id:
         for item in queue:
@@ -93,7 +140,7 @@ def pick_next_item(
     for item in queue:
         if item.get("enabled", True) is False:
             continue
-        if item.get("id") not in done:
+        if item.get("id") not in done and (fmt == "any" or item_format(item) == fmt):
             return item
     return None
 
@@ -315,6 +362,8 @@ def main(argv: list[str] | None = None) -> None:
         pending = [i["id"] for i in sched.get("queue", []) if i.get("enabled", True) and i["id"] not in done]
         print(json.dumps({
             "runs_per_day": sched.get("runs_per_day", 2),
+            "cadence": sched.get("cadence"),
+            "today_slot": cadence_slot(sched, ledger),
             "timezone": sched.get("timezone", "Asia/Kolkata"),
             "completed_count": len(done),
             "pending_count": len(pending),
@@ -347,7 +396,12 @@ def main(argv: list[str] | None = None) -> None:
         print(f"added '{a.id}' to {SCHEDULE_PATH.relative_to(ROOT)}")
         return
 
-    item = pick_next_item(sched, ledger, explicit_id=a.id)
+    slot = "any" if a.id else cadence_slot(sched, ledger)
+    if slot is None:
+        print("Weekly cadence: no build today (rest day or this week's quota is met).")
+        _append_step_summary("### Cloud Video Factory\n- Rest day under the weekly cadence (ADR 0009).")
+        return
+    item = pick_next_item(sched, ledger, explicit_id=a.id, fmt=slot)
     if item is None:
         print("No pending items in factory/schedule.json; nothing to build.")
         _append_step_summary("### Cloud Video Factory\n- Queue empty — add new briefs to `factory/schedule.json`.")
