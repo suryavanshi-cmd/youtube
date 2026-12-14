@@ -5,3 +5,4 @@ playwright>=1.45
 edge-tts>=7,<8
 # optional: pip install bpy  (Blender as a module; or install the Blender app, 4.2+)
 fonttools>=4.40
+# optional: Manim scenes run in a separate venv: python3 -m venv .venv-manim && .venv-manim/bin/pip install 'manim>=0.19'

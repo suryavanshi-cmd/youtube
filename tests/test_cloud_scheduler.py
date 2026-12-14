@@ -108,19 +108,58 @@ class CloudSchedulerTests(unittest.TestCase):
             saved = json.loads(ledger_path.read_text(encoding="utf-8"))
             self.assertEqual(len(saved["entries"]), 1)
 
+    def test_youtube_daily_cap_defers_upload_to_r2(self):
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc)
+        recent = [{"id": f"v{i}", "youtube_id": f"y{i}", "built_at": "2026-12-14T0%d:00:00Z" % i} for i in range(6)]
+        old = [{"id": "old", "youtube_id": "yo", "built_at": "2026-12-12T00:00:00Z"},
+               {"id": "r2only", "youtube_id": "", "built_at": "2026-12-14T11:00:00Z"}]
+        self.assertEqual(cs.youtube_uploads_last_24h({"entries": recent + old}, now=now), 6)
+        self.assertTrue(cs.youtube_cap_reached({}, {"entries": recent}, now=now))
+        self.assertFalse(cs.youtube_cap_reached({}, {"entries": recent[:5]}, now=now))
+        self.assertFalse(cs.youtube_cap_reached({"youtube_daily_cap": 7}, {"entries": recent}, now=now))
+
     def test_schedule_and_workflow_files_valid(self):
         sched = cs.load_schedule()
-        self.assertEqual(sched["runs_per_day"], 2)
+        self.assertEqual(sched["runs_per_day"], 1)
+        self.assertEqual(sched["youtube_daily_cap"], 6)
+        self.assertEqual(sched["cadence"]["longform_per_week"], 1)
+        self.assertTrue(3 <= sched["cadence"]["shorts_per_week"] <= 5)
         self.assertGreaterEqual(len(sched["queue"]), 1)
         for item in sched["queue"]:
             self.assertTrue((cs.ROOT / item["brief"] / "brief.json").is_file(), item)
 
         wf = (cs.ROOT / ".github" / "workflows" / "daily-factory.yml").read_text(encoding="utf-8")
-        self.assertIn("cron: '30 3 * * *'", wf)
-        self.assertIn("cron: '30 14 * * *'", wf)
+        self.assertNotIn("- cron:", wf)  # manual only: the Mac launchd runner builds daily (ADR 0009)
+        self.assertIn("workflow_dispatch", wf)
         self.assertIn("factory.cloud_scheduler", wf)
         self.assertNotIn("--approve-publish", wf)
         self.assertNotIn("--privacy public", wf)
+
+    def test_weekly_cadence_slots(self):
+        from datetime import datetime, timezone
+        sched = {"cadence": {"longform_per_week": 1, "longform_days": ["sat"], "shorts_per_week": 2,
+                             "shorts_days": ["mon", "tue", "thu"]},
+                 "queue": [{"id": "s1", "format": "shorts"}, {"id": "l1", "format": "longform"}, {"id": "s2", "format": "shorts"}]}
+        mon = datetime(2026, 12, 14, 4, 0, tzinfo=timezone.utc)   # Monday 09:30 IST
+        wed = datetime(2026, 12, 16, 4, 0, tzinfo=timezone.utc)
+        sat = datetime(2026, 12, 19, 4, 0, tzinfo=timezone.utc)
+        empty = {"entries": []}
+        self.assertEqual(cs.cadence_slot(sched, empty, mon), "shorts")
+        self.assertIsNone(cs.cadence_slot(sched, empty, wed))       # rest day
+        self.assertEqual(cs.cadence_slot(sched, empty, sat), "longform")
+        self.assertEqual(cs.pick_next_item(sched, empty, fmt="longform")["id"], "l1")
+        self.assertEqual(cs.pick_next_item(sched, empty, fmt="shorts")["id"], "s1")
+        two = {"entries": [{"id": "s1", "format": "shorts", "status": "uploaded_private", "built_at": "2026-12-14T03:40:00Z"},
+                           {"id": "s2", "format": "shorts", "status": "uploaded_private", "built_at": "2026-12-15T03:40:00Z"}]}
+        thu = datetime(2026, 12, 17, 4, 0, tzinfo=timezone.utc)
+        self.assertIsNone(cs.cadence_slot(sched, two, thu))          # weekly Shorts quota met
+        next_mon = datetime(2026, 12, 21, 4, 0, tzinfo=timezone.utc)
+        self.assertEqual(cs.cadence_slot(sched, two, next_mon), "shorts")  # new week
+        self.assertEqual(cs.cadence_slot({}, empty, wed), "any")
+        tue_again = datetime(2026, 12, 15, 10, 0, tzinfo=timezone.utc)
+        self.assertIsNone(cs.cadence_slot(sched, {"entries": two["entries"][:1] + [
+            {"id": "x", "format": "shorts", "status": "uploaded_private", "built_at": "2026-12-15T03:40:00Z"}]}, tue_again))    # no cadence block: old behaviour
 
     def test_r2_account_id_normalization(self):
         from explainer import storage

@@ -11,3 +11,7 @@
 | 0005 | Shared agent instructions live in AGENTS.md; CLAUDE.md imports it |
 | 0006 | "archive" hand-made style is a third theme (runtime background/grain/cuts), not a fork of cartoon |
 | 0008 | "studio" realistic look is per-scene Blender templates + render profiles + a content-addressed scene cache |
+| 0009 | Profit and policy over volume: weekly long-form lesson + 3 Shorts (accepted); every release passes the growth policy gate |
+| 0010 | Google Chirp 3 HD (Charon) is the voice for the series and daily cloud videos (refines 0003) |
+| 0011 | Manim as a third scene engine (`engine: "manim"`) for code and process animation |
+| 0012 | rust-blender-mcp (Blender 5.2.5 app) is for look-development and inspection; headless bpy stays the renderer |

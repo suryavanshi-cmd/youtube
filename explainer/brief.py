@@ -72,6 +72,10 @@ class Music(BaseModel):
     duck: bool = True
 
 
+# Camera that new portrait cartoon briefs start with (`explainer new`, factory). Existing briefs keep {} (no camera).
+NEW_BRIEF_CAMERA: dict = {"fill": True, "zoom": 1.08, "max_scale": 2.4, "host_scale": 0.62}
+
+
 class Theme(BaseModel):
     style: Literal["neon", "cartoon", "archive"] = "neon"  # cartoon = white paper, ink outlines, hand-drawn wobble;
     # archive = paper/void canvases, 3 colours, 12fps boil, grain, hard cuts (docs/styles/ARCHIVE_STYLE.md)
@@ -83,6 +87,9 @@ class Theme(BaseModel):
     text: str = "#F4F6FB"
     muted: str = "#7C8BA6"
     grid: bool = True
+    # opt-in camera (runtime.js cameraFor): {"fill": true, "zoom": 1.08, "host_scale": 0.6, "max_scale": 2.4}
+    # scene params.camera overrides it (False/{"fill": false} turns it off for one scene)
+    camera: dict = {}
 
     @model_validator(mode="after")
     def _hex(self) -> "Theme":
@@ -104,10 +111,13 @@ class Host(BaseModel):
     pants: str = "#2B2D42"
     side: Literal["left", "right"] = "left"
     mode: Literal["corner", "half", "full", "off"] = "corner"
+    look: Literal["flat", "shaded"] = "flat"  # shaded = soft light, gradients, iris, nose (more realistic)
+    backdrop: Literal["none", "circle"] = "none"  # circle = round colour badge behind the presenter
+    backdrop_color: str = "#FFD43B"
 
     @model_validator(mode="after")
     def _hex(self) -> "Host":
-        for k in ("skin", "hair", "shirt", "pants"):
+        for k in ("skin", "hair", "shirt", "pants", "backdrop_color"):
             if not HEX.match(getattr(self, k)):
                 raise ValueError(f"host.{k} must be #RRGGBB")
         return self
@@ -131,7 +141,7 @@ class Cue(BaseModel):
 
 class Scene(BaseModel):
     name: str
-    engine: Literal["html", "blender"] = "html"
+    engine: Literal["html", "blender", "manim"] = "html"  # manim: Pango shapes Devanagari
     template: str
     seconds: float = Field(ge=2.0, le=45.0)  # minimum; grows to fit VO
     ost: str = ""  # on-screen headline (short; English tech terms allowed)
@@ -179,6 +189,46 @@ class Scene(BaseModel):
         return v
 
 
+class Lesson(BaseModel):
+    """Learning-science scaffolding for a long-form lesson (specs/005-longform-lesson)."""
+    misconception: str  # the common wrong belief the lesson opens with and resolves at the end
+    key_terms: list[str]  # English tech terms pre-taught at the start
+    chapters: list[str]
+    next_episode: str = ""
+
+    @field_validator("key_terms")
+    @classmethod
+    def _terms(cls, v: list[str]) -> list[str]:
+        if not 2 <= len(v) <= 6:
+            raise ValueError("lesson.key_terms needs 2-6 terms (pre-training: name them early)")
+        return v
+
+    @field_validator("chapters")
+    @classmethod
+    def _chapters(cls, v: list[str]) -> list[str]:
+        if len(v) < 2:
+            raise ValueError("lesson.chapters needs at least 2 chapters")
+        return v
+
+    @field_validator("misconception")
+    @classmethod
+    def _misc(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("lesson.misconception is empty")
+        return v.strip()
+
+
+# Claims the channel must never make (ASCI Code ch. I, CCPA 2022/2024 guidelines, YouTube spam policy).
+# See the claim table in the long-form research report. Patterns are case-insensitive.
+UNSAFE_CLAIMS = [
+    (r"\bIQ\b", "IQ claim"),
+    (r"brain\s*power|brainpower|बुद्धी\s*वाढ|बुद्धिमत्ता\s*वाढ|मेंदू\s*(?:तल्लख|वाढ)", "brain-power claim"),
+    (r"guarantee|गॅरंटी|गॅरेंटी|हमखास", "guaranteed-result claim"),
+    (r"100\s*%\s*(?:marks|success|result|selection|यश|मार्क)", "100% result claim"),
+    (r"\b\d+\s*x\s*smarter|\d+\s*पट\s*हुशार|topper\s*bana|rank\s*(?:1|one)\b", "smarter/topper/rank claim"),
+]
+
+
 class Brief(BaseModel):
     id: str
     channel: str
@@ -201,6 +251,7 @@ class Brief(BaseModel):
     theme: Theme = Field(default_factory=Theme)
     host: Host = Field(default_factory=Host)
     captions: Captions = Field(default_factory=Captions)
+    lesson: Lesson | None = None
     scenes: list[Scene]
 
     @field_validator("id")
@@ -258,6 +309,30 @@ class Brief(BaseModel):
                     f"scene {i}: Blender cannot shape Devanagari; keep Marathi in ost/voiceover "
                     "(rendered by the caption layer) and use Latin/digits in blender params"
                 )
+        for i, s in enumerate(self.scenes, 1):
+            if s.template == "pause_question":
+                opts = s.params.get("options") or []
+                ans = s.params.get("answer", 0)
+                if len(opts) < 2 or not isinstance(ans, int) or not 0 <= ans < len(opts):
+                    raise ValueError(f"scene {i}: pause_question needs 2+ options and answer = index of the right one")
+        texts = [("title", self.title), ("description", self.description)]
+        texts += [("title_variants", t) for t in self.title_variants]
+        texts += [(f"scene {i} voiceover", s.voiceover) for i, s in enumerate(self.scenes, 1)]
+        for where, text in texts:
+            for pat, label in UNSAFE_CLAIMS:
+                m = re.search(pat, text, re.IGNORECASE)
+                if m:
+                    raise ValueError(f"{where}: unsafe {label} '{m.group(0)}' (promise learning/understanding, not IQ, marks or ranks)")
+        if self.strategy == "longform_lesson":
+            if self.lesson is None:
+                raise ValueError("strategy longform_lesson needs a lesson block (misconception, key_terms, chapters)")
+            if self.format.height >= self.format.width:
+                raise ValueError("longform_lesson must be landscape 16:9 (e.g. 1920x1080)")
+            n_pause = sum(1 for s in self.scenes if s.template == "pause_question")
+            if n_pause < 2:
+                raise ValueError(f"longform_lesson needs at least 2 pause_question scenes (has {n_pause})")
+            if not any(s.template == "recap_quiz" for s in self.scenes):
+                raise ValueError("longform_lesson needs a recap_quiz scene near the end")
         return self
 
     def planned_seconds(self) -> float:

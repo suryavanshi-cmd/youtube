@@ -11,6 +11,8 @@ Video: $ARGUMENTS
 
 1. Gates: `build/<id>/qa/report.json` has `"ok": true`; `explainers/<id>/factcheck.md` ends in PASS; brief has
    `rights_confirmed` and `synthetic_media_reviewed` set by the user.
+   Run `python -m explainer publish-preflight explainers/<id>` and show anything not ready ("publishing_enabled
+   is false" is expected: uploads stay private).
 2. Show the user: title, first 2 description lines, tags, length, and the upload command from
    `python -m explainer upload-cmd explainers/<id>`.
 3. Only after the user says yes in this conversation, run the **private** upload command.

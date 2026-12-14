@@ -15,6 +15,10 @@ Contract (see `.claude/skills/marathi-explainer/references/templates-howto.md`):
 - Text: `lib.text3d` with Latin/digits only.
 - Compatible with Blender 4.2–5.x: no fcurve/keyframe API, no deprecated `scene.node_tree` access outside lib.
 
+Inspect with the `blender` MCP (rust-blender-mcp, ADR 0012): `python -m explainer blend explainers/<id> --scene N --t <s>`,
+then `session` launch headless with that file; use `look`, `measure`, `inspect`, try materials/lights (each change is
+one undo step). Port anything you keep into the template's `build`/`update`; never ship a .blend.
+
 Iterate with `python -m explainer still explainers/<id> --scene N --t <s>` (half-res) and Read the PNG; check
 start, middle and end times. If EEVEE fails headless, `MX_BLENDER_ENGINE=cycles`. Keep full-res render under
 ~1.5 s/frame on a Mac (reduce object counts, bevel segments, samples).

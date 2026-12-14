@@ -7,6 +7,8 @@
   python -m explainer voice    explainers/<id>      TTS + timing.json
   python -m explainer voice-samples explainers/<id> --provider sarvam --voices shubh,manan,shreya,ishita
   python -m explainer still    explainers/<id> --scene 3 --t 1.5
+  python -m explainer blend    explainers/<id> --scene 3 --t 1.5   Blender scene -> .blend for the MCP
+  python -m explainer mcp-doctor                     check rust-blender-mcp + Blender app
   python -m explainer preview  explainers/<id>      live scrub player in your browser
   python -m explainer render   explainers/<id> [--scenes 2,5] [--draft]
   python -m explainer assemble explainers/<id>      music + captions + mix -> videos/<id>.mp4
@@ -141,6 +143,11 @@ def cmd_setup(a):
         log(f"  blender  OK {find_blender()[0]}")
     except RuntimeError as e:
         log(f"  blender  optional — {e}")
+    try:
+        from .engines.manim_engine import find_manim_python
+        log(f"  manim    OK {find_manim_python()}")
+    except RuntimeError as e:
+        log(f"  manim    optional — {e}")
     log("ready" if ok else "fix the MISSING items above")
 
 
@@ -170,7 +177,8 @@ def cmd_new(a):
                   "key": "G major" if a.channel == "marathi_sense" else "A minor",
                   "mood": "calm" if wide else ("playful" if a.channel == "marathi_sense" else "pulse"), "volume": 0.22},
         "theme": {"style": "cartoon", "bg": "#FFFFFF", "ink": "#1D1D24", "primary": "#2F6BFF", "accent": "#FF7A1A",
-                  "good": "#1FAA59", "text": "#1D1D24", "muted": "#6B6F80", "grid": False} if a.channel == "marathi_sense" else {"bg": "#05070D"},
+                  "good": "#1FAA59", "text": "#1D1D24", "muted": "#6B6F80", "grid": False,
+                  **({} if wide else {"camera": dict(B.NEW_BRIEF_CAMERA)})} if a.channel == "marathi_sense" else {"bg": "#05070D"},
         "host": {"enabled": a.channel == "marathi_sense", "name": "Gappu", "mode": "half", "side": "left", "shirt": "#FF7A1A"},
         "captions": {"enabled": True, "max_chars": 26 if wide else 15, "karaoke": True, "ost": True},
         "scenes": [
@@ -230,12 +238,16 @@ def _render(b: B.Brief, tm: dict, idx: list[int], draft: bool):
     fps = b.format.fps
     html_idx = [i for i in idx if b.scenes[i].engine == "html"]
     bl_idx = [i for i in idx if b.scenes[i].engine == "blender"]
+    mn_idx = [i for i in idx if b.scenes[i].engine == "manim"]
     if html_idx:
         from .engines import html_engine
         html_engine.render_scenes(bj, tm, html_idx, sd, fps, quality=0.8 if draft else 0.93, crf=23 if draft else 17, log=log)
     if bl_idx:
         from .engines import blender_engine
         blender_engine.render_scenes(bj, tm, bl_idx, sd, fps, scale=0.5 if draft else 1.0, samples=8 if draft else None, stride=2 if draft else 1, log=log)
+    if mn_idx:
+        from .engines import manim_engine
+        manim_engine.render_scenes(bj, tm, mn_idx, sd, fps, scale=0.5 if draft else 1.0, log=log)
 
 
 def cmd_render(a):
@@ -256,10 +268,36 @@ def cmd_still(a):
     if b.scenes[i].engine == "html":
         from .engines import html_engine
         html_engine.still(bj, tm, i, a.t, out)
+    elif b.scenes[i].engine == "manim":
+        from .engines import manim_engine
+        manim_engine.still(bj, tm, i, a.t, out)
     else:
         from .engines import blender_engine
         blender_engine.still(bj, i, a.t, b.format.fps, tm["scenes"][i]["seconds"], out)
     log(out)
+
+
+def cmd_blend(a):
+    """Freeze a Blender scene at time t into build/<id>/blend/ for rust-blender-mcp (ADR 0012)."""
+    from .engines import blender_engine
+    b = B.load(a.brief)
+    i = a.scene - 1
+    if b.scenes[i].engine != "blender":
+        raise ValueError(f"scene {a.scene} uses the {b.scenes[i].engine} engine; only blender scenes make a .blend")
+    tm = tts.load_timing(b) or tts.planned_timing(b)
+    out = build_dir(b.id) / "blend" / f"scene_{a.scene:02d}_{a.t:.2f}.blend"
+    blender_engine.save_blend(json.loads(b.model_dump_json()), i, a.t, b.format.fps, tm["scenes"][i]["seconds"], out)
+    log(out)
+    log(f'MCP: session action=launch headless=true file="{out.resolve()}"')
+
+
+def cmd_mcp_doctor(a):
+    from . import blender_mcp
+    checks = blender_mcp.doctor()
+    for ok, msg in checks:
+        log(("ok   " if ok else "FAIL ") + msg)
+    if not all(ok for ok, _ in checks):
+        raise RuntimeError("Blender MCP is not ready")
 
 
 def cmd_preview(a):
@@ -387,8 +425,9 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="python -m explainer", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("setup").set_defaults(f=cmd_setup)
-    s = sub.add_parser("templates"); s.add_argument("--engine", choices=["html", "blender"]); s.set_defaults(f=cmd_templates)  # noqa: E702
+    s = sub.add_parser("templates"); s.add_argument("--engine", choices=["html", "blender", "manim"]); s.set_defaults(f=cmd_templates)  # noqa: E702
     sub.add_parser("schema").set_defaults(f=cmd_schema)
+    sub.add_parser("mcp-doctor", help="check rust-blender-mcp + Blender app").set_defaults(f=cmd_mcp_doctor)
     s = sub.add_parser("voice-samples"); s.add_argument("brief"); s.add_argument("--provider", default="sarvam", choices=["sarvam", "google", "edge", "elevenlabs"]); s.add_argument("--voices", default=None); s.add_argument("--scene", type=int, default=1); s.set_defaults(f=cmd_voice_samples)  # noqa: E702
     s = sub.add_parser("new"); s.add_argument("id"); s.add_argument("--channel", default="marathi_sense"); s.add_argument("--title"); s.add_argument("--aspect", default="9:16", choices=["9:16", "16:9"]); s.set_defaults(f=cmd_new)  # noqa: E702
     an = sub.add_parser("analytics"); an_sub = an.add_subparsers(dest="action", required=True)
@@ -396,7 +435,7 @@ def main(argv=None):
     an_rep = an_sub.add_parser("report"); an_rep.add_argument("--channel"); an_rep.set_defaults(f=cmd_analytics)
     r2 = sub.add_parser("r2-upload"); r2.add_argument("brief"); r2.add_argument("--upload", action="store_true", help="perform actual R2 PUT (dry-run by default)"); r2.add_argument("--expires", type=int, default=86400); r2.set_defaults(f=cmd_r2_upload)
     for name, f in (("validate", cmd_validate), ("audit", cmd_audit), ("publish-preflight", cmd_publish_preflight), ("voice", cmd_voice), ("render", cmd_render), ("assemble", cmd_assemble),
-                    ("build", cmd_build), ("qa", cmd_qa), ("upload-cmd", cmd_upload_cmd), ("still", cmd_still), ("preview", cmd_preview)):
+                    ("build", cmd_build), ("qa", cmd_qa), ("upload-cmd", cmd_upload_cmd), ("still", cmd_still), ("blend", cmd_blend), ("preview", cmd_preview)):
         s = sub.add_parser(name)
         s.add_argument("brief")
         s.set_defaults(f=f)
@@ -404,7 +443,7 @@ def main(argv=None):
             s.add_argument("--scenes", help="e.g. 1,3-5")
         if name in ("render", "build"):
             s.add_argument("--draft", action="store_true", help="faster, lower quality")
-        if name == "still":
+        if name in ("still", "blend"):
             s.add_argument("--scene", type=int, required=True)
             s.add_argument("--t", type=float, default=1.5)
         if name == "preview":

@@ -1,10 +1,9 @@
-name: Daily Video Factory (2x/day Cloud Scheduler)
+name: "Daily Video Factory (manual; Mac runs the weekly cadence)"
 
 on:
-  schedule:
-    # Twice daily in IST (UTC+5:30): 09:00 IST (03:30 UTC) and 20:00 IST (14:30 UTC)
-    - cron: '30 3 * * *'
-    - cron: '30 14 * * *'
+  # No schedule. The Mac mini runs `python -m factory.cloud_scheduler run` daily at 09:00 IST via launchd (PR 7), and
+  # factory/schedule.json `cadence` decides Short / lesson / rest day (ADR 0009). Run here by hand only, so the cloud
+  # and the Mac never both build on the same day.
   workflow_dispatch:
     inputs:
       brief_id:
@@ -39,6 +38,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: daily-video-factory
@@ -75,6 +75,51 @@ jobs:
 
       - name: Prepare fonts & verify setup
         run: python -m explainer setup
+
+      - name: Is there a brief to build?
+        id: q
+        if: ${{ inputs.brief_id == '' || inputs.brief_id == null }}
+        run: python -m factory.cloud_scheduler next --github-output | tee -a "$GITHUB_OUTPUT"
+
+      - name: Queue empty -> pick the next series topic
+        id: topic
+        if: steps.q.outputs.found == 'false'
+        run: python -m factory.daily next | tee -a "$GITHUB_OUTPUT"
+
+      - name: Claude writes and fact-checks the next episode (series-episode skill)
+        if: steps.q.outputs.found == 'false' && steps.topic.outputs.found == 'true' && steps.topic.outputs.has_brief == 'false'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          show_full_output: true
+          claude_args: >-
+            --max-turns 90
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Task,Skill,Bash(python -m explainer validate:*),Bash(python -m explainer audit:*),Bash(python -m explainer still:*),Bash(python -m explainer templates:*),Bash(python -m explainer schema:*),Bash(ls:*),Bash(cat:*)"
+          prompt: |
+            Unattended CI run. Use the series-episode skill (.claude/skills/series-episode/SKILL.md) for
+            video id ${{ steps.topic.outputs.id }}, part ${{ steps.topic.outputs.part }}.
+            Topic: ${{ steps.topic.outputs.topic }}
+            Previous part: ${{ steps.topic.outputs.prev_topic }}   Next part: ${{ steps.topic.outputs.next_topic }}
+            Write explainers/${{ steps.topic.outputs.id }}/research.md, brief.json and factcheck.md (line 1 PASS or FAIL).
+            Canvas templates only, Chirp Charon voice, real https sources, rights_confirmed and synthetic_media_reviewed true
+            (owner's standing yes for this series). Do not build, upload, commit or push, and touch no other files.
+
+      - name: Add the new episode to the schedule
+        id: added
+        if: steps.q.outputs.found == 'false' && steps.topic.outputs.found == 'true'
+        env:
+          ID: ${{ steps.topic.outputs.id }}
+        run: |
+          set -euo pipefail
+          test -f "explainers/$ID/brief.json"
+          if head -1 "explainers/$ID/factcheck.md" | grep -q FAIL; then echo "Fact-check failed for $ID"; python -m factory.daily mark "$ID" failed; exit 1; fi
+          if grep -q '"engine": "blender"' "explainers/$ID/brief.json"; then echo "Blender scene not allowed in CI"; exit 1; fi
+          python -m factory.daily set-flags "$ID"
+          python -m explainer validate "explainers/$ID"
+          python -m factory.cloud_scheduler add "$ID" --channel marathi_sense
+          python -m factory.daily mark "$ID" scripted
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
 
       - name: Run cloud video factory (build -> QA -> R2 -> YouTube PRIVATE draft)
         env:
@@ -119,16 +164,19 @@ jobs:
             build/*/qa/report.json
 
       - name: Commit updated published ledger
-        if: ${{ inputs.dry_run != true }}
+        if: ${{ always() && inputs.dry_run != true }}
+        env:
+          NEW_ID: ${{ steps.topic.outputs.id }}
         run: |
           set -euo pipefail
-          if git diff --quiet factory/published_ledger.json; then
-            echo "Ledger unchanged."
+          git add factory/published_ledger.json factory/schedule.json factory/daily_queue.json
+          if [[ -n "$NEW_ID" && -d "explainers/$NEW_ID" ]]; then git add "explainers/$NEW_ID"; fi
+          if git diff --cached --quiet; then
+            echo "Nothing to record."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add factory/published_ledger.json
           git commit -m "chore(factory): record cloud draft run #${GITHUB_RUN_NUMBER}"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

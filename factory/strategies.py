@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from explainer.brief import Brief, check_templates
+from explainer.brief import NEW_BRIEF_CAMERA, Brief, check_templates
 from explainer.paths import ROOT
 
 DEFAULT_PRONUNCIATION: dict[str, str] = {
@@ -257,6 +257,8 @@ def make_brief(
         if st == "cartoon"
         else {"style": "neon", "bg": "#05070D", "primary": "#00D4FF", "accent": "#FF6B00", "good": "#3DFFA2", "text": "#F4F6FB", "muted": "#7C8BA6", "grid": True}
     )
+    if st == "cartoon" and not wide:
+        theme["camera"] = dict(NEW_BRIEF_CAMERA)  # bigger, zoomed-in visuals for new portrait videos
     merged_pron = dict(DEFAULT_PRONUNCIATION)
     if pronunciation:
         merged_pron.update(pronunciation)

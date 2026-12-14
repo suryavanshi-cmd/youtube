@@ -70,8 +70,9 @@ Two passes (full + 35 % alpha thinner) give a pencil feel.
 `fluid` templates lay out inside the active stage:
 - **`9:16` (`1080×1920`):** `STAGE_FULL` (`900×910`), or `STAGE_CORNER` (`900×680`) above the bottom-left/right presenter; non-fluid templates scale uniformly by `680/910` about `(540, 470)`. Templates with bottom controls (`macro_zoom`, `system_arch`, `bug_vs_fix`, `compare_split`, `cheat_sheet`) reserve presenter clearance only when `!g.wide && S.h < 750`.
 - **`16:9` (`1920×1080`):** `STAGE_FULL` (`1613×734`), or side-by-side `STAGE_CORNER` (`1286×734`) next to Gappu; non-fluid templates scale uniformly by `STAGE_CORNER.w / STAGE_FULL.w` centered inside `STAGE_CORNER` (left or right opposite the presenter), while `host.say` bubbles and `auto-pointing` targets (`state.hostTarget`) map into widescreen coordinates.
-- **`g.wide` layouts:** `system_arch` switches to Left→Right flow (cache branch underneath), `bug_vs_fix` and `compare_split` render side-by-side cards, and `cheat_sheet` arranges into a 2-column grid.
+- **`g.wide` layouts:** `system_arch` switches to Left→Right flow (cache branch underneath), `bug_vs_fix` and `compare_split` render side-by-side cards, and `cheat_sheet` arranges into a 2-column grid. `pause_question` puts options in a 2-column grid; in 9:16 it keeps rows ≥84 px and moves the countdown right under them. Its reveal and `recap_quiz` answers switch on hard time thresholds (`t >= tReveal`), not on eased progress, because `E.outBack(0)` is ~1e-16, not 0.
 - **Camera pan & zoom (`runtime.js: cameraAt()`):** Optional `params.cam` keyframes `[[u_or_s, cx_or_rx, cy_or_ry, zoom], ...]` interpolate smoothly with `inOutCubic` on `lctx` (clipped cleanly to the stage box when `zoom > 1.01`).
+- **Opt-in fill camera (`runtime.js: cameraCfg / measureBounds / cameraAt`, portrait only):** `theme.camera` (or `params.camera`, `false` = off) `{fill, zoom, max_scale, host_scale, box, focus}`. At scene setup the template is drawn at 40/70/97 % of its length and the union of its non-transparent pixels (alpha > 40, 3 px stride) is taken as the content bounds. Each frame the template is re-rendered (vector, so text stays crisp) under `translate(box centre) · scale(k) · translate(-bounds centre)`, where `k = clamp(min(box.w/bw, box.h/bh), 0.5, max_scale) · lerp(1/zoom, 1, t/dur)`, a slow push-in that ends exactly at the fitted size. Default `box` is `[60, 330, 870, 900]` (`1050` tall without a presenter), i.e. inside the Shorts safe zone and above the corner presenter; `host_scale` shrinks the corner presenter. It replaces the 0.747 shrink of non-fluid templates and maps `state.hostTarget` through the same affine; `half`/`full` presenter scenes and landscape are untouched. Pure function of `t`; with no `camera` the code path is skipped (verified pixel-identical on `zero-to-ai` and `fastest-cpu-gpu-2026`). New portrait cartoon briefs (`explainer new`, `factory.strategies.make_brief`) start with `brief.NEW_BRIEF_CAMERA` = `{fill: true, zoom: 1.08, max_scale: 2.4, host_scale: 0.62}`; existing briefs and generated series files are not changed.
 
 ## 11. Procedural music — `explainer/music.py`
 - Chord loop: minor i–VI–III–VII or major I–V–vi–IV, voiced from the key root; 2 bars per chord.
@@ -133,3 +134,38 @@ Duration ≤ max, stream sanity (matching `brief.format` width×height, audio pr
   bass and drums mute in the 0.32 s before each scene boundary; thud + paper on the boundary.
 - reel_lab cut detection: HSV-histogram jump (adaptive threshold) OR large mean diff OR edge-layout overlap < 0.5
   (edge maps dilated 7 px so line boil does not count as a cut).
+
+## 17. Growth & profit engine — `growth/` (spec 003, ADR 0009)
+- **Ledger**: JSON Lines in `growth/data/` (`costs`, `revenue`, `videos`, `metrics`). Append-only; an `invoice` cost
+  replaces `estimate` rows with the same (video, category, provider); a re-synced `youtube_analytics` revenue row replaces
+  the previous one for the same (video, stream, period).
+- **P&L**: cost = variable entries + fixed monthly costs split evenly over videos published that month. RPM = real
+  (revenue / views x 1000) when revenue exists, else the assumption in `pricing.json` (flagged `rpm_is_real: false`).
+  Break-even views = ceil(cost / RPM x 1000); undefined when RPM is 0.
+- **Policy gate**: similarity = 0.6 x Jaccard of voiceover character 4-grams + 0.4 x difflib ratio of scene-template
+  sequences, against the channel's 30 most recent briefs; >= 0.80 BLOCKs (WARN if declared `variant_of`). Word lists
+  (EN + Marathi) use word boundaries for Latin terms and substrings for Devanagari.
+- **Review**: thresholds per format (`review.THRESHOLDS`); the biggest fall of `audienceWatchRatio` after 30 s is mapped
+  to a scene by cumulative planned scene seconds.
+- **Topic EV**: see the formula in `growth/topics.py`; all assumptions are returned with each row.
+
+## Outlier lift and search-phrase score (spec 004)
+`growth/outliers.py`: per channel and format (Shorts ≤ 180 s, else long), baseline = median views of videos ≥ 3 days
+old; skip a format with < 4 such videos; lift = views ÷ baseline (huge ≥ 5, strong ≥ 2, mild ≥ 1.5). Our own videos use
+the same function on synced metrics. `growth/keywords.py`: each seed × Marathi/English question words → YouTube
+suggestions; phrase score = Σ(10 − rank) over queries, plus how many distinct queries returned it.
+
+## 18. Manim scenes — `explainer/engines/manim_engine.py`, `explainer/manim/` (ADR 0011)
+- Subprocess like Blender: interpreter from `$MX_MANIM_PYTHON` or `.venv-manim/` in the repo or any parent.
+  `render_scene.py` reads `job.json` (seconds, fps, width×height·scale, words, cues, index/total, params) and runs
+  `templates/<name>.Template` under `tempconfig` (frame height 16 units, 1 unit = 120 px at 1080×1920).
+- `lib.MX` keeps a scene clock: `anim(t, ...)` waits until `t` then plays; `until(dur)` pads the end. Time specs:
+  fraction, `"2.5s"`, `{"cue": id}`, `{"word": w, "n": k}` (k-th match in the lead-adjusted timing words).
+- `batching` uses `plan.static_plan` (requests in waves of `slots`, each wave lasts its longest request) and
+  `plan.continuous_plan` (each request starts in the lane that frees first). Both pure, tested.
+- `paged_kv` scatters blocks with a fixed stride over the grid (deterministic, no RNG).
+- Normalisation: ffmpeg scale to brief size, fps, `tpad` clone of the last frame, `scale=out_range=pc`,
+  `-frames:v n` with n = round(seconds·fps), yuvj420p, CRF 17, so concat with html/Blender clips never drifts.
+- Cache: `scene_key` = sha256(job without `out` + template, lib, render_scene sources); `NN.key` holds "key size".
+  `--draft` renders at scale 0.5 (`MX_MANIM_SCALE` overrides) and upscales.
+

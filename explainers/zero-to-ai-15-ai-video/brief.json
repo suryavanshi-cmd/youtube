@@ -1,0 +1,526 @@
+{
+  "id": "zero-to-ai-15-ai-video",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "हा व्हिडिओ कोणीच शूट केलेला नाही! | शून्य ते AI भाग १५: AI Video #Shorts",
+  "description": "Instagram reels, WhatsApp forwards — कॅमेरा नसताना AI पूर्ण व्हिडिओ कसा बनवतं? फ्लिप-बुक + भाग १३ ची खरखर-युक्ती: सगळी चित्रं एकत्र साफ, म्हणून ती जुळतात. पण AI ला पॅटर्न कळतात, भौतिकशास्त्र नाही. या चॅनलचा आवाजही AI आहे (Google Chirp 3 HD).\nआधार: Video Diffusion Models पेपर (२०२२), OpenAI चा Sora अहवाल (२०२४) आणि Sora बंद (२०२६), Google DeepMind Veo पान, Kling 4.0 घोषणा, Runway, Meta Vibes, Google SynthID मदत पान, भारताचे SGI नियम (२०२६). (माहिती डिसेंबर २०२६ पर्यंतची)\n\nमालिका: शून्य ते AI — ० आणि १ पासून ChatGPT आणि AI व्हिडिओपर्यंत.\n\n#मराठी #AI #Marathi #AIVideo #Deepfake #Shorts\n\nसायबर फसवणूक झाली? 1930 वर फोन करा.",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "AI Video",
+    "AI व्हिडिओ",
+    "Veo",
+    "deepfake",
+    "text to video",
+    "Shorts"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2204.03458",
+    "https://openai.com/index/video-generation-models-as-world-simulators/",
+    "https://openai.com/index/sora-2/",
+    "https://www.cbsnews.com/news/sora-ai-openai-discontinues/",
+    "https://deepmind.google/models/veo/",
+    "https://blog.google/intl/en-in/company-news/technology/veo-3-launches-in-india/",
+    "https://mrem.bernama.com/viewsm.php?idm=53441",
+    "https://runway.com/research/introducing-runway-gen-4.5",
+    "https://about.fb.com/news/2025/09/introducing-vibes-ai-videos/",
+    "https://support.google.com/gemini/answer/16722517?hl=en",
+    "https://www.nishithdesai.com/research-and-articles/hotline/technology-law-analysis/deepfakes-disclosure-and-due-diligence-unpacking-indias-sgi-amendments-15532",
+    "https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd",
+    "https://bernama.com/en/press/news.php?id=2622471"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "hook_burst",
+      "seconds": 3,
+      "ost": "कॅमेरा: शून्य!",
+      "voiceover": "हा व्हिडिओ कोणीच शूट केलेला नाही!",
+      "spoken_voiceover": "हा व्हिडिओ कोणीच शूट केलेला नाही!",
+      "params": {
+        "big": "AI?",
+        "sub": "कॅमेरा नाही, शूटिंग नाही",
+        "icons": [
+          "video",
+          "robot"
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      },
+      "voice_override": {
+        "rate": "+6%"
+      },
+      "cues": []
+    },
+    {
+      "name": "Everyday",
+      "template": "icon_grid",
+      "seconds": 10,
+      "ost": "Reel की AI?",
+      "voiceover": "Instagram reels मध्ये असे व्हिडिओ भरपूर दिसतात. समजा, WhatsApp वर forward आला: समुद्रावर धावणारा कुत्रा. खरा वाटतो. पण कॅमेरा नाहीच — सगळं AI ने बनवलं!",
+      "spoken_voiceover": "इन्स्टाग्राम रील्समध्ये असे व्हिडिओ भरपूर दिसतात. समजा, व्हॉट्सॲपवर फॉरवर्ड आला: समुद्रावर धावणारा कुत्रा. खरा वाटतो. पण कॅमेरा नाहीच — सगळं एआयने बनवलं!",
+      "params": {
+        "items": [
+          {
+            "icon": "video",
+            "label": "Instagram Reel"
+          },
+          {
+            "icon": "phone",
+            "label": "WhatsApp forward"
+          },
+          {
+            "icon": "image",
+            "label": "समुद्रावर कुत्रा"
+          },
+          {
+            "icon": "cross",
+            "label": "कॅमेरा नाही"
+          }
+        ],
+        "cols": 2,
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "FlipBook",
+      "template": "flow_chain",
+      "seconds": 10,
+      "ost": "व्हिडिओ = फ्लिप-बुक",
+      "voiceover": "वहीच्या कोपऱ्यावर छोटी चित्रं काढा. पानं भरभर उलटा — चित्र हलायला लागतं! व्हिडिओ म्हणजे हेच: भरभर बदलणारी चित्रं. पण AI एवढी चित्रं काढतं कसं?",
+      "spoken_voiceover": "वहीच्या कोपऱ्यावर छोटी चित्रं काढा. पानं भरभर उलटा — चित्र हलायला लागतं! व्हिडिओ म्हणजे हेच: भरभर बदलणारी चित्रं. पण एआय एवढी चित्रं काढतं कसं?",
+      "params": {
+        "direction": "horizontal",
+        "nodes": [
+          {
+            "icon": "image",
+            "label": "चित्र १"
+          },
+          {
+            "icon": "image",
+            "label": "चित्र २"
+          },
+          {
+            "icon": "image",
+            "label": "चित्र ३"
+          },
+          {
+            "icon": "video",
+            "label": "हालचाल!"
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "explain"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "Part13Callback",
+      "template": "denoise_steps",
+      "seconds": 9,
+      "ost": "भाग १३: खरखर → चित्र",
+      "voiceover": "भाग 13 आठवतो? AI खरखरीतून चित्र काढतं. थोडी थोडी खरखर पुसत — आणि चित्र तयार!",
+      "spoken_voiceover": "भाग तेरा आठवतो? एआय खरखरीतून चित्र काढतं. थोडी थोडी खरखर पुसत — आणि चित्र तयार!",
+      "params": {
+        "mode": "reverse",
+        "picture": "cat",
+        "label": "खरखर → चित्र",
+        "host": {
+          "mode": "corner",
+          "pose": "talk"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "Flicker",
+      "template": "compare_split",
+      "seconds": 10,
+      "ost": "वेगळी चित्रं = गडबड!",
+      "voiceover": "मग प्रत्येक चित्र वेगळं बनवूया? मोठी गडबड! पहिल्यात कुत्रा तपकिरी, पुढच्यात काळा. व्हिडिओ नुसता थरथरतो!",
+      "spoken_voiceover": "मग प्रत्येक चित्र वेगळं बनवूया? मोठी गडबड! पहिल्यात कुत्रा तपकिरी, पुढच्यात काळा. व्हिडिओ नुसता थरथरतो!",
+      "params": {
+        "left": {
+          "title": "एक-एक चित्र वेगळं",
+          "icon": "image",
+          "items": [
+            "कुत्रा: तपकिरी",
+            "पुढच्यात: काळा",
+            "थरथर!"
+          ],
+          "good": false
+        },
+        "right": {
+          "title": "हवं काय?",
+          "icon": "video",
+          "items": [
+            "रंग तोच",
+            "आकार तोच",
+            "सरळ हालचाल"
+          ],
+          "good": true
+        },
+        "vs": "?",
+        "host": {
+          "mode": "corner",
+          "pose": "think"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "AllTogether",
+      "template": "orbit_fusion",
+      "seconds": 11,
+      "ost": "सगळी चित्रं एकदम!",
+      "voiceover": "भारी उपाय! सगळी चित्रं एकाच गठ्ठ्यात! पूर्ण फ्लिप-बुकभर खरखर. मग सगळी सोबतच साफ होतात. प्रत्येक चित्र शेजाऱ्याशी जुळतं. पण काय काढायचं, AI ला कळतं कसं?",
+      "spoken_voiceover": "भारी उपाय! सगळी चित्रं एकाच गठ्ठ्यात! पूर्ण फ्लिप-बुकभर खरखर. मग सगळी सोबतच साफ होतात. प्रत्येक चित्र शेजाऱ्याशी जुळतं. पण काय काढायचं, एआयला कळतं कसं?",
+      "params": {
+        "center": "एक गठ्ठा",
+        "items": [
+          {
+            "icon": "image",
+            "label": "चित्र १"
+          },
+          {
+            "icon": "image",
+            "label": "चित्र २"
+          },
+          {
+            "icon": "image",
+            "label": "चित्र ३"
+          },
+          {
+            "icon": "image",
+            "label": "चित्र ४"
+          }
+        ],
+        "fuse_at": 0.45,
+        "outputs": [
+          "सगळी चित्रं जुळलेली"
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      },
+      "voice_override": {
+        "rate": "-3%"
+      },
+      "cues": []
+    },
+    {
+      "name": "Prompt",
+      "template": "tokens_attention",
+      "seconds": 9,
+      "ost": "शब्द = दिशा (Prompt)",
+      "voiceover": "तुम्ही लिहिता: समुद्रावर धावणारा कुत्रा. हे शब्द AI ला दिशा देतात. खरखर त्याच दिशेने साफ होते.",
+      "spoken_voiceover": "तुम्ही लिहिता: समुद्रावर धावणारा कुत्रा. हे शब्द एआयला दिशा देतात. खरखर त्याच दिशेने साफ होते.",
+      "params": {
+        "tokens": [
+          "समुद्रावर",
+          "धावणारा",
+          "कुत्रा"
+        ],
+        "focus": 2,
+        "next": [],
+        "host": {
+          "mode": "corner",
+          "pose": "explain"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "HowLearned",
+      "template": "neural_net",
+      "seconds": 10,
+      "ost": "खूप व्हिडिओ → पॅटर्न",
+      "voiceover": "हे शिकलं कसं? खूप व्हिडिओ पाहून. सोबत त्यांचं वर्णनही. त्यातून कळलं — पुढच्या क्षणी सहसा काय घडतं.",
+      "spoken_voiceover": "हे शिकलं कसं? खूप व्हिडिओ पाहून. सोबत त्यांचं वर्णनही. त्यातून कळलं — पुढच्या क्षणी सहसा काय घडतं.",
+      "params": {
+        "layers": [
+          3,
+          5,
+          5,
+          2
+        ],
+        "inputs": [
+          "व्हिडिओ",
+          "वर्णन",
+          "क्रम"
+        ],
+        "outputs": [
+          "पुढे काय?",
+          "कसं दिसतं?"
+        ],
+        "backprop": true,
+        "loss": false,
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "PatternNotPhysics",
+      "template": "compare_split",
+      "seconds": 11,
+      "ost": "पॅटर्न ≠ समज",
+      "voiceover": "पण ट्विस्ट! AI ला भौतिकशास्त्राचे नियम कोणी शिकवलेले नाहीत. ते पॅटर्नवरून अंदाज लावतं. OpenAI नेच लिहिलं — त्यांच्या Sora ला काच फुटणं नीट जमायचं नाही! मग व्हिडिओ इतके छोटे का?",
+      "spoken_voiceover": "पण ट्विस्ट! एआयला भौतिकशास्त्राचे नियम कोणी शिकवलेले नाहीत. ते पॅटर्नवरून अंदाज लावतं. ओपन एआयनेच लिहिलं — त्यांच्या सोराला काच फुटणं नीट जमायचं नाही! मग व्हिडिओ इतके छोटे का?",
+      "params": {
+        "left": {
+          "title": "AI ला माहीत",
+          "icon": "eye",
+          "items": [
+            "सहसा कसं दिसतं",
+            "पुढे काय येतं"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "AI ला कळत नाही",
+          "icon": "question",
+          "items": [
+            "काच का फुटते",
+            "वस्तू का पडते"
+          ],
+          "good": false
+        },
+        "vs": "≠",
+        "host": {
+          "mode": "corner",
+          "pose": "think"
+        }
+      },
+      "voice_override": {
+        "rate": "-3%"
+      },
+      "cues": []
+    },
+    {
+      "name": "ShortClips",
+      "template": "bar_chart",
+      "seconds": 10,
+      "ost": "छोटे तुकडे: ८–३० सेकंद",
+      "voiceover": "आजचे AI व्हिडिओ छोटेच असतात. Google नुसार, Veo चे व्हिडिओ — 8 सेकंदांचे. Kling नुसार, त्यांचं नवं मॉडेल — 30 सेकंदांपर्यंत. मोठा व्हिडिओ? तुकडे जोडून!",
+      "spoken_voiceover": "आजचे एआय व्हिडिओ छोटेच असतात. गूगलनुसार, व्हिओचे व्हिडिओ — आठ सेकंदांचे. क्लिंगनुसार, त्यांचं नवं मॉडेल — तीस सेकंदांपर्यंत. मोठा व्हिडिओ? तुकडे जोडून!",
+      "params": {
+        "title": "एका व्हिडिओची लांबी (सेकंद, कंपनीनुसार)",
+        "bars": [
+          {
+            "label": "Veo (Google)",
+            "value": 8
+          },
+          {
+            "label": "Kling 4.0",
+            "value": 30
+          }
+        ],
+        "unit": "",
+        "max": 32,
+        "highlight": 0,
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "Sound",
+      "template": "sound_wave",
+      "seconds": 9,
+      "ost": "आता आवाजही!",
+      "voiceover": "आता आवाजही! Google नुसार, Veo बोलणं आणि आजूबाजूचे आवाज स्वतः बनवतं. आधी हे व्हिडिओ मुके असायचे.",
+      "spoken_voiceover": "आता आवाजही! गूगलनुसार, व्हिओ बोलणं आणि आजूबाजूचे आवाज स्वतः बनवतं. आधी हे व्हिडिओ मुके असायचे.",
+      "params": {
+        "mode": "wave",
+        "label": "चित्र + आवाज एकत्र",
+        "host": {
+          "mode": "corner",
+          "pose": "talk"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "WhoMakes",
+      "template": "icon_grid",
+      "seconds": 12,
+      "ost": "कोण बनवतं?",
+      "voiceover": "Veo, Kling, Runway, Meta चं Vibes. OpenAI चं Sora 2026 मध्ये बंद झालं. पूर्ण रेसिपी कंपन्या सांगत नाहीत. सोप्या भाषेत — बहुतेक आधुनिक मॉडेल्स diffusion कल्पनेवर आधारित. मग खरं-खोटं ओळखायचं कसं?",
+      "spoken_voiceover": "व्हिओ, क्लिंग, रनवे, मेटाचं व्हाइब्स. ओपन एआयचं सोरा — दोन हजार सव्वीसमध्ये बंद झालं. पूर्ण रेसिपी कंपन्या सांगत नाहीत. सोप्या भाषेत — बहुतेक आधुनिक मॉडेल्स डिफ्यूजन कल्पनेवर आधारित. मग खरं-खोटं ओळखायचं कसं?",
+      "params": {
+        "items": [
+          {
+            "icon": "star",
+            "label": "Veo (Google)"
+          },
+          {
+            "icon": "video",
+            "label": "Kling"
+          },
+          {
+            "icon": "video",
+            "label": "Runway"
+          },
+          {
+            "icon": "heart",
+            "label": "Meta Vibes"
+          },
+          {
+            "icon": "cross",
+            "label": "Sora: बंद (२०२६)"
+          },
+          {
+            "icon": "lock",
+            "label": "पूर्ण रेसिपी गुप्त"
+          }
+        ],
+        "cols": 2,
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "Labels",
+      "template": "quote_card",
+      "seconds": 11,
+      "ost": "लपलेली खूण: SynthID",
+      "voiceover": "Google च्या AI व्हिडिओत लपलेली खूण असते — SynthID. भारतात नियम: मोठ्या प्लॅटफॉर्मनी AI व्हिडिओला लेबल लावायचं. पण खूण नाही, म्हणजे खरा — असं नाही!",
+      "spoken_voiceover": "गूगलच्या एआय व्हिडिओत लपलेली खूण असते — सिंथ आयडी. भारतात नियम: मोठ्या प्लॅटफॉर्मनी एआय व्हिडिओला लेबल लावायचं. पण खूण नाही, म्हणजे खरा — असं नाही!",
+      "params": {
+        "text": "SynthID खूण नाही ≠ AI नाही",
+        "highlight": [
+          "AI नाही"
+        ],
+        "by": "— Google SynthID मदत पान (सारांश)",
+        "host": {
+          "mode": "half",
+          "pose": "explain"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "CheckBeforeForward",
+      "template": "list_reveal",
+      "seconds": 12,
+      "ost": "फॉरवर्ड आधी थांबा!",
+      "voiceover": "मग करायचं काय? एकही पक्की चाचणी नाही. पाठवणारा कोण, मूळ अकाउंट कोणतं — बघा. एका फ्रेमचा उलटा फोटो-शोध करा. फॉरवर्ड आधी थांबा! कारण पुढचा व्हिडिओही — कदाचित कोणीच शूट केलेला नसेल.",
+      "spoken_voiceover": "मग करायचं काय? एकही पक्की चाचणी नाही. पाठवणारा कोण, मूळ अकाउंट कोणतं — बघा. एका फ्रेमचा उलटा फोटो-शोध करा. फॉरवर्ड आधी थांबा! कारण पुढचा व्हिडिओही — कदाचित कोणीच शूट केलेला नसेल.",
+      "params": {
+        "title": "फॉरवर्ड करण्याआधी",
+        "points": [
+          "कोणी पाठवला? मूळ अकाउंट?",
+          "एक फ्रेम: उलटा फोटो-शोध",
+          "घाई नको, थांबा"
+        ],
+        "icons": [
+          "user",
+          "search",
+          "clock"
+        ],
+        "host": {
+          "mode": "half",
+          "pose": "explain"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 9,
+      "ost": "भाग १५ ✔ पुढे: AI चे डोळे!",
+      "voiceover": "भाग 15 संपला! पुढच्या भागात — AI ला डोळे: फोटो ओळखतं कसं? Subscribe करा, Like ठोका, Follow करा — पुढचा भाग miss केलात, तर regret पक्का!",
+      "spoken_voiceover": "भाग पंधरा संपला! पुढच्या भागात — एआयला डोळे: फोटो ओळखतं कसं? सबस्क्राइब करा, लाइक ठोका, फॉलो करा — पुढचा भाग मिस केलात, तर रिग्रेट पक्का!",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग १५: AI व्हिडिओ",
+        "icons": [
+          "video",
+          "image",
+          "brain"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      },
+      "cues": []
+    }
+  ]
+}

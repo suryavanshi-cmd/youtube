@@ -44,6 +44,14 @@ T: dict[str, dict] = {
         "use": "Many things combine into one (multimodal, ecosystem, ingredients).",
         "params": {"center": "AI", "items": [{"icon": "text", "label": "Text"}], "fuse_at": 0.55, "outputs": ["..."]},
     },
+    "html:denoise_steps": {
+        "use": "Diffusion: picture dissolves into noise (forward), noise clears into a picture (reverse), or 3 seeds -> 3 pictures.",
+        "params": {"mode": "reverse", "picture": "house", "steps_from": 1000, "steps_to": 0, "label": "खरखर → चित्र", "latent": False},
+    },
+    "html:sound_wave": {
+        "use": "Voice AI: sound as a wave, samples (numbers), spectrogram, vocoder (picture -> sound), audio tokens. params.mode picks one.",
+        "params": {"mode": "wave", "label": "हवेची थरथर → रेषा", "caption": "", "count_to": 16000, "slices": "२५ ms", "rows_label": "८० Mel पट्टे", "vocoder": "वोकोडर"},
+    },
     "html:cycle_loop": {
         "use": "Repeating cycle / feedback loop (water cycle, agent loop, habit loop).",
         "params": {"steps": ["Goal", "Plan", "Act", "Verify"], "center": "Agent", "center_icon": "robot", "laps": 1.5},
@@ -76,6 +84,10 @@ T: dict[str, dict] = {
     "html:image_kenburns": {
         "use": "A real photo/diagram you own or licensed, slow pan-zoom. Put file in explainers/<id>/assets/.",
         "params": {"src": "explainers/<id>/assets/photo.jpg", "label": "...", "credit": "Photo: ... (CC BY)", "zoom": [1.0, 1.15], "pan": [-0.03, 0.03]},
+    },
+    "html:image_seq": {
+        "use": "Play pre-rendered frames full-bleed (Codex/Blender render, AI frames). Holds the last frame. Files <dir>/0001.jpg...",
+        "params": {"seq": {"dir": "explainers/<id>/assets/clip", "count": 210, "ext": "jpg", "pad": 4, "fps": 30}, "label": "...", "credit": "..."},
     },
     "html:outro_cta": {
         "use": "Last scene: channel + subscribe/follow CTA, loops nicely.",
@@ -166,6 +178,14 @@ T: dict[str, dict] = {
         "params": {"bad": {"title": "O(n²) Recompute", "code": "for t in tokens: recompute_all()", "stat": "SLOW"},
                    "good": {"title": "KV Cache Reuse", "code": "cache.append(k, v)  # O(n)", "stat": "10× FAST"}, "fix_cue": "fix"},
     },
+    "html:pause_question": {
+        "use": "Long-lesson retrieval check: question + options, viewer countdown, then the right answer glows with a reason.",
+        "params": {"label": "थांबा! विचार करा", "question": "...?", "options": ["A", "B", "C"], "answer": 1, "why": "कारण ...", "think": 5},
+    },
+    "html:recap_quiz": {
+        "use": "End-of-lesson 3-question recap quiz, answers revealed one by one, plus a comment prompt.",
+        "params": {"title": "३ प्रश्नांची उजळणी", "items": [{"q": "...?", "a": "..."}], "prompt": "Comment मध्ये मित्राला २ वाक्यांत समजवा"},
+    },
     "html:algo_race": {
         "use": "Live head-to-head algorithm/inference speed simulation racing two strategies with token counters.",
         "params": {"slow": {"title": "No Cache", "sub": "O(n²)"}, "fast": {"title": "KV Cache", "sub": "O(n)"}, "tokens": 18, "badge": "10× वेगवान!"},
@@ -246,6 +266,24 @@ T: dict[str, dict] = {
     "blender:studio_pc": {
         "use": "One realistic PC motherboard for many shots: CPU (heat spreader), 2 RAM sticks, M.2 SSD, GPU card, copper buses. focus frames one part with a rim glow; 'flow' runs a data pulse SSD->RAM->CPU->GPU.",
         "params": {"focus": "all", "label": ""},
+    },
+    # ------------------------------------------- manim (code-driven animation; explainer/manim/, docs/decisions/0011)
+    "manim:code_trace": {
+        "use": "Real code executes step by step: current line lights up, variables panel updates, output prints. Use for any algorithm/loop the VO walks through.",
+        "params": {"title": "generate.py", "code": ["cache = []", "for step in range(3):", "    cache.append(kv)", "    print(step)"],
+                   "steps": [{"line": 1, "at": 0.1, "vars": {"cache": "[]"}}, {"line": 4, "at": {"word": "print"}, "out": "0"}]},
+    },
+    "manim:kv_cache": {
+        "use": "Two panels generate the same tokens: recompute all K/V each step (1+2+3...) vs KV cache (new one only).",
+        "params": {"tokens": ["मी", "शाळेत", "गेलो", "आणि"], "top": "Without cache", "bottom": "With KV cache"},
+    },
+    "manim:paged_kv": {
+        "use": "GPU memory grid: reserve-max contiguous KV (red waste) then PagedAttention blocks + block table.",
+        "params": {"requests": [{"name": "A", "len": 5, "max": 12}, {"name": "B", "len": 9, "max": 12}], "block": 4, "mode": "both", "switch_at": 0.5},
+    },
+    "manim:batching": {
+        "use": "Static vs continuous batching as two GPU timelines with idle slots and 'all done at step N'.",
+        "params": {"requests": [3, 8, 4, 6, 2, 5, 7, 3], "slots": 4},
     },
 }
 

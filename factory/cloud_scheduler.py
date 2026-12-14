@@ -1,6 +1,7 @@
 """Zero-Mac cloud video factory scheduler: pick next brief -> validate -> build -> QA -> R2 -> YouTube PRIVATE draft.
 
-Designed to run unattended twice daily in GitHub Actions (ubuntu-latest) or via a
+Runs once a day in GitHub Actions; `cadence` in schedule.json decides whether today builds a Short, the weekly
+long-form lesson, or nothing (ADR 0009: 1 lesson + 3-5 Shorts a week, chosen by Gaurav 2026-12-14). Designed to run unattended in GitHub Actions (ubuntu-latest) or via a
 Cloudflare Worker Cron triggering GitHub `workflow_dispatch`.
 
 Safety invariants:
@@ -23,7 +24,7 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +33,9 @@ from explainer.paths import ROOT
 
 SCHEDULE_PATH = ROOT / "factory" / "schedule.json"
 LEDGER_PATH = ROOT / "factory" / "published_ledger.json"
+
+# YouTube Data API: 10,000 units/day per project, videos.insert costs 1,600 -> at most 6 uploads a day.
+DEFAULT_YOUTUBE_DAILY_CAP = 6
 
 YT_WATCH_RE = re.compile(r"https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{6,})")
 
@@ -71,13 +75,81 @@ def completed_ids(ledger: dict[str, Any]) -> set[str]:
     }
 
 
+def youtube_uploads_last_24h(ledger: dict[str, Any], *, now: datetime | None = None) -> int:
+    """Uploads recorded in the ledger in the last 24 hours (rolling window; quota resets daily)."""
+    now = now or datetime.now(timezone.utc)
+    since = now - timedelta(hours=24)
+    n = 0
+    for e in ledger.get("entries", []):
+        if not e.get("youtube_id"):
+            continue
+        try:
+            t = datetime.strptime(str(e.get("built_at", "")), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if t >= since:
+            n += 1
+    return n
+
+
+def youtube_cap_reached(schedule: dict[str, Any], ledger: dict[str, Any], *, now: datetime | None = None) -> bool:
+    cap = int(schedule.get("youtube_daily_cap", DEFAULT_YOUTUBE_DAILY_CAP))
+    return youtube_uploads_last_24h(ledger, now=now) >= cap
+
+
+IST = timezone(timedelta(hours=5, minutes=30))
+DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+
+
+def item_format(item: dict[str, Any]) -> str:
+    """'longform' for a landscape brief or one allowed past 3 minutes, else 'shorts'."""
+    if item.get("format") in ("shorts", "longform"):
+        return item["format"]
+    p = ROOT / (item.get("brief") or f"explainers/{item.get('id')}") / "brief.json"
+    try:
+        f = json.loads(p.read_text(encoding="utf-8")).get("format", {})
+    except (OSError, ValueError):
+        return "shorts"
+    wide = int(f.get("width", 1080)) > int(f.get("height", 1920))
+    return "longform" if wide or float(f.get("max_seconds", 0) or 0) > 180 else "shorts"
+
+
+def cadence_slot(schedule: dict[str, Any], ledger: dict[str, Any], now: datetime | None = None) -> str | None:
+    """Which format today's run may build under the weekly cadence, or None (rest day / quota met).
+
+    No `cadence` block in schedule.json means the old behaviour: any format, every run."""
+    cad = schedule.get("cadence")
+    if not cad:
+        return "any"
+    now = (now or datetime.now(timezone.utc)).astimezone(IST)
+    day = DAYS[now.weekday()]
+    week_start = (now - timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    built = {"shorts": 0, "longform": 0}
+    today = now.date()
+    for e in ledger.get("entries", []):
+        try:
+            at = datetime.fromisoformat(str(e.get("built_at", "")).replace("Z", "+00:00")).astimezone(IST)
+        except ValueError:
+            continue
+        if at.date() == today and e.get("status") in ("uploaded_private", "archived_r2", "completed"):
+            return None  # one build per day, even if a second trigger (e.g. the Cloudflare worker) fires
+        if at >= week_start and e.get("status") in ("uploaded_private", "archived_r2", "completed"):
+            built[item_format({"id": e.get("id"), "brief": e.get("brief"), "format": e.get("format")})] += 1
+    if day in cad.get("longform_days", []) and built["longform"] < int(cad.get("longform_per_week", 1)):
+        return "longform"
+    if day in cad.get("shorts_days", []) and built["shorts"] < int(cad.get("shorts_per_week", 4)):
+        return "shorts"
+    return None
+
+
 def pick_next_item(
     schedule: dict[str, Any],
     ledger: dict[str, Any],
     *,
     explicit_id: str | None = None,
+    fmt: str = "any",
 ) -> dict[str, Any] | None:
-    """Select the next enabled, uncompleted item from schedule.json (or explicit_id)."""
+    """Select the next enabled, uncompleted item from schedule.json (or explicit_id), of format `fmt` unless 'any'."""
     queue = schedule.get("queue", [])
     if explicit_id:
         for item in queue:
@@ -93,7 +165,7 @@ def pick_next_item(
     for item in queue:
         if item.get("enabled", True) is False:
             continue
-        if item.get("id") not in done:
+        if item.get("id") not in done and (fmt == "any" or item_format(item) == fmt):
             return item
     return None
 
@@ -252,7 +324,11 @@ def run_item(
     yt_channel = entry["channel"]
     yt_env_key = f"{yt_channel.upper()}_YOUTUBE_TOKEN_JSON" if yt_channel != "marathi_sense" else "YOUTUBE_TOKEN_JSON"
     has_yt_token = bool(os.environ.get(yt_env_key) or (yt_channel == "marathi_sense" and (ROOT / "token.json").is_file()))
-    if not skip_youtube and has_yt_token:
+    if not skip_youtube and has_yt_token and youtube_cap_reached(schedule, ledger):
+        cap = int(schedule.get("youtube_daily_cap", DEFAULT_YOUTUBE_DAILY_CAP))
+        print(f"[youtube] skipped: {cap} uploads in the last 24 h (API quota); the MP4 is in R2 and the run artifact.", flush=True)
+        entry["youtube_deferred"] = True
+    elif not skip_youtube and has_yt_token:
         up_args = build_private_upload_args(meta_path, channel=yt_channel)
         up_res = _run_cmd(up_args, env=env)
         m = YT_WATCH_RE.search(up_res.stdout or "")
@@ -290,6 +366,7 @@ def main(argv: list[str] | None = None) -> None:
 
     nx = sub.add_parser("next")
     nx.add_argument("--id", default=None)
+    nx.add_argument("--github-output", action="store_true", help="print found=true|false and id= for $GITHUB_OUTPUT")
 
     rn = sub.add_parser("run")
     rn.add_argument("--id", default=None, help="Run a specific brief ID instead of next queued item")
@@ -315,17 +392,25 @@ def main(argv: list[str] | None = None) -> None:
         pending = [i["id"] for i in sched.get("queue", []) if i.get("enabled", True) and i["id"] not in done]
         print(json.dumps({
             "runs_per_day": sched.get("runs_per_day", 2),
+            "cadence": sched.get("cadence"),
+            "today_slot": cadence_slot(sched, ledger),
             "timezone": sched.get("timezone", "Asia/Kolkata"),
             "completed_count": len(done),
             "pending_count": len(pending),
             "next_id": pending[0] if pending else None,
+            "youtube_uploads_24h": youtube_uploads_last_24h(ledger),
+            "youtube_daily_cap": sched.get("youtube_daily_cap", DEFAULT_YOUTUBE_DAILY_CAP),
             "pending": pending,
         }, ensure_ascii=False, indent=2))
         return
 
     if a.cmd == "next":
         item = pick_next_item(sched, ledger, explicit_id=a.id)
-        print(json.dumps(item, ensure_ascii=False, indent=2))
+        if a.github_output:
+            print(f"found={'true' if item else 'false'}")
+            print(f"id={item['id'] if item else ''}")
+        else:
+            print(json.dumps(item, ensure_ascii=False, indent=2))
         return
 
     if a.cmd == "add":
@@ -347,7 +432,12 @@ def main(argv: list[str] | None = None) -> None:
         print(f"added '{a.id}' to {SCHEDULE_PATH.relative_to(ROOT)}")
         return
 
-    item = pick_next_item(sched, ledger, explicit_id=a.id)
+    slot = "any" if a.id else cadence_slot(sched, ledger)
+    if slot is None:
+        print("Weekly cadence: no build today (rest day or this week's quota is met).")
+        _append_step_summary("### Cloud Video Factory\n- Rest day under the weekly cadence (ADR 0009).")
+        return
+    item = pick_next_item(sched, ledger, explicit_id=a.id, fmt=slot)
     if item is None:
         print("No pending items in factory/schedule.json; nothing to build.")
         _append_step_summary("### Cloud Video Factory\n- Queue empty — add new briefs to `factory/schedule.json`.")

@@ -19,7 +19,10 @@ For each scene in `explainers/<id>/brief.json`:
    (never inside bottom 330px or right 150px), and keep the primary focal point inside the IG 4:5 profile crop (y 285–1635).
 4. Render a still near the scene's key moment: `python -m explainer still explainers/<id> --scene N --t <s>`
    and Read the PNG. Fix overflow, unreadable text, empty stage, clutter.
-5. If no template fits, write a new html template (preferred) per templates-howto.md, register it, test it.
+5. Every process/step-by-step VO gets a flow or diagram template (`flow_chain`, `system_arch`, `cycle_loop`,
+   `compare_split`, `list_reveal`, `neural_net`, `tokens_attention`, …); labels short, English tech words allowed.
+   Series/daily episodes are **canvas-only** (no blender — CI has no GPU) and must not add templates when unattended.
+6. If no template fits, write a new html template (preferred) per templates-howto.md, register it, test it.
 
 Finish with `python -m explainer validate explainers/<id>` and a table: scene | template | why it shows the VO.
 Don't change `voiceover`/`ost` — ask the scriptwriter (or note it) instead.

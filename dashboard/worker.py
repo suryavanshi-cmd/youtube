@@ -76,6 +76,21 @@ def tick(do_stats: bool = False) -> None:
                 except Exception as e:
                     db.x("UPDATE channel_stats SET error=? WHERE channel=?", (str(e)[:500], ch))
                     db.event("error", ch, f"stats: {e}")
+                growth_sync(ch)
+
+
+def growth_sync(channel: str) -> None:
+    """Once a day per channel: per-video analytics into growth/data/metrics.jsonl (spec 003). Never fatal."""
+    today = datetime.now(config.IST).date().isoformat()
+    if STATE.setdefault("growth_synced", {}).get(channel) == today:
+        return
+    try:
+        from growth import analytics_sync
+        res = analytics_sync.sync(channel)
+        STATE["growth_synced"][channel] = today
+        db.event("growth", channel, f"growth sync: {res['videos']} videos {'; '.join(res['notes'])[:300]}")
+    except Exception as e:
+        db.event("error", channel, f"growth sync: {e}"[:500])
 
 
 def run_forever(stop: threading.Event) -> None:
