@@ -1,0 +1,514 @@
+{
+  "id": "zero-to-ai-16-ai-eyes",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "डोळे नाहीत, तरी फोन चेहरा ओळखतो! | शून्य ते AI भाग १६: AI Vision #Shorts",
+  "description": "फेस अनलॉक, गॅलरी सर्च, Google Lens, शेतकऱ्याचं पीक-ॲप — AI फोटो ओळखतं कसं? फोटो = रांगोळीसारखे ठिपके (pixel) = अंक → रेषा → आकार → वस्तू. नियम कुणी लिहिले नाहीत: लाखो लेबल केलेल्या फोटोंवरून शिकलं (ImageNet), आणि २०१२ ला AlexNet ने स्पर्धा जिंकली. UPI चा QR स्कॅन मात्र AI नाही, ठरलेला नियम आहे.\nआकडे: ImageNet/ILSVRC २०१२ निकाल (टॉप-५ चूक सुमारे १५% vs सुमारे २६%), Google (Lens: दर महिन्याला अब्जावधी शोध), स्टॉप-साइन स्टिकर प्रयोग (Eykholt et al.), Gender Shades अभ्यास (२०१८), FAO (Plantix). (माहिती डिसेंबर २०२६ पर्यंतची)\n\nमालिका: शून्य ते AI — ० आणि १ पासून ChatGPT आणि AI डोळ्यांपर्यंत.\n\n#मराठी #AI #Marathi #AIVision #ComputerVision #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "AI Vision",
+    "Computer Vision",
+    "Google Lens",
+    "Face Unlock",
+    "ImageNet",
+    "Shorts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/ImageNet",
+    "https://en.wikipedia.org/wiki/AlexNet",
+    "https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf",
+    "https://arxiv.org/abs/1311.2901",
+    "https://blog.google/products/search/google-search-lens-october-2024-updates",
+    "https://blog.google/products-and-platforms/products/search/search-ai-transformation-2026/",
+    "https://blog.google/technology/ai/google-gemini-ai/",
+    "https://agritechobservatory.review.fao.org/en/plantix-crop-doctor",
+    "https://en.wikipedia.org/wiki/QR_code",
+    "https://arxiv.org/abs/1707.08945",
+    "https://proceedings.mlr.press/v81/buolamwini18a.html",
+    "https://www.media.mit.edu/projects/gender-shades/overview/"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "hook_burst",
+      "seconds": 3,
+      "ost": "डोळे नाहीत, तरी ओळख?",
+      "voiceover": "डोळे नाहीत… तरी फोन चेहरा ओळखतो!",
+      "spoken_voiceover": "डोळे नाहीत… तरी फोन चेहरा ओळखतो!",
+      "params": {
+        "big": "AI?",
+        "sub": "फोन चेहरा कसा ओळखतो?",
+        "icons": [
+          "phone",
+          "eye"
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      },
+      "voice_override": {
+        "rate": "+6%"
+      }
+    },
+    {
+      "name": "Everyday",
+      "template": "icon_grid",
+      "seconds": 11,
+      "ost": "रोजचं AI Vision",
+      "voiceover": "फेस अनलॉक. गॅलरीत ‘कुत्रा’ शोधा — कुत्र्यांचेच फोटो! Google च्या मते, Lens वर दर महिन्याला — अब्जावधी शोध! शेतकऱ्याचं पीक-ॲप. सगळीकडे एकच जादू — AI Vision!",
+      "spoken_voiceover": "फेस अनलॉक. गॅलरीत कुत्रा शोधा — कुत्र्यांचेच फोटो! गूगलच्या मते, लेन्सवर दर महिन्याला — अब्जावधी शोध! शेतकऱ्याचं पीक-ॲप. सगळीकडे एकच जादू — एआय व्हिजन!",
+      "params": {
+        "items": [
+          {
+            "icon": "lock",
+            "label": "फेस अनलॉक"
+          },
+          {
+            "icon": "image",
+            "label": "गॅलरी सर्च"
+          },
+          {
+            "icon": "search",
+            "label": "Google Lens"
+          },
+          {
+            "icon": "leaf",
+            "label": "पीक-ॲप"
+          }
+        ],
+        "cols": 2,
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Rangoli",
+      "template": "pixel_zoom",
+      "seconds": 10,
+      "ost": "फोटो = रांगोळीचे ठिपके",
+      "voiceover": "रांगोळी अगदी जवळून पाहा. फक्त ठिपके! फोटोही तसाच — लाखो छोटे ठिपके. त्यांना म्हणतात pixel. पण AI ला ठिपके तरी दिसतात?",
+      "spoken_voiceover": "रांगोळी अगदी जवळून पाहा. फक्त ठिपके! फोटोही तसाच — लाखो छोटे ठिपके. त्यांना म्हणतात पिक्सेल. पण एआयला ठिपके तरी दिसतात?",
+      "params": {
+        "res": "एक फोटो",
+        "total": "लाखो ठिपके (pixel)",
+        "rgb": [
+          255,
+          200,
+          61
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "OnlyNumbers",
+      "template": "compare_split",
+      "seconds": 10,
+      "ost": "AI ला फक्त अंक!",
+      "voiceover": "नाही! आपल्याला दिसतो कुत्रा. AI ला मिळतात फक्त अंक. प्रत्येक ठिपका म्हणजे रंगाचे अंक. भाग 1 आठवतो? सगळं अंकच!",
+      "spoken_voiceover": "नाही! आपल्याला दिसतो कुत्रा. एआयला मिळतात फक्त अंक. प्रत्येक ठिपका म्हणजे रंगाचे अंक. भाग एक आठवतो? सगळं अंकच!",
+      "params": {
+        "left": {
+          "title": "आपल्याला",
+          "icon": "eye",
+          "items": [
+            "कुत्रा",
+            "कान, शेपूट"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "AI ला",
+          "icon": "chart",
+          "items": [
+            "अंक… अंक…",
+            "फक्त तक्ता"
+          ],
+          "good": false
+        },
+        "vs": "VS",
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Edges",
+      "template": "quote_card",
+      "seconds": 10,
+      "ost": "पायरी १: रेषा",
+      "voiceover": "मग ओळखतं कसं? चित्र काढताना आपण आधी बाह्यरेषा काढतो. AI ची पहिली पायरी साधारण तेच करते. जिथे अंक अचानक बदलतो, तिथे कड!",
+      "spoken_voiceover": "मग ओळखतं कसं? चित्र काढताना आपण आधी बाह्यरेषा काढतो. एआयची पहिली पायरी साधारण तेच करते. जिथे अंक अचानक बदलतो, तिथे कड!",
+      "params": {
+        "text": "जिथे अंक अचानक बदलतो, तिथे कड!",
+        "highlight": [
+          "कड"
+        ],
+        "by": "पायरी १: रेषा शोधा",
+        "host": {
+          "mode": "half",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "LegoShapes",
+      "template": "flow_chain",
+      "seconds": 10,
+      "ost": "पायरी २: आकार",
+      "voiceover": "लेगो आठवा! छोटे ठोकळे जोडून चाक, मग गाडी. AI पण रेषा जोडून गोल, कोपरे बनवतो. मग कान, डोळा, नाक. पण ‘कुत्रा’ कधी कळतो?",
+      "spoken_voiceover": "लेगो आठवा! छोटे ठोकळे जोडून चाक, मग गाडी. एआय पण रेषा जोडून गोल, कोपरे बनवतो. मग कान, डोळा, नाक. पण कुत्रा कधी कळतो?",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "tool",
+            "label": "रेषा"
+          },
+          {
+            "icon": "target",
+            "label": "गोल, कोपरे"
+          },
+          {
+            "icon": "eye",
+            "label": "कान, डोळा, नाक"
+          },
+          {
+            "icon": "question",
+            "label": "मग?"
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "DogLayers",
+      "template": "neural_net",
+      "seconds": 9,
+      "ost": "पायरी ३: कुत्रा!",
+      "voiceover": "शेवटची पायरी: कान, डोळे, शेपूट एकत्र. उत्तर — बहुधा कुत्रा! या पायऱ्या म्हणजे भाग 5 च्या neural network चे थर!",
+      "spoken_voiceover": "शेवटची पायरी: कान, डोळे, शेपूट एकत्र. उत्तर — बहुधा कुत्रा! या पायऱ्या म्हणजे भाग पाचच्या न्यूरल नेटवर्कचे थर!",
+      "params": {
+        "layers": [
+          3,
+          5,
+          5,
+          2
+        ],
+        "inputs": [
+          "कान",
+          "डोळे",
+          "शेपूट"
+        ],
+        "outputs": [
+          "कुत्रा",
+          "मांजर"
+        ],
+        "backprop": false,
+        "loss": false,
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "ChildLearns",
+      "template": "host_talk",
+      "seconds": 8,
+      "ost": "नियम नाहीत, उदाहरणं!",
+      "voiceover": "हे नियम कुणी लिहिले? कुणीच नाही! लहान मूल ‘हा कुत्रा’ पुन्हा पुन्हा ऐकून शिकतं. AI पण तसंच!",
+      "spoken_voiceover": "हे नियम कुणी लिहिले? कुणीच नाही! लहान मूल हा कुत्रा पुन्हा पुन्हा ऐकून शिकतं. एआय पण तसंच!",
+      "params": {
+        "title": "नियम कुणी लिहिले?",
+        "sub": "लहान मूल शिकतं तसं",
+        "icons": [
+          "user",
+          "book"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "LabelledPhotos",
+      "template": "cycle_loop",
+      "seconds": 10,
+      "ost": "ImageNet: लाखो फोटो",
+      "voiceover": "ImageNet मध्ये लाखो फोटो, प्रत्येकावर नाव. अंदाज चुकला? थोडा सुधार. पुन्हा, पुन्हा! आणि एका वर्षी — मोठा धमाका!",
+      "spoken_voiceover": "इमेजनेटमध्ये लाखो फोटो, प्रत्येकावर नाव. अंदाज चुकला? थोडा सुधार. पुन्हा, पुन्हा! आणि एका वर्षी — मोठा धमाका!",
+      "params": {
+        "steps": [
+          "फोटो + नाव",
+          "AI चा अंदाज",
+          "चूक तपासा",
+          "थोडं सुधारा"
+        ],
+        "center": "शिकणं",
+        "center_icon": "brain",
+        "laps": 1.5,
+        "host": {
+          "mode": "corner",
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "AlexNet2012",
+      "template": "bar_chart",
+      "seconds": 11,
+      "ost": "२०१२: AI चा धमाका!",
+      "voiceover": "2012! फोटो ओळखण्याची मोठी स्पर्धा. दुसऱ्या नंबरची चूक — सुमारे 26 टक्के. AlexNet ची — फक्त 15 टक्के! तिथून सगळे याच वाटेने.",
+      "spoken_voiceover": "दोन हजार बारा! फोटो ओळखण्याची मोठी स्पर्धा. दुसऱ्या नंबरची चूक — सुमारे सव्वीस टक्के. अलेक्सनेटची — फक्त पंधरा टक्के! तिथून सगळे याच वाटेने.",
+      "params": {
+        "title": "२०१२ फोटो-स्पर्धा: चूक (टॉप-५)",
+        "bars": [
+          {
+            "label": "दुसरा नंबर",
+            "value": 26
+          },
+          {
+            "label": "AlexNet",
+            "value": 15
+          }
+        ],
+        "unit": "%",
+        "max": 30,
+        "highlight": 1,
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      },
+      "voice_override": {
+        "rate": "-3%"
+      }
+    },
+    {
+      "name": "AskPhoto",
+      "template": "flow_chain",
+      "seconds": 11,
+      "ost": "फोटो दाखवा, प्रश्न विचारा",
+      "voiceover": "आज तर फोटो दाखवून प्रश्न विचारता येतो! शेतकरी पानाचा फोटो काढतो — ॲप रोग सुचवतो. ChatGPT, Gemini पण फोटो वाचतात. पण अंतिम सल्ला — कृषी तज्ञाचाच!",
+      "spoken_voiceover": "आज तर फोटो दाखवून प्रश्न विचारता येतो! शेतकरी पानाचा फोटो काढतो — ॲप रोग सुचवतो. चॅटजीपीटी, जेमिनी पण फोटो वाचतात. पण अंतिम सल्ला — कृषी तज्ञाचाच!",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "leaf",
+            "label": "पानाचा फोटो"
+          },
+          {
+            "icon": "question",
+            "label": "हा रोग कोणता?"
+          },
+          {
+            "icon": "robot",
+            "label": "AI चा अंदाज"
+          },
+          {
+            "icon": "user",
+            "label": "तज्ञाचा सल्ला"
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "QRisNotAI",
+      "template": "compare_split",
+      "seconds": 10,
+      "ost": "QR ≠ AI",
+      "voiceover": "पण थांबा! UPI चा QR स्कॅन AI नाही. तो ठरलेल्या नियमाने वाचतो. कुत्रा ओळखणं मात्र शिकून! आणि असा हुशार AI… काही स्टिकरनी फसतो!",
+      "spoken_voiceover": "पण थांबा! यूपीआयचा क्यूआर स्कॅन एआय नाही. तो ठरलेल्या नियमाने वाचतो. कुत्रा ओळखणं मात्र शिकून! आणि असा हुशार एआय… काही स्टिकरनी फसतो!",
+      "params": {
+        "left": {
+          "title": "QR स्कॅन",
+          "icon": "rupee",
+          "items": [
+            "ठरलेला नियम",
+            "शिकणं नाही"
+          ],
+          "good": false
+        },
+        "right": {
+          "title": "कुत्रा ओळखणं",
+          "icon": "brain",
+          "items": [
+            "उदाहरणांतून शिकलेलं",
+            "हे AI Vision"
+          ],
+          "good": true
+        },
+        "vs": "≠",
+        "host": {
+          "mode": "corner",
+          "pose": "think"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "Limits",
+      "template": "list_reveal",
+      "seconds": 12,
+      "ost": "AI पण फसतो!",
+      "voiceover": "संशोधकांनी STOP बोर्डवर स्टिकर लावले. प्रयोगात AI ला वेगळाच बोर्ड वाटला! २०१८ च्या एका अभ्यासात, काही चेहऱ्यांवर जास्त चुका. आणि तुमचा चेहरा खाजगी आहे — परवानगी जपून द्या!",
+      "spoken_voiceover": "संशोधकांनी स्टॉप बोर्डवर स्टिकर लावले. प्रयोगात एआयला वेगळाच बोर्ड वाटला! दोन हजार अठराच्या एका अभ्यासात, काही चेहऱ्यांवर जास्त चुका. आणि तुमचा चेहरा खाजगी आहे — परवानगी जपून द्या!",
+      "params": {
+        "title": "AI पण चुकतो!",
+        "points": [
+          "STOP वर स्टिकर → गोंधळ (प्रयोग)",
+          "काही चेहऱ्यांवर जास्त चुका (२०१८ अभ्यास)",
+          "चेहरा = खाजगी माहिती"
+        ],
+        "icons": [
+          "cross",
+          "users",
+          "lock"
+        ],
+        "host": {
+          "mode": "half",
+          "pose": "explain"
+        }
+      },
+      "cues": []
+    },
+    {
+      "name": "Recap",
+      "template": "cheat_sheet",
+      "seconds": 10,
+      "ost": "अंक → रेषा → आकार → वस्तू",
+      "voiceover": "थोडक्यात: अंक, मग रेषा, मग आकार, मग वस्तू. डोळे नाहीत — फक्त अंक आणि गणित! तरी फोन चेहरा ओळखतो.",
+      "spoken_voiceover": "थोडक्यात: अंक, मग रेषा, मग आकार, मग वस्तू. डोळे नाहीत — फक्त अंक आणि गणित! तरी फोन चेहरा ओळखतो.",
+      "params": {
+        "title": "AI Vision: ४ पायऱ्या",
+        "badge": "SAVE",
+        "rows": [
+          {
+            "tag": "०१",
+            "title": "अंक",
+            "detail": "फोटो = ठिपके = अंक",
+            "icon": "chart"
+          },
+          {
+            "tag": "०२",
+            "title": "रेषा",
+            "detail": "अंक बदलतो, तिथे कड",
+            "icon": "tool"
+          },
+          {
+            "tag": "०३",
+            "title": "आकार",
+            "detail": "गोल, कान, डोळा",
+            "icon": "eye"
+          },
+          {
+            "tag": "०४",
+            "title": "वस्तू",
+            "detail": "बहुधा कुत्रा!",
+            "icon": "check"
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 10,
+      "ost": "भाग १६ ✔ पुढे: AI चं खोटं!",
+      "voiceover": "भाग 16 संपला! पुढच्या भागात — AI खोटं का बोलतं? Subscribe करा, Like ठोका, Follow करा — पुढचा भाग miss केलात, तर regret पक्का!",
+      "spoken_voiceover": "भाग सोळा संपला! पुढच्या भागात — एआय खोटं का बोलतं? सबस्क्राइब करा, लाइक ठोका, फॉलो करा — पुढचा भाग मिस केलात, तर रिग्रेट पक्का!",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग १६: AI चे डोळे",
+        "icons": [
+          "eye",
+          "image",
+          "brain"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      }
+    }
+  ]
+}
