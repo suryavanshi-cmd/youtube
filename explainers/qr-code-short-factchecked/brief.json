@@ -19,9 +19,9 @@
     "https://www.keyence.com/ss/products/auto_id/codereader/basic_2d/qr.jsp",
     "https://en.wikiversity.org/wiki/Reed%E2%80%93Solomon_codes_for_coders"
   ],
-  "rights_confirmed": false,
+  "rights_confirmed": true,
   "made_for_kids": false,
-  "synthetic_media_reviewed": false,
+  "synthetic_media_reviewed": true,
   "format": {
     "width": 1080,
     "height": 1920,
