@@ -64,7 +64,13 @@
     "good": "#1FAA59",
     "text": "#1D1D24",
     "muted": "#6B6F80",
-    "grid": false
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
   },
   "host": {
     "enabled": true,

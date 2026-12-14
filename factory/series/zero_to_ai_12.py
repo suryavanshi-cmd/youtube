@@ -11,6 +11,8 @@ import copy
 import json
 from pathlib import Path
 
+from explainer.brief import NEW_BRIEF_CAMERA
+
 CONFIRMED = False  # owner's yes on rights + synthetic-media disclosure (set only when they say so)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,6 +20,7 @@ ID = "zero-to-ai-12-inference-engines"
 base = json.loads((ROOT / "explainers/zero-to-ai-06-chatgpt/brief.json").read_text(encoding="utf-8"))
 COMMON = {k: copy.deepcopy(base[k]) for k in ["channel", "language", "kind", "made_for_kids", "format", "theme",
                                               "host", "captions", "music"]}
+COMMON["theme"]["camera"] = dict(NEW_BRIEF_CAMERA)  # bigger, zoomed-in canvas visuals (owner default)
 COMMON["voice"] = {"provider": "google", "voice": "mr-IN-Chirp3-HD-Charon", "model": "", "rate": "+10%",
                    "pitch": "+0Hz", "lead": 0.15, "tail": 0.25}
 COMMON["format"]["max_seconds"] = 180

@@ -438,7 +438,7 @@
     const wide = W > H;
     const s = wide
       ? (full ? 1.35 * (H / 1080) : half ? 1.48 * (H / 1080) : 0.85 * (H / 1080))
-      : (full ? 1.75 : half ? 2.15 : 0.8);
+      : (full ? 1.75 : half ? 2.15 : 0.8 * (h.scale > 0 ? h.scale : 1));
     const fx = full
       ? W / 2
       : wide
@@ -566,6 +566,50 @@
     }
   }
 
+
+  // ---------- opt-in camera: fill the safe stage + slow push-in (theme.camera / params.camera) ----------
+  // {fill:true, zoom:1.08, max_scale:2.4, host_scale:0.62, box:[x,y,w,h], focus:[x,y]}.  Portrait only.
+  function cameraCfg(theme, p, hostMode) {
+    if (W > H) return null;
+    const sc = p && p.camera;
+    if (sc === false || (sc && sc.fill === false)) return null;
+    const cfg = Object.assign({}, theme.camera || {}, sc && typeof sc === 'object' ? sc : {});
+    if (!cfg.fill && !cfg.zoom) return null;
+    if (hostMode === 'full' || hostMode === 'half') return null;
+    const corner = hostMode === 'corner';
+    const box = cfg.box || [60, 330, 870, corner ? 900 : 1050];
+    return { fill: !!cfg.fill, zoom: Math.max(1, Number(cfg.zoom || 1)), maxScale: Number(cfg.max_scale || 2.4), box, focus: cfg.focus || null, hostScale: corner ? Number(cfg.host_scale || 0) : 0 };
+  }
+  /** union of the non-transparent bounds of the template at a few moments (what the VO eventually shows) */
+  function measureBounds(tpl, p, state, dur, start, stage) {
+    const g = makeG(lctx); g.stage = stage;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const f of [0.4, 0.7, 0.97]) {
+      lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.clearRect(0, 0, W, H); GT = start + dur * f;
+      g.cam = { x: stage.cx, y: stage.cy, zoom: 1 };
+      try { tpl.render(g, dur * f, dur, p, state); } catch (e) { continue; }
+      const d = lctx.getImageData(0, 0, W, H).data, st = 3;
+      for (let y = 0; y < H; y += st) for (let x = 0; x < W; x += st) {
+        if (d[(y * W + x) * 4 + 3] > 40) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+    }
+    lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.clearRect(0, 0, W, H);
+    return x1 > x0 && y1 > y0 ? { x0, y0, x1, y1 } : null;
+  }
+  /** layer -> screen affine at local time t: scale k about the bounds centre, which maps to the box centre */
+  function cameraAt(cam, t, dur) {
+    const b = cam.bounds, [bx, by, bw, bh] = cam.cfg.box;
+    const w = Math.max(40, b.x1 - b.x0), h = Math.max(40, b.y1 - b.y0);
+    let k0 = cam.cfg.fill ? clamp(Math.min(bw / w, bh / h), 0.5, cam.cfg.maxScale) : 1;
+    const z = cam.cfg.zoom;
+    const k = k0 * lerp(1 / z, 1, prog(t, 0, dur, E.linear));
+    const sx = (b.x0 + b.x1) / 2, sy = (b.y0 + b.y1) / 2;
+    const f = cam.cfg.focus; // optional: drift the push-in toward a layer point
+    const fk = f ? prog(t, 0, dur, E.inOutCubic) * 0.5 : 0;
+    const ox = f ? (f[0] - sx) * fk : 0, oy = f ? (f[1] - sy) * fk : 0;
+    return { k, tx: bx + bw / 2 - ox * k, ty: by + bh / 2 - oy * k, sx, sy };
+  }
+
   // ---------- public API ----------
   const MX = {
     W, H, ICONS, E,
@@ -620,6 +664,13 @@
       const g = makeG(lctx);
       g.stage = stageFor(cur.hostMode, tpl, cur.host.side);
       cur.state = tpl.init ? tpl.init(g, p, cur.dur) : {};
+      cur.camera = null;
+      const ccfg = cameraCfg(theme, p, cur.hostMode);
+      if (ccfg) {
+        if (ccfg.hostScale && !(cur.host.scale > 0)) cur.host.scale = ccfg.hostScale;
+        const bounds = ccfg.fill ? measureBounds(tpl, p, cur.state, cur.dur, start, g.stage) : { x0: g.stage.x, y0: g.stage.y, x1: g.stage.x + g.stage.w, y1: g.stage.y + g.stage.h };
+        if (bounds) cur.camera = { cfg: ccfg, bounds };
+      }
       return { start, dur: cur.dur, total };
     },
     frame(t) {
@@ -633,14 +684,16 @@
       const cam = g.cameraAt(p.cam, t, dur, g.stage);
       g.cam = cam;
       lctx.save();
-      if (p.cam && (Math.abs(cam.zoom - 1) > 0.01 || Math.abs(cam.x - g.stage.cx) > 1 || Math.abs(cam.y - g.stage.cy) > 1)) {
+      const camx = cur.camera ? cameraAt(cur.camera, t, dur) : null;
+      if (camx) { lctx.translate(camx.tx, camx.ty); lctx.scale(camx.k, camx.k); lctx.translate(-camx.sx, -camx.sy); }
+      else if (p.cam && (Math.abs(cam.zoom - 1) > 0.01 || Math.abs(cam.x - g.stage.cx) > 1 || Math.abs(cam.y - g.stage.cy) > 1)) {
         lctx.beginPath(); lctx.rect(g.stage.x - 45, g.stage.y - 45, g.stage.w + 90, g.stage.h + 90); lctx.clip();
         lctx.translate(g.stage.cx, g.stage.cy); lctx.scale(cam.zoom, cam.zoom); lctx.translate(-cam.x, -cam.y);
       }
       tpl.render(g, t, dur, p, state);
       lctx.restore();
       const wide = W > H;
-      const nonFluidCorner = (cur.hostMode === 'corner' || cur.hostMode === 'half') && !tpl.fluid;
+      const nonFluidCorner = (cur.hostMode === 'corner' || cur.hostMode === 'half') && !tpl.fluid && !camx;
       const targetStage = wide && nonFluidCorner ? stageFor(cur.hostMode, { fluid: true }, cur.host.side) : STAGE_CORNER;
       const shrink = nonFluidCorner ? (wide ? STAGE_CORNER.w / STAGE_FULL.w : STAGE_CORNER.h / STAGE_FULL.h) : 1;
       // host (cartoon presenter) on its own layer
@@ -654,6 +707,7 @@
             if (wide) { ax = targetStage.cx + (ax - STAGE_FULL.cx) * shrink; ay = targetStage.cy + (ay - STAGE_FULL.cy) * shrink; }
             else { ax = W / 2 + (ax - W / 2) * shrink; ay = STAGE_FULL.y + (ay - STAGE_FULL.y) * shrink; }
           }
+          if (camx) { ax = camx.tx + (ax - camx.sx) * camx.k; ay = camx.ty + (ay - camx.sy) * camx.k; }
           h = Object.assign({}, h, { pose: 'point', at: [ax, ay] });
         }
         if (h.points && h.points.length) { const pt = h.points.filter((q) => q[0] <= t).pop(); if (pt) h = Object.assign({}, h, { pose: 'point', at: [pt[1], pt[2]] }); }

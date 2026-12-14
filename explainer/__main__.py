@@ -170,7 +170,8 @@ def cmd_new(a):
                   "key": "G major" if a.channel == "marathi_sense" else "A minor",
                   "mood": "calm" if wide else ("playful" if a.channel == "marathi_sense" else "pulse"), "volume": 0.22},
         "theme": {"style": "cartoon", "bg": "#FFFFFF", "ink": "#1D1D24", "primary": "#2F6BFF", "accent": "#FF7A1A",
-                  "good": "#1FAA59", "text": "#1D1D24", "muted": "#6B6F80", "grid": False} if a.channel == "marathi_sense" else {"bg": "#05070D"},
+                  "good": "#1FAA59", "text": "#1D1D24", "muted": "#6B6F80", "grid": False,
+                  **({} if wide else {"camera": dict(B.NEW_BRIEF_CAMERA)})} if a.channel == "marathi_sense" else {"bg": "#05070D"},
         "host": {"enabled": a.channel == "marathi_sense", "name": "Gappu", "mode": "half", "side": "left", "shirt": "#FF7A1A"},
         "captions": {"enabled": True, "max_chars": 26 if wide else 15, "karaoke": True, "ost": True},
         "scenes": [

@@ -83,5 +83,16 @@ class FactoryTests(unittest.TestCase):
         self.assertEqual(wide_llm.format.max_seconds, 900.0)
         self.assertNotIn("#Shorts", wide_llm.title)
 
+    def test_new_portrait_cartoon_briefs_get_camera_wide_do_not(self):
+        from explainer.brief import NEW_BRIEF_CAMERA
+        from factory.strategies import STRATEGIES, make_brief
+        strat = next(iter(STRATEGIES))
+        kw = dict(strategy=strat, title="t", description="d", sources=["https://example.com"], scenes=[])
+        tall = make_brief("cam-tall", **kw)
+        self.assertEqual(tall["theme"].get("camera"), NEW_BRIEF_CAMERA)
+        wide = make_brief("cam-wide", aspect="16:9", **kw)
+        self.assertNotIn("camera", wide["theme"])
+
+
 if __name__ == "__main__":
     unittest.main()

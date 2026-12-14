@@ -71,6 +71,10 @@ class Music(BaseModel):
     duck: bool = True
 
 
+# Camera that new portrait cartoon briefs start with (`explainer new`, factory). Existing briefs keep {} (no camera).
+NEW_BRIEF_CAMERA: dict = {"fill": True, "zoom": 1.08, "max_scale": 2.4, "host_scale": 0.62}
+
+
 class Theme(BaseModel):
     style: Literal["neon", "cartoon"] = "neon"  # cartoon = white paper, ink outlines, hand-drawn wobble
     ink: str = "#1D1D24"  # outline / text colour in cartoon style
@@ -81,6 +85,9 @@ class Theme(BaseModel):
     text: str = "#F4F6FB"
     muted: str = "#7C8BA6"
     grid: bool = True
+    # opt-in camera (runtime.js cameraFor): {"fill": true, "zoom": 1.08, "host_scale": 0.6, "max_scale": 2.4}
+    # scene params.camera overrides it (False/{"fill": false} turns it off for one scene)
+    camera: dict = {}
 
     @model_validator(mode="after")
     def _hex(self) -> "Theme":
