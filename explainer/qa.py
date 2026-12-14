@@ -61,6 +61,15 @@ def contact_sheet(imgs: list[Path], out: Path, cols: int = 6, wide: bool = False
     return out
 
 
+def phone_sheet(video: Path, out: Path, every: float = 3.0, cols: int = 6, rows: int = 4) -> Path:
+    """Phone test: one frame every `every` s at 360 px wide, tiled. Faces, the main object and the key action must
+    read at this size (idea credited to github.com/chaitanya7517/yt-agents QA agent; our own implementation)."""
+    vf = f"fps=1/{every:g},scale=360:-2,tile={cols}x{rows}"
+    subprocess.run([ffmpeg_bin(), "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-vf", vf,
+                    "-frames:v", "1", "-q:v", "3", str(out)], check=True)
+    return out
+
+
 def run(brief: Brief, timing: dict, log=print) -> dict:
     video = out_video(brief.id)
     if not video.exists():
@@ -135,6 +144,7 @@ def run(brief: Brief, timing: dict, log=print) -> dict:
     imgs = frames(video, timing, qd, wide=wide)
     rep["contact_sheet"] = str(contact_sheet(imgs, qd / "contact.jpg", wide=wide))
     rep["frames"] = [str(p) for p in imgs]
+    rep["phone_sheet"] = str(phone_sheet(video, qd / "phone.jpg", every=max(3.0, dur / 24)))
     rep["ok"] = not rep["errors"]
     (qd / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
     return rep

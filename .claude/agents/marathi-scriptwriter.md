@@ -23,7 +23,10 @@ Write/update `explainers/<id>/brief.json` (create with `python -m explainer new 
 - **Last Scene (Loop & Funnel):** Callback directly to Scene 1's opening words so the Short loops seamlessly (driving >100% APV), or point to the full deep-dive video.
 - Leave `engine`/`template`/`params` as placeholders (`"html"`, `"quote_card"`, `{"text": "<ost>"}`) if the
   scene-director hasn't run; never delete existing visual choices when only rewording.
-- `title` ≤ 100 chars, front-loaded Marathi curiosity hook in the first 50 chars, ends with `#Shorts`; `description` 2–3 Marathi lines + hashtags; 5–10 `tags`.
+- **Packaging (docs/HOOKS.md):** write 5 hooks from different formulas, score them, open Scene 1 with the best (≥ 7/10);
+  write 10 titles (2 per angle) and 2 thumbnail ideas into `explainers/<id>/packaging.json`, then run
+  `python -m growth package explainers/<id>` and fix its warnings. Use the top phrase from `growth/data/keywords.md` if present.
+- `title` ≤ 100 chars (aim ≤ 60 for the phone feed), front-loaded Marathi curiosity hook in the first 50 chars, ends with `#Shorts`; `description` 2–3 Marathi lines + hashtags; 5–10 `tags`.
 - `sources`: every https URL used in research.md that supports a claim in the VO.
 - Keep `rights_confirmed` / `synthetic_media_reviewed` false unless the user confirmed them.
 

@@ -17,6 +17,21 @@ Spec: `specs/003-growth-engine/spec.md` · Decision: `docs/decisions/0009-qualit
 5. **Gate**: `python -m growth gate explainers/<id>` — BLOCK stops the dashboard's public/unlisted/schedule Approve.
 6. **Register** what went public: `python -m growth register <id> marathi_sense --format longform --published 2026-12-20 --youtube-id XXX --minutes 13`.
 
+## Research and packaging (spec 004)
+| Command | What | Runs |
+|---|---|---|
+| `growth outliers --query Q` / `--handle @h` | competitor videos far above **their own** channel median (lift) → `growth/data/outliers.md` + topic stubs | Mac (OAuth) |
+| `growth lift` / `report` → `lift` | our own videos ranked by lift per format | anywhere |
+| `growth keywords --seed S` | real search phrases from YouTube suggestions → `keywords.md`; put the winner in the title's first 40 chars | Mac (network) |
+| `growth package explainers/<id>` | hook / title / thumbnail rules from `docs/HOOKS.md` (WARN only) using `packaging.json` | anywhere |
+| `growth poll <youtube_id> --option A --option B` | counts next-part votes in comments (read-only) → `polls.jsonl` | Mac (OAuth) |
+`explainer qa` also writes `qa/phone.jpg` (360 px phone test).
+
+Credit: these ideas come from the public repo github.com/chaitanya7517/yt-agents (outlier lift, search suggestions,
+hook/title/thumbnail rules, next-episode poll, QA phone test). It has no licence file, so nothing was copied: the
+code and the Marathi rules are our own. Not taken from it: autopilot publishing, Instagram posting, comment posting,
+Gemini image generation and multi-channel production (they conflict with ADR 0009 or our owner-approval rule).
+
 ## What each check enforces
 | Area | BLOCK | WARN |
 |---|---|---|

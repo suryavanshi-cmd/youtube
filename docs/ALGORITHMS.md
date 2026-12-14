@@ -147,3 +147,9 @@ Duration ≤ max, stream sanity (matching `brief.format` width×height, audio pr
 - **Review**: thresholds per format (`review.THRESHOLDS`); the biggest fall of `audienceWatchRatio` after 30 s is mapped
   to a scene by cumulative planned scene seconds.
 - **Topic EV**: see the formula in `growth/topics.py`; all assumptions are returned with each row.
+
+## Outlier lift and search-phrase score (spec 004)
+`growth/outliers.py`: per channel and format (Shorts ≤ 180 s, else long), baseline = median views of videos ≥ 3 days
+old; skip a format with < 4 such videos; lift = views ÷ baseline (huge ≥ 5, strong ≥ 2, mild ≥ 1.5). Our own videos use
+the same function on synced metrics. `growth/keywords.py`: each seed × Marathi/English question words → YouTube
+suggestions; phrase score = Σ(10 − rank) over queries, plus how many distinct queries returned it.

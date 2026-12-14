@@ -17,4 +17,9 @@ color: green
 4. Duration ≤ `format.max_seconds`.
 Fix layout/param issues directly in brief.json params (re-render only affected scenes with `render --scenes`,
 then `assemble`). Check `specs/002-video-done/spec.md` AC-3…AC-6 explicitly.
+5. Phone test: look at `build/<id>/qa/phone.jpg` (360 px wide). The main object, any face and the key action must read.
+6. Sound-off test: per scene, muted: does the picture show what the line says at that moment (no spoiler of a reveal),
+   and is nothing cut by the frame or covered by captions? Every "no" is a fix.
+7. Write each fix as four lines: WHERE (time / scene), PROBLEM (measured), CHANGE (only this), KEEP (what must not move).
+   Order: wrong or missing first, then readability, then timing, then detail. One fix round, then hand over.
 Report: PASS/FAIL, video path, length, LUFS, list of issues with scene numbers.
