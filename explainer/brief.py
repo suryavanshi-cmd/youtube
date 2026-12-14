@@ -72,6 +72,10 @@ class Music(BaseModel):
     duck: bool = True
 
 
+# Camera that new portrait cartoon briefs start with (`explainer new`, factory). Existing briefs keep {} (no camera).
+NEW_BRIEF_CAMERA: dict = {"fill": True, "zoom": 1.08, "max_scale": 2.4, "host_scale": 0.62}
+
+
 class Theme(BaseModel):
     style: Literal["neon", "cartoon", "archive"] = "neon"  # cartoon = white paper, ink outlines, hand-drawn wobble;
     # archive = paper/void canvases, 3 colours, 12fps boil, grain, hard cuts (docs/styles/ARCHIVE_STYLE.md)
