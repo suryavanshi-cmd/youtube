@@ -1,12 +1,14 @@
-"""Zero-Mac cloud video factory scheduler: pick next brief -> validate -> build -> QA -> R2 -> YouTube PRIVATE draft.
+"""Video factory scheduler: pick next brief -> validate -> build -> QA -> R2 -> policy gate -> YouTube upload.
 
 Runs once a day in GitHub Actions; `cadence` in schedule.json decides whether today builds a Short, the weekly
 long-form lesson, or nothing (ADR 0009: 1 lesson + 3-5 Shorts a week, chosen by Gaurav 2026-12-14). Designed to run unattended in GitHub Actions (ubuntu-latest) or via a
 Cloudflare Worker Cron triggering GitHub `workflow_dispatch`.
 
 Safety invariants:
-- NEVER passes `--privacy public`, `--privacy unlisted`, `--publish-at`, or `--approve-publish`.
-- Every YouTube upload is strictly `--privacy private` so the owner reviews and publishes in YouTube Studio.
+- NEVER passes `--privacy public` or `--privacy unlisted`: a video is never public at upload time.
+- With `publish.mode: "scheduled_public"` (ADR 0013, Gaurav 2026-12-14) a video that passed QA and the growth policy
+  gate is uploaded private with `--publish-at` (first 18:00 IST >= 24 h later), so the owner can cancel in Studio.
+  Gate BLOCK, a silent build or any other mode -> plain private draft.
 - Aborts before R2/YouTube upload if `validate` or `qa` fails.
 - Deduplicates via `factory/published_ledger.json` so the same brief ID is never built/uploaded twice.
 
@@ -36,6 +38,9 @@ LEDGER_PATH = ROOT / "factory" / "published_ledger.json"
 
 # YouTube Data API: 10,000 units/day per project, videos.insert costs 1,600 -> at most 6 uploads a day.
 DEFAULT_YOUTUBE_DAILY_CAP = 6
+
+# Ledger statuses that mean "this video was built" (dedupe, cadence, one build a day).
+BUILT_STATUSES = ("uploaded_private", "scheduled_public", "archived_r2", "completed")
 
 YT_WATCH_RE = re.compile(r"https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{6,})")
 
@@ -71,7 +76,7 @@ def completed_ids(ledger: dict[str, Any]) -> set[str]:
     return {
         str(e["id"])
         for e in ledger.get("entries", [])
-        if e.get("status") in ("uploaded_private", "archived_r2", "completed")
+        if e.get("status") in BUILT_STATUSES
     }
 
 
@@ -131,9 +136,9 @@ def cadence_slot(schedule: dict[str, Any], ledger: dict[str, Any], now: datetime
             at = datetime.fromisoformat(str(e.get("built_at", "")).replace("Z", "+00:00")).astimezone(IST)
         except ValueError:
             continue
-        if at.date() == today and e.get("status") in ("uploaded_private", "archived_r2", "completed"):
+        if at.date() == today and e.get("status") in BUILT_STATUSES:
             return None  # one build per day, even if a second trigger (e.g. the Cloudflare worker) fires
-        if at >= week_start and e.get("status") in ("uploaded_private", "archived_r2", "completed"):
+        if at >= week_start and e.get("status") in BUILT_STATUSES:
             built[item_format({"id": e.get("id"), "brief": e.get("brief"), "format": e.get("format")})] += 1
     if day in cad.get("longform_days", []) and built["longform"] < int(cad.get("longform_per_week", 1)):
         return "longform"
@@ -180,6 +185,58 @@ def _run_cmd(cmd: list[str], *, env: dict[str, str] | None = None) -> subprocess
     if res.returncode != 0:
         raise RuntimeError(f"Command failed (exit {res.returncode}): {' '.join(cmd)}")
     return res
+
+
+def publish_time(schedule: dict[str, Any], now: datetime | None = None) -> datetime:
+    """First `publish.time_ist` (default 18:00 IST) at least `cancel_window_hours` (default 24) after now (UTC)."""
+    pub = schedule.get("publish") or {}
+    hh, mm = (int(x) for x in str(pub.get("time_ist", "18:00")).split(":"))
+    earliest = (now or datetime.now(timezone.utc)).astimezone(IST) + timedelta(hours=float(pub.get("cancel_window_hours", 24)))
+    t = earliest.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    if t < earliest:
+        t += timedelta(days=1)
+    return t.astimezone(timezone.utc)
+
+
+def publish_plan(schedule: dict[str, Any], gate: dict[str, Any] | None, voice_provider: str,
+                 now: datetime | None = None) -> dict[str, Any]:
+    """Decide private vs scheduled public (spec 006). Returns {"mode", "publish_at", "reason"}."""
+    mode = (schedule.get("publish") or {}).get("mode", "private")
+    if mode != "scheduled_public":
+        return {"mode": "private", "publish_at": None, "reason": f"publish.mode is {mode!r}"}
+    if (voice_provider or "").lower() == "none":
+        return {"mode": "private", "publish_at": None, "reason": "silent build (voice provider none) is a preview only"}
+    if not gate or gate.get("status") not in ("PASS", "WARN"):
+        why = "; ".join((gate or {}).get("block", [])) or "policy gate did not run"
+        return {"mode": "private", "publish_at": None, "reason": f"policy gate {(gate or {}).get('status', 'missing')}: {why}"}
+    at = publish_time(schedule, now)
+    return {"mode": "scheduled_public", "publish_at": at.strftime("%Y-%m-%dT%H:%M:%SZ"), "reason": f"gate {gate['status']}"}
+
+
+def run_policy_gate(brief_dir: Path, ledger: dict[str, Any], now: datetime | None = None) -> dict[str, Any]:
+    """growth policy gate for one brief folder; any crash counts as BLOCK (fail closed)."""
+    now = now or datetime.now(timezone.utc)
+    recent = 0
+    for e in ledger.get("entries", []):
+        try:
+            t = datetime.strptime(str(e.get("publish_at") or ""), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if abs((t - now).total_seconds()) < 86400:
+            recent += 1
+    try:
+        from growth.policy import gate_brief_dir
+        return gate_brief_dir(brief_dir, root=ROOT, public_last_24h=recent).to_dict()
+    except Exception as exc:  # noqa: BLE001
+        return {"status": "BLOCK", "block": [f"gate error: {str(exc)[:200]}"], "warn": [], "pass": []}
+
+
+def build_upload_args(meta_path: Path, *, channel: str | None = None, publish_at: str | None = None) -> list[str]:
+    """upload.py args from videos/<id>.json: private, or private + publishAt (scheduled public) when publish_at is set."""
+    args = build_private_upload_args(meta_path, channel=channel)
+    if publish_at:
+        args += ["--publish-at", publish_at, "--approve-publish", "--synthetic-media"]
+    return args
 
 
 def build_private_upload_args(meta_path: Path, *, channel: str | None = None) -> list[str]:
@@ -320,7 +377,7 @@ def run_item(
     elif not skip_r2:
         print(f"[r2] skipped (missing env: {', '.join(r2_missing)})", flush=True)
 
-    # 6. Upload directly to YouTube Studio as a PRIVATE draft (never public/unlisted/scheduled)
+    # 6. Upload to YouTube: scheduled public if the policy gate passes (spec 006), else a PRIVATE draft
     yt_channel = entry["channel"]
     yt_env_key = f"{yt_channel.upper()}_YOUTUBE_TOKEN_JSON" if yt_channel != "marathi_sense" else "YOUTUBE_TOKEN_JSON"
     has_yt_token = bool(os.environ.get(yt_env_key) or (yt_channel == "marathi_sense" and (ROOT / "token.json").is_file()))
@@ -329,7 +386,13 @@ def run_item(
         print(f"[youtube] skipped: {cap} uploads in the last 24 h (API quota); the MP4 is in R2 and the run artifact.", flush=True)
         entry["youtube_deferred"] = True
     elif not skip_youtube and has_yt_token:
-        up_args = build_private_upload_args(meta_path, channel=yt_channel)
+        gate = run_policy_gate(brief_dir, ledger)
+        plan = publish_plan(schedule, gate, env.get("MX_VOICE_PROVIDER", ""))
+        entry["gate"] = gate.get("status")
+        if gate.get("block"):
+            entry["gate_block"] = gate["block"][:5]
+        print(f"[publish] {plan['mode']} ({plan['reason']})", flush=True)
+        up_args = build_upload_args(meta_path, channel=yt_channel, publish_at=plan["publish_at"])
         up_res = _run_cmd(up_args, env=env)
         m = YT_WATCH_RE.search(up_res.stdout or "")
         if m:
@@ -337,7 +400,11 @@ def run_item(
             entry["youtube_id"] = yt_id
             entry["youtube_url"] = f"https://www.youtube.com/watch?v={yt_id}"
             entry["studio_url"] = f"https://studio.youtube.com/video/{yt_id}/edit"
-        entry["status"] = "uploaded_private"
+        if plan["publish_at"]:
+            entry["status"] = "scheduled_public"
+            entry["publish_at"] = plan["publish_at"]
+        else:
+            entry["status"] = "uploaded_private"
     elif not skip_youtube:
         print(f"[youtube] skipped ({yt_env_key} not set)", flush=True)
 
@@ -351,7 +418,8 @@ def run_item(
             f"- **Status:** `{entry['status']}`",
             f"- **Channel:** `{entry['channel']}` · **Voice:** `{entry['voice_provider']}:{entry['voice']}`",
             f"- **Duration / Loudness:** `{qa_report.get('seconds')}s` · `{qa_report.get('lufs')} LUFS`",
-            f"- **YouTube Studio (Private Draft):** {entry['studio_url'] or 'not uploaded'}",
+            f"- **YouTube Studio:** {entry['studio_url'] or 'not uploaded'}"
+            + (f" (public at {entry['publish_at']} UTC; cancel in Studio before then)" if entry.get("publish_at") else " (private draft)"),
             f"- **Cloudflare R2 MP4:** {entry['r2_url'] or 'not configured'}",
         ])
     )

@@ -119,6 +119,122 @@ class CloudSchedulerTests(unittest.TestCase):
         self.assertFalse(cs.youtube_cap_reached({}, {"entries": recent[:5]}, now=now))
         self.assertFalse(cs.youtube_cap_reached({"youtube_daily_cap": 7}, {"entries": recent}, now=now))
 
+    # ---- spec 006: scheduled public publishing ----
+    def test_publish_time_first_18_ist_after_24h(self):  # AC-2
+        from datetime import datetime, timezone
+        sched = {"publish": {"mode": "scheduled_public"}}
+        # 09:00 IST Tue (03:30 UTC) -> earliest Wed 09:00 IST -> Wed 18:00 IST = 12:30 UTC
+        t = cs.publish_time(sched, datetime(2026, 12, 15, 3, 30, tzinfo=timezone.utc))
+        self.assertEqual(t, datetime(2026, 12, 16, 12, 30, tzinfo=timezone.utc))
+        # 20:00 IST -> earliest next day 20:00 -> 18:00 the day after
+        t = cs.publish_time(sched, datetime(2026, 12, 15, 14, 30, tzinfo=timezone.utc))
+        self.assertEqual(t, datetime(2026, 12, 17, 12, 30, tzinfo=timezone.utc))
+        t = cs.publish_time({"publish": {"time_ist": "07:15", "cancel_window_hours": 2}},
+                            datetime(2026, 12, 15, 0, 0, tzinfo=timezone.utc))  # 05:30 IST +2h = 07:30 -> next 07:15
+        self.assertEqual(t, datetime(2026, 12, 16, 1, 45, tzinfo=timezone.utc))
+
+    def test_publish_plan_gate_mode_and_silent(self):  # AC-1, AC-3, AC-4
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 15, 3, 30, tzinfo=timezone.utc)
+        on = {"publish": {"mode": "scheduled_public"}}
+        for st in ("PASS", "WARN"):
+            p = cs.publish_plan(on, {"status": st}, "google", now)
+            self.assertEqual((p["mode"], p["publish_at"]), ("scheduled_public", "2026-12-16T12:30:00Z"))
+        p = cs.publish_plan(on, {"status": "BLOCK", "block": ["too similar"]}, "google", now)
+        self.assertEqual((p["mode"], p["publish_at"]), ("private", None))
+        self.assertIn("too similar", p["reason"])
+        self.assertEqual(cs.publish_plan(on, None, "google", now)["mode"], "private")
+        self.assertEqual(cs.publish_plan(on, {"status": "PASS"}, "none", now)["mode"], "private")
+        self.assertEqual(cs.publish_plan({}, {"status": "PASS"}, "google", now)["mode"], "private")
+        self.assertEqual(cs.publish_plan({"publish": {"mode": "private"}}, {"status": "PASS"}, "google", now)["mode"], "private")
+
+    def test_upload_args_scheduled_vs_private(self):  # AC-1, AC-5
+        with tempfile.TemporaryDirectory() as td:
+            meta = Path(td) / "v.json"
+            meta.write_text(json.dumps({"file": "videos/v.mp4", "title": "T"}), encoding="utf-8")
+            priv = cs.build_upload_args(meta)
+            self.assertNotIn("--publish-at", priv)
+            self.assertNotIn("--approve-publish", priv)
+            sch = cs.build_upload_args(meta, publish_at="2026-12-16T12:30:00Z")
+            self.assertEqual(sch[sch.index("--publish-at") + 1], "2026-12-16T12:30:00Z")
+            self.assertIn("--approve-publish", sch)
+            self.assertIn("--synthetic-media", sch)
+            self.assertEqual(sch[sch.index("--privacy") + 1], "private")
+            self.assertNotIn("public", [a for a in sch if a.startswith("--privacy")])
+
+    def test_upload_py_synthetic_flag_and_approval(self):  # AC-5
+        import argparse
+        import upload
+        from datetime import datetime, timedelta, timezone
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "v.mp4"
+            f.write_bytes(b"x")
+            later = (datetime.now(timezone.utc) + timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            base = dict(file=str(f), title="T", description="", tags=[], category="27", privacy="private",
+                        publish_at=later, made_for_kids=False, channel=None)
+            with self.assertRaises(ValueError):
+                upload.upload(argparse.Namespace(**base, approve_publish=False, synthetic_media=True))
+            seen = {}
+            def _auth(channel=None):
+                yt = mock.MagicMock()
+                def _insert(part, body, media_body):
+                    seen.update(body["status"])
+                    req = mock.MagicMock()
+                    req.next_chunk.return_value = (None, {"id": "AbCdEf12345", "status": {"privacyStatus": "private"}})
+                    return req
+                yt.videos.return_value.insert.side_effect = _insert
+                return yt
+            with mock.patch.object(upload, "authenticate", side_effect=_auth), \
+                 mock.patch.object(upload, "MediaFileUpload", return_value=None):
+                upload.upload(argparse.Namespace(**base, approve_publish=True, synthetic_media=True))
+            self.assertEqual(seen["privacyStatus"], "private")
+            self.assertEqual(seen["publishAt"], later)
+            self.assertTrue(seen["containsSyntheticMedia"])
+
+    def test_scheduled_public_counts_as_built(self):  # AC-6
+        from datetime import datetime, timezone
+        ledger = {"entries": [{"id": "a", "status": "scheduled_public", "built_at": "2026-12-15T03:30:00Z"}]}
+        self.assertIn("a", cs.completed_ids(ledger))
+        sched = {"cadence": {"shorts_days": ["tue"], "shorts_per_week": 3, "longform_days": [], "longform_per_week": 1}}
+        self.assertIsNone(cs.cadence_slot(sched, ledger, datetime(2026, 12, 15, 10, 0, tzinfo=timezone.utc)))
+
+    def test_run_item_scheduled_public_when_gate_passes(self):  # AC-1, AC-3 end to end (mocked)
+        for gate_status, want in (("PASS", "scheduled_public"), ("BLOCK", "uploaded_private")):
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                bid = "demo-pub"
+                (root / "explainers" / bid).mkdir(parents=True)
+                (root / "explainers" / bid / "brief.json").write_text("{}", encoding="utf-8")
+                (root / "build" / bid / "qa").mkdir(parents=True)
+                (root / "build" / bid / "qa" / "report.json").write_text(json.dumps({"ok": True}), encoding="utf-8")
+                (root / "videos").mkdir()
+                (root / "videos" / f"{bid}.mp4").write_bytes(b"m")
+                (root / "videos" / f"{bid}.json").write_text(json.dumps({"file": f"videos/{bid}.mp4", "title": "T"}), encoding="utf-8")
+                calls = []
+                def _fake_run(cmd, *, env=None):
+                    calls.append(cmd)
+                    res = mock.MagicMock()
+                    res.stdout = "Upload accepted: https://www.youtube.com/watch?v=AbCdEf12345\n" if any("upload.py" in str(c) for c in cmd) else "OK\n"
+                    return res
+                sched = {"default_voice_provider": "google", "queue": [], "publish": {"mode": "scheduled_public"}}
+                with mock.patch.object(cs, "ROOT", root), \
+                     mock.patch.object(cs, "_run_cmd", side_effect=_fake_run), \
+                     mock.patch.object(cs, "run_policy_gate", return_value={"status": gate_status, "block": ["x"] if gate_status == "BLOCK" else []}), \
+                     mock.patch.object(cs.storage, "r2_ready", return_value=(False, ["R2"])), \
+                     mock.patch.dict(os.environ, {"YOUTUBE_TOKEN_JSON": "{}"}, clear=False):
+                    entry = cs.run_item({"id": bid, "brief": f"explainers/{bid}"}, schedule=sched, ledger={"entries": []},
+                                        ledger_path=root / "ledger.json")
+                up = next(c for c in calls if any("upload.py" in str(x) for x in c))
+                self.assertEqual(entry["status"], want)
+                self.assertEqual(entry["gate"], gate_status)
+                self.assertEqual("--publish-at" in up, gate_status == "PASS")
+                self.assertEqual("publish_at" in entry, gate_status == "PASS")
+
+    def test_schedule_json_publish_mode(self):
+        sched = cs.load_schedule()
+        self.assertEqual(sched["publish"]["mode"], "scheduled_public")
+        self.assertEqual(sched["publish"]["cancel_window_hours"], 24)
+
     def test_schedule_and_workflow_files_valid(self):
         sched = cs.load_schedule()
         self.assertEqual(sched["runs_per_day"], 1)
