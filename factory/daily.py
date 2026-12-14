@@ -36,11 +36,23 @@ def save(q: dict, path: Path = QUEUE) -> None:
     path.write_text(json.dumps(q, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def next_item(q: dict) -> dict | None:
-    """First item still to make. A 'scripted' item (brief written, build failed) is retried before new topics."""
+SCHEDULE = ROOT / "factory" / "schedule.json"
+
+
+def scheduled_ids(path: Path = SCHEDULE) -> set[str]:
+    """Ids already in the cloud factory's schedule.json (built by daily-factory.yml, not written again)."""
+    if not path.is_file():
+        return set()
+    return {str(i.get("id")) for i in json.loads(path.read_text(encoding="utf-8")).get("queue", [])}
+
+
+def next_item(q: dict, skip: set[str] | None = None) -> dict | None:
+    """First item still to make. A 'scripted' item (brief written, build failed) is retried before new topics.
+    Ids in `skip` (already in factory/schedule.json) are left to the cloud factory."""
+    skip = skip or set()
     for want in ("scripted", "todo"):
         for i in q["items"]:
-            if i.get("status", "todo") == want:
+            if i.get("status", "todo") == want and i["id"] not in skip:
                 return i
     return None
 
@@ -88,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
 
     q = load()
     if a.cmd == "next":
-        item = next_item(q)
+        item = next_item(q, skip=scheduled_ids())
         if not item:
             print("found=false")
             return 0

@@ -34,6 +34,17 @@ class DailyQueueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             daily.mark(q, "a", "published")
 
+    def test_next_skips_ids_already_in_cloud_schedule(self):
+        q = {"items": [{"id": "a", "part": "1", "topic": "A", "status": "todo"},
+                       {"id": "b", "part": "2", "topic": "B", "status": "todo"}]}
+        self.assertEqual(daily.next_item(q, skip={"a"})["id"], "b")
+        self.assertIsNone(daily.next_item(q, skip={"a", "b"}))
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "schedule.json"
+            p.write_text(json.dumps({"queue": [{"id": "a"}]}), encoding="utf-8")
+            self.assertEqual(daily.scheduled_ids(p), {"a"})
+            self.assertEqual(daily.scheduled_ids(Path(td) / "missing.json"), set())
+
     def test_duplicate_ids_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "q.json"

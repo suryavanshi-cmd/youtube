@@ -108,16 +108,28 @@ class CloudSchedulerTests(unittest.TestCase):
             saved = json.loads(ledger_path.read_text(encoding="utf-8"))
             self.assertEqual(len(saved["entries"]), 1)
 
+    def test_youtube_daily_cap_defers_upload_to_r2(self):
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc)
+        recent = [{"id": f"v{i}", "youtube_id": f"y{i}", "built_at": "2026-12-14T0%d:00:00Z" % i} for i in range(6)]
+        old = [{"id": "old", "youtube_id": "yo", "built_at": "2026-12-12T00:00:00Z"},
+               {"id": "r2only", "youtube_id": "", "built_at": "2026-12-14T11:00:00Z"}]
+        self.assertEqual(cs.youtube_uploads_last_24h({"entries": recent + old}, now=now), 6)
+        self.assertTrue(cs.youtube_cap_reached({}, {"entries": recent}, now=now))
+        self.assertFalse(cs.youtube_cap_reached({}, {"entries": recent[:5]}, now=now))
+        self.assertFalse(cs.youtube_cap_reached({"youtube_daily_cap": 7}, {"entries": recent}, now=now))
+
     def test_schedule_and_workflow_files_valid(self):
         sched = cs.load_schedule()
-        self.assertEqual(sched["runs_per_day"], 2)
+        self.assertEqual(sched["runs_per_day"], 24)
+        self.assertEqual(sched["youtube_daily_cap"], 6)
         self.assertGreaterEqual(len(sched["queue"]), 1)
         for item in sched["queue"]:
             self.assertTrue((cs.ROOT / item["brief"] / "brief.json").is_file(), item)
 
         wf = (cs.ROOT / ".github" / "workflows" / "daily-factory.yml").read_text(encoding="utf-8")
-        self.assertIn("cron: '30 3 * * *'", wf)
-        self.assertIn("cron: '30 14 * * *'", wf)
+        self.assertIn("cron: '30 * * * *'", wf)   # hourly
+        self.assertIn("series-episode", wf)       # refills the queue when empty
         self.assertIn("factory.cloud_scheduler", wf)
         self.assertNotIn("--approve-publish", wf)
         self.assertNotIn("--privacy public", wf)

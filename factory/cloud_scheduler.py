@@ -23,7 +23,7 @@ import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +32,9 @@ from explainer.paths import ROOT
 
 SCHEDULE_PATH = ROOT / "factory" / "schedule.json"
 LEDGER_PATH = ROOT / "factory" / "published_ledger.json"
+
+# YouTube Data API: 10,000 units/day per project, videos.insert costs 1,600 -> at most 6 uploads a day.
+DEFAULT_YOUTUBE_DAILY_CAP = 6
 
 YT_WATCH_RE = re.compile(r"https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{6,})")
 
@@ -69,6 +72,28 @@ def completed_ids(ledger: dict[str, Any]) -> set[str]:
         for e in ledger.get("entries", [])
         if e.get("status") in ("uploaded_private", "archived_r2", "completed")
     }
+
+
+def youtube_uploads_last_24h(ledger: dict[str, Any], *, now: datetime | None = None) -> int:
+    """Uploads recorded in the ledger in the last 24 hours (rolling window; quota resets daily)."""
+    now = now or datetime.now(timezone.utc)
+    since = now - timedelta(hours=24)
+    n = 0
+    for e in ledger.get("entries", []):
+        if not e.get("youtube_id"):
+            continue
+        try:
+            t = datetime.strptime(str(e.get("built_at", "")), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if t >= since:
+            n += 1
+    return n
+
+
+def youtube_cap_reached(schedule: dict[str, Any], ledger: dict[str, Any], *, now: datetime | None = None) -> bool:
+    cap = int(schedule.get("youtube_daily_cap", DEFAULT_YOUTUBE_DAILY_CAP))
+    return youtube_uploads_last_24h(ledger, now=now) >= cap
 
 
 def pick_next_item(
@@ -252,7 +277,11 @@ def run_item(
     yt_channel = entry["channel"]
     yt_env_key = f"{yt_channel.upper()}_YOUTUBE_TOKEN_JSON" if yt_channel != "marathi_sense" else "YOUTUBE_TOKEN_JSON"
     has_yt_token = bool(os.environ.get(yt_env_key) or (yt_channel == "marathi_sense" and (ROOT / "token.json").is_file()))
-    if not skip_youtube and has_yt_token:
+    if not skip_youtube and has_yt_token and youtube_cap_reached(schedule, ledger):
+        cap = int(schedule.get("youtube_daily_cap", DEFAULT_YOUTUBE_DAILY_CAP))
+        print(f"[youtube] skipped: {cap} uploads in the last 24 h (API quota); the MP4 is in R2 and the run artifact.", flush=True)
+        entry["youtube_deferred"] = True
+    elif not skip_youtube and has_yt_token:
         up_args = build_private_upload_args(meta_path, channel=yt_channel)
         up_res = _run_cmd(up_args, env=env)
         m = YT_WATCH_RE.search(up_res.stdout or "")
@@ -290,6 +319,7 @@ def main(argv: list[str] | None = None) -> None:
 
     nx = sub.add_parser("next")
     nx.add_argument("--id", default=None)
+    nx.add_argument("--github-output", action="store_true", help="print found=true|false and id= for $GITHUB_OUTPUT")
 
     rn = sub.add_parser("run")
     rn.add_argument("--id", default=None, help="Run a specific brief ID instead of next queued item")
@@ -319,13 +349,19 @@ def main(argv: list[str] | None = None) -> None:
             "completed_count": len(done),
             "pending_count": len(pending),
             "next_id": pending[0] if pending else None,
+            "youtube_uploads_24h": youtube_uploads_last_24h(ledger),
+            "youtube_daily_cap": sched.get("youtube_daily_cap", DEFAULT_YOUTUBE_DAILY_CAP),
             "pending": pending,
         }, ensure_ascii=False, indent=2))
         return
 
     if a.cmd == "next":
         item = pick_next_item(sched, ledger, explicit_id=a.id)
-        print(json.dumps(item, ensure_ascii=False, indent=2))
+        if a.github_output:
+            print(f"found={'true' if item else 'false'}")
+            print(f"id={item['id'] if item else ''}")
+        else:
+            print(json.dumps(item, ensure_ascii=False, indent=2))
         return
 
     if a.cmd == "add":
