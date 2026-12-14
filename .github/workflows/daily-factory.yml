@@ -1,10 +1,9 @@
-name: Daily Video Factory (2x/day Cloud Scheduler)
+name: "Daily Video Factory (manual; Mac runs the weekly cadence)"
 
 on:
-  schedule:
-    # Twice daily in IST (UTC+5:30): 09:00 IST (03:30 UTC) and 20:00 IST (14:30 UTC)
-    - cron: '30 3 * * *'
-    - cron: '30 14 * * *'
+  # No schedule. The Mac mini runs `python -m factory.cloud_scheduler run` daily at 09:00 IST via launchd (PR 7), and
+  # factory/schedule.json `cadence` decides Short / lesson / rest day (ADR 0009). Run here by hand only, so the cloud
+  # and the Mac never both build on the same day.
   workflow_dispatch:
     inputs:
       brief_id:

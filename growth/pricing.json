@@ -1,0 +1,40 @@
+{
+  "as_of": "2026-12-14",
+  "usd_to_inr": 90.0,
+  "note": "List prices used for ESTIMATES only. Invoices (source=invoice) always override. Update as_of when you change a rate.",
+  "claude_api_usd_per_mtok": {
+    "claude-opus-5-5":   {"input": 4.00, "output": 20.00, "cache_read": 0.20},
+    "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_read": 0.10},
+    "claude-haiku-5-5":  {"input": 0.10, "output": 0.50,  "cache_read": 0.01},
+    "claude-fable-5-2":  {"input": 8.00, "output": 40.00, "cache_read": 0.20},
+    "batch_discount": 0.5,
+    "source": "https://platform.claude.com/docs/en/about-claude/pricing (skill cache 2026-11-03)"
+  },
+  "tts_usd_per_mchar": {
+    "google": {"rate": 30.0, "free_chars_per_month": 1000000, "source": "https://cloud.google.com/text-to-speech/pricing"},
+    "sarvam": {"rate_inr": 3000.0, "free_chars_per_month": 0, "source": "https://docs.sarvam.ai/api/getting-started/pricing"},
+    "elevenlabs": {"rate": 165.0, "free_chars_per_month": 0, "source": "plan-dependent estimate"},
+    "edge": {"rate": 0.0}, "file": {"rate": 0.0}, "none": {"rate": 0.0}
+  },
+  "compute": {
+    "mac_render_inr_per_minute": 0.03,
+    "mac_note": "Mac mini M4 ~25 W under render load x Rs9/kWh; idle power is a fixed cost",
+    "github_actions_usd_per_minute": 0.008,
+    "github_actions_free_minutes_per_month": 2000,
+    "github_note": "Linux 2-core list price after the free tier (private repo)"
+  },
+  "rpm_inr_assumptions": {
+    "longform": 40.0,
+    "shorts": 3.0,
+    "note": "Assumed RPM (creator revenue per 1,000 views) for a Marathi education channel, used ONLY until real estimatedRevenue arrives. Public ranges: education long-form India Rs40-120, Shorts ~$0.04-0.15. Channel is not in YPP yet, so real ad revenue is Rs0 today.",
+    "sources": ["https://fluxnote.io/guides/youtube-rpm-india-education-niche-2026",
+                "https://fluxnote.io/guides/youtube-shorts-rpm-education-niche"]
+  },
+  "ypp": {
+    "current": {"subscribers": 1000, "longform_watch_hours_365d": 4000, "shorts_views_90d": 10000000},
+    "from_2027_02_01_new_applicants": {"longform_watch_hours_365d": 8000, "shorts_views_90d": 20000000},
+    "shorts_revenue_needs_shorts_views_90d_from_2027_02_01": 10000000,
+    "sources": ["https://support.google.com/youtube/answer/72851",
+                "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/"]
+  }
+}

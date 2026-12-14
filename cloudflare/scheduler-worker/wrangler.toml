@@ -3,8 +3,8 @@ main = "worker.js"
 compatibility_date = "2026-01-01"
 
 [triggers]
-# Exact twice-daily IST triggers: 09:00 IST (03:30 UTC) and 20:00 IST (14:30 UTC)
-crons = ["30 3 * * *", "30 14 * * *"]
+# Cron off: builds run on the Mac (launchd, 09:00 IST); factory/schedule.json cadence decides what is built
+crons = []  # off: the Mac launchd runner builds daily (ADR 0009); re-enable only if the Mac runner is off
 
 [vars]
 GITHUB_OWNER = "suryavanshi-cmd"

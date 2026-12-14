@@ -1,9 +1,9 @@
 # Zero-Mac Cloud Video Factory Scheduler
 
-Runs **twice daily** (`09:00 IST` and `20:00 IST`) in **GitHub Actions (`ubuntu-latest`)**, archives every rendered MP4 + cover + QA contact sheet to **Cloudflare R2**, and uploads directly to **YouTube Studio as a `PRIVATE` draft** so you can watch and approve publishing in YouTube Studio with zero Mac dependency.
+Runs **once a day** (`09:00 IST`) on the **Mac mini via launchd** (PR 7); the GitHub workflow below is manual-only (`workflow_dispatch`) and the Cloudflare worker cron is off, so the two never build on the same day, under a **weekly cadence** (ADR 0009: 1 long-form lesson on Sunday + 3 Shorts on Tue/Thu/Sat; set in `factory/schedule.json` → `cadence`) in **GitHub Actions (`ubuntu-latest`)**, archives every rendered MP4 + cover + QA contact sheet to **Cloudflare R2**, and uploads directly to **YouTube Studio as a `PRIVATE` draft** so you can watch and approve publishing in YouTube Studio with zero Mac dependency.
 
 ## Architecture
-1. **Trigger:** `.github/workflows/daily-factory.yml` native twice-daily cron (`30 3 * * *` and `30 14 * * *` UTC) + optional exact-minute Cloudflare Worker Cron (`cloudflare/scheduler-worker/`).
+1. **Trigger:** `.github/workflows/daily-factory.yml` manual `workflow_dispatch` only (no cron since 2026-12-14; rest days and quotas come from `cadence`, at most one build per day) + optional exact-minute Cloudflare Worker Cron (`cloudflare/scheduler-worker/`).
 2. **Queue & Deduplication:** `factory/schedule.json` lists upcoming briefs/generators; `factory/published_ledger.json` records completed runs (committed back to GitHub automatically) so no video is duplicated.
 3. **Pipeline (`python -m factory.cloud_scheduler run`):**
    - `validate` + `audit`
