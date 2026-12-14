@@ -7,14 +7,15 @@
       "id": "marathi_sense",
       "name": "Marathi Sense",
       "language": "mr",
-      "topic": "Maharashtra culture and history",
+      "topic": "AI, computers and technology explained simply for all Marathi speakers in Maharashtra (students to families); animated, teaching-style Marathi + English tech words",
       "enabled": false,
       "platforms": [
         "youtube",
         "instagram"
       ],
       "daily_limit": 1,
-      "secret_prefix": "MARATHI_SENSE"
+      "secret_prefix": "MARATHI_SENSE",
+      "audience": "All Marathi-speaking people in Maharashtra; simple enough for a 12th student, deep enough for working adults"
     },
     {
       "id": "ai_tomorrow",

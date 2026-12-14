@@ -1,12 +1,37 @@
 {
   "note": "Monthly fixed costs in INR, allocated evenly across videos published that month. Fill amounts you actually pay; 0 = unknown/free.",
   "items": [
-    {"name": "Claude subscription (Claude Code + cloud runs)", "inr_per_month": 0, "category": "llm"},
-    {"name": "Google AI Ultra (Gemini presenter photos)", "inr_per_month": 0, "category": "gen_ai"},
-    {"name": "vidIQ", "inr_per_month": 0, "category": "research"},
-    {"name": "Mac mini idle power", "inr_per_month": 65, "category": "compute"},
-    {"name": "Cloudflare R2", "inr_per_month": 0, "category": "storage"}
+    {
+      "name": "Claude subscription (Claude Code + cloud runs)",
+      "inr_per_month": 0,
+      "category": "llm"
+    },
+    {
+      "name": "Google AI Ultra (Gemini presenter photos)",
+      "inr_per_month": 0,
+      "category": "gen_ai"
+    },
+    {
+      "name": "vidIQ",
+      "inr_per_month": 0,
+      "category": "research"
+    },
+    {
+      "name": "Mac mini idle power",
+      "inr_per_month": 65,
+      "category": "compute"
+    },
+    {
+      "name": "Cloudflare R2",
+      "inr_per_month": 0,
+      "category": "storage"
+    },
+    {
+      "name": "All other fixed costs (Gaurav's estimate 2026-12-14: total under Rs1000/month; upper bound)",
+      "inr_per_month": 935,
+      "category": "other"
+    }
   ],
-  "premium_gen_ai_limit_inr_per_month": 0,
-  "premium_gen_ai_limit_note": "Approved monthly cap for paid video/image/voice generation. 0 until Gaurav approves a number."
+  "premium_gen_ai_limit_inr_per_month": 1000,
+  "premium_gen_ai_limit_note": "Approved by Gaurav 2026-12-14: up to Rs1000/month for paid video/image/voice generation."
 }
