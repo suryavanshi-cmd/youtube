@@ -1,0 +1,297 @@
+{
+  "id": "zero-to-ai-11-quantization",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शून्य ते AI — भाग ११: Quantization — AI मॉडेल लहान कसं होतं? #Shorts",
+  "description": "एक weight = 16 bits = 2 bytes. 7B मॉडेल ≈ 14 GB. Quantization म्हणजे आकडे गोल करणं: 4-bit मध्ये 16 पायऱ्या + scale. 28 → 14 → 7 → ~3.5–4 GB, कमी डेटा म्हणजे अनेकदा जलद उत्तर; किंमत थोडी अचूकता.\n\nमालिका: शून्य ते AI — ० आणि १ पासून AI engineering पर्यंत.\n\nSources:\nhttps://huggingface.co/docs/transformers/quantization/concept_guide\nhttps://huggingface.co/docs/transformers/quantization/bitsandbytes\nhttps://arxiv.org/abs/2210.17323\nhttps://arxiv.org/abs/2208.07339\n\n#मराठी #AI #Marathi #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "Shorts",
+    "AI engineering",
+    "machine learning",
+    "quantization",
+    "4-bit",
+    "INT8",
+    "GPTQ",
+    "LLM",
+    "local AI"
+  ],
+  "sources": [
+    "https://huggingface.co/docs/transformers/quantization/concept_guide",
+    "https://huggingface.co/docs/transformers/quantization/bitsandbytes",
+    "https://arxiv.org/abs/2210.17323",
+    "https://arxiv.org/abs/2208.07339"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
+    "rate": "+10%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.3
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 112,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "corner"
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "host_talk",
+      "seconds": 4,
+      "ost": "मॉडेल लहान कसं होतं?",
+      "voiceover": "एआय मॉडेल डेटा सेंटरमधून तुमच्या लॅपटॉपवर कसं येतं? युक्ती आहे — क्वांटायझेशन!",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग ११: Quantization",
+        "icons": [
+          "brain",
+          "chip",
+          "phone",
+          "bolt"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Weight",
+      "template": "binary_bits",
+      "seconds": 4,
+      "ost": "एक weight = 16 bits",
+      "voiceover": "मॉडेल म्हणजे अब्जावधी वेट्स, म्हणजे दशांश आकडे. प्रत्येक आकडा साठवायला बिट्स लागतात.",
+      "params": {
+        "bits": "0011110000010000",
+        "label": "FP16 = 16 bits = 2 Bytes",
+        "value": "1.015625"
+      }
+    },
+    {
+      "name": "Size",
+      "template": "counter_stat",
+      "seconds": 4,
+      "ost": "7B × 2 Bytes",
+      "voiceover": "सोळा बिटमध्ये एक वेट म्हणजे दोन बाइट्स. सात बिलियन वेट्स? म्हणजे सुमारे चौदा जीबी, फक्त मॉडेलसाठी!",
+      "params": {
+        "value": 14,
+        "suffix": " GB",
+        "decimals": 0,
+        "label": "7B मॉडेल, 16-bit",
+        "sub": "फक्त weights",
+        "ring": 0.7
+      }
+    },
+    {
+      "name": "Round",
+      "template": "compare_split",
+      "seconds": 4,
+      "ost": "Quantization = गोल करणं",
+      "voiceover": "क्वांटायझेशन म्हणजे आकडे गोल करणं. फोर-बिटमध्ये फक्त सोळा पायऱ्या, आणि प्रत्येक वेट जवळच्या पायरीवर बसतो.",
+      "params": {
+        "vs": "→",
+        "left": {
+          "title": "FP16: बारीक",
+          "icon": "chart",
+          "items": [
+            "0.3782",
+            "-0.9121",
+            "0.0517"
+          ],
+          "good": false
+        },
+        "right": {
+          "title": "INT4: १६ पायऱ्या",
+          "icon": "check",
+          "items": [
+            "0.375",
+            "-0.875",
+            "0.0"
+          ],
+          "good": true
+        }
+      }
+    },
+    {
+      "name": "Scale",
+      "template": "code_typing",
+      "seconds": 4,
+      "ost": "पायरी × Scale ≈ Weight",
+      "voiceover": "युक्ती: छोट्या गटासाठी एक स्केल ठेवा. पायरी नंबर गुणिले स्केल, आणि आपण मूळ आकड्याच्या जवळ परत!",
+      "params": {
+        "title": "quantize.py",
+        "lines": [
+          "scale = 0.125",
+          "q = round(w / scale)   # 0.3782 → 3",
+          "w ≈ q * scale         # 3 × 0.125 = 0.375"
+        ],
+        "output": "चूक फक्त 0.0032 ✓"
+      }
+    },
+    {
+      "name": "Sizes",
+      "template": "bar_chart",
+      "seconds": 4,
+      "ost": "२८ → ३.५ GB",
+      "voiceover": "फरक पाहा. सात बिलियनचं मॉडेल: बत्तीस बिटला अठ्ठावीस जीबी, सोळाला चौदा, आठला सात, आणि चार बिटला फक्त साडेतीन — स्केलसह सुमारे चार जीबी!",
+      "params": {
+        "title": "7B मॉडेल: weights चा आकार (अंदाजे)",
+        "bars": [
+          {
+            "label": "FP32",
+            "value": 28
+          },
+          {
+            "label": "FP16",
+            "value": 14
+          },
+          {
+            "label": "INT8",
+            "value": 7
+          },
+          {
+            "label": "INT4",
+            "value": 3.5
+          }
+        ],
+        "unit": " GB",
+        "highlight": 3,
+        "max": 30
+      }
+    },
+    {
+      "name": "Speed",
+      "template": "algo_race",
+      "seconds": 4,
+      "ost": "कमी डेटा = जलद",
+      "voiceover": "फायदा फक्त जागेचा नाही. उत्तर लिहिताना मॉडेल मेमरीतून वेट्स वाचत राहतं. कमी डेटा, म्हणजे अनेकदा जलद उत्तर.",
+      "params": {
+        "slow": {
+          "title": "FP16",
+          "sub": "14 GB वाचा"
+        },
+        "fast": {
+          "title": "INT4",
+          "sub": "3.5 GB वाचा"
+        },
+        "tokens": 18,
+        "badge": "कमी डेटा = जलद!"
+      }
+    },
+    {
+      "name": "Tradeoff",
+      "template": "compare_split",
+      "seconds": 4,
+      "ost": "फायदा vs किंमत",
+      "voiceover": "किंमत? थोडी अचूकता. पण जीपीटीक्यू सारख्या पद्धती, तीन-चार बिटवरही मोठ्या मॉडेलची अचूकता जवळपास टिकवतात.",
+      "params": {
+        "left": {
+          "title": "4-bit फायदे",
+          "icon": "bolt",
+          "items": [
+            "४× लहान",
+            "अनेकदा जलद",
+            "लॅपटॉपवर चालतं"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "किंमत",
+          "icon": "target",
+          "items": [
+            "थोडी अचूकता कमी",
+            "खूप कमी bits = जास्त नुकसान"
+          ],
+          "good": false
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "template": "list_reveal",
+      "seconds": 4,
+      "ost": "थोडक्यात",
+      "voiceover": "थोडक्यात: कमी बिट्स, कमी मेमरी, आणि अनेकदा जास्त वेग. किंमत म्हणून, थोडीशी अचूकता.",
+      "params": {
+        "title": "Quantization",
+        "points": [
+          "कमी bits = कमी GB",
+          "कमी डेटा = अनेकदा जलद",
+          "किंमत: थोडी अचूकता"
+        ],
+        "icons": [
+          "database",
+          "bolt",
+          "target"
+        ]
+      }
+    },
+    {
+      "name": "Outro",
+      "engine": "html",
+      "template": "host_talk",
+      "seconds": 9,
+      "ost": "सगळे भाग → Playlist | Like · Subscribe · Comment",
+      "voiceover": "शून्य ते AI चे सगळे भाग पाहा — playlist वर! आवडलं तर Like आणि Subscribe करा. पुढे काय शिकायचंय? Comment मध्ये सांगा! पुढचा भाग miss केलात, तर regret पक्का!",
+      "spoken_voiceover": "शून्य ते एआयचे सगळे भाग पाहा — प्लेलिस्टवर! आवडलं तर लाइक आणि सबस्क्राइब करा. पुढे काय शिकायचंय? कमेंटमध्ये सांगा! पुढचा भाग मिस केलात, तर रिग्रेट पक्का!",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग ११: Quantization",
+        "icons": [
+          "play",
+          "heart",
+          "bell"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      }
+    }
+  ]
+}

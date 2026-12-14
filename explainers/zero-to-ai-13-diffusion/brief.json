@@ -1,0 +1,486 @@
+{
+  "id": "zero-to-ai-13-diffusion",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "कॅमेरा नाही, तरी AI फोटो कसा बनतो? शून्य ते AI भाग १३: Diffusion #Shorts",
+  "description": "AI साडी लूक, रेट्रो फोटो, 3D मूर्ती — पण आतून चित्र बनतं कसं? ChatGPT, Gemini ने आपली पद्धत जाहीर केलेली नाही; उघड, प्रकाशित पद्धत आहे diffusion (Stable Diffusion, FLUX): खरखरीतून पायरी-पायरीने चित्र, प्रॉम्प्ट वाटाड्या, आणि latent युक्तीमुळे आकडे ४८ पट कमी (SD v1, ५१२×५१२).\nआकडे: Google India ब्लॉग (Nano Banana, ५० कोटी+ चित्रं, ८ सप्टें. २०२५ पर्यंत), TechCrunch/Appfigures (साडी ट्रेंड), संशोधन पेपर्स (DDPM २०२०, Latent Diffusion, DiT, SD3), Stability AI चा दावा (SDXL Turbo, २०२३), OpenAI/Google (C2PA, SynthID). (माहिती डिसेंबर २०२६ पर्यंतची)\n\nमालिका: शून्य ते AI — ० आणि १ पासून ChatGPT आणि AI चित्रांपर्यंत.\n\n#मराठी #AI #Marathi #NanoBanana #StableDiffusion #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "diffusion",
+    "Stable Diffusion",
+    "Nano Banana",
+    "AI image",
+    "AI चित्र",
+    "Shorts"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2006.11239",
+    "https://ar5iv.labs.arxiv.org/html/2006.11239",
+    "https://arxiv.org/abs/2103.00020",
+    "https://huggingface.co/CompVis/stable-diffusion-v1-4",
+    "https://arxiv.org/abs/2207.12598",
+    "https://arxiv.org/abs/2112.10752",
+    "https://arxiv.org/abs/2212.09748",
+    "https://arxiv.org/abs/2210.02747",
+    "https://arxiv.org/abs/2403.03206",
+    "https://arxiv.org/abs/2311.17042",
+    "https://stability.ai/news-updates/stability-ai-sdxl-turbo",
+    "https://blog.google/intl/en-in/company-news/india-goes-bananas-for-google-gemini/",
+    "https://techcrunch.com/2025/09/17/india-leads-the-way-on-googles-nano-banana-with-a-local-creative-twist",
+    "https://openai.com/index/introducing-4o-image-generation/",
+    "https://blog.google/products/gemini/updated-image-editing-model/",
+    "https://aistudio.google.com/docs/image-generation",
+    "https://bfl.ai/announcements/24-08-01-bfl",
+    "https://arxiv.org/abs/2301.13188"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "denoise_steps",
+      "seconds": 3,
+      "ost": "कॅमेराशिवाय फोटो?!",
+      "voiceover": "कॅमेरा नाही, तरी AI फोटो कसा बनवतं?",
+      "spoken_voiceover": "कॅमेरा नाही, तरी एआय फोटो कसा बनवतं?",
+      "params": {
+        "mode": "reverse",
+        "picture": "house",
+        "label": "खरखर → चित्र",
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      },
+      "voice_override": {
+        "rate": "+6%"
+      }
+    },
+    {
+      "name": "Everyday",
+      "template": "counter_stat",
+      "seconds": 9,
+      "ost": "५० कोटी+ AI चित्रं!",
+      "voiceover": "AI साडी लूक, रेट्रो फोटो, 3D मूर्ती — एका सेल्फीवरून! Google नुसार, Nano Banana ने सप्टेंबर 2025 पर्यंतच — 50 कोटींहून जास्त चित्रं बनवली!",
+      "spoken_voiceover": "एआय साडी लूक, रेट्रो फोटो, थ्री डी मूर्ती — एका सेल्फीवरून! गूगलनुसार, नॅनो बनानाने सप्टेंबर दोन हजार पंचवीसपर्यंतच — पन्नास कोटींहून जास्त चित्रं बनवली!",
+      "params": {
+        "value": 50,
+        "label": "कोटींहून जास्त चित्रं",
+        "sub": "Nano Banana · Google नुसार, ८ सप्टें. २०२५",
+        "ring": 1,
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "OpenSecret",
+      "template": "list_reveal",
+      "seconds": 12,
+      "ost": "पद्धत: गुपित की उघड?",
+      "voiceover": "पण ChatGPT, Gemini आतून चित्र नेमकं कसं बनवतात? कंपन्यांनी सांगितलेलं नाही. उघड, प्रकाशित पद्धत आहे — diffusion: Stable Diffusion, FLUX. सुरुवात होते… खरखरीतून! एडिट असेल, तर तुमच्या फोटोत खरखर मिसळून.",
+      "spoken_voiceover": "पण चॅटजीपीटी, जेमिनी आतून चित्र नेमकं कसं बनवतात? कंपन्यांनी सांगितलेलं नाही. उघड, प्रकाशित पद्धत आहे — डिफ्युजन: स्टेबल डिफ्युजन, फ्लक्स. सुरुवात होते… खरखरीतून! एडिट असेल, तर तुमच्या फोटोत खरखर मिसळून.",
+      "params": {
+        "title": "कोण काय सांगतं?",
+        "points": [
+          "ChatGPT: पद्धत सांगितलेली नाही",
+          "Gemini (Nano Banana): सांगितलेली नाही",
+          "Stable Diffusion, FLUX: उघड Diffusion"
+        ],
+        "icons": [
+          "question",
+          "question",
+          "check"
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Pixels",
+      "template": "pixel_zoom",
+      "seconds": 8,
+      "ost": "चित्र = आकड्यांची जाळी",
+      "voiceover": "चित्र म्हणजे आकड्यांची जाळी. 512 × 512 चित्र, तीन रंग — 7,86,432 आकडे!",
+      "spoken_voiceover": "चित्र म्हणजे आकड्यांची जाळी. पाचशे बारा बाय पाचशे बारा चित्र, तीन रंग — सात लाख शहाऐंशी हजार चारशे बत्तीस आकडे!",
+      "params": {
+        "res": "५१२ × ५१२",
+        "total": "७,८६,४३२ आकडे",
+        "rgb": [
+          255,
+          200,
+          61
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Noise",
+      "template": "denoise_steps",
+      "seconds": 10,
+      "ost": "Noise = खरखर",
+      "voiceover": "त्यात रँडम आकडे मिसळा — हा नॉइज, टीव्हीवरची खरखर. 2020 च्या DDPM पेपरमध्ये — 1000 छोट्या पायऱ्यांत मिसळली; शेवटी फक्त खरखर.",
+      "spoken_voiceover": "त्यात रँडम आकडे मिसळा — हा नॉइज, टीव्हीवरची खरखर. दोन हजार वीसच्या डीडीपीएम पेपरमध्ये — हजार छोट्या पायऱ्यांत मिसळली; शेवटी फक्त खरखर.",
+      "params": {
+        "mode": "forward",
+        "picture": "cat",
+        "label": "१००० पायऱ्या → फक्त खरखर",
+        "host": {
+          "mode": "corner",
+          "pose": "talk"
+        }
+      }
+    },
+    {
+      "name": "Training",
+      "template": "neural_net",
+      "seconds": 9,
+      "ost": "AI चं काम: नॉइज ओळखा!",
+      "voiceover": "मग AI ला शिकवतात: खरखरीत चित्र आणि पायरी द्या — कोणता नॉइज मिसळला? चुकलं की loss, वजनं थोडी फिरवा — भाग चारसारखं.",
+      "spoken_voiceover": "मग एआयला शिकवतात: खरखरीत चित्र आणि पायरी द्या — कोणता नॉइज मिसळला? चुकलं की लॉस, वजनं थोडी फिरवा — भाग चारसारखं.",
+      "params": {
+        "layers": [
+          2,
+          5,
+          5,
+          1
+        ],
+        "inputs": [
+          "चित्र",
+          "पायरी"
+        ],
+        "outputs": [
+          "नॉइज?"
+        ],
+        "backprop": true,
+        "loss": true,
+        "host": {
+          "mode": "corner",
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Reverse",
+      "template": "cycle_loop",
+      "seconds": 10,
+      "ost": "उलटा प्रवास: खरखर → चित्र",
+      "voiceover": "लाखो चित्रांवर शिकल्यावर, उलटं: सुरुवात फक्त खरखर. जाळं नॉइज ओळखतं, आपण थोडा वजा करतो. पुन्हा, पुन्हा — शिल्पकार दगडातून मूर्ती काढतो तसं!",
+      "spoken_voiceover": "लाखो चित्रांवर शिकल्यावर, उलटं: सुरुवात फक्त खरखर. जाळं नॉइज ओळखतं, आपण थोडा वजा करतो. पुन्हा, पुन्हा — शिल्पकार दगडातून मूर्ती काढतो तसं!",
+      "params": {
+        "steps": [
+          "नॉइज ओळख",
+          "थोडा वजा कर",
+          "चित्र स्पष्ट"
+        ],
+        "center": "खरखर → चित्र",
+        "center_icon": "image",
+        "laps": 2,
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Seed",
+      "template": "denoise_steps",
+      "seconds": 8,
+      "ost": "वेगळा seed = वेगळं चित्र",
+      "voiceover": "सुरुवातीची खरखर एका आकड्यावरून ठरते — seed. वेगळा seed, वेगळी खरखर, वेगळं चित्र — प्रॉम्प्ट तोच असला तरी!",
+      "spoken_voiceover": "सुरुवातीची खरखर एका आकड्यावरून ठरते — सीड. वेगळा सीड, वेगळी खरखर, वेगळं चित्र — प्रॉम्प्ट तोच असला तरी!",
+      "params": {
+        "mode": "seeds",
+        "pictures": [
+          "house",
+          "cat",
+          "stars"
+        ],
+        "label": "वेगळी खरखर = वेगळं चित्र",
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Prompt",
+      "template": "tokens_attention",
+      "seconds": 10,
+      "ost": "Prompt → आकडे → Attention",
+      "voiceover": "तुम्ही लिहिलं ‘साडी, रेट्रो फोटो’. हे वाक्य आधी आकड्यांत बदलतं — भाग सहाचे embeddings. दर पायरीवर जाळं attention ने ते आकडे बघतं.",
+      "spoken_voiceover": "तुम्ही लिहिलं, साडी, रेट्रो फोटो. हे वाक्य आधी आकड्यांत बदलतं — भाग सहाचे एम्बेडिंग्स. दर पायरीवर जाळं अटेन्शनने ते आकडे बघतं.",
+      "params": {
+        "tokens": [
+          "साडी",
+          "रेट्रो",
+          "फोटो"
+        ],
+        "focus": 0,
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Guidance",
+      "template": "flow_chain",
+      "seconds": 9,
+      "ost": "Guidance डायल",
+      "voiceover": "दर पायरीवर दोन अंदाज: प्रॉम्प्टसह, प्रॉम्प्टशिवाय. फरकाच्या दिशेने जरा जास्त ढकला — वाटाड्यासारखं! पण हे थेट मोठ्या चित्रावर? फार जड!",
+      "spoken_voiceover": "दर पायरीवर दोन अंदाज: प्रॉम्प्टसह, प्रॉम्प्टशिवाय. फरकाच्या दिशेने जरा जास्त ढकला — वाटाड्यासारखं! पण हे थेट मोठ्या चित्रावर? फार जड!",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "text",
+            "label": "प्रॉम्प्टसह अंदाज"
+          },
+          {
+            "icon": "question",
+            "label": "प्रॉम्प्टशिवाय अंदाज"
+          },
+          {
+            "icon": "target",
+            "label": "फरक × डायल"
+          }
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Latent",
+      "template": "bar_chart",
+      "seconds": 12,
+      "ost": "Latent: ४८ पट कमी!",
+      "voiceover": "DDPM सारखं थेट चित्रावर चालवलं, तर 1000 वेळा — दर वेळी पावणेआठ लाखांहून जास्त आकडे! युक्ती: आधी छोटं स्केच, latent. Stable Diffusion v1 मध्ये — 16,384 आकडे, 48 पट कमी! शेवटी decoder मोठं चित्र रंगवतो.",
+      "spoken_voiceover": "डीडीपीएमसारखं थेट चित्रावर चालवलं, तर हजार वेळा — दर वेळी पावणेआठ लाखांहून जास्त आकडे! युक्ती: आधी छोटं स्केच, लेटंट. स्टेबल डिफ्युजन व्ही वन मध्ये — सोळा हजार तीनशे चौऱ्याऐंशी आकडे, अठ्ठेचाळीस पट कमी! शेवटी डिकोडर मोठं चित्र रंगवतो.",
+      "params": {
+        "title": "आकडे किती? (SD v1, ५१२×५१२)",
+        "bars": [
+          {
+            "label": "पूर्ण चित्र ५१२×५१२×३",
+            "value": 786432
+          },
+          {
+            "label": "लेटंट ६४×६४×४",
+            "value": 16384
+          }
+        ],
+        "unit": "",
+        "highlight": 1,
+        "host": {
+          "mode": "corner",
+          "pose": "wow"
+        }
+      },
+      "voice_override": {
+        "rate": "-3%"
+      }
+    },
+    {
+      "name": "NewBrain",
+      "template": "compare_split",
+      "seconds": 11,
+      "ost": "U-Net → Transformer",
+      "voiceover": "जाळंही बदललं: U-Net ऐवजी, 2022 च्या DiT पेपरपासून transformer — स्केचच्या तुकड्यांवर. SD3, FLUX flow matching ने सरळ रस्ता शिकतात — diffusion चंच नवं रूप. म्हणजे कमी पायऱ्या!",
+      "spoken_voiceover": "जाळंही बदललं: यू-नेटऐवजी, दोन हजार बावीसच्या डीआयटी पेपरपासून ट्रान्सफॉर्मर — स्केचच्या तुकड्यांवर. एसडी थ्री, फ्लक्स फ्लो मॅचिंगने सरळ रस्ता शिकतात — डिफ्युजनचंच नवं रूप. म्हणजे कमी पायऱ्या!",
+      "params": {
+        "left": {
+          "title": "आधी: U-Net",
+          "icon": "network",
+          "items": [
+            "DDPM (२०२०)",
+            "SD v1"
+          ],
+          "good": false
+        },
+        "right": {
+          "title": "नंतर: ट्रान्सफॉर्मर",
+          "icon": "brain",
+          "items": [
+            "स्केचचे तुकडे (DiT, २०२२)",
+            "Flow matching: SD3, FLUX"
+          ],
+          "good": true
+        },
+        "vs": "→",
+        "host": {
+          "mode": "corner",
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Turbo",
+      "template": "spec_card",
+      "seconds": 12,
+      "ost": "५० पायऱ्या → १!",
+      "voiceover": "शिक्षक-मॉडेल विद्यार्थ्याला मोठ्या उड्या शिकवतो. Stability AI च्या मते, 2023 चं SDXL Turbo: 50 पायऱ्यांवरून — फक्त 1! A100 GPU वर — 207 मिलिसेकंद. मग AI चित्र ओळखायचं कसं?",
+      "spoken_voiceover": "शिक्षक-मॉडेल विद्यार्थ्याला मोठ्या उड्या शिकवतो. स्टेबिलिटी एआयच्या मते, दोन हजार तेवीसचं एसडीएक्सएल टर्बो: पन्नास पायऱ्यांवरून — फक्त एक! ए शंभर जीपीयूवर — दोनशे सात मिलिसेकंद. मग एआय चित्र ओळखायचं कसं?",
+      "params": {
+        "name": "SDXL Turbo",
+        "maker": "Stability AI चा दावा (२०२३)",
+        "kind": "ai",
+        "badge": "१ पायरी",
+        "stats": [
+          {
+            "icon": "target",
+            "label": "पायऱ्या",
+            "value": "५० → १"
+          },
+          {
+            "icon": "clock",
+            "label": "५१२×५१२ चित्र",
+            "value": "२०७ ms"
+          },
+          {
+            "icon": "chip",
+            "label": "GPU",
+            "value": "A100"
+          }
+        ],
+        "host": {
+          "mode": "half",
+          "pose": "explain"
+        }
+      },
+      "voice_override": {
+        "rate": "-3%"
+      }
+    },
+    {
+      "name": "Labels",
+      "template": "list_reveal",
+      "seconds": 12,
+      "ost": "AI चित्राची खूण",
+      "voiceover": "Google नुसार, Gemini च्या चित्रांत SynthID लपलेली खूण; OpenAI नुसार, ChatGPT च्या चित्रांत C2PA माहिती. पण लेबल नाही, म्हणजे खरं — असं नाही! दुसऱ्यांचे फोटो परवानगीशिवाय अपलोड नको.",
+      "spoken_voiceover": "गूगलनुसार, जेमिनीच्या चित्रांत सिंथ आयडी लपलेली खूण; ओपन एआयनुसार, चॅटजीपीटीच्या चित्रांत सी टू पी ए माहिती. पण लेबल नाही, म्हणजे खरं — असं नाही! दुसऱ्यांचे फोटो परवानगीशिवाय अपलोड नको.",
+      "params": {
+        "title": "AI चित्र ओळखा",
+        "points": [
+          "Google: SynthID खूण",
+          "OpenAI: C2PA माहिती",
+          "लेबल नाही ≠ खरं चित्र",
+          "दुसऱ्यांचे फोटो? आधी परवानगी"
+        ],
+        "icons": [
+          "eye",
+          "shield",
+          "question",
+          "lock"
+        ],
+        "host": {
+          "mode": "corner",
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "Recap",
+      "template": "denoise_steps",
+      "seconds": 9,
+      "ost": "आजचं सार",
+      "voiceover": "थोडक्यात: खरखर साफ करणारं जाळं, वाटाड्या प्रॉम्प्ट, आधी छोटं स्केच. आणि diffusion मॉडेल कापून-चिकटवत नाही — बहुतेक वेळा शिकलेल्या नमुन्यांतून नवं बनवतं.",
+      "spoken_voiceover": "थोडक्यात: खरखर साफ करणारं जाळं, वाटाड्या प्रॉम्प्ट, आधी छोटं स्केच. आणि डिफ्युजन मॉडेल कापून-चिकटवत नाही — बहुतेक वेळा शिकलेल्या नमुन्यांतून नवं बनवतं.",
+      "params": {
+        "mode": "reverse",
+        "picture": "cat",
+        "latent": true,
+        "label": "छोटं स्केच → मोठं चित्र",
+        "host": {
+          "mode": "corner",
+          "pose": "thumbs"
+        }
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 8,
+      "ost": "भाग १३ ✔ पुढे: AI आवाज!",
+      "voiceover": "भाग 13 संपला! पुढच्या भागात — AI आपलं ऐकतं आणि बोलतं कसं? Subscribe करा, Like ठोका, Follow करा — पुढचा भाग miss केलात, तर regret पक्का!",
+      "spoken_voiceover": "भाग तेरा संपला! पुढच्या भागात — एआय आपलं ऐकतं आणि बोलतं कसं? सबस्क्राइब करा, लाइक ठोका, फॉलो करा — पुढचा भाग मिस केलात, तर रिग्रेट पक्का!",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग १३: Diffusion",
+        "icons": [
+          "image",
+          "brain",
+          "chip"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      }
+    }
+  ]
+}

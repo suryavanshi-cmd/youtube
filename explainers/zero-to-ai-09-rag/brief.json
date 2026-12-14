@@ -1,0 +1,403 @@
+{
+  "id": "zero-to-ai-09-rag",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शून्य ते AI — भाग ९: RAG — AI ला तुमची documents कशी वाचायला द्यायची? #Shorts",
+  "description": "LLM चं ज्ञान training data च्या cut-off तारखेला थांबतं आणि तुमचा खाजगी डेटा त्याला माहीत नसतो. RAG: chunks → embeddings → vector search → prompt → source सोबत उत्तर. Open-book परीक्षेसारखं.\n\nमालिका: शून्य ते AI — ० आणि १ पासून AI engineering पर्यंत.\n\nSources:\nhttps://arxiv.org/abs/2005.11401\nhttps://www.pinecone.io/learn/retrieval-augmented-generation/\nhttps://developers.openai.com/api/docs/guides/embeddings\n\n#मराठी #AI #Marathi #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "Shorts",
+    "AI engineering",
+    "machine learning",
+    "RAG",
+    "retrieval augmented generation",
+    "vector database",
+    "embeddings",
+    "LLM"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2005.11401",
+    "https://www.pinecone.io/learn/retrieval-augmented-generation/",
+    "https://developers.openai.com/api/docs/guides/embeddings"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
+    "rate": "+10%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.3
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 112,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "corner"
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "host_talk",
+      "seconds": 4,
+      "ost": "AI ला तुमची माहिती कशी?",
+      "voiceover": "चॅटजीपीटीला तुमच्या कंपनीची रजेची पॉलिसी माहीत नाही. मग तो अचूक उत्तर कसं देणार? उत्तर आहे — रॅग!",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग ९: RAG",
+        "icons": [
+          "robot",
+          "book",
+          "search",
+          "database"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Problem",
+      "template": "compare_split",
+      "seconds": 4,
+      "ost": "समस्या: जुनं + अंदाज",
+      "voiceover": "एलएलएमचं ज्ञान त्याच्या ट्रेनिंग डेटाच्या शेवटच्या तारखेला थांबतं. आणि माहीत नसलं, तरी कधी कधी आत्मविश्वासाने चुकीचं उत्तर देतं.",
+      "params": {
+        "left": {
+          "title": "फक्त LLM",
+          "icon": "robot",
+          "items": [
+            "जुनं ज्ञान",
+            "खाजगी डेटा माहीत नाही",
+            "Hallucination"
+          ],
+          "good": false
+        },
+        "right": {
+          "title": "LLM + RAG",
+          "icon": "book",
+          "items": [
+            "ताजी माहिती",
+            "तुमचे documents",
+            "Source सोबत उत्तर"
+          ],
+          "good": true
+        }
+      }
+    },
+    {
+      "name": "Idea",
+      "template": "quote_card",
+      "seconds": 4,
+      "ost": "RAG = Open-book परीक्षा",
+      "voiceover": "रॅग म्हणजे रिट्रिव्हल ऑगमेंटेड जनरेशन. आधी योग्य माहिती शोधा, मग ती वाचून उत्तर लिहा. ओपन-बुक परीक्षेसारखं!",
+      "params": {
+        "text": "आधी शोधा, मग उत्तर लिहा",
+        "highlight": [
+          "शोधा",
+          "उत्तर"
+        ],
+        "by": "— Retrieval-Augmented Generation"
+      }
+    },
+    {
+      "name": "Chunk",
+      "template": "flow_chain",
+      "seconds": 4,
+      "ost": "१. तुकडे (Chunks)",
+      "voiceover": "स्टेप वन: कागदपत्रांचे छोटे तुकडे करा. यांना म्हणतात चंक्स.",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "book",
+            "label": "HR_Policy.pdf"
+          },
+          {
+            "icon": "text",
+            "label": "Chunk 1"
+          },
+          {
+            "icon": "text",
+            "label": "Chunk 2"
+          },
+          {
+            "icon": "text",
+            "label": "Chunk 3"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Embed",
+      "template": "word_map",
+      "seconds": 4,
+      "ost": "२. Embeddings",
+      "voiceover": "स्टेप टू: प्रत्येक चंकचं एम्बेडिंग बनवा, म्हणजे अर्थाचे आकडे. सारख्या अर्थाचे तुकडे नकाशावर जवळ येतात.",
+      "params": {
+        "groups": [
+          "रजा",
+          "पगार"
+        ],
+        "note": "सारखा अर्थ = जवळ",
+        "words": [
+          {
+            "w": "रजा",
+            "x": 0.22,
+            "y": 0.28,
+            "g": 0
+          },
+          {
+            "w": "सुट्टी",
+            "x": 0.34,
+            "y": 0.36,
+            "g": 0
+          },
+          {
+            "w": "Leave",
+            "x": 0.2,
+            "y": 0.46,
+            "g": 0
+          },
+          {
+            "w": "पगार",
+            "x": 0.72,
+            "y": 0.3,
+            "g": 1
+          },
+          {
+            "w": "बोनस",
+            "x": 0.8,
+            "y": 0.5,
+            "g": 1
+          },
+          {
+            "w": "Salary",
+            "x": 0.66,
+            "y": 0.56,
+            "g": 1
+          }
+        ],
+        "arrows": [
+          [
+            "सुट्टी",
+            "रजा"
+          ],
+          [
+            "बोनस",
+            "पगार"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Search",
+      "template": "system_arch",
+      "seconds": 4,
+      "ost": "३. Vector Search",
+      "voiceover": "स्टेप थ्री: हे व्हेक्टर्स व्हेक्टर डेटाबेसमध्ये ठेवा. प्रश्न आला, की त्याचंही एम्बेडिंग बनतं, आणि सर्वात जवळचे तुकडे सापडतात.",
+      "params": {
+        "load": "प्रश्न → जवळचे तुकडे",
+        "nodes": [
+          {
+            "id": "q",
+            "icon": "phone",
+            "label": "प्रश्न",
+            "sub": "किती रजा?",
+            "role": "client"
+          },
+          {
+            "id": "emb",
+            "icon": "code",
+            "label": "Embedder",
+            "sub": "Vector",
+            "role": "gateway"
+          },
+          {
+            "id": "db",
+            "icon": "database",
+            "label": "Vector DB",
+            "sub": "Nearest",
+            "role": "db"
+          },
+          {
+            "id": "top",
+            "icon": "text",
+            "label": "Top 3 Chunks",
+            "sub": "संदर्भ",
+            "role": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Prompt",
+      "template": "code_typing",
+      "seconds": 4,
+      "ost": "४. Prompt → ५. उत्तर",
+      "voiceover": "स्टेप फोर: हे तुकडे प्रश्नासोबत प्रॉम्प्टमध्ये जोडा, आणि सांगा, फक्त या माहितीवरून उत्तर दे. स्टेप फाइव्ह: उत्तर, सोर्ससह!",
+      "params": {
+        "title": "prompt.txt",
+        "lines": [
+          "संदर्भ: [Chunk 2] वर्षाला २४ रजा…",
+          "प्रश्न: मला किती रजा मिळतात?",
+          "नियम: फक्त संदर्भावरून उत्तर दे."
+        ],
+        "output": "उत्तर: वर्षाला २४ रजा [Chunk 2]"
+      }
+    },
+    {
+      "name": "Benefits",
+      "template": "list_reveal",
+      "seconds": 4,
+      "ost": "RAG चे फायदे",
+      "voiceover": "फायदा? मॉडेल पुन्हा ट्रेन न करता नवी माहिती. डॉक्युमेंट बदलून पुन्हा इंडेक्स केला, की उत्तरही बदलतं. आणि सोर्सही दाखवता येतो.",
+      "params": {
+        "title": "का वापरतात?",
+        "points": [
+          "Retraining नको",
+          "Docs + index अपडेट = उत्तर अपडेट",
+          "Source दाखवता येतो"
+        ],
+        "icons": [
+          "clock",
+          "check",
+          "book"
+        ]
+      }
+    },
+    {
+      "name": "Limits",
+      "template": "bug_vs_fix",
+      "seconds": 4,
+      "ost": "शोध = खरी किल्ली",
+      "voiceover": "पण लक्षात ठेवा: शोध चुकला, तर उत्तरही चुकतं. म्हणून चांगले तुकडे आणि चांगला शोध, हेच रॅगचं खरं काम.",
+      "params": {
+        "bad": {
+          "title": "चुकीचा Chunk",
+          "code": "top_k → जुनी policy",
+          "stat": "चुकीचं उत्तर"
+        },
+        "good": {
+          "title": "चांगला Retrieval",
+          "code": "चांगले chunks + शोध",
+          "stat": "अचूक उत्तर"
+        },
+        "fix_cue": "fix"
+      },
+      "cues": [
+        {
+          "id": "fix",
+          "word": "म्हणून"
+        }
+      ]
+    },
+    {
+      "name": "Recap",
+      "template": "cheat_sheet",
+      "seconds": 4,
+      "ost": "RAG — ५ स्टेप्स",
+      "voiceover": "थोडक्यात रॅग: तुकडे, एम्बेडिंग, शोध, प्रॉम्प्ट, उत्तर. सेव्ह करून ठेवा!",
+      "params": {
+        "title": "RAG CHEAT SHEET",
+        "badge": "SAVE 📌",
+        "rows": [
+          {
+            "tag": "०१",
+            "title": "Chunk",
+            "detail": "documents चे छोटे तुकडे",
+            "icon": "text"
+          },
+          {
+            "tag": "०२",
+            "title": "Embed",
+            "detail": "अर्थ → vector",
+            "icon": "code"
+          },
+          {
+            "tag": "०३",
+            "title": "Search",
+            "detail": "जवळचे तुकडे शोधा",
+            "icon": "search"
+          },
+          {
+            "tag": "०४",
+            "title": "Prompt",
+            "detail": "प्रश्न + संदर्भ",
+            "icon": "book"
+          },
+          {
+            "tag": "०५",
+            "title": "Answer",
+            "detail": "source सोबत उत्तर",
+            "icon": "check"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Outro",
+      "engine": "html",
+      "template": "host_talk",
+      "seconds": 9,
+      "ost": "सगळे भाग → Playlist | Like · Subscribe · Comment",
+      "voiceover": "शून्य ते AI चे सगळे भाग पाहा — playlist वर! आवडलं तर Like आणि Subscribe करा. पुढे काय शिकायचंय? Comment मध्ये सांगा! पुढचा भाग miss केलात, तर regret पक्का!",
+      "spoken_voiceover": "शून्य ते एआयचे सगळे भाग पाहा — प्लेलिस्टवर! आवडलं तर लाइक आणि सबस्क्राइब करा. पुढे काय शिकायचंय? कमेंटमध्ये सांगा! पुढचा भाग मिस केलात, तर रिग्रेट पक्का!",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग ९: RAG",
+        "icons": [
+          "play",
+          "heart",
+          "bell"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      }
+    }
+  ]
+}

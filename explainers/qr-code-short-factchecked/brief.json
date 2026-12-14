@@ -1,0 +1,278 @@
+{
+  "id": "qr-code-short-factchecked",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "QR कोड कसा काम करतो? काळ्या-पांढऱ्या चौकोनांचं रहस्य #Shorts",
+  "description": "रोज यूपीआयसाठी स्कॅन करतो तो QR कोड आतून कसा काम करतो? माहितीचे छोटे चौकोन = 0 आणि 1, तीन कोपऱ्यांतले डोळे, आणि खराब झाला तरी कसा वाचला जातो — सोप्या मराठीत.\n\n#मराठी #QRCode #Marathi #Shorts #तंत्रज्ञान",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "QR code",
+    "QR कोड",
+    "UPI",
+    "तंत्रज्ञान",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.jpo.go.jp/e/news/koho/innovation/01_qrcode_e.html",
+    "https://www.keyence.com/ss/products/auto_id/codereader/basic_2d/qr.jsp",
+    "https://en.wikiversity.org/wiki/Reed%E2%80%93Solomon_codes_for_coders"
+  ],
+  "rights_confirmed": false,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": false,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "none",
+    "voice": "",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "mode": "corner",
+    "side": "left",
+    "shirt": "#FF7A1A"
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "host_talk",
+      "seconds": 4.5,
+      "ost": "QR कोड कसा चालतो?",
+      "voiceover": "हा काळा-पांढरा चौकोन फोनला लिंक आणि पेमेंट कसं सांगतो?",
+      "params": {
+        "title": "QR कोड",
+        "sub": "फक्त काळे-पांढरे चौकोन!",
+        "icons": [
+          "phone",
+          "bolt"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Name",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 5,
+      "ost": "Quick Response",
+      "voiceover": "QR म्हणजे क्विक रिस्पॉन्स, म्हणजे झटपट उत्तर. जपानमध्ये १९९४ मध्ये बनला.",
+      "params": {
+        "text": "QR = Quick Response = झटपट उत्तर",
+        "highlight": [
+          "झटपट"
+        ],
+        "by": "— डेन्सो वेव्ह, जपान, १९९४"
+      }
+    },
+    {
+      "name": "Bits",
+      "engine": "html",
+      "template": "binary_bits",
+      "seconds": 5.5,
+      "ost": "चौकोन = बिट",
+      "voiceover": "माहितीचा प्रत्येक छोटा चौकोन म्हणजे एक बिट. काळा म्हणजे एक, पांढरा म्हणजे शून्य.",
+      "params": {
+        "bits": "10110010",
+        "label": "काळा = 1, पांढरा = 0",
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Eyes",
+      "engine": "html",
+      "template": "macro_zoom",
+      "seconds": 5.5,
+      "ost": "३ कोपरे = ३ डोळे",
+      "voiceover": "तीन कोपऱ्यांतले मोठे चौरस हे कोडचे डोळे. कोड कुठे आहे आणि कसा वळलाय, ते फोनला कळतं.",
+      "params": {
+        "layers": [
+          {
+            "label": "फोनचा कॅमेरा",
+            "sub": "स्कॅन",
+            "icon": "phone"
+          },
+          {
+            "label": "QR कोड",
+            "sub": "३ कोपरे",
+            "icon": "search"
+          },
+          {
+            "label": "कोपऱ्यातला चौरस",
+            "sub": "1:1:3:1:1",
+            "icon": "target"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ratio",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 5,
+      "ost": "खास पॅटर्न",
+      "voiceover": "या डोळ्यांत काळं-पांढरं एक, एक, तीन, एक, एक या प्रमाणात असतं. असा पॅटर्न छापील मजकुरात क्वचितच दिसतो.",
+      "params": {
+        "text": "काळं : पांढरं : काळं : पांढरं : काळं = 1 : 1 : 3 : 1 : 1",
+        "highlight": [
+          "1 : 1 : 3 : 1 : 1"
+        ],
+        "by": "कुठल्याही दिशेने पाहिलं तरी तेच प्रमाण"
+      }
+    },
+    {
+      "name": "Scan",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 6,
+      "ost": "स्कॅन = ४ पायऱ्या",
+      "voiceover": "फोन डोळे शोधतो, कोड सरळ करतो, चौकोन वाचतो, आणि शून्य-एकचा अर्थ लावून लिंक किंवा पेमेंट उघडतो.",
+      "params": {
+        "nodes": [
+          {
+            "icon": "search",
+            "label": "डोळे शोधले"
+          },
+          {
+            "icon": "gear",
+            "label": "कोड सरळ"
+          },
+          {
+            "icon": "eye",
+            "label": "चौकोन वाचले"
+          },
+          {
+            "icon": "rupee",
+            "label": "लिंक / पेमेंट"
+          }
+        ],
+        "direction": "vertical"
+      }
+    },
+    {
+      "name": "Repair",
+      "engine": "html",
+      "template": "bar_chart",
+      "seconds": 6,
+      "ost": "खराब झाला तरी चालतो!",
+      "voiceover": "कोडमध्ये दुरुस्तीसाठी जादा माहिती असते. H पातळीच्या कोडचा सुमारे तीस टक्के भाग खराब झाला तरी तो वाचता येतो.",
+      "params": {
+        "title": "किती भाग खराब झाला तरी चालतो?",
+        "bars": [
+          {
+            "label": "L",
+            "value": 7
+          },
+          {
+            "label": "M",
+            "value": 15
+          },
+          {
+            "label": "Q",
+            "value": 25
+          },
+          {
+            "label": "H",
+            "value": 30
+          }
+        ],
+        "unit": "%",
+        "highlight": 3,
+        "max": 35
+      }
+    },
+    {
+      "name": "Size",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 5,
+      "ost": "एवढी माहिती!",
+      "voiceover": "सगळ्यात मोठ्या QR कोडमध्ये सात हजारांहून जास्त अंक मावतात.",
+      "params": {
+        "value": 7089,
+        "decimals": 0,
+        "label": "अंक — सगळ्यात मोठ्या QR मध्ये",
+        "sub": "१७७ × १७७ चौकोन",
+        "ring": 0.9,
+        "indian": true
+      }
+    },
+    {
+      "name": "Recap",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 6,
+      "ost": "थोडक्यात",
+      "voiceover": "थोडक्यात — चौकोन म्हणजे बिट्स, कोपरे म्हणजे डोळे, आणि जादा माहिती म्हणजे खराब झाला तरी चालणारा कोड.",
+      "params": {
+        "title": "QR कोडची ३ रहस्यं",
+        "points": [
+          "माहितीचे चौकोन = 0 आणि 1",
+          "३ कोपरे = डोळे",
+          "जादा माहिती = खराब झाला तरी चालतो"
+        ],
+        "icons": [
+          "check",
+          "eye",
+          "shield"
+        ]
+      }
+    },
+    {
+      "name": "Outro",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 4,
+      "ost": "पुढच्या वेळी नीट बघा",
+      "voiceover": "आता स्कॅन करताना हे डोळे नक्की बघा! अशाच माहितीसाठी फॉलो करा.",
+      "params": {
+        "channel": "मराठी सेन्स",
+        "line": "अशाच माहितीसाठी फॉलो करा",
+        "button": "FOLLOW",
+        "icon": "bulb",
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      }
+    }
+  ]
+}

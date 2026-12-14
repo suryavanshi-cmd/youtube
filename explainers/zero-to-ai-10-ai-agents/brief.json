@@ -1,0 +1,334 @@
+{
+  "id": "zero-to-ai-10-ai-agents",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शून्य ते AI — भाग १०: AI Agent काम कसं करतो? (६० सेकंदात) #Shorts",
+  "description": "Chatbot बोलतो, Agent काम करतो. Tool calling: LLM एक JSON मेसेज लिहितो, तुमचा प्रोग्राम tool चालवतो, निकाल परत. Think → Act → Observe चा loop (ReAct, 2022) आणि guardrails.\n\nमालिका: शून्य ते AI — ० आणि १ पासून AI engineering पर्यंत.\n\nSources:\nhttps://www.anthropic.com/research/building-effective-agents\nhttps://arxiv.org/abs/2210.03629\nhttps://developers.openai.com/api/docs/guides/function-calling\n\n#मराठी #AI #Marathi #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "Shorts",
+    "AI engineering",
+    "machine learning",
+    "AI agents",
+    "tool calling",
+    "function calling",
+    "ReAct",
+    "LLM"
+  ],
+  "sources": [
+    "https://www.anthropic.com/research/building-effective-agents",
+    "https://arxiv.org/abs/2210.03629",
+    "https://developers.openai.com/api/docs/guides/function-calling"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
+    "rate": "+10%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.3
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 112,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "corner"
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "host_talk",
+      "seconds": 4,
+      "ost": "AI Agent म्हणजे काय?",
+      "voiceover": "साधा चॅटबॉट फक्त बोलतो. एजंट काम करतो — शोधतो, कोड चालवतो, ईमेल लिहितो. पण कसं?",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग १०: AI Agents",
+        "icons": [
+          "robot",
+          "tool",
+          "search",
+          "code"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Diff",
+      "template": "compare_split",
+      "seconds": 4,
+      "ost": "Chatbot vs Agent",
+      "voiceover": "फरक सोपा: साधा चॅटबॉट एकदा उत्तर देतो. एजंट एका ध्येयासाठी स्वतः पावलं ठरवतो, आणि टूल्स वापरतो.",
+      "params": {
+        "left": {
+          "title": "Plain Chatbot",
+          "icon": "text",
+          "items": [
+            "प्रश्न → उत्तर",
+            "एकच पाऊल",
+            "फक्त मजकूर"
+          ],
+          "good": false
+        },
+        "right": {
+          "title": "Agent",
+          "icon": "robot",
+          "items": [
+            "ध्येय → अनेक पावलं",
+            "Tools वापरतो",
+            "निकाल तपासतो"
+          ],
+          "good": true
+        }
+      }
+    },
+    {
+      "name": "Tools",
+      "template": "icon_grid",
+      "seconds": 4,
+      "ost": "Tools = AI चे हात",
+      "voiceover": "टूल्स म्हणजे एआयचे हात: वेब सर्च, कॅल्क्युलेटर, डेटाबेस, कोड, कॅलेंडर.",
+      "params": {
+        "cols": 3,
+        "items": [
+          {
+            "icon": "search",
+            "label": "Web Search"
+          },
+          {
+            "icon": "tool",
+            "label": "Calculator"
+          },
+          {
+            "icon": "database",
+            "label": "Database"
+          },
+          {
+            "icon": "code",
+            "label": "Code"
+          },
+          {
+            "icon": "clock",
+            "label": "Calendar"
+          },
+          {
+            "icon": "globe",
+            "label": "API"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ToolCall",
+      "template": "code_typing",
+      "seconds": 4,
+      "ost": "Tool Call = JSON मेसेज",
+      "voiceover": "पण एलएलएम फक्त मजकूर लिहू शकतो. मग? तो एक खास मेसेज लिहितो: हे टूल, हे इनपुट, चालव!",
+      "params": {
+        "title": "tool_call.json",
+        "lines": [
+          "{",
+          "  \"name\": \"get_weather\",",
+          "  \"input\": {\"city\": \"Pune\"}",
+          "}"
+        ],
+        "output": "→ तुमचा प्रोग्राम हे चालवतो"
+      }
+    },
+    {
+      "name": "Run",
+      "template": "flow_chain",
+      "seconds": 4,
+      "ost": "Program चालवतो → निकाल परत",
+      "voiceover": "तुमचा प्रोग्राम ते टूल खरंच चालवतो, आणि निकाल परत मॉडेलला देतो. मॉडेल तो वाचून पुढचं ठरवतो.",
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "brain",
+            "label": "LLM: tool call"
+          },
+          {
+            "icon": "code",
+            "label": "App: tool चालवतो"
+          },
+          {
+            "icon": "text",
+            "label": "Result परत"
+          },
+          {
+            "icon": "brain",
+            "label": "LLM: पुढचं पाऊल"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Loop",
+      "template": "cycle_loop",
+      "seconds": 4,
+      "ost": "Think → Act → Observe",
+      "voiceover": "हाच तो एजंट लूप: विचार कर, कृती कर, निकाल पाहा. काम पूर्ण होईपर्यंत पुन्हा पुन्हा.",
+      "params": {
+        "steps": [
+          "Think: विचार",
+          "Act: टूल",
+          "Observe: निकाल",
+          "पुन्हा"
+        ],
+        "center": "Agent",
+        "center_icon": "robot",
+        "laps": 1.5
+      }
+    },
+    {
+      "name": "Example",
+      "template": "list_reveal",
+      "seconds": 4,
+      "ost": "उदाहरण",
+      "voiceover": "उदाहरण: उद्या पुण्यात छत्री लागेल का? एजंट हवामान टूल चालवतो, पावसाची शक्यता वाचतो, आणि सांगतो — छत्री घ्या!",
+      "params": {
+        "title": "उद्या छत्री लागेल?",
+        "points": [
+          "Think: हवामान पाहू",
+          "Act: get_weather(Pune)",
+          "Observe: पाऊस 80%",
+          "उत्तर: छत्री घ्या!"
+        ],
+        "icons": [
+          "brain",
+          "tool",
+          "eye",
+          "check"
+        ]
+      }
+    },
+    {
+      "name": "ReAct",
+      "template": "quote_card",
+      "seconds": 4,
+      "ost": "ReAct (२०२२)",
+      "voiceover": "या कल्पनेचं नाव — रिॲक्ट. दोन हजार बावीसच्या पेपरमध्ये, विकिपीडिया शोधू दिल्यावर, फक्त विचार करणाऱ्या पद्धतीपेक्षा मॉडेलने कमी गोष्टी मनाने रचल्या.",
+      "params": {
+        "text": "Reasoning + Acting = ReAct",
+        "highlight": [
+          "ReAct"
+        ],
+        "by": "— Yao et al., 2022"
+      }
+    },
+    {
+      "name": "Guardrails",
+      "template": "bug_vs_fix",
+      "seconds": 4,
+      "ost": "Guardrails हवेतच",
+      "voiceover": "पण धोकेही आहेत: चुकीचं टूल, न संपणारा लूप, किंवा परवानगीशिवाय ईमेल. म्हणून मर्यादा आणि माणसाची मंजुरी हवीच.",
+      "params": {
+        "bad": {
+          "title": "No Limits",
+          "code": "while True: act()",
+          "stat": "धोका!"
+        },
+        "good": {
+          "title": "Guardrails",
+          "code": "max_steps=10; ask_human()",
+          "stat": "सुरक्षित ✓"
+        },
+        "fix_cue": "fix"
+      },
+      "cues": [
+        {
+          "id": "fix",
+          "word": "म्हणून"
+        }
+      ]
+    },
+    {
+      "name": "Recap",
+      "template": "list_reveal",
+      "seconds": 4,
+      "ost": "थोडक्यात",
+      "voiceover": "थोडक्यात: एलएलएम म्हणजे मेंदू, टूल्स म्हणजे हात, आणि लूप म्हणजे काम पूर्ण करण्याची चिकाटी.",
+      "params": {
+        "title": "Agent = ३ भाग",
+        "points": [
+          "LLM = मेंदू",
+          "Tools = हात",
+          "Loop = चिकाटी"
+        ],
+        "icons": [
+          "brain",
+          "tool",
+          "gear"
+        ]
+      }
+    },
+    {
+      "name": "Outro",
+      "engine": "html",
+      "template": "host_talk",
+      "seconds": 9,
+      "ost": "सगळे भाग → Playlist | Like · Subscribe · Comment",
+      "voiceover": "शून्य ते AI चे सगळे भाग पाहा — playlist वर! आवडलं तर Like आणि Subscribe करा. पुढे काय शिकायचंय? Comment मध्ये सांगा! पुढचा भाग miss केलात, तर regret पक्का!",
+      "spoken_voiceover": "शून्य ते एआयचे सगळे भाग पाहा — प्लेलिस्टवर! आवडलं तर लाइक आणि सबस्क्राइब करा. पुढे काय शिकायचंय? कमेंटमध्ये सांगा! पुढचा भाग मिस केलात, तर रिग्रेट पक्का!",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग १०: AI Agents",
+        "icons": [
+          "play",
+          "heart",
+          "bell"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave"
+        }
+      }
+    }
+  ]
+}

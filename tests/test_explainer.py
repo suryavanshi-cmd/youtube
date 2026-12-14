@@ -714,6 +714,27 @@ class ExplainerTests(unittest.TestCase):
         self.assertEqual(fs["voice"]["provider"], "google")
         self.assertEqual(fs["voice"]["voice"], "mr-IN-Chirp3-HD-Orus")
 
+    def test_theme_camera_fill_is_opt_in_and_enlarges_visual(self):
+        """theme.camera {fill, zoom}: schema accepts it, default is off, and a filled scene's ink bbox grows."""
+        from PIL import Image
+        from explainer.engines import html_engine
+        raw = json.loads((ROOT / "explainers" / "zero-to-ai-13-diffusion" / "brief.json").read_text(encoding="utf-8"))
+        self.assertTrue(B.Brief.model_validate(raw).theme.camera.get("fill"))
+        raw_off = json.loads(json.dumps(raw)); raw_off["theme"]["camera"] = {}
+        self.assertEqual(B.Brief.model_validate(raw_off).theme.camera, {})
+        def ink_bbox(bj, idx, path):
+            tm = planned_timing(B.Brief.model_validate(bj))
+            png = html_engine.still(bj, tm, idx, 3.0, path)
+            with Image.open(png) as im:
+                g = im.convert("L").crop((0, 330, 1080, 1000))
+                return g.point(lambda v: 255 if v < 200 else 0).getbbox()
+        with tempfile.TemporaryDirectory() as td:
+            on = ink_bbox(json.loads(json.dumps(raw)), 7, Path(td) / "on.png")     # tokens_attention
+            off = ink_bbox(raw_off, 7, Path(td) / "off.png")
+        width = lambda b: b[2] - b[0]
+        self.assertGreater(width(on), width(off) * 1.1)
+        self.assertLessEqual(on[2], 930 + 40)  # keeps clear of the right-hand UI strip
+
 
 if __name__ == "__main__":
     unittest.main()
