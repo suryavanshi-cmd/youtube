@@ -59,7 +59,13 @@
     "good": "#1FAA59",
     "text": "#1D1D24",
     "muted": "#6B6F80",
-    "grid": false
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
   },
   "host": {
     "enabled": true,
@@ -318,15 +324,23 @@
     },
     {
       "name": "Outro",
+      "engine": "html",
       "template": "host_talk",
-      "seconds": 5,
-      "ost": "मराठी सेन्स",
-      "voiceover": "पुढच्या भागात: नियम न लिहिता संगणक शिकतो कसा? फॉलो करा!",
+      "seconds": 9,
+      "ost": "सगळे भाग → Playlist | Like · Subscribe · Comment",
+      "voiceover": "शून्य ते AI चे सगळे भाग पाहा — playlist वर! आवडलं तर Like आणि Subscribe करा. पुढे काय शिकायचंय? Comment मध्ये सांगा! पुढचा भाग miss केलात, तर regret पक्का!",
+      "spoken_voiceover": "शून्य ते एआयचे सगळे भाग पाहा — प्लेलिस्टवर! आवडलं तर लाइक आणि सबस्क्राइब करा. पुढे काय शिकायचंय? कमेंटमध्ये सांगा! पुढचा भाग मिस केलात, तर रिग्रेट पक्का!",
       "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग ३: CPU",
+        "icons": [
+          "play",
+          "heart",
+          "bell"
+        ],
         "host": {
           "mode": "full",
-          "pose": "wave",
-          "say": "भाग ४: मशीन लर्निंग"
+          "pose": "wave"
         }
       }
     }
