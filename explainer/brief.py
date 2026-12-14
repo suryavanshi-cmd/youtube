@@ -190,7 +190,7 @@ class Scene(BaseModel):
 
 
 class Lesson(BaseModel):
-    """Learning-science scaffolding for a long-form lesson (specs/003-longform-lesson)."""
+    """Learning-science scaffolding for a long-form lesson (specs/005-longform-lesson)."""
     misconception: str  # the common wrong belief the lesson opens with and resolves at the end
     key_terms: list[str]  # English tech terms pre-taught at the start
     chapters: list[str]

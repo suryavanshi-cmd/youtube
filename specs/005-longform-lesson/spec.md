@@ -1,4 +1,4 @@
-# 003 — Long-form lesson briefs (learning-science format)
+# 005 — Long-form lesson briefs (learning-science format)
 
 Status: active   ·   Owner: Gaurav   ·   Related: research report "Long form teaching channel system" (project files, 2026-12-14)
 

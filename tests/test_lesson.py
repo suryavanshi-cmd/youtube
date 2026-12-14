@@ -1,4 +1,4 @@
-"""specs/003-longform-lesson: long-form lesson rules and claim safety."""
+"""specs/005-longform-lesson: long-form lesson rules and claim safety."""
 import copy
 import json
 import unittest
