@@ -1,0 +1,113 @@
+{
+  "timezone": "Asia/Kolkata",
+  "runs_per_day": 2,
+  "schedule_ist": [
+    "09:00",
+    "20:00"
+  ],
+  "default_voice_provider": "google",
+  "default_voice": "mr-IN-Chirp3-HD-Charon",
+  "standing_approvals": {
+    "rights_confirmed": true,
+    "synthetic_media_reviewed": true,
+    "youtube_privacy": "private"
+  },
+  "queue": [
+    {
+      "id": "fakt-60s-ai-agents",
+      "brief": "explainers/fakt-60s-ai-agents",
+      "channel": "fakt_60_seconds",
+      "enabled": true
+    },
+    {
+      "id": "transformer-vector-db-marathi",
+      "brief": "explainers/transformer-vector-db-marathi",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "archive-ai-agents-2026",
+      "brief": "explainers/archive-ai-agents-2026",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "archive-upi-2-seconds",
+      "brief": "explainers/archive-upi-2-seconds",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "archive-forgetting-curve",
+      "brief": "explainers/archive-forgetting-curve",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "archive-learning-rules",
+      "brief": "explainers/archive-learning-rules",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "archive-reels-dopamine-trap",
+      "brief": "explainers/archive-reels-dopamine-trap",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "zero-to-ai-01-bits",
+      "brief": "explainers/zero-to-ai-01-bits",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "zero-to-ai-02-logic-gates",
+      "brief": "explainers/zero-to-ai-02-logic-gates",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "zero-to-ai-03-cpu",
+      "brief": "explainers/zero-to-ai-03-cpu",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "zero-to-ai-04-machine-learning",
+      "brief": "explainers/zero-to-ai-04-machine-learning",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "zero-to-ai-05-neural-networks",
+      "brief": "explainers/zero-to-ai-05-neural-networks",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "zero-to-ai-06-chatgpt",
+      "brief": "explainers/zero-to-ai-06-chatgpt",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "zero-to-ai-07-llm-training",
+      "brief": "explainers/zero-to-ai-07-llm-training",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "fastest-cpu-gpu-2026",
+      "brief": "explainers/fastest-cpu-gpu-2026",
+      "channel": "marathi_sense",
+      "enabled": true
+    },
+    {
+      "id": "gpu-deep-dive-60s",
+      "brief": "explainers/gpu-deep-dive-60s",
+      "channel": "marathi_sense",
+      "enabled": true
+    }
+  ]
+}

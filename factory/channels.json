@@ -132,6 +132,19 @@
       ],
       "daily_limit": 1,
       "secret_prefix": "DEVELOPER_MIND"
+    },
+    {
+      "id": "fakt_60_seconds",
+      "name": "Fakt 60 Seconds",
+      "language": "mr",
+      "topic": "60-second Marathi explainers and tech knowledge",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "FAKT_60_SECONDS"
     }
   ]
 }

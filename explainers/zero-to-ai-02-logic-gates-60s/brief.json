@@ -1,0 +1,152 @@
+{
+  "id": "zero-to-ai-02-logic-gates-60s",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शून्य ते AI — भाग २: बटणं बेरीज कशी करतात? (६० सेकंदात) #Shorts",
+  "description": "ट्रान्झिस्टर म्हणजे विजेवर चालणारं बटण. अशी बटणं जोडून AND, OR, NOT गेट्स बनतात — आणि त्यातून संगणक बेरीज करायला शिकतो. एक अधिक एक = १०!\n\nमालिका: शून्य ते AI (६ भाग) — ० आणि १ पासून ChatGPT पर्यंत.\n\n#मराठी #AI #Marathi #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "Shorts",
+    "logic gates",
+    "transistor",
+    "AND OR NOT",
+    "adder"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Transistor",
+    "https://en.wikipedia.org/wiki/Logic_gate",
+    "https://en.wikipedia.org/wiki/Adder_(electronics)",
+    "https://en.wikipedia.org/wiki/Truth_table",
+    "https://www.techpowerup.com/gpu-specs/geforce-rtx-5090.c4216"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 65
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "mr-IN-ManoharNeural",
+    "rate": "+18%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Transistor",
+      "engine": "blender",
+      "template": "studio_switch",
+      "seconds": 12,
+      "ost": "ट्रान्झिस्टर = विजेचं बटण",
+      "voiceover": "संगणकातलं बटण हाताने दाबत नाहीत. ते वीज दाबते. अशा छोट्या बटणाला म्हणतात ट्रान्झिस्टर. एका तारेत वीज आली, की दुसऱ्या तारेतून वीज वाहू लागते.",
+      "params": {
+        "press_at": 0.62,
+        "label": "GATE"
+      }
+    },
+    {
+      "name": "AND",
+      "engine": "blender",
+      "template": "studio_gate",
+      "seconds": 12,
+      "ost": "AND — दोन्ही हवेत",
+      "voiceover": "दुसरा गेट: अँड. यात दोन बटणं आहेत. दिवा तेव्हाच लागतो, जेव्हा दोन्ही बटणं चालू असतात. जसं घरातून बाहेर पडायला चप्पल आणि चावी, दोन्ही हवेत.",
+      "params": {
+        "gate": "AND",
+        "hold": 2.5
+      }
+    },
+    {
+      "name": "XOR",
+      "engine": "blender",
+      "template": "studio_gate",
+      "seconds": 10,
+      "ost": "XOR — फक्त एकच",
+      "voiceover": "बेरजेचा अंक काढायला एक खास गेट लागतो: एक्सऑर. फक्त एकच बटण चालू असेल तर एक. दोन्ही चालू किंवा दोन्ही बंद, तर शून्य.",
+      "params": {
+        "gate": "XOR",
+        "hold": 2.0
+      }
+    },
+    {
+      "name": "Adder",
+      "engine": "blender",
+      "template": "studio_gate",
+      "seconds": 14,
+      "ost": "बेरीज यंत्र तयार!",
+      "voiceover": "आता जादू बघा. एक्सऑर देतो बेरजेचा अंक, आणि अँड देतो हातचा. दोन गेट्स जोडले, की तयार झालं छोटं बेरीज यंत्र. एक अधिक एक: बेरीज शून्य, हातचा एक. म्हणजे एक शून्य!",
+      "params": {
+        "gate": "adder",
+        "rows": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "hold": 3.0
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "host_talk",
+      "seconds": 6,
+      "ost": "मराठी सेन्स",
+      "voiceover": "पुढच्या भागात: सीपीयू हजारो कामं एका मागोमाग कशी करतो? फॉलो करा!",
+      "params": {
+        "host": {
+          "mode": "full",
+          "pose": "wave",
+          "say": "भाग ३: सीपीयू"
+        }
+      }
+    }
+  ]
+}

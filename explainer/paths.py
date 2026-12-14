@@ -14,29 +14,17 @@ BLENDER = PKG / "blender"
 
 
 def load_env(root: Path | None = None) -> None:
-    """Load local .env without overriding explicit environment variables."""
+    """Load local .env without overriding explicit environment variables.
+
+    An unreadable .env (permissions, sandbox) is skipped: keys can still come from the environment.
+    """
     env_file = (root or ROOT) / ".env"
-    if not env_file.is_file():
-        return
     try:
+        if not env_file.is_file():
+            return
         from dotenv import load_dotenv
         load_dotenv(env_file, override=False)
-    except ImportError:
-        pass
-
-
-load_env()
-
-
-def load_env(root: Path | None = None) -> None:
-    """Load local .env without overriding explicit environment variables."""
-    env_file = (root or ROOT) / ".env"
-    if not env_file.is_file():
-        return
-    try:
-        from dotenv import load_dotenv
-        load_dotenv(env_file, override=False)
-    except ImportError:
+    except (ImportError, OSError):
         pass
 
 

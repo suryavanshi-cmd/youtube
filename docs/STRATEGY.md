@@ -43,6 +43,7 @@ Shorts can run up to 3 minutes; keep the first version of a topic ≤ 60 s and m
 
 ## 5. Visual rules
 - 9:16, 1080×1920, white cartoon (`#FFFFFF` — mandatory default for all `marathi_sense` videos; dark neon only for non-Marathi-Sense or legacy fixtures); one look per video.
+  Exception: the hand-made **archive** look (`theme.style: "archive"`, `docs/styles/ARCHIVE_STYLE.md`) is also approved for `marathi_sense` learning / study-skills videos.
 - Every scene **shows** the claim (number, diagram, comparison) — never decoration.
 - Change template every scene; 1–3 "wow" moments (Blender 3D or a big reveal).
 - Safe zones: headline top (~y 180–300), visuals y 440–1380, nothing important bottom 330 px / right 150 px.
@@ -64,10 +65,15 @@ Shorts can run up to 3 minutes; keep the first version of a topic ≤ 60 s and m
 ## 8. Voice strategy
 | Need | Provider | Notes |
 |---|---|---|
-| Most natural Marathi | `sarvam` (Bulbul) | shubh / manan (M), shreya / ishita (F); 48 kHz |
-| Second choice | `google` (Chirp 3 HD mr-IN) | needs `GOOGLE_TTS_API_KEY` |
-| Free drafts | `edge` | Aarohi (F), Manohar (M) |
+| Best Google Chirp 3 HD (`mr-IN`) | `google` | `GOOGLE_TTS_API_KEY` **or** `gcloud auth application-default print-access-token` + `x-goog-user-project`; default on new factory briefs |
+| Most natural Sarvam (`mr-IN`) | `sarvam` (Bulbul) | `shubh` / `manan` (M), `shreya` / `ishita` (F); 48 kHz; needs `SARVAM_API_KEY` |
+| Free drafts | `edge` | `mr-IN-AarohiNeural` (F), `mr-IN-ManoharNeural` (M) |
 | Your own voice | `file` | record per scene; best authenticity |
+
+Recommended `mr-IN` Chirp 3 HD voices (`python -m explainer voice-samples <brief> --provider google`):
+- **Male**: `mr-IN-Chirp3-HD-Charon` (calm, deep, authoritative — tech/finance), `mr-IN-Chirp3-HD-Orus` (crisp, energetic — fast YouTube tutorials), `mr-IN-Chirp3-HD-Puck` (warm, conversational — storytelling)
+- **Female**: `mr-IN-Chirp3-HD-Aoede` (smooth, expressive — all-around explainer), `mr-IN-Chirp3-HD-Kore` (steady, neutral — structured demos), `mr-IN-Chirp3-HD-Leda` (gentle, engaging — step-by-step guides)
+
 Pick by ear with `python -m explainer voice-samples`. Keep one voice per channel for brand consistency.
 
 ## 9. Packaging and publishing

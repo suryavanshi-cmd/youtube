@@ -97,6 +97,21 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(urllib.request.urlopen(base + f"/media?key={urllib.parse.quote(key)}&f=video.mp4").status, 200)
         httpd.shutdown()
 
+    def test_per_channel_client_secrets_resolution(self):
+        import dashboard.youtube as yt
+        import upload
+        # Falls back to default client_secrets.json when no per-channel file exists
+        self.assertEqual(yt.client_secrets_path("fakt_60_seconds"), self.c.CLIENT_SECRETS)
+        # Prefers secrets/youtube/<channel>_client_secrets.json when present
+        self.c.SECRETS_DIR.mkdir(parents=True, exist_ok=True)
+        per_ch = self.c.SECRETS_DIR / "fakt_60_seconds_client_secrets.json"
+        per_ch.write_text("{}", encoding="utf-8")
+        self.assertEqual(yt.client_secrets_path("fakt_60_seconds"), per_ch)
+        self.assertEqual(yt.client_secrets_path("marathi_sense"), self.c.CLIENT_SECRETS)
+        tok, sec = upload._paths_for_channel("fakt_60_seconds")
+        self.assertEqual(tok.name, "fakt_60_seconds.json")
+        self.assertTrue(sec.name in ("fakt_60_seconds_client_secrets.json", "client_secrets.json"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -154,6 +154,112 @@ def impact(rng):
     return (sub * 0.9 + nz).astype(np.float32)
 
 
+# ---------------------------------------------------------------- archive-style tactile foley + lofi bed
+def rhodes(f, dur=1.6):
+    """Electric-piano-ish tone: sine + soft bell partial + slow tremolo."""
+    t = np.arange(int(dur * SR)) / SR
+    x = np.sin(2 * np.pi * f * t) + 0.22 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t * 6) + 0.12 * np.sin(2 * np.pi * f * 7.02 * t) * np.exp(-t * 22)
+    trem = 1 - 0.18 * (0.5 + 0.5 * np.sin(2 * np.pi * 4.2 * t))
+    return (x * trem * np.exp(-t * 1.6) * np.minimum(1, t / 0.008)).astype(np.float32)
+
+
+def upright(f, dur=0.45):
+    """Plucked upright bass."""
+    t = np.arange(int(dur * SR)) / SR
+    x = np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t * 12)
+    return (x * np.exp(-t * 5.5) * np.minimum(1, t / 0.004)).astype(np.float32)
+
+
+def scribble(rng, dur=0.38):
+    """Pencil / dry-marker scratch: band-limited noise with stroke-rate amplitude wobble."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    x = rng.uniform(-1, 1, n).astype(np.float32)
+    x = x - np.convolve(x, np.ones(6, np.float32) / 6, mode="same")
+    strokes = 0.35 + 0.65 * np.abs(np.sin(2 * np.pi * 7.5 * t + rng.uniform(0, 3)))
+    win = np.sin(np.pi * t / dur) ** 0.6
+    return (x * strokes * win * 0.55).astype(np.float32)
+
+
+def paper(rng, dur=0.32):
+    """Paper rustle / tear: crackly noise bursts."""
+    n = int(dur * SR)
+    x = rng.uniform(-1, 1, n).astype(np.float32)
+    gate = (rng.uniform(0, 1, n // 240 + 1) > 0.45).astype(np.float32).repeat(240)[:n]
+    sm = np.convolve(gate, np.ones(80, np.float32) / 80, mode="same")
+    x = np.diff(x, prepend=0) * sm
+    return (x * np.exp(-np.arange(n) / SR * 7) * 0.7).astype(np.float32)
+
+
+def shutter(rng):
+    """Mechanical camera shutter: two short clicks."""
+    a = noise_hit(rng, 0.03, decay=160) * 0.9
+    b = noise_hit(rng, 0.05, decay=110) * 0.7
+    out = np.zeros(int(0.12 * SR), np.float32)
+    out[: len(a)] += a
+    o = int(0.055 * SR)
+    out[o:o + len(b)] += b[: len(out) - o]
+    return out
+
+
+def thud(dur=0.6):
+    """Soft sub drop for a hard cut."""
+    t = np.arange(int(dur * SR)) / SR
+    f = 38 + 60 * np.exp(-t * 18)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 6)).astype(np.float32)
+
+
+def vinyl(rng, seconds):
+    """Vinyl crackle + hiss bed."""
+    n = int(seconds * SR)
+    x = rng.normal(0, 0.012, n).astype(np.float32)
+    clicks = rng.uniform(0, 1, n) > 0.99985
+    x[clicks] += rng.uniform(-0.6, 0.6, int(clicks.sum())).astype(np.float32)
+    return np.convolve(x, np.array([0.6, 0.3, 0.1], np.float32), mode="same")
+
+
+def render_lofi(m: "Mix", total, boundaries, bpm, chords):
+    """Swung boom-bap bed: rhodes 7ths, walking upright, swung hats, vinyl; drops out before each cut."""
+    rng = m.rng
+    beat = 60.0 / bpm
+    bar = beat * 4
+    end = total - 1.0
+    gaps = [(bt - 0.32, bt) for bt in boundaries if 0.5 < bt < total - 0.2]  # breath before the cut
+    in_gap = lambda tt: any(a <= tt < b for a, b in gaps)
+    m.add(0.0, vinyl(rng, total + 0.5), 1.0)
+    nb = int(np.ceil(total / bar))
+    for b in range(nb):
+        t0 = b * bar
+        ch = chords[b % 4]
+        for i, nm in enumerate((ch[0], ch[1], ch[2], ch[0] + 10)):  # add the 7th
+            m.add(t0 + i * 0.012, rhodes(midi_hz(nm), min(bar * 1.1, 2.4)), 0.075, -0.3 + 0.2 * i)
+        walk = [ch[0] - 24, ch[1] - 24, ch[2] - 24, ch[0] - 23]
+        for q in range(4):
+            tt = t0 + q * beat
+            if tt < end and not in_gap(tt):
+                m.add(tt, upright(midi_hz(walk[q]), beat * 0.95), 0.34)
+    sw = 0.62  # swing ratio
+    for bi in range(int(end / beat)):
+        t = bi * beat
+        if t < min(boundaries[0] if boundaries else 2.0, 2.0) - 1e-3:
+            continue
+        if not in_gap(t):
+            if bi % 4 == 0 or (bi % 4 == 2 and bi % 8 == 6):
+                m.add(t, kick(0.35), 0.55)
+            if bi % 4 == 1 and bi % 8 == 1:
+                m.add(t + beat * sw, kick(0.3), 0.35)
+            if bi % 2 == 1:
+                m.add(t, clap(rng, 0.18), 0.22, 0.1)
+        for off in (0.0, beat * sw):
+            if not in_gap(t + off):
+                m.add(t + off, noise_hit(rng, 0.04, decay=90), 0.05 if off else 0.07, 0.3)
+    for bt in boundaries:
+        if 0.5 < bt < total - 0.2:
+            m.add(bt, thud(), 0.55)
+            m.add(max(0.0, bt - 0.02), paper(rng, 0.22), 0.18)
+    m.add(max(0, total - 2.0), riser(rng, 1.8), 0.08)
+
+
 def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
            key: str = "A minor", mood: str = "pulse", seed: int = 7,
            sfx: list[tuple[float, str]] | None = None) -> Path:
@@ -164,9 +270,11 @@ def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
     chords = progression(key)
     end = total - 1.2  # drums drop out for the tail
     intro = min(boundaries[0] if boundaries else 3.0, 4.0)
+    if mood == "lofi":
+        render_lofi(m, total, boundaries, bpm, chords)
 
     # pads (all moods)
-    nb = int(np.ceil(total / (bar * 2)))
+    nb = 0 if mood == "lofi" else int(np.ceil(total / (bar * 2)))
     for b in range(nb):
         t0 = b * bar * 2
         ch = chords[b % 4]
@@ -214,7 +322,7 @@ def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
                 m.add(tt, tone(midi_hz(note), 0.16, 5, "square") * env(int(0.16 * SR), 0.002, 0.1, 5), g, 0.35 if k % 2 else -0.35)
 
     # drums
-    nbeats = int(end / beat)
+    nbeats = 0 if mood == "lofi" else int(end / beat)
     for b in range(nbeats):
         t = b * beat
         if mood == "playful":
@@ -249,7 +357,7 @@ def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
             m.add(t + 3 * beat / 4, noise_hit(rng, 0.05), 0.04, -0.3)
 
     # transitions: riser into every cut, impact on it
-    for bt in boundaries:
+    for bt in ([] if mood == "lofi" else boundaries):
         if bt <= 0.5 or bt >= total - 0.2:
             continue
         if mood == "playful":
@@ -258,9 +366,10 @@ def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
             continue
         m.add(bt - 0.7, riser(rng, 0.7), 0.16 if mood != "calm" else 0.08)
         m.add(bt, impact(rng), 0.5 if mood != "calm" else 0.25)
-    if mood != "playful":
+    if mood not in ("playful", "lofi"):
         m.add(0.0, impact(rng), 0.6)
-    m.add(max(0, total - 2.4), riser(rng, 2.2), 0.22)
+    if mood != "lofi":
+        m.add(max(0, total - 2.4), riser(rng, 2.2), 0.22)
 
     # intra-scene cue-synced micro-SFX (Fireship/Reels tactile pacing)
     for st, kind in (sfx or ()):
@@ -276,6 +385,14 @@ def render(total: float, boundaries: list[float], out: Path, bpm: int = 120,
             m.add(st, ding(), 0.38)
         elif kind == "buzz":
             m.add(st, buzz(), 0.38)
+        elif kind == "scribble":
+            m.add(st, scribble(rng), 0.5)
+        elif kind == "paper":
+            m.add(st, paper(rng), 0.45)
+        elif kind == "shutter":
+            m.add(st, shutter(rng), 0.6)
+        elif kind == "thud":
+            m.add(st, thud(), 0.6)
 
     # master: soft clip + normalize + fade out
     x = np.stack([m.L, m.R], axis=1)[: int((total + 0.05) * SR)]

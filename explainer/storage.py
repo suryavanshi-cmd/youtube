@@ -15,6 +15,8 @@ from __future__ import annotations
 import hashlib
 import hmac
 import os
+import re
+import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -33,9 +35,15 @@ def _signing_key(secret: str, date_stamp: str, region: str = "auto", service: st
     return _hmac_sha256(k_service, "aws4_request")
 
 
+def _normalize_account_id(raw: str) -> str:
+    val = (raw or "").strip()
+    m = re.search(r"([0-9a-fA-F]{32})", val)
+    return m.group(1).lower() if m else val
+
+
 def r2_config() -> dict[str, str]:
     return {
-        "account_id": os.environ.get("MX_R2_ACCOUNT_ID", "").strip(),
+        "account_id": _normalize_account_id(os.environ.get("MX_R2_ACCOUNT_ID", "")),
         "access_key": os.environ.get("MX_R2_ACCESS_KEY_ID", "").strip(),
         "secret_key": os.environ.get("MX_R2_SECRET_ACCESS_KEY", "").strip(),
         "bucket": os.environ.get("MX_R2_BUCKET", "").strip(),
@@ -143,7 +151,8 @@ def upload_to_r2(
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=180) as resp:
+        ctx = ssl.create_default_context()
+        with urllib.request.urlopen(req, timeout=180, context=ctx) as resp:
             if resp.status not in (200, 201, 204):
                 raise RuntimeError(f"R2 upload returned HTTP {resp.status}")
     except urllib.error.HTTPError as e:

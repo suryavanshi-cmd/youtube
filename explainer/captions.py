@@ -76,6 +76,12 @@ Style: CapHalf,Baloo 2 ExtraBold,{half_size},{acc},{ink},&H00FFFFFF,&H00000000,0
 """
 
 
+ARCHIVE_STYLES = """Style: OSTGlow,Archivo,{ost_size},&HFF000000,&HFF000000,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,8,80,80,{ost_v},1
+Style: OST,Mukta ExtraBold,{ost_size},{ink},{ink},{paper},&H00000000,0,0,0,0,100,100,-1,0,1,5,0,8,80,80,{ost_v},1
+Style: Cap,Mukta Bold,{cap_size},{acc},{ink},{paper},{paper},0,0,0,0,100,100,0,0,3,12,0,2,90,150,{cap_v},1
+"""
+
+
 def build(brief: Brief, timing: dict, out: Path) -> Path:
     th, cc = brief.theme, brief.captions
     W, H = brief.format.width, brief.format.height
@@ -90,7 +96,16 @@ def build(brief: Brief, timing: dict, out: Path) -> Path:
         W=W, H=H, ost_size=ost_sz, cap_size=cap_sz, ost_v=ost_y, cap_v=cap_y,
         prim=ass_color(th.primary, 0x30), text=ass_color(th.text), hl=ass_color("#FFD166"),
     )
-    if th.style == "cartoon":
+    if th.style == "archive":
+        # archive: small, clean, no glow; OST ink with a paper edge, captions as a paper 'sticker' box
+        # (BorderStyle 3) so they read on paper, void and red canvases alike
+        styles = ARCHIVE_STYLES.format(ost_size=int((58 if wide else 70) * k), cap_size=int((52 if wide else 66) * k),
+                                       ost_v=ost_y, cap_v=cap_y, ink=ass_color(th.ink), paper=ass_color(th.bg),
+                                       acc=ass_color(th.accent))
+        head = re.sub(r"Style: OSTGlow.*\nStyle: OST,.*\nStyle: Cap,.*\n", styles, head)
+        if wide:
+            head = head.replace(f"2,90,150,{cap_y},1", f"2,120,120,{cap_y},1")
+    elif th.style == "cartoon":
         c_ost_sz = int((62 if wide else 80) * k)
         c_cap_sz = int((54 if wide else 76) * k)
         c_half_sz = int((52 if wide else 66) * k)

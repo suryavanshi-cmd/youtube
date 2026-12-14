@@ -1,0 +1,92 @@
+{
+  "id": "archive-learning-rules",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शिकण्याचे ३ नियम — जे शाळेत कुणी सांगत नाही #Shorts",
+  "description": "जास्त वाचलं म्हणजे जास्त शिकलं, असं नाही. मेंदू आठवून शिकतो: आठवा, अंतराने उजळणी करा, आणि दुसऱ्याला शिकवा.\n\n#मराठी #शिक्षण #Marathi #Shorts",
+  "tags": ["मराठी", "Marathi", "शिक्षण", "study tips", "active recall", "spaced repetition", "Feynman technique", "Shorts"],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Testing_effect",
+    "https://en.wikipedia.org/wiki/Spacing_effect",
+    "https://en.wikipedia.org/wiki/Learning_by_teaching"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": { "width": 1080, "height": 1920, "fps": 30, "max_seconds": 60 },
+  "voice": { "provider": "edge", "voice": "mr-IN-AarohiNeural", "rate": "+4%", "pitch": "+0Hz", "lead": 0.12, "tail": 0.25 },
+  "music": { "source": "procedural", "bpm": 86, "key": "C major", "mood": "lofi", "volume": 0.22 },
+  "theme": {
+    "style": "archive",
+    "bg": "#ECEBE7",
+    "ink": "#121111",
+    "primary": "#FF6B00",
+    "accent": "#B81D24",
+    "good": "#EBB036",
+    "text": "#121111",
+    "muted": "#6B6A66",
+    "grid": false
+  },
+  "host": { "enabled": false },
+  "captions": { "max_chars": 18, "ost": false },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "archive_type",
+      "seconds": 4,
+      "voiceover": "लोक म्हणतात, शिकायला काही नियम नसतात. ते चूक आहे.",
+      "cues": [{ "id": "wrong", "word": "चूक", "action": "highlight", "sfx": "scribble" }],
+      "params": { "lines": ["लोक म्हणतात:", "शिकायला नियम", "नसतात."], "strike": "नसतात", "note": "चूक!", "canvas": "paper" }
+    },
+    {
+      "name": "Brain",
+      "template": "archive_thermal",
+      "seconds": 5,
+      "voiceover": "तुमचा मेंदू फक्त वाचून शिकत नाही. तो आठवून शिकतो.",
+      "params": { "words": ["मेंदू वाचून", "नाही,", "आठवून शिकतो."], "side": "right", "canvas": "void" }
+    },
+    {
+      "name": "Rules",
+      "template": "archive_sketch",
+      "seconds": 6,
+      "voiceover": "म्हणून शिकण्याचे तीन नियम. आठवा, अंतराने उजळणी करा, आणि दुसऱ्याला शिकवा.",
+      "cues": [{ "id": "mark", "word": "शिकवा", "action": "highlight", "sfx": "scribble" }],
+      "params": { "mode": "steps", "title": "३ नियम", "items": ["१. आठवा", "२. अंतराने उजळणी", "३. दुसऱ्याला शिकवा"], "mark": 2, "canvas": "paper" }
+    },
+    {
+      "name": "Tools",
+      "template": "archive_pixels",
+      "seconds": 7,
+      "voiceover": "पुस्तक बंद करा आणि आठवा. काही दिवसांनी पुन्हा उजळणी करा. मग दुसऱ्याला सोप्या भाषेत शिकवा.",
+      "cues": [
+        { "id": "a", "word": "आठवा", "action": "highlight", "sfx": "shutter" },
+        { "id": "b", "word": "उजळणी", "action": "highlight", "sfx": "paper" },
+        { "id": "c", "word": "शिकवा", "action": "highlight", "sfx": "pop" }
+      ],
+      "params": { "title": "आठवा · उजळणी · शिकवा", "items": [{ "sprite": "book", "word": "आठवा" }, { "sprite": "bulb", "word": "उजळणी" }, { "sprite": "pencil", "word": "शिकवा" }] }
+    },
+    {
+      "name": "Spacing",
+      "template": "archive_sketch",
+      "seconds": 5,
+      "voiceover": "उजळणी एकदम नाही, तर वाढत्या अंतराने करा. आज, उद्या, आठवड्याने, महिन्याने.",
+      "params": { "mode": "spiral", "title": "वाढतं अंतर", "items": ["आज", "उद्या", "आठवडा", "महिना"], "canvas": "paper" }
+    },
+    {
+      "name": "Duo",
+      "template": "archive_duo",
+      "seconds": 5,
+      "voiceover": "आणि लक्षात ठेवा, शिकायला दोन्ही लागतात. उत्सुकता आणि शिस्त.",
+      "cues": [{ "id": "bump", "word": "शिस्त", "action": "highlight", "sfx": "thud" }],
+      "params": { "left": { "label": "उत्सुकता", "say": "मला सगळं शिकायचंय!" }, "right": { "label": "शिस्त", "say": "रोज थोडं." }, "bump": 0.75 }
+    },
+    {
+      "name": "Outro",
+      "template": "archive_type",
+      "seconds": 4,
+      "voiceover": "पुढचं शिकणं तुमचं आहे. फॉलो करा मराठी सेन्स.",
+      "params": { "lines": ["पुढचं शिकणं", "तुमचं आहे."], "underline": "तुमचं", "canvas": "void", "align": "center" }
+    }
+  ]
+}

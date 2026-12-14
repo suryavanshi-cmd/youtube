@@ -37,6 +37,7 @@ def state() -> dict:
                  approved=sum(v["status"] in ("approved", "scheduled") for v in mine),
                  public=sum(v["status"] == "public" for v in mine), unlisted=sum(v["status"] == "unlisted" for v in mine),
                  cost_inr=round(sum(v["est_cost_inr"] or 0 for v in mine), 2), authorized=youtube.has_token(cid),
+                 has_client_secrets=youtube.client_secrets_path(cid).exists(),
                  auto_draft=worker.auto_enabled(cid))
         st = db.q("SELECT * FROM channel_stats WHERE channel=?", (cid,))
         if st:

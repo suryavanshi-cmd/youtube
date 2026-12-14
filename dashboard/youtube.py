@@ -21,6 +21,11 @@ def token_path(channel: str) -> Path:
     return config.SECRETS_DIR / f"{channel}.json"
 
 
+def client_secrets_path(channel: str) -> Path:
+    per_channel = config.SECRETS_DIR / f"{channel}_client_secrets.json"
+    return per_channel if per_channel.exists() else config.CLIENT_SECRETS
+
+
 def has_token(channel: str) -> bool:
     return token_path(channel).exists()
 
@@ -41,9 +46,10 @@ def _creds(channel: str):
 def authorize(channel: str) -> dict:
     """Opens the browser once; pick the Google account / brand channel that owns this channel."""
     from google_auth_oauthlib.flow import InstalledAppFlow
-    if not config.CLIENT_SECRETS.exists():
-        raise RuntimeError(f"Missing {config.CLIENT_SECRETS.name} in the repo folder (Google Cloud OAuth desktop client).")
-    flow = InstalledAppFlow.from_client_secrets_file(str(config.CLIENT_SECRETS), SCOPES)
+    secrets_file = client_secrets_path(channel)
+    if not secrets_file.exists():
+        raise RuntimeError(f"Missing OAuth client file ({secrets_file.name}) for channel '{channel}'.")
+    flow = InstalledAppFlow.from_client_secrets_file(str(secrets_file), SCOPES)
     creds = flow.run_local_server(port=0, prompt="consent", access_type="offline")
     config.SECRETS_DIR.mkdir(parents=True, exist_ok=True)
     p = token_path(channel)

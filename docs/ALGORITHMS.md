@@ -87,7 +87,10 @@ Two passes (full + 35 % alpha thinner) give a pencil feel.
 VO_i ─adelay(start_i + lead)─► amix ─► highpass(80) ─► eq(3kHz +2.2dB) ─► acompressor(3:1) ─► VO ─┬─ amix ─► loudnorm I=−14 TP=−1.5
 music ─volume─► sidechaincompress(key = VO, ratio 8, attack 15 ms, release 350 ms) ─────────────────┘
 ```
-One video encode (concat → ASS burn → H.264 CRF 18) and one audio pass. Three cover frames (`hook`, `mid`, `climax`) and `title_variants` export to `videos/<id>.json` for A/B testing.
+Two passes: the audio graph above writes `mix.wav` (PCM 24-bit), then one video encode (concat → ASS burn → H.264 CRF 18)
+muxes it as AAC. A single graph with every VO file as its own input deadlocked ffmpeg 9.1 at the first scene cut.
+All scene clips are full-range `yuvj420p` (html JPEG frames are full range; Blender clips are converted to match),
+because a colour-range change inside the concat list also stalls the encode. Three cover frames (`hook`, `mid`, `climax`) and `title_variants` export to `videos/<id>.json` for A/B testing.
 
 ## 13. Blender scenes — `explainer/blender/`
 - `build(ctx)` creates objects once; `update(ctx, t)` sets every animated value from t; the renderer loops frames
@@ -95,6 +98,16 @@ One video encode (concat → ASS burn → H.264 CRF 18) and one audio pass. Thre
 - `lib.camera()` uses `sensor_fit = "VERTICAL"` (`sensor_height = 48.0`) when `resolution_x > resolution_y` so `16:9` landscape renders preserve full vertical framing; `blender_engine.still()` honors `brief["format"]`.
 - Bloom via compositor Glare (node-group API on Blender 5, `scene.node_tree` on 4.x).
 - EEVEE first, automatic Cycles fallback; `--draft` renders every 2nd frame at half resolution and holds frames.
+- Studio style (ADR 0009, `studio.py`): AgX view, seamless floor + world in the backdrop colour, key/fill/rim area
+  lights aimed at the subject, DOF focused on the orbit target every frame. Camera `orbit()`: angle eases across
+  `swing_deg`, radius shrinks by `push`·out_cubic(u), plus a 25 % dolly-in during the first 0.9 s.
+  `studio_gate` splits `[hold, 0.94·dur]` evenly over the truth-table rows; per row: lever flip 0–0.3 s,
+  input traces grow 0.25–0.75 s, output trace + bulb 0.75–1.05 s (NOT drives its output from 0.25 s).
+- Render profiles `MX_RENDER_PROFILE` = draft | preview | final set EEVEE samples / ray tracing (or Cycles samples).
+- Scene cache: `scene_key` = sha256(job without `out` + template, lib, studio, render_scene sources + engine +
+  profile). `scenes/NN.key` stores "key size"; a match skips the render. mp4 goes to `.NN.tmp.mp4`, then `os.replace`.
+- `MX_BLENDER_SCALE` (default 1.0) multiplies the Blender render size; the encode lanczos-upscales to the brief size.
+  0.5 = a quarter of the pixels (M4, EEVEE preview: 0.70 → 0.25 s/frame).
 
 ## 14. QA — `explainer/qa.py`
 Duration ≤ max, stream sanity (matching `brief.format` width×height, audio present, `nb_frames` parity, A/V duration delta), EBU R128 loudness within −14 ± 2 LUFS, per-scene VO peak > −55 dB, monotonic word timings, cue frame bounds, `brief_hash` / `output_sha256` manifest fields, `publishable` flag (`voice.provider != "none"`), `timing_sources` provenance, grown scenes, speech-rate sanity, two frames per scene (35 % and 80 %, `540px` portrait or `960px` wide) + contact sheet for visual review by `render-qa`.
@@ -109,3 +122,14 @@ Duration ≤ max, stream sanity (matching `brief.format` width×height, audio pr
 - **Dual-Aspect Rendering (`9:16` & `16:9`):** `runtime.js`, `runtime.html`, `html_engine.py`, `blender_engine.py`, `lib.py`, `captions.py` (including side-aware `CapHalf` margins), `qa.py`, `explainer new --aspect 16:9`, and `factory.strategies` (`--aspect 16:9` / `longform_documentary`) adapt stages, Gappu host placement, speech bubbles, ASS subtitle baselines (`ost_v = 305` for IG Reels `4:5` crop; scaled `1920×1080` layout for widescreen), and optional `MX_VIDEO_CODEC` (`libx264` / `h264_nvenc` / `h264_videotoolbox`), while `assemble.py` generates 3 A/B cover frames (`.jpg`, `_mid.jpg`, `_climax.jpg`).
 - `workers/colab_tpu_worker.py` + `explainer/analytics.py` provide JAX/NumPy character 3-gram cosine deduplication (`threshold = 0.82`), Studio/Insights CSV ingestion into `logs/studio.sqlite3`, and Thompson-Sampling strategy selection (`Beta(wins+1, losses+1)`).
 - `explainer/storage.py` (zero-dependency AWS SigV4 Cloudflare R2 uploader/presigner) + `explainer/instagram.py` implement HTTPS URL staging and the 3-step Meta Graph API Reels container flow behind `publish-preflight` and `approve_publish=True`.
+
+## Archive style (ADR 0006)
+- Boil: rough paths re-seed every `floor(GT * 12)` (archive) instead of `floor(GT * 8)`; `g.step(t, fps)` quantises motion.
+- Background: canvas colour from `params.canvas` (paper = theme.bg, void = #0A0A0B, red = theme.accent); seeded paper-fibre
+  texture built once, offset jittered per 12 fps step (multiply on light, screen at 18 % on dark).
+- Chrome: grain overlay twice, 1 px scanlines every 4 px at 2.2 % ink, 26 dust specks re-seeded per step; ink progress line.
+- Cuts: no fade; layer scales 1.045 → 1 over 0.12 s.
+- Music `lofi`: rhodes 7ths per bar, walking upright on beats, swung hats (0.62), kick/snare boom-bap, vinyl bed;
+  bass and drums mute in the 0.32 s before each scene boundary; thud + paper on the boundary.
+- reel_lab cut detection: HSV-histogram jump (adaptive threshold) OR large mean diff OR edge-layout overlap < 0.5
+  (edge maps dilated 7 px so line boil does not count as a cut).

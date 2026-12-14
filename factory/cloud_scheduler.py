@@ -1,0 +1,369 @@
+"""Zero-Mac cloud video factory scheduler: pick next brief -> validate -> build -> QA -> R2 -> YouTube PRIVATE draft.
+
+Designed to run unattended twice daily in GitHub Actions (ubuntu-latest) or via a
+Cloudflare Worker Cron triggering GitHub `workflow_dispatch`.
+
+Safety invariants:
+- NEVER passes `--privacy public`, `--privacy unlisted`, `--publish-at`, or `--approve-publish`.
+- Every YouTube upload is strictly `--privacy private` so the owner reviews and publishes in YouTube Studio.
+- Aborts before R2/YouTube upload if `validate` or `qa` fails.
+- Deduplicates via `factory/published_ledger.json` so the same brief ID is never built/uploaded twice.
+
+Usage:
+  python -m factory.cloud_scheduler status
+  python -m factory.cloud_scheduler next
+  python -m factory.cloud_scheduler run [--id <id>] [--dry-run] [--skip-youtube] [--skip-r2]
+  python -m factory.cloud_scheduler add <brief_id> [--brief explainers/<id>] [--channel marathi_sense]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from explainer import storage
+from explainer.paths import ROOT
+
+SCHEDULE_PATH = ROOT / "factory" / "schedule.json"
+LEDGER_PATH = ROOT / "factory" / "published_ledger.json"
+
+YT_WATCH_RE = re.compile(r"https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{6,})")
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def load_schedule(path: Path = SCHEDULE_PATH) -> dict[str, Any]:
+    if not path.exists():
+        return {"timezone": "Asia/Kolkata", "runs_per_day": 2, "default_voice_provider": "google",
+                "default_voice": "mr-IN-Chirp3-HD-Charon", "queue": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_schedule(data: dict[str, Any], path: Path = SCHEDULE_PATH) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def load_ledger(path: Path = LEDGER_PATH) -> dict[str, Any]:
+    if not path.exists():
+        return {"entries": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save_ledger(data: dict[str, Any], path: Path = LEDGER_PATH) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def completed_ids(ledger: dict[str, Any]) -> set[str]:
+    return {
+        str(e["id"])
+        for e in ledger.get("entries", [])
+        if e.get("status") in ("uploaded_private", "archived_r2", "completed")
+    }
+
+
+def pick_next_item(
+    schedule: dict[str, Any],
+    ledger: dict[str, Any],
+    *,
+    explicit_id: str | None = None,
+) -> dict[str, Any] | None:
+    """Select the next enabled, uncompleted item from schedule.json (or explicit_id)."""
+    queue = schedule.get("queue", [])
+    if explicit_id:
+        for item in queue:
+            if item.get("id") == explicit_id:
+                return item
+        # Allow running an ad-hoc existing brief by ID even if not listed in schedule.json
+        brief_path = ROOT / "explainers" / explicit_id / "brief.json"
+        if brief_path.is_file():
+            return {"id": explicit_id, "brief": f"explainers/{explicit_id}", "enabled": True}
+        raise ValueError(f"Requested id '{explicit_id}' not found in schedule.json or explainers/")
+
+    done = completed_ids(ledger)
+    for item in queue:
+        if item.get("enabled", True) is False:
+            continue
+        if item.get("id") not in done:
+            return item
+    return None
+
+
+def _run_cmd(cmd: list[str], *, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+    print("$", " ".join(cmd), flush=True)
+    res = subprocess.run(cmd, cwd=str(ROOT), env=env, text=True, capture_output=True)
+    if res.stdout:
+        print(res.stdout, end="", flush=True)
+    if res.stderr:
+        print(res.stderr, end="", file=sys.stderr, flush=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"Command failed (exit {res.returncode}): {' '.join(cmd)}")
+    return res
+
+
+def build_private_upload_args(meta_path: Path, *, channel: str | None = None) -> list[str]:
+    """Construct strict PRIVATE-only upload.py CLI args from videos/<id>.json."""
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    video_file = str(meta["file"])
+    title = str(meta["title"])[:100]
+    description = str(meta.get("description", ""))
+    category = str(meta.get("category", "27"))
+    tags = [str(t) for t in meta.get("tags", []) if str(t).strip()]
+    made_for_kids = bool(meta.get("made_for_kids", False))
+    ch = channel or meta.get("channel")
+
+    args = [
+        sys.executable,
+        str(ROOT / "upload.py"),
+        "--file", video_file,
+        "--title", title,
+        "--description", description,
+        "--category", category,
+        "--privacy", "private",
+        "--made-for-kids" if made_for_kids else "--not-made-for-kids",
+    ]
+    if ch and ch != "marathi_sense":
+        args += ["--channel", str(ch)]
+    if tags:
+        args += ["--tags", *tags]
+    return args
+
+
+def _append_step_summary(markdown: str) -> None:
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
+    if not summary_path:
+        return
+    with open(summary_path, "a", encoding="utf-8") as fh:
+        fh.write(markdown + "\n")
+
+
+def run_item(
+    item: dict[str, Any],
+    *,
+    schedule: dict[str, Any],
+    ledger: dict[str, Any],
+    ledger_path: Path = LEDGER_PATH,
+    dry_run: bool = False,
+    skip_r2: bool = False,
+    skip_youtube: bool = False,
+    voice_provider_override: str | None = None,
+    voice_override: str | None = None,
+) -> dict[str, Any]:
+    """Execute full cloud pipeline for one scheduled item and record to ledger."""
+    bid = str(item["id"])
+    brief_dir = Path(item.get("brief") or f"explainers/{bid}")
+    if not brief_dir.is_absolute():
+        brief_dir = ROOT / brief_dir
+
+    env = dict(os.environ)
+    v_prov = voice_provider_override or item.get("voice_provider") or schedule.get("default_voice_provider")
+    v_name = voice_override or item.get("voice") or schedule.get("default_voice")
+    if v_prov:
+        env["MX_VOICE_PROVIDER"] = str(v_prov)
+    if v_name:
+        env["MX_VOICE"] = str(v_name)
+
+    # 1. Optional code generator step (reproduces/creates brief.json cleanly in cloud)
+    gen = item.get("generator")
+    if gen:
+        mod = str(gen["module"])
+        g_args = [str(a) for a in gen.get("args", [])]
+        if dry_run:
+            print(f"[dry-run] would run generator: {sys.executable} -m {mod} {' '.join(g_args)}")
+        else:
+            _run_cmd([sys.executable, "-m", mod, *g_args], env=env)
+
+    if not (brief_dir / "brief.json").is_file():
+        raise FileNotFoundError(f"Brief not found: {brief_dir / 'brief.json'}")
+
+    # 2. Validate + Audit (always runs, even in dry-run)
+    _run_cmd([sys.executable, "-m", "explainer", "validate", str(brief_dir)], env=env)
+    _run_cmd([sys.executable, "-m", "explainer", "audit", str(brief_dir)], env=env)
+
+    entry: dict[str, Any] = {
+        "id": bid,
+        "channel": item.get("channel") or "marathi_sense",
+        "brief": str(brief_dir.relative_to(ROOT)),
+        "voice_provider": env.get("MX_VOICE_PROVIDER", ""),
+        "voice": env.get("MX_VOICE", ""),
+        "built_at": _utc_now(),
+        "run_url": (
+            f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+            if os.environ.get("GITHUB_RUN_ID") and os.environ.get("GITHUB_REPOSITORY")
+            else ""
+        ),
+        "r2_url": "",
+        "r2_cover_url": "",
+        "youtube_id": "",
+        "youtube_url": "",
+        "studio_url": "",
+        "status": "dry_run" if dry_run else "built",
+    }
+
+    if dry_run:
+        print(f"[dry-run] validated & audited '{bid}'; skipping build/R2/YouTube/ledger write.")
+        return entry
+
+    # 3. Full build (TTS + Playwright render + music + captions + ffmpeg assemble + QA)
+    _run_cmd([sys.executable, "-m", "explainer", "build", str(brief_dir)], env=env)
+
+    # 4. Enforce QA gate before any cloud upload
+    qa_report_path = ROOT / "build" / bid / "qa" / "report.json"
+    if not qa_report_path.is_file():
+        raise RuntimeError(f"QA report missing after build: {qa_report_path}")
+    qa_report = json.loads(qa_report_path.read_text(encoding="utf-8"))
+    if not qa_report.get("ok"):
+        raise RuntimeError(f"QA failed for '{bid}': {qa_report.get('errors')}")
+
+    mp4_path = ROOT / "videos" / f"{bid}.mp4"
+    meta_path = ROOT / "videos" / f"{bid}.json"
+    cover_path = ROOT / "videos" / f"{bid}.jpg"
+    contact_path = ROOT / "build" / bid / "qa" / "contact.jpg"
+
+    # 5. Archive to Cloudflare R2 (non-blocking warning on transient TLS/network error so YouTube draft still runs)
+    r2_ok, r2_missing = storage.r2_ready()
+    if not skip_r2 and r2_ok:
+        day_prefix = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        try:
+            mp4_res = storage.upload_to_r2(mp4_path, key=f"{entry['channel']}/{day_prefix}/{bid}.mp4", dry_run=False)
+            entry["r2_url"] = mp4_res["url"]
+            if cover_path.is_file():
+                cov_res = storage.upload_to_r2(cover_path, key=f"{entry['channel']}/{day_prefix}/{bid}.jpg", dry_run=False)
+                entry["r2_cover_url"] = cov_res["url"]
+            if contact_path.is_file():
+                storage.upload_to_r2(contact_path, key=f"{entry['channel']}/{day_prefix}/{bid}_contact.jpg", dry_run=False)
+            entry["status"] = "archived_r2"
+        except Exception as exc:  # noqa: BLE001
+            print(f"[r2] warning: archive failed ({exc}); continuing to YouTube private draft upload.", file=sys.stderr, flush=True)
+            entry["r2_error"] = str(exc)[:300]
+    elif not skip_r2:
+        print(f"[r2] skipped (missing env: {', '.join(r2_missing)})", flush=True)
+
+    # 6. Upload directly to YouTube Studio as a PRIVATE draft (never public/unlisted/scheduled)
+    yt_channel = entry["channel"]
+    yt_env_key = f"{yt_channel.upper()}_YOUTUBE_TOKEN_JSON" if yt_channel != "marathi_sense" else "YOUTUBE_TOKEN_JSON"
+    has_yt_token = bool(os.environ.get(yt_env_key) or (yt_channel == "marathi_sense" and (ROOT / "token.json").is_file()))
+    if not skip_youtube and has_yt_token:
+        up_args = build_private_upload_args(meta_path, channel=yt_channel)
+        up_res = _run_cmd(up_args, env=env)
+        m = YT_WATCH_RE.search(up_res.stdout or "")
+        if m:
+            yt_id = m.group(1)
+            entry["youtube_id"] = yt_id
+            entry["youtube_url"] = f"https://www.youtube.com/watch?v={yt_id}"
+            entry["studio_url"] = f"https://studio.youtube.com/video/{yt_id}/edit"
+        entry["status"] = "uploaded_private"
+    elif not skip_youtube:
+        print(f"[youtube] skipped ({yt_env_key} not set)", flush=True)
+
+    # 7. Persist ledger entry & write GitHub Actions Job Summary
+    ledger.setdefault("entries", []).append(entry)
+    save_ledger(ledger, ledger_path)
+
+    _append_step_summary(
+        "\n".join([
+            f"### Cloud Video Factory — `{bid}`",
+            f"- **Status:** `{entry['status']}`",
+            f"- **Channel:** `{entry['channel']}` · **Voice:** `{entry['voice_provider']}:{entry['voice']}`",
+            f"- **Duration / Loudness:** `{qa_report.get('seconds')}s` · `{qa_report.get('lufs')} LUFS`",
+            f"- **YouTube Studio (Private Draft):** {entry['studio_url'] or 'not uploaded'}",
+            f"- **Cloudflare R2 MP4:** {entry['r2_url'] or 'not configured'}",
+        ])
+    )
+    return entry
+
+
+def main(argv: list[str] | None = None) -> None:
+    p = argparse.ArgumentParser(prog="python -m factory.cloud_scheduler")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("status")
+
+    nx = sub.add_parser("next")
+    nx.add_argument("--id", default=None)
+
+    rn = sub.add_parser("run")
+    rn.add_argument("--id", default=None, help="Run a specific brief ID instead of next queued item")
+    rn.add_argument("--dry-run", action="store_true", help="Validate & audit only; no build/upload/ledger write")
+    rn.add_argument("--skip-r2", action="store_true")
+    rn.add_argument("--skip-youtube", action="store_true")
+    rn.add_argument("--voice-provider", default=None, choices=["google", "sarvam", "edge", "none"])
+    rn.add_argument("--voice", default=None)
+
+    ad = sub.add_parser("add")
+    ad.add_argument("id")
+    ad.add_argument("--brief", default=None)
+    ad.add_argument("--channel", default="marathi_sense")
+    ad.add_argument("--voice-provider", default=None)
+    ad.add_argument("--voice", default=None)
+
+    a = p.parse_args(argv)
+    sched = load_schedule()
+    ledger = load_ledger()
+
+    if a.cmd == "status":
+        done = completed_ids(ledger)
+        pending = [i["id"] for i in sched.get("queue", []) if i.get("enabled", True) and i["id"] not in done]
+        print(json.dumps({
+            "runs_per_day": sched.get("runs_per_day", 2),
+            "timezone": sched.get("timezone", "Asia/Kolkata"),
+            "completed_count": len(done),
+            "pending_count": len(pending),
+            "next_id": pending[0] if pending else None,
+            "pending": pending,
+        }, ensure_ascii=False, indent=2))
+        return
+
+    if a.cmd == "next":
+        item = pick_next_item(sched, ledger, explicit_id=a.id)
+        print(json.dumps(item, ensure_ascii=False, indent=2))
+        return
+
+    if a.cmd == "add":
+        q = sched.setdefault("queue", [])
+        if any(i.get("id") == a.id for i in q):
+            raise SystemExit(f"'{a.id}' already exists in {SCHEDULE_PATH.relative_to(ROOT)}")
+        rec: dict[str, Any] = {
+            "id": a.id,
+            "brief": a.brief or f"explainers/{a.id}",
+            "channel": a.channel,
+            "enabled": True,
+        }
+        if a.voice_provider:
+            rec["voice_provider"] = a.voice_provider
+        if a.voice:
+            rec["voice"] = a.voice
+        q.append(rec)
+        save_schedule(sched)
+        print(f"added '{a.id}' to {SCHEDULE_PATH.relative_to(ROOT)}")
+        return
+
+    item = pick_next_item(sched, ledger, explicit_id=a.id)
+    if item is None:
+        print("No pending items in factory/schedule.json; nothing to build.")
+        _append_step_summary("### Cloud Video Factory\n- Queue empty — add new briefs to `factory/schedule.json`.")
+        return
+    res = run_item(
+        item,
+        schedule=sched,
+        ledger=ledger,
+        dry_run=a.dry_run,
+        skip_r2=a.skip_r2,
+        skip_youtube=a.skip_youtube,
+        voice_provider_override=a.voice_provider,
+        voice_override=a.voice,
+    )
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

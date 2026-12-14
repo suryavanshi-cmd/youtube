@@ -12,7 +12,7 @@ class FactoryTests(unittest.TestCase):
 
     def test_disabled(self):
         self.assertFalse(self.cfg["publishing_enabled"])
-        self.assertEqual(len(self.cfg["channels"]), 10)
+        self.assertEqual(len(self.cfg["channels"]), 11)
         self.assertTrue(all(not c["enabled"] for c in self.cfg["channels"]))
 
     def test_valid(self):
@@ -82,6 +82,42 @@ class FactoryTests(unittest.TestCase):
         self.assertEqual((wide_llm.format.width, wide_llm.format.height), (1920, 1080))
         self.assertEqual(wide_llm.format.max_seconds, 900.0)
         self.assertNotIn("#Shorts", wide_llm.title)
+
+    def test_transformer_vector_db_topic_wide_and_vertical(self):
+        from explainer.audit import audit_brief
+        from explainer.brief import Brief, check_templates
+        from factory.topics.transformer_vector_db import build_transformer_brief
+
+        for aspect, dims in (("16:9", (1920, 1080)), ("9:16", (1080, 1920))):
+            b_dict = build_transformer_brief(aspect=aspect)
+            b = Brief.model_validate(b_dict)
+            check_templates(b)
+            self.assertEqual((b.format.width, b.format.height), dims)
+            self.assertEqual(b.voice.provider, "google")
+            self.assertEqual(b.voice.voice, "mr-IN-Chirp3-HD-Charon")
+            self.assertEqual(len(b.scenes), 16)
+            rep = audit_brief(b)
+            self.assertEqual(rep["errors"], [], rep)
+            self.assertEqual(rep["warnings"], [], rep)
+
+    def test_fakt_60_seconds_topic_generator(self):
+        from explainer.audit import audit_brief
+        from explainer.brief import Brief, check_channel, check_templates
+        from factory.topics.fakt_60_seconds import build_fakt_60s_brief
+
+        b_dict = build_fakt_60s_brief()
+        b = Brief.model_validate(b_dict)
+        check_templates(b)
+        check_channel(b)
+        self.assertEqual(b.channel, "fakt_60_seconds")
+        self.assertEqual((b.format.width, b.format.height), (1080, 1920))
+        self.assertEqual(b.format.max_seconds, 60.0)
+        self.assertLessEqual(b.planned_seconds(), 60.0)
+        self.assertEqual(b.voice.provider, "google")
+        self.assertEqual(b.voice.voice, "mr-IN-Chirp3-HD-Charon")
+        rep = audit_brief(b)
+        self.assertEqual(rep["errors"], [], rep)
+        self.assertEqual(rep["warnings"], [], rep)
 
 if __name__ == "__main__":
     unittest.main()

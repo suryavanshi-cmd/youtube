@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube &amp; Instagram Studio — Unified Architecture &amp; Algorithm Blueprint</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-main">
+      <div class="brand-block">
+        <span class="badge-pill badge-v2">Architecture Studio v2</span>
+        <h1>YouTube &amp; Instagram Automation — Unified System &amp; Optimized Algorithms</h1>
+        <p class="subtitle">
+          Synthesizes <code>origin/main</code> (Marathi Explainer Factory &amp; <code>.claude/</code>) +
+          <code>origin/claude/agents-structure</code> (10-Agent Gated SQLite Studio) + Colab GPU/TPU &amp; YT/IG UX.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary" id="btn-add-node">+ Add Node</button>
+        <button type="button" class="btn btn-secondary" id="btn-export-json">Export Spec JSON</button>
+        <button type="button" class="btn btn-primary" id="btn-export-md">Copy Agent Brief (MD)</button>
+      </div>
+    </div>
+
+    <div class="meta-strip" id="meta-strip"></div>
+
+    <!-- Accessible single-row scrollable tablist -->
+    <div class="tablist-wrap">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Architecture views">
+        <button type="button" role="tab" id="tab-diagram" aria-selected="true" focusgroupstart>1. Wide System Diagram</button>
+        <button type="button" role="tab" id="tab-algos" aria-selected="false">2. Core &amp; Optimized Algos</button>
+        <button type="button" role="tab" id="tab-compute" aria-selected="false">3. Colab GPU / TPU &amp; Subscriptions</button>
+        <button type="button" role="tab" id="tab-ux" aria-selected="false">4. YouTube &amp; Instagram UX + Algos</button>
+        <button type="button" role="tab" id="tab-channels" aria-selected="false">5. 10-Channel Matrix</button>
+        <button type="button" role="tab" id="tab-suggest" aria-selected="false">6. Update &amp; Suggest Changes</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- TAB 1: WIDE SYSTEM DIAGRAM -->
+    <section role="tabpanel" aria-labelledby="tab-diagram" tabindex="0">
+      <div class="panel-inner">
+        <div class="toolbar">
+          <div class="toolbar-group" aria-label="Architecture mode">
+            <span class="toolbar-label">Architecture View:</span>
+            <div class="segmented" role="group" aria-label="Pipeline mode">
+              <button type="button" class="seg-btn" data-mode="current_split" aria-pressed="false">Current (Split Branches)</button>
+              <button type="button" class="seg-btn" data-mode="unified_v1" aria-pressed="false">Unified v1 (Merged Repo)</button>
+              <button type="button" class="seg-btn" data-mode="optimized_v2" aria-pressed="true">Optimized v2 (Colab GPU/TPU + Cloud)</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <label class="toolbar-label" for="filter-layer">Layer:</label>
+            <select id="filter-layer" class="select-input">
+              <option value="all">All Layers</option>
+            </select>
+            <label class="toolbar-label" for="filter-compute">Compute:</label>
+            <select id="filter-compute" class="select-input">
+              <option value="all">All Targets</option>
+            </select>
+          </div>
+
+          <div class="toolbar-group zoom-controls">
+            <button type="button" class="btn btn-sm" id="zoom-out" aria-label="Zoom out">-</button>
+            <span id="zoom-readout" class="zoom-readout">Fit</span>
+            <button type="button" class="btn btn-sm" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" class="btn btn-sm" id="zoom-fit">Fit Width</button>
+          </div>
+        </div>
+
+        <div class="legend-bar" id="legend-bar"></div>
+
+        <div class="diagram-viewport" id="diagram-viewport">
+          <div class="diagram-stage" id="diagram-stage">
+            <svg class="edges-svg" id="edges-svg" viewBox="0 0 2100 840" preserveAspectRatio="xMinYMin meet" aria-hidden="true"></svg>
+            <div class="nodes-layer" id="nodes-layer"></div>
+          </div>
+        </div>
+
+        <p class="hint-text">
+          Tip: Click any node to inspect exact repo files, gates, bottlenecks, and Colab/API optimizations, or edit its configuration directly. Hovering a node highlights its upstream and downstream connections.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 2: CORE & OPTIMIZED ALGORITHMS -->
+    <section role="tabpanel" aria-labelledby="tab-algos" hidden="until-found">
+      <div class="panel-inner">
+        <div class="section-head">
+          <div>
+            <h2>End-to-End Algorithmic Blueprints</h2>
+            <p>Every implemented algorithm in <code>explainer/</code> &amp; <code>agents/</code>, paired with v2 GPU/TPU &amp; Bandit optimizations.</p>
+          </div>
+        </div>
+        <div class="algo-grid" id="algo-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COLAB GPU / TPU & PAID SUBSCRIPTIONS -->
+    <section role="tabpanel" aria-labelledby="tab-compute" hidden="until-found">
+      <div class="panel-inner">
+        <div class="section-head">
+          <div>
+            <h2>Hybrid Compute &amp; Paid Subscriptions Routing</h2>
+            <p>Route raster/diffusion/alignment to <strong>Colab GPUs (L4/A100/H100)</strong>, XLA matrix training/dedup/bandits to <strong>Colab TPUs (v5e)</strong>, and control/review to your <strong>Mac Mini</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Visual Compute Routing Architecture SVG -->
+        <div class="card compute-flow-card">
+          <h3>Optimal Workload-to-Accelerator Routing Flow</h3>
+          <div class="compute-flow-grid" id="compute-flow-diagram"></div>
+        </div>
+
+        <div class="compute-cards" id="compute-cards"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: YOUTUBE & INSTAGRAM UX + ALGORITHMS -->
+    <section role="tabpanel" aria-labelledby="tab-ux" hidden="until-found">
+      <div class="panel-inner">
+        <div class="section-head">
+          <div>
+            <h2>YouTube Shorts &amp; Instagram Reels — Viewer UX &amp; Platform Algorithms</h2>
+            <p>Interactive 9:16 mobile safe-zone inspector + 0–60s retention engineering + official API publishing pipelines.</p>
+          </div>
+        </div>
+
+        <div class="ux-split">
+          <div class="card phone-inspector-card">
+            <div class="phone-controls">
+              <h3>9:16 Safe-Zone Inspector (1080×1920)</h3>
+              <div class="segmented" role="group" aria-label="Platform overlay preview">
+                <button type="button" class="seg-btn ux-toggle" data-ux="both" aria-pressed="true">Both YT + IG</button>
+                <button type="button" class="seg-btn ux-toggle" data-ux="youtube" aria-pressed="false">YT Shorts UI</button>
+                <button type="button" class="seg-btn ux-toggle" data-ux="instagram" aria-pressed="false">IG Reels + 4:5 Crop</button>
+              </div>
+            </div>
+            <div class="phone-wrap">
+              <div class="phone-frame" id="phone-frame" data-overlay="both">
+                <div class="zone zone-top">Top Status / IG Bar (0–170px)</div>
+                <div class="zone zone-headline">OST Headline Safe Zone (y 180–300)<br><small>Kalam / Baloo2 • Devanagari digits (५)</small></div>
+                <div class="zone zone-ig-crop"><span>IG 4:5 Profile Grid Crop (1080×1350)</span></div>
+                <div class="zone zone-stage">
+                  <strong>Active Visual Stage</strong>
+                  <span>y 440–1380 (680px w/ half-body host)</span>
+                  <div class="host-silhouette">Presenter (IK + Lip-Sync)</div>
+                </div>
+                <div class="zone zone-right-rail">Right Rail<br>(150px)<br>👍 💬 🔗</div>
+                <div class="zone zone-bottom">Bottom UI Danger Zone (330px)<br><small>Handle, Caption, Audio Ticker — keep clear</small></div>
+              </div>
+              <div class="safe-zone-notes" id="safe-zone-notes"></div>
+            </div>
+          </div>
+
+          <div class="ux-right-col">
+            <div class="card">
+              <h3>Viewer Retention Funnel (0s → 60s → Seamless Loop)</h3>
+              <div class="funnel-list" id="funnel-list"></div>
+            </div>
+            <div class="platforms-grid" id="platforms-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 10-CHANNEL MATRIX -->
+    <section role="tabpanel" aria-labelledby="tab-channels" hidden="until-found">
+      <div class="panel-inner">
+        <div class="section-head">
+          <div>
+            <h2>Multi-Brand Studio Portfolio (<code>config/channels.json</code>)</h2>
+            <p>All 10 channels are strictly isolated by OAuth prefix, daily cap (1/day/platform), and global cap (5/day IST). Currently all disabled by default.</p>
+          </div>
+        </div>
+        <div class="table-wrap card">
+          <table class="data-table" id="channels-table">
+            <thead>
+              <tr>
+                <th>Channel ID</th>
+                <th>Brand Name</th>
+                <th>Lang</th>
+                <th>Topic Focus</th>
+                <th>Recommended TTS (v2)</th>
+                <th>Visual Engine (v2)</th>
+                <th>Current Gate Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: LIVE SUGGESTIONS & ARCHITECTURE EDITOR -->
+    <section role="tabpanel" aria-labelledby="tab-suggest" hidden="until-found">
+      <div class="panel-inner">
+        <div class="section-head">
+          <div>
+            <h2>Architecture Change Suggestions &amp; Agent Handoff</h2>
+            <p>Anyone or any AI agent can propose, prioritize, or edit architecture upgrades here. Changes save locally and export as clean JSON or an actionable Markdown prompt.</p>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="btn btn-secondary" id="btn-import-json">Import JSON</button>
+            <input type="file" id="import-file-input" accept="application/json" hidden>
+            <button type="button" class="btn btn-secondary" id="btn-reset-data">Reset to Default</button>
+          </div>
+        </div>
+
+        <div class="suggest-layout">
+          <form class="card suggest-form" id="suggest-form">
+            <h3>+ Propose Architecture Change</h3>
+            <label>
+              <span>Title</span>
+              <input type="text" name="title" required placeholder="e.g., Add ElevenLabs + WhisperX batch aligner">
+            </label>
+            <div class="form-row">
+              <label>
+                <span>Priority</span>
+                <select name="priority">
+                  <option value="P0">P0 (Critical)</option>
+                  <option value="P1" selected>P1 (High Impact)</option>
+                  <option value="P2">P2 (Scale / ML)</option>
+                  <option value="P3">P3 (Experimental)</option>
+                </select>
+              </label>
+              <label>
+                <span>Target Layer / Infra</span>
+                <select name="target">
+                  <option value="Unified Repo">Unified Repo</option>
+                  <option value="Colab GPU">Colab GPU</option>
+                  <option value="Colab TPU">Colab TPU</option>
+                  <option value="YT/IG UX & QC">YT/IG UX &amp; QC</option>
+                  <option value="Database & Caps">Database &amp; Caps</option>
+                  <option value="Instagram + Cloud">Instagram + Cloud</option>
+                </select>
+              </label>
+              <label>
+                <span>Effort</span>
+                <select name="effort">
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              <span>Impact &amp; Technical Details</span>
+              <textarea name="impact" rows="3" required placeholder="Describe what bottleneck this removes and which files/agents change..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Add Suggestion to Blueprint</button>
+          </form>
+
+          <div class="card suggest-board">
+            <div class="board-header">
+              <h3>Optimization &amp; Change Backlog</h3>
+              <span id="suggest-count" class="count-pill"></span>
+            </div>
+            <div class="suggest-list" id="suggest-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Modal <dialog> for Inspecting & Editing Nodes -->
+  <dialog id="node-dialog" closedby="any" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-shell" id="node-form">
+      <div class="dialog-header">
+        <div>
+          <span class="badge-pill" id="dialog-layer-badge">Layer</span>
+          <h1 id="dialog-title">Node Inspector</h1>
+        </div>
+        <button type="submit" value="cancel" class="btn-icon" aria-label="Close inspector">✕</button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="form-row">
+          <label>
+            <span>Node Title</span>
+            <input type="text" id="edit-title" required>
+          </label>
+          <label>
+            <span>Subtitle</span>
+            <input type="text" id="edit-subtitle" required>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            <span>Layer</span>
+            <select id="edit-layer"></select>
+          </label>
+          <label>
+            <span>Compute Target</span>
+            <select id="edit-compute"></select>
+          </label>
+          <label>
+            <span>Status</span>
+            <select id="edit-status">
+              <option value="live">Live in Repo</option>
+              <option value="partial">Partial / Needs Integration</option>
+              <option value="optimized-v2">Optimized v2 (Proposed)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="inspector-meta" id="inspector-meta"></div>
+
+        <label>
+          <span>Gate / Safety Rule</span>
+          <input type="text" id="edit-gate">
+        </label>
+        <label>
+          <span>Current Bottleneck / Gap</span>
+          <textarea id="edit-bottleneck" rows="2"></textarea>
+        </label>
+        <label>
+          <span>Optimized v2 Recommendation</span>
+          <textarea id="edit-optimization" rows="2"></textarea>
+        </label>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-danger" id="btn-delete-node">Delete Node</button>
+        <div class="footer-right">
+          <button type="submit" value="cancel" class="btn btn-secondary" autofocus>Close</button>
+          <button type="submit" value="save" class="btn btn-primary" id="btn-save-node">Save Changes</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="architecture-data.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

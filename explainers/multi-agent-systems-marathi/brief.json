@@ -1,0 +1,677 @@
+{
+  "id": "multi-agent-systems-marathi",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "एक काम, अनेक एआय एजंट, आणि टोकन सुमारे १५ पट! मल्टी-एजंट सिस्टिम आतून कशी चालते? #Shorts",
+  "description": "एलएलएम ते एजंट लूप, ४ सामान्य पॅटर्न, MCP आणि A2A, फायदा, खर्च आणि चुका: मल्टी-एजंट एआय सिस्टिम फक्त डायग्राम आणि फ्लोचार्टमधून, सोप्या मराठीत.\nआकडे 2025 च्या स्रोतांचे आहेत (डिसेंबर 2026 मध्ये तपासलेले). +90.2% आणि सुमारे 15× टोकन हे Anthropic चे स्वतःच्या सिस्टिमवरचे मोजमाप आहे; 14 प्रकारच्या चुका आणि 1,600+ नोंदी UC Berkeley च्या MAST अभ्यासातून.\nस्रोत: anthropic.com/engineering/multi-agent-research-system · anthropic.com/engineering/building-effective-agents · arxiv.org/abs/2503.13657\n\n#मराठी #AI #AIAgents #MultiAgent #Marathi #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "एआय एजंट",
+    "AI agents",
+    "multi-agent systems",
+    "MCP",
+    "A2A protocol",
+    "LLM",
+    "Marathi tech",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "https://www.anthropic.com/engineering/building-effective-agents",
+    "https://arxiv.org/abs/2210.03629",
+    "https://openai.github.io/openai-agents-python/",
+    "https://www.anthropic.com/news/model-context-protocol",
+    "https://modelcontextprotocol.io/specification/2025-06-18",
+    "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/",
+    "https://a2a-protocol.org/latest/",
+    "https://arxiv.org/abs/2503.13657",
+    "https://sky.cs.berkeley.edu/project/mast/"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 180
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 86,
+    "key": "C major",
+    "mood": "lofi",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "archive",
+    "bg": "#ECEBE7",
+    "ink": "#121111",
+    "primary": "#FF6B00",
+    "accent": "#B81D24",
+    "good": "#EBB036",
+    "text": "#121111",
+    "muted": "#6B6A66",
+    "grid": false
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "max_chars": 18,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "archive_type",
+      "seconds": 3,
+      "ost": "१५× टोकन!",
+      "voiceover": "एक काम. अनेक एजंट. चॅटपेक्षा सुमारे १५ पट टोकन!",
+      "spoken_voiceover": "एक काम. अनेक एजंट. चॅटपेक्षा सुमारे — पंधरा पट टोकन!",
+      "voice_override": {
+        "rate": "+6%"
+      },
+      "cues": [
+        {
+          "id": "hit",
+          "word": "टोकन",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "lines": [
+          "एक काम.",
+          "अनेक एजंट.",
+          "टोकन १५×!"
+        ],
+        "circle": "१५×",
+        "note": "Anthropic च्या मते",
+        "canvas": "void"
+      }
+    },
+    {
+      "name": "Token bars",
+      "engine": "html",
+      "template": "bar_chart",
+      "seconds": 7,
+      "ost": "चॅट vs मल्टी-एजंट",
+      "voiceover": "Anthropic च्या मते, साध्या चॅटपेक्षा मल्टी-एजंट सिस्टिम सुमारे १५ पट टोकन वापरते. मग एवढा खर्च का?",
+      "spoken_voiceover": "अँथ्रॉपिकच्या मते, साध्या चॅटपेक्षा मल्टी-एजंट सिस्टिम सुमारे — पंधरा पट टोकन वापरते. मग एवढा खर्च का?",
+      "cues": [
+        {
+          "id": "why",
+          "word": "खर्च",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "title": "टोकन वापर · Anthropic",
+        "bars": [
+          {
+            "label": "साधा चॅट",
+            "value": 1
+          },
+          {
+            "label": "मल्टी-एजंट (सुमारे)",
+            "value": 15
+          }
+        ],
+        "unit": "×",
+        "highlight": 1,
+        "max": 16,
+        "canvas": "paper"
+      }
+    },
+    {
+      "name": "LLM alone",
+      "engine": "html",
+      "template": "archive_type",
+      "seconds": 8.5,
+      "ost": "LLM: आत → बाहेर",
+      "voiceover": "सुरुवात एका LLM पासून. मजकूर आत, मजकूर बाहेर. ते स्वतः सर्च किंवा कोड चालवू शकत नाही. मग काम होतं कसं?",
+      "spoken_voiceover": "सुरुवात एका एलएलएमपासून. मजकूर आत, मजकूर बाहेर. ते स्वतः सर्च किंवा कोड चालवू शकत नाही. मग काम होतं कसं?",
+      "cues": [
+        {
+          "id": "no",
+          "word": "नाही",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "lines": [
+          "LLM:",
+          "मजकूर आत →",
+          "मजकूर बाहेर."
+        ],
+        "underline": "LLM",
+        "canvas": "red"
+      }
+    },
+    {
+      "name": "Tools",
+      "engine": "html",
+      "template": "archive_sketch",
+      "seconds": 8.5,
+      "ost": "टूल कॉल",
+      "voiceover": "म्हणून त्याला टूल्स जोडतात. LLM फक्त टूल कॉल लिहितं, प्रोग्राम ते टूल चालवतो, आणि निकाल परत LLM कडे.",
+      "spoken_voiceover": "म्हणून त्याला टूल्स जोडतात. एलएलएम फक्त टूल कॉल लिहितं, प्रोग्राम ते टूल चालवतो, आणि निकाल परत एलएलएमकडे.",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "चालवतो",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "steps",
+        "title": "टूल कॉल",
+        "items": [
+          "LLM: टूल कॉल लिहितं",
+          "प्रोग्राम: टूल चालवतो",
+          "निकाल → परत LLM"
+        ],
+        "mark": 1,
+        "canvas": "void"
+      }
+    },
+    {
+      "name": "Agent loop",
+      "engine": "html",
+      "template": "cycle_loop",
+      "seconds": 8,
+      "ost": "एजंट = लूप",
+      "voiceover": "आता हेच लूपमध्ये फिरवा. सोप्या भाषेत: विचार, कृती, निरीक्षण. काम पूर्ण होईपर्यंत पुन्हा पुन्हा. हाच एआय एजंट.",
+      "spoken_voiceover": "आता हेच लूपमध्ये फिरवा. सोप्या भाषेत: विचार, कृती, निरीक्षण. काम पूर्ण होईपर्यंत पुन्हा पुन्हा. हाच एआय एजंट.",
+      "cues": [
+        {
+          "id": "agent",
+          "word": "एजंट",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "steps": [
+          "विचार",
+          "कृती",
+          "निरीक्षण",
+          "पूर्ण?"
+        ],
+        "center": "एजंट",
+        "center_icon": "robot",
+        "laps": 1.5,
+        "canvas": "paper"
+      }
+    },
+    {
+      "name": "Context window",
+      "engine": "html",
+      "template": "archive_sketch",
+      "seconds": 8.5,
+      "ost": "कॉन्टेक्स्ट विंडो भरते",
+      "voiceover": "प्रत्येक फेरीचा इतिहास कॉन्टेक्स्ट विंडोमध्ये साठतो. पण ही जागा मर्यादित. मोठ्या कामात एका एजंटची विंडो भरते. मग?",
+      "spoken_voiceover": "प्रत्येक फेरीचा इतिहास कॉन्टेक्स्ट विंडोमध्ये साठतो. पण ही जागा मर्यादित. मोठ्या कामात एका एजंटची विंडो भरते. मग?",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "भरते",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "grid",
+        "title": "कॉन्टेक्स्ट विंडो",
+        "items": [
+          "फेरी १",
+          "फेरी २",
+          "फेरी ३",
+          "फेरी ४",
+          "फेरी ५",
+          "फेरी ६",
+          "फेरी ७",
+          "फेरी ८",
+          "भरली!"
+        ],
+        "mark": 8,
+        "canvas": "red"
+      }
+    },
+    {
+      "name": "Many agents",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 8,
+      "ost": "मल्टी-एजंट",
+      "voiceover": "उपाय: अनेक एजंट. प्रत्येकाकडे स्वतःच्या सूचना, स्वतःची टूल्स, आणि स्वतःची कॉन्टेक्स्ट विंडो. ते एकमेकांना संदेश पाठवतात.",
+      "spoken_voiceover": "उपाय: अनेक एजंट. प्रत्येकाकडे स्वतःच्या सूचना, स्वतःची टूल्स, आणि स्वतःची कॉन्टेक्स्ट विंडो. ते एकमेकांना संदेश पाठवतात.",
+      "cues": [
+        {
+          "id": "msg",
+          "word": "संदेश",
+          "action": "highlight",
+          "sfx": "paper"
+        }
+      ],
+      "params": {
+        "nodes": [
+          {
+            "icon": "robot",
+            "label": "एजंट A"
+          },
+          {
+            "icon": "robot",
+            "label": "एजंट B"
+          },
+          {
+            "icon": "robot",
+            "label": "एजंट C"
+          }
+        ],
+        "direction": "horizontal",
+        "canvas": "paper"
+      }
+    },
+    {
+      "name": "Orchestrator",
+      "engine": "html",
+      "template": "archive_sketch",
+      "seconds": 8.5,
+      "ost": "पॅटर्न १: ऑर्केस्ट्रेटर",
+      "voiceover": "हे जोडण्याचे काही सामान्य पॅटर्न. पहिला: ऑर्केस्ट्रेटर. मुख्य एजंट कामाचे तुकडे करतो, वर्कर्सना वाटतो, आणि निकाल जोडतो.",
+      "spoken_voiceover": "हे जोडण्याचे काही सामान्य पॅटर्न. पहिला: ऑर्केस्ट्रेटर. मुख्य एजंट कामाचे तुकडे करतो, वर्कर्सना वाटतो, आणि निकाल जोडतो.",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "वाटतो",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "wheel",
+        "title": "ऑर्केस्ट्रेटर",
+        "items": [
+          "वर्कर १",
+          "वर्कर २",
+          "वर्कर ३"
+        ],
+        "mark": 0,
+        "canvas": "void"
+      }
+    },
+    {
+      "name": "Pipeline",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 7.5,
+      "ost": "पॅटर्न २: पाइपलाइन",
+      "voiceover": "दुसरा: पाइपलाइन. पहिल्या एजंटचं आउटपुट, दुसऱ्याचं इनपुट. मधे तपासणी. पण एकामागून एक, म्हणजे वेळ जास्त…",
+      "spoken_voiceover": "दुसरा: पाइपलाइन. पहिल्या एजंटचं आउटपुट, दुसऱ्याचं इनपुट. मधे तपासणी. पण एकामागून एक, म्हणजे वेळ जास्त…",
+      "cues": [
+        {
+          "id": "gate",
+          "word": "तपासणी",
+          "action": "highlight",
+          "sfx": "paper"
+        }
+      ],
+      "params": {
+        "nodes": [
+          {
+            "icon": "robot",
+            "label": "एजंट १"
+          },
+          {
+            "icon": "check",
+            "label": "तपासणी"
+          },
+          {
+            "icon": "robot",
+            "label": "एजंट २"
+          },
+          {
+            "icon": "check",
+            "label": "तपासणी"
+          },
+          {
+            "icon": "robot",
+            "label": "एजंट ३"
+          }
+        ],
+        "direction": "vertical",
+        "canvas": "paper"
+      }
+    },
+    {
+      "name": "Parallel",
+      "engine": "html",
+      "template": "archive_sketch",
+      "seconds": 7.5,
+      "ost": "पॅटर्न ३: पॅरलल",
+      "voiceover": "तिसरा: पॅरलल. एकच इनपुट, तीन एजंटना एकाच वेळी. शेवटी सगळे निकाल एकत्र, म्हणजे मर्ज.",
+      "spoken_voiceover": "तिसरा: पॅरलल. एकच इनपुट, तीन एजंटना एकाच वेळी. शेवटी सगळे निकाल एकत्र, म्हणजे मर्ज.",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "मर्ज",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "grid",
+        "title": "पॅरलल",
+        "items": [
+          "",
+          "इनपुट",
+          "",
+          "एजंट १",
+          "एजंट २",
+          "एजंट ३",
+          "",
+          "मर्ज",
+          ""
+        ],
+        "mark": 7,
+        "canvas": "void"
+      }
+    },
+    {
+      "name": "Critic loop",
+      "engine": "html",
+      "template": "archive_sketch",
+      "seconds": 8,
+      "ost": "पॅटर्न ४: क्रिटिक लूप",
+      "voiceover": "चौथा: क्रिटिक लूप. एक एजंट लिहितो, दुसरा तपासून फीडबॅक देतो. पास होईपर्यंत, किंवा ठरलेल्या फेऱ्या संपेपर्यंत.",
+      "spoken_voiceover": "चौथा: क्रिटिक लूप. एक एजंट लिहितो, दुसरा तपासून फीडबॅक देतो. पास होईपर्यंत, किंवा ठरलेल्या फेऱ्या संपेपर्यंत.",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "पास",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "steps",
+        "title": "क्रिटिक लूप",
+        "items": [
+          "एजंट: लिहितो",
+          "क्रिटिक: तपासतो",
+          "पास? नाही → पुन्हा"
+        ],
+        "mark": 2,
+        "loop": true,
+        "canvas": "red"
+      }
+    },
+    {
+      "name": "How they talk",
+      "engine": "html",
+      "template": "archive_pixels",
+      "seconds": 9,
+      "ost": "एजंट कसे बोलतात",
+      "voiceover": "एजंट बोलतात चार प्रकारे: थेट संदेश, सगळ्यांचं शेअर्ड स्टेट, हँडऑफ म्हणजे नियंत्रण दुसऱ्याकडे, आणि टूल कॉल. पण नियम कोणते?",
+      "spoken_voiceover": "एजंट बोलतात चार प्रकारे: थेट संदेश, सगळ्यांचं शेअर्ड स्टेट, हँडऑफ म्हणजे नियंत्रण दुसऱ्याकडे, आणि टूल कॉल. पण नियम कोणते?",
+      "cues": [
+        {
+          "id": "a",
+          "word": "संदेश",
+          "action": "highlight",
+          "sfx": "shutter"
+        },
+        {
+          "id": "b",
+          "word": "स्टेट",
+          "action": "highlight",
+          "sfx": "paper"
+        },
+        {
+          "id": "c",
+          "word": "हँडऑफ",
+          "action": "highlight",
+          "sfx": "shutter"
+        },
+        {
+          "id": "d",
+          "word": "कॉल",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "title": "एजंट कसे बोलतात",
+        "items": [
+          {
+            "sprite": "pencil",
+            "word": "संदेश"
+          },
+          {
+            "sprite": "book",
+            "word": "शेअर्ड स्टेट"
+          },
+          {
+            "sprite": "star",
+            "word": "हँडऑफ"
+          },
+          {
+            "sprite": "chip",
+            "word": "टूल कॉल"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MCP vs A2A",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 7.5,
+      "ost": "MCP • A2A",
+      "voiceover": "त्यासाठी ओपन प्रोटोकॉल. MCP एजंटला टूल्स आणि डेटाशी जोडतो. A2A एका एजंटला दुसऱ्या एजंटशी.",
+      "spoken_voiceover": "त्यासाठी ओपन प्रोटोकॉल. एमसीपी एजंटला टूल्स आणि डेटाशी जोडतो. ए-टू-ए एका एजंटला दुसऱ्या एजंटशी.",
+      "cues": [
+        {
+          "id": "a2a",
+          "word": "दुसऱ्या",
+          "action": "highlight",
+          "sfx": "paper"
+        }
+      ],
+      "params": {
+        "left": {
+          "title": "MCP",
+          "icon": "tool",
+          "items": [
+            "एजंट ↔ टूल्स, डेटा",
+            "Anthropic · नोव्हें. २०२४"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "A2A",
+          "icon": "network",
+          "items": [
+            "एजंट ↔ एजंट",
+            "Google · एप्रिल २०२५"
+          ],
+          "good": true
+        },
+        "vs": "+",
+        "canvas": "paper"
+      }
+    },
+    {
+      "name": "Gain",
+      "engine": "html",
+      "template": "archive_type",
+      "seconds": 8.5,
+      "ost": "एकाच वेळी • ताजी कॉन्टेक्स्ट",
+      "voiceover": "मग अनेक एजंट का? एकाच वेळी काम, प्रत्येकाला स्वतंत्र सूचना, आणि प्रत्येकाची ताजी, छोटी कॉन्टेक्स्ट विंडो.",
+      "spoken_voiceover": "मग अनेक एजंट का? एकाच वेळी काम, प्रत्येकाला स्वतंत्र सूचना, आणि प्रत्येकाची ताजी, छोटी कॉन्टेक्स्ट विंडो.",
+      "cues": [
+        {
+          "id": "fresh",
+          "word": "ताजी",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "lines": [
+          "एकाच वेळी.",
+          "स्वतंत्र सूचना.",
+          "ताजी कॉन्टेक्स्ट."
+        ],
+        "underline": "ताजी",
+        "canvas": "void"
+      }
+    },
+    {
+      "name": "Anthropic result",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 9,
+      "ost": "+९०.२% (Anthropic)",
+      "voiceover": "Anthropic च्या स्वतःच्या रिसर्च चाचणीत, मल्टी-एजंट सिस्टिम एका एजंटपेक्षा ९०.२% सरस ठरली. गुंतागुंतीच्या प्रश्नांवर वेळ ९०% पर्यंत कमी. पण किंमत?",
+      "spoken_voiceover": "अँथ्रॉपिकच्या स्वतःच्या रिसर्च चाचणीत, मल्टी-एजंट सिस्टिम एका एजंटपेक्षा — नव्वद पूर्णांक दोन टक्के सरस ठरली. गुंतागुंतीच्या प्रश्नांवर वेळ नव्वद टक्क्यांपर्यंत कमी. पण किंमत?",
+      "voice_override": {
+        "rate": "-3%"
+      },
+      "cues": [
+        {
+          "id": "win",
+          "word": "सरस",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "value": 90.2,
+        "decimals": 1,
+        "prefix": "+",
+        "suffix": "%",
+        "ring": 0.9,
+        "label": "Anthropic ची अंतर्गत चाचणी",
+        "sub": "एका एजंटच्या तुलनेत · जून २०२५",
+        "canvas": "paper"
+      }
+    },
+    {
+      "name": "Token cost",
+      "engine": "html",
+      "template": "bar_chart",
+      "seconds": 9,
+      "ost": "किंमत: टोकन",
+      "voiceover": "चॅट एक पट, एजंट सुमारे ४ पट, मल्टी-एजंट सुमारे १५ पट टोकन. Anthropic च्या एका चाचणीत, कामगिरीतल्या फरकापैकी सुमारे ८०% फरक टोकन वापराशी जोडलेला.",
+      "spoken_voiceover": "चॅट एक पट, एजंट सुमारे चार पट, मल्टी-एजंट सुमारे — पंधरा पट टोकन. अँथ्रॉपिकच्या एका चाचणीत, कामगिरीतल्या फरकापैकी सुमारे ऐंशी टक्के फरक टोकन वापराशी जोडलेला.",
+      "voice_override": {
+        "rate": "-3%"
+      },
+      "cues": [
+        {
+          "id": "cost",
+          "word": "वापराशी",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "title": "टोकन · Anthropic च्या मते",
+        "bars": [
+          {
+            "label": "साधा चॅट",
+            "value": 1
+          },
+          {
+            "label": "एक एजंट (सुमारे)",
+            "value": 4
+          },
+          {
+            "label": "मल्टी-एजंट (सुमारे)",
+            "value": 15
+          }
+        ],
+        "unit": "×",
+        "highlight": 2,
+        "max": 16,
+        "canvas": "paper"
+      }
+    },
+    {
+      "name": "Failures",
+      "engine": "html",
+      "template": "archive_sketch",
+      "seconds": 9,
+      "ost": "१४ प्रकारच्या चुका",
+      "voiceover": "आणि बिघाड? Berkeley च्या अभ्यासात, १,६०० पेक्षा जास्त नोंदींमध्ये चौदा प्रकारच्या चुका सापडल्या. एजंट लूपमध्ये अडकतात, थांबायची वेळ चुकवतात.",
+      "spoken_voiceover": "आणि बिघाड? बर्कलीच्या अभ्यासात, — सोळाशेहून जास्त नोंदींमध्ये चौदा प्रकारच्या चुका सापडल्या. एजंट लूपमध्ये अडकतात, थांबायची वेळ चुकवतात.",
+      "cues": [
+        {
+          "id": "mark",
+          "word": "अडकतात",
+          "action": "highlight",
+          "sfx": "scribble"
+        }
+      ],
+      "params": {
+        "mode": "steps",
+        "title": "१४ प्रकारच्या चुका",
+        "items": [
+          "तीच पायरी पुन्हा",
+          "थांबायची वेळ चुकते",
+          "कामाची अट मोडते",
+          "तपासणी चुकते"
+        ],
+        "mark": 0,
+        "loop": true,
+        "canvas": "void"
+      }
+    },
+    {
+      "name": "Verdict loop",
+      "engine": "html",
+      "template": "archive_duo",
+      "seconds": 9,
+      "ost": "एक की अनेक?",
+      "voiceover": "Anthropic चा सल्ला: सोपा उपाय आधी. काम स्वतंत्र तुकड्यांत वाटता येतं, तरच अनेक एजंट. नाहीतर, एक काम, एक एजंट.",
+      "spoken_voiceover": "अँथ्रॉपिकचा सल्ला: सोपा उपाय आधी. काम स्वतंत्र तुकड्यांत वाटता येतं, तरच अनेक एजंट. नाहीतर, — एक काम, एक एजंट.",
+      "cues": [
+        {
+          "id": "bump",
+          "word": "तरच",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "left": {
+          "label": "एक एजंट",
+          "say": "सोपं काम? मी पुरे."
+        },
+        "right": {
+          "label": "मल्टी-एजंट",
+          "say": "स्वतंत्र तुकडे? आम्ही!"
+        },
+        "bump": 0.55,
+        "canvas": "red"
+      }
+    }
+  ]
+}

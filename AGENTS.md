@@ -15,7 +15,8 @@ Read by Claude Code (via `@AGENTS.md` in CLAUDE.md), Codex and other coding agen
 
 ## Codebase map
 `explainer/` pipeline code · `explainers/<id>/` one video each · `factory/` drafts + `channels.json` ·
-`tests/` · `docs/` (STRATEGY, ALGORITHMS, decisions/) · `specs/` requirements · `codex/` GPT/Codex handoff · `upload.py`.
+`tests/` · `docs/` (STRATEGY, ALGORITHMS, decisions/, styles/) · `specs/` requirements · `codex/` GPT/Codex handoff · `upload.py` ·
+`tools/reel_lab/` reference-reel analyzer (cuts, palette, boil, sound sync).
 
 ## Non-obvious
 - Timing words in `build/<id>/timing.json` already include the 0.15 s lead. Don't add it twice.
@@ -29,6 +30,7 @@ Read by Claude Code (via `@AGENTS.md` in CLAUDE.md), Codex and other coding agen
 - Rendering must be a pure function of time: no `Date.now()`, no unseeded `Math.random()`, no state between frames.
 - In the Kalam headline font a Latin 5 looks like ऽ. Use Devanagari digits (५) in `ost` headlines.
 - Silent (`none`) builds are previews only. Never treat them as publishable.
+- `theme.style: "archive"` (docs/styles/ARCHIVE_STYLE.md) implies cartoon helpers, boils at 12/s and hard-cuts; `params.canvas` picks paper/void/red per scene.
 
 ## Safety
 - Never run `upload.py` without the owner asking in the current conversation. Uploads are private. Public, unlisted or

@@ -1,0 +1,291 @@
+{
+  "id": "zero-to-ai-07-llm-training",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "15 ट्रिलियन शब्द-तुकडे वाचून AI कसा शिकतो? | शून्य ते AI भाग ७ #Shorts",
+  "description": "LLM ट्रेनिंग म्हणजे एकच खेळ: पुढचा शब्द ओळख, चूक-गुण (loss) मोज, अब्जावधी नॉब्स थोडेसे फिरव — आणि हे ट्रिलियन तुकड्यांवर पुन्हा पुन्हा.\nआकडे २०२४-२५ मधील प्रसिद्ध स्रोतांतून: Meta (Llama 3.1), DeepSeek चा स्वतःचा दावा (फक्त शेवटचा रन, आधीचं संशोधन वगळून) आणि Epoch AI चे अंदाज. खर्चाचे आकडे वेगवेगळ्या पद्धतीने मोजलेले आहेत. (माहिती डिसेंबर २०२६ पर्यंतची)\n\nमालिका: शून्य ते AI — ० आणि १ पासून ChatGPT पर्यंत, आणि पुढे.\n\n#मराठी #AI #Marathi #LLM #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "शून्य ते AI",
+    "AI",
+    "LLM",
+    "LLM training",
+    "ChatGPT",
+    "GPU",
+    "DeepSeek",
+    "Shorts"
+  ],
+  "sources": [
+    "https://huggingface.co/meta-llama/Llama-3.1-405B",
+    "https://arxiv.org/abs/2407.21783",
+    "https://arxiv.org/html/2407.21783v3",
+    "https://arxiv.org/abs/2412.19437",
+    "https://arxiv.org/html/2412.19437v2",
+    "https://arxiv.org/html/2405.21015v2",
+    "https://epoch.ai/data-insights/grok-4-training-resources"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "G major",
+    "mood": "calm",
+    "volume": 0.18
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#22201F",
+    "shirt": "#FF7A1A",
+    "pants": "#2B2D42",
+    "side": "left",
+    "mode": "half"
+  },
+  "captions": {
+    "max_chars": 15
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "hook_burst",
+      "seconds": 3,
+      "ost": "१५ ट्रिलियन तुकडे!",
+      "voiceover": "15 ट्रिलियन शब्द-तुकडे वाचून — AI भाषा शिकतो!",
+      "spoken_voiceover": "पंधरा ट्रिलियन शब्द-तुकडे वाचून — एआय भाषा शिकतो!",
+      "voice_override": {
+        "rate": "+6%"
+      },
+      "params": {
+        "big": "१५ ट्रिलियन",
+        "sub": "टोकन · Llama 3.1 (२०२४)",
+        "icons": [
+          "robot",
+          "book"
+        ]
+      }
+    },
+    {
+      "name": "Dials",
+      "template": "counter_stat",
+      "seconds": 6,
+      "ost": "सुरुवातीला: नॉब्सचा बोर्ड",
+      "voiceover": "सुरुवातीला मॉडेल म्हणजे नॉब्सचा बोर्ड — 405 अब्ज नॉब्स, सगळे उलटसुलट!",
+      "spoken_voiceover": "सुरुवातीला मॉडेल म्हणजे नॉब्सचा बोर्ड — चारशे पाच अब्ज नॉब्स, सगळे उलटसुलट!",
+      "params": {
+        "value": 405,
+        "suffix": " अब्ज",
+        "label": "वजनं = नॉब्स",
+        "sub": "Llama 3.1 405B · Meta, २०२४",
+        "ring": 1,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Loss",
+      "template": "tokens_attention",
+      "seconds": 7,
+      "ost": "चूक-गुण = Loss",
+      "voiceover": "पुढचा शब्द ओळख. प्रत्येक अंदाजाला एक आकडा मिळतो: loss. चूक जितकी मोठी, तितका तो मोठा. पण तो कमी कसा करायचा?",
+      "spoken_voiceover": "पुढचा शब्द ओळख. प्रत्येक अंदाजाला एक आकडा मिळतो: लॉस. चूक जितकी मोठी, तितका तो मोठा. पण तो कमी कसा करायचा?",
+      "params": {
+        "tokens": [
+          "पाऊस",
+          "पडला",
+          "की",
+          "रस्त्यावर"
+        ],
+        "focus": 3,
+        "next": [
+          {
+            "tok": "गर्दी",
+            "p": 0.55
+          },
+          {
+            "tok": "पाणी",
+            "p": 0.35
+          },
+          {
+            "tok": "चिखल",
+            "p": 0.04
+          }
+        ],
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Downhill",
+      "template": "neural_net",
+      "seconds": 7,
+      "ost": "धुक्यात डोंगर उतरणं",
+      "voiceover": "धुक्यात डोंगर उतरताना फक्त पायाखालचा उतार कळतो. गणित प्रत्येक नॉबला सांगतं: या दिशेला, थोडंसं.",
+      "spoken_voiceover": "धुक्यात डोंगर उतरताना फक्त पायाखालचा उतार कळतो. गणित प्रत्येक नॉबला सांगतं: या दिशेला, थोडंसं.",
+      "params": {
+        "layers": [
+          3,
+          5,
+          5,
+          2
+        ],
+        "inputs": [
+          "",
+          "",
+          ""
+        ],
+        "outputs": [
+          "",
+          ""
+        ],
+        "backprop": true,
+        "loss": true,
+        "host": {
+          "pose": "explain"
+        }
+      }
+    },
+    {
+      "name": "Repeat",
+      "template": "cycle_loop",
+      "seconds": 6,
+      "ost": "पुन्हा... पुन्हा... पुन्हा!",
+      "voiceover": "एक पाऊल म्हणजे जवळजवळ काहीच नाही. पण हेच, ट्रिलियन तुकड्यांवर — पुन्हा पुन्हा!",
+      "spoken_voiceover": "एक पाऊल म्हणजे जवळजवळ काहीच नाही. पण हेच, ट्रिलियन तुकड्यांवर — पुन्हा पुन्हा!",
+      "params": {
+        "steps": [
+          "अंदाज",
+          "चूक-गुण",
+          "नॉब फिरव"
+        ],
+        "center": "मॉडेल",
+        "center_icon": "brain",
+        "laps": 2,
+        "host": {
+          "pose": "point"
+        }
+      }
+    },
+    {
+      "name": "GPUs",
+      "template": "counter_stat",
+      "seconds": 7,
+      "ost": "१६,००० GPU पर्यंत!",
+      "voiceover": "म्हणून लागतात हजारो GPU. 2024 मध्ये Meta ने Llama साठी — 16 हजारांपर्यंत GPU वापरले. आणि मग गडबड सुरू झाली…",
+      "spoken_voiceover": "म्हणून लागतात हजारो जीपीयू. दोन हजार चोवीस मध्ये मेटाने लामासाठी — सोळा हजारांपर्यंत जीपीयू वापरले. आणि मग गडबड सुरू झाली…",
+      "params": {
+        "value": 16000,
+        "label": "H100 GPU (पर्यंत)",
+        "sub": "Meta · Llama 3.1 405B · २०२४",
+        "ring": 1,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Breakdowns",
+      "template": "counter_stat",
+      "seconds": 5,
+      "ost": "४६६ वेळा थांबलं!",
+      "voiceover": "54 दिवसांच्या नोंदीत, काम — तब्बल 466 वेळा थांबलं!",
+      "spoken_voiceover": "चौपन्न दिवसांच्या नोंदीत, काम — तब्बल चारशे सहासष्ट वेळा थांबलं!",
+      "params": {
+        "value": 466,
+        "label": "वेळा काम थांबलं",
+        "sub": "५४ दिवसांची नोंद · Meta",
+        "ring": 0.6,
+        "host": {
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "name": "Cost",
+      "template": "bar_chart",
+      "seconds": 9,
+      "ost": "खर्च (२०२४-२५ चे आकडे)",
+      "voiceover": "खर्च? DeepSeek चा स्वतःचा दावा: शेवटचा रन — 56 लाख डॉलर. Epoch चा अंदाज, Grok 4 — सुमारे 49 कोटी डॉलर!",
+      "spoken_voiceover": "खर्च? डीपसीकचा स्वतःचा दावा: शेवटचा रन — छप्पन्न लाख डॉलर. एपॉकचा अंदाज, ग्रोक फोर — सुमारे एकोणपन्नास कोटी डॉलर!",
+      "voice_override": {
+        "rate": "-3%"
+      },
+      "params": {
+        "title": "शेवटचा ट्रेनिंग रन · मिलियन $ · वेगवेगळ्या पद्धती",
+        "bars": [
+          {
+            "label": "DeepSeek-V3 (कंपनीचा दावा)",
+            "value": 5.6
+          },
+          {
+            "label": "GPT-4 (Epoch अंदाज)",
+            "value": 40
+          },
+          {
+            "label": "Grok 4 (Epoch अंदाज)",
+            "value": 490
+          }
+        ],
+        "unit": " M$",
+        "highlight": 2,
+        "host": {
+          "pose": "wow"
+        }
+      }
+    },
+    {
+      "name": "Loop",
+      "template": "host_talk",
+      "seconds": 7,
+      "ost": "अंदाज → चूक → सुधार",
+      "voiceover": "अंदाज, चूक-गुण, थोडा सुधार. शून्य ते AI, भाग 7. आणि हे सगळं — 15 ट्रिलियन शब्द-तुकडे वाचून…",
+      "spoken_voiceover": "अंदाज, चूक-गुण, थोडा सुधार. शून्य ते एआय, भाग सात. आणि हे सगळं — पंधरा ट्रिलियन शब्द-तुकडे वाचून…",
+      "params": {
+        "title": "शून्य ते AI",
+        "sub": "भाग ७: LLM ट्रेनिंग",
+        "icons": [
+          "brain",
+          "chip",
+          "chart"
+        ],
+        "host": {
+          "mode": "full",
+          "pose": "wave",
+          "say": "आवडलं तर शेअर करा!"
+        }
+      }
+    }
+  ]
+}

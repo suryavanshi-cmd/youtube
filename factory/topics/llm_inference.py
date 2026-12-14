@@ -13,7 +13,7 @@ import argparse
 from pathlib import Path
 
 from explainer.paths import ROOT
-from factory.strategies import make_brief, scene, write_brief
+from factory.strategies import default_voice_config, make_brief, scene, write_brief
 
 SOURCES = [
     "https://arxiv.org/abs/1706.03762",
@@ -215,8 +215,8 @@ def build_llm_inference_brief(
     style: str = "cartoon",
     platform: str | None = None,
     aspect: str | None = None,
-    voice_provider: str = "edge",
-    voice_name: str = "mr-IN-ManoharNeural",
+    voice_provider: str = "google",
+    voice_name: str | None = None,
 ) -> dict:
     wide = (aspect == "16:9") or (strategy == "longform_documentary" and aspect != "9:16")
     resolved_aspect = "16:9" if wide else "9:16"
@@ -241,14 +241,7 @@ def build_llm_inference_brief(
         tags=tags,
         sources=SOURCES,
         scenes=build_scenes(strategy),
-        voice={
-            "provider": voice_provider,
-            "voice": voice_name,
-            "rate": "+5%",
-            "pitch": "+0Hz",
-            "lead": 0.15,
-            "tail": 0.35,
-        },
+        voice=default_voice_config(voice_provider, voice_name, strategy=strategy),
         max_seconds=900.0 if wide else 120.0,
         rights_confirmed=True,
         synthetic_media_reviewed=True,
@@ -262,8 +255,18 @@ def main(argv=None):
     p.add_argument("--style", default="cartoon", choices=["cartoon", "neon"])
     p.add_argument("--platform", default=None, choices=["both", "youtube", "instagram"])
     p.add_argument("--aspect", default=None, choices=["9:16", "16:9"])
+    p.add_argument("--voice-provider", default="google", choices=["google", "sarvam", "edge"])
+    p.add_argument("--voice", default=None)
     a = p.parse_args(argv)
-    b = build_llm_inference_brief(a.id, strategy=a.strategy, style=a.style, platform=a.platform, aspect=a.aspect)
+    b = build_llm_inference_brief(
+        a.id,
+        strategy=a.strategy,
+        style=a.style,
+        platform=a.platform,
+        aspect=a.aspect,
+        voice_provider=a.voice_provider,
+        voice_name=a.voice,
+    )
     out = write_brief(b)
     print(f"wrote {out.relative_to(ROOT)} ({len(b['scenes'])} scenes, strategy={a.strategy})")
 

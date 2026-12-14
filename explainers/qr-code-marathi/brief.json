@@ -1,0 +1,191 @@
+{
+  "id": "qr-code-marathi",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "फाटलेला QR सुद्धा स्कॅन का होतो? ३ चौकोनांचं रहस्य | QR कोड कसा चालतो #Shorts",
+  "description": "फाटलेला QR सुद्धा स्कॅन होतो — कारण त्यात लपलेला असतो Reed–Solomon बॅकअप!\nकाळे-पांढरे ठिपके, तीन कोपऱ्यांचे चौकोन, आणि UPI QR मध्ये खरंच काय असतं (पैसे नाही, फक्त पत्ता) — ६० सेकंदात.\nUPI आकडे: नोव्हेंबर २०२६, NPCI आकडेवारीवर आधारित बातम्या.\n\n#मराठी #QRCode #UPI #Marathi #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "QR code",
+    "QR कोड",
+    "UPI",
+    "Reed-Solomon",
+    "error correction",
+    "Denso Wave",
+    "मराठी विज्ञान",
+    "Shorts"
+  ],
+  "sources": [
+    "https://ethw.org/Milestones:QR_%28Quick_Response%29_Code,_1994",
+    "https://en.wikipedia.org/wiki/QR_code",
+    "https://www.qrcode.com/en/about/version.html",
+    "https://www.qrcode.com/en/about/error_correction.html",
+    "https://inc42.com/buzz/upi-transactions-fall-2-9-mom-to-24-72-bn-in-november/",
+    "https://www.businesstoday.in/latest/trends/photo/upi-in-november-about-9500-payments-every-second-and-a-record-824-million-a-day-570538-2026-12-01",
+    "https://www.freepressjournal.in/business/upi-hits-record-824-million-daily-transactions-in-november",
+    "https://www.npci.org.in/PDF/npci/upi/circular/2017/Circular18_BankCompliances_to_enbaleUPIMerchantecosystem_0.pdf"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "mr-IN-ManoharNeural",
+    "rate": "+18%"
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "mode": "half",
+    "side": "left",
+    "shirt": "#FF7A1A"
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 3,
+      "ost": "फाटला तरी चालतो!",
+      "voiceover": "थोडा फाटलेला QRही स्कॅन होतो!",
+      "spoken_voiceover": "थोडा फाटलेला क्यूआरही स्कॅन होतो!",
+      "params": {
+        "text": "फाटला तरी चालतो!"
+      },
+      "voice_override": {
+        "rate": "+18%"
+      }
+    },
+    {
+      "name": "UPI scale",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 5,
+      "ost": "रोज ८२ कोटी व्यवहार",
+      "voiceover": "नोव्हेंबरमध्ये UPI वर रोज सरासरी ८२ कोटी व्यवहार!",
+      "spoken_voiceover": "नोव्हेंबरमध्ये यूपीआयवर रोज सरासरी — ब्याऐंशी कोटी व्यवहार!",
+      "params": {
+        "text": "रोज ८२ कोटी व्यवहार"
+      }
+    },
+    {
+      "name": "Dots are bits",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 6,
+      "ost": "काळा = १, पांढरा = ०",
+      "voiceover": "QR म्हणजे ठिपक्यांची रांगोळी. काळा १, पांढरा ०.",
+      "spoken_voiceover": "क्यूआर म्हणजे ठिपक्यांची रांगोळी. काळा एक, पांढरा शून्य.",
+      "params": {
+        "text": "काळा = १, पांढरा = ०"
+      }
+    },
+    {
+      "name": "Finder squares",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 6,
+      "ost": "३ चौकोन = होकायंत्र",
+      "voiceover": "तीन कोपरे म्हणजे होकायंत्र: वर कुठे, कोन किती!",
+      "spoken_voiceover": "तीन कोपरे म्हणजे होकायंत्र! वर कुठे, कोन किती!",
+      "params": {
+        "text": "३ चौकोन = होकायंत्र"
+      }
+    },
+    {
+      "name": "Sizes",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 5,
+      "ost": "२१×२१ ते १७७×१७७",
+      "voiceover": "मोठ्या QR मध्ये सुमारे ७,००० अंक! पण फाटला तर?",
+      "spoken_voiceover": "मोठ्या क्यूआरमध्ये सुमारे — सात हजार अंक! पण फाटला तर?",
+      "params": {
+        "text": "२१×२१ ते १७७×१७७"
+      }
+    },
+    {
+      "name": "Reed-Solomon",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 5,
+      "ost": "Reed–Solomon बाइट्स",
+      "voiceover": "रीड-सॉलोमनचे 'तपासणी' बाइट्स! पुसलेला भाग हिशोबाने परत मिळतो.",
+      "spoken_voiceover": "रीड सॉलोमनचे तपासणी बाइट्स! पुसलेला भाग हिशोबाने परत मिळतो.",
+      "params": {
+        "text": "Reed–Solomon बाइट्स"
+      }
+    },
+    {
+      "name": "Up to 30%",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 6,
+      "ost": "३०% पर्यंत दुरुस्ती",
+      "voiceover": "मजबूत स्तरात ३०% पर्यंत हरवलं तरी चालतं! पण कोपरे शाबूत हवेत.",
+      "spoken_voiceover": "मजबूत स्तरात — तीस टक्क्यांपर्यंत हरवलं तरी चालतं! पण कोपरे शाबूत हवेत.",
+      "params": {
+        "text": "३०% पर्यंत दुरुस्ती"
+      },
+      "voice_override": {
+        "rate": "+12%"
+      }
+    },
+    {
+      "name": "UPI holds address",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 6,
+      "ost": "QR = पत्ता, पैसे नाही",
+      "voiceover": "UPI QR मध्ये पैसे नसतात — फक्त नाव, UPI पत्ता, कधी रक्कम.",
+      "spoken_voiceover": "यूपीआय क्यूआरमध्ये पैसे नसतात — फक्त नाव, यूपीआय पत्ता, कधी रक्कम.",
+      "params": {
+        "text": "QR = पत्ता, पैसे नाही"
+      }
+    },
+    {
+      "name": "Recap + loop",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 5,
+      "ost": "रांगोळी • होकायंत्र • बॅकअप",
+      "voiceover": "रांगोळी, होकायंत्र, बॅकअप — म्हणूनच थोडा फाटलेला QRही स्कॅन होतो!",
+      "spoken_voiceover": "रांगोळी, होकायंत्र, बॅकअप — म्हणूनच थोडा फाटलेला क्यूआरही स्कॅन होतो!",
+      "params": {
+        "text": "रांगोळी • होकायंत्र • बॅकअप"
+      }
+    }
+  ]
+}

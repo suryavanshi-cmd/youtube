@@ -1,0 +1,50 @@
+{
+  "entries": [
+    {
+      "id": "llm-inference-marathi",
+      "channel": "marathi_sense",
+      "brief": "explainers/llm-inference-marathi",
+      "voice_provider": "edge",
+      "voice": "mr-IN-ManoharNeural",
+      "built_at": "2026-12-10T07:25:00Z",
+      "run_url": "",
+      "r2_url": "",
+      "r2_cover_url": "",
+      "youtube_id": "0llkW4Gs5jQ",
+      "youtube_url": "https://www.youtube.com/watch?v=0llkW4Gs5jQ",
+      "studio_url": "https://studio.youtube.com/video/0llkW4Gs5jQ/edit",
+      "status": "uploaded_private"
+    },
+    {
+      "id": "llm-inference-wide",
+      "channel": "marathi_sense",
+      "brief": "explainers/llm-inference-wide",
+      "voice_provider": "edge",
+      "voice": "mr-IN-ManoharNeural",
+      "built_at": "2026-12-10T09:22:00Z",
+      "run_url": "",
+      "r2_url": "",
+      "r2_cover_url": "",
+      "youtube_id": "BKU8I0J3jA8",
+      "youtube_url": "https://www.youtube.com/watch?v=BKU8I0J3jA8",
+      "studio_url": "https://studio.youtube.com/video/BKU8I0J3jA8/edit",
+      "status": "uploaded_private"
+    },
+    {
+      "id": "fakt-60s-ai-agents",
+      "channel": "fakt_60_seconds",
+      "brief": "explainers/fakt-60s-ai-agents",
+      "voice_provider": "google",
+      "voice": "mr-IN-Chirp3-HD-Charon",
+      "built_at": "2026-12-13T18:27:30Z",
+      "run_url": "https://github.com/suryavanshi-cmd/youtube/actions/runs/49146790801",
+      "r2_url": "",
+      "r2_cover_url": "",
+      "youtube_id": "QiJ9dCE_rgI",
+      "youtube_url": "https://www.youtube.com/watch?v=QiJ9dCE_rgI",
+      "studio_url": "https://studio.youtube.com/video/QiJ9dCE_rgI/edit",
+      "status": "uploaded_private",
+      "r2_error": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)>"
+    }
+  ]
+}

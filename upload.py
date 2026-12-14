@@ -15,14 +15,26 @@ load_dotenv(BASE / ".env")
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 TOKEN = BASE / "token.json"
 SECRETS = BASE / "client_secrets.json"
+SECRETS_DIR = BASE / "secrets" / "youtube"
 
-def get_credentials(bootstrap=False):
-    raw = os.getenv("YOUTUBE_TOKEN_JSON")
+
+def _paths_for_channel(channel: str | None) -> tuple[Path, Path]:
+    if not channel:
+        return TOKEN, SECRETS
+    tok = SECRETS_DIR / f"{channel}.json"
+    sec = SECRETS_DIR / f"{channel}_client_secrets.json"
+    return tok, (sec if sec.exists() else SECRETS)
+
+
+def get_credentials(bootstrap=False, channel=None):
+    token_file, secrets_file = _paths_for_channel(channel)
+    env_prefix = f"{channel.upper()}_" if channel else ""
+    raw = os.getenv(f"{env_prefix}YOUTUBE_TOKEN_JSON") or (None if channel else os.getenv("YOUTUBE_TOKEN_JSON"))
     if raw and not bootstrap:
         info = json.loads(raw)
-        creds = Credentials.from_authorized_user_info(info, SCOPES)
-    elif not bootstrap and TOKEN.exists():
-        creds = Credentials.from_authorized_user_file(str(TOKEN), SCOPES)
+        creds = Credentials.from_authorized_user_info(info)
+    elif not bootstrap and token_file.exists():
+        creds = Credentials.from_authorized_user_file(str(token_file))
     else:
         creds = None
     if creds and creds.refresh_token and not creds.valid:
@@ -30,21 +42,22 @@ def get_credentials(bootstrap=False):
     if not creds or not creds.valid:
         if os.getenv("CI", "").lower() == "true":
             raise RuntimeError("Valid YOUTUBE_TOKEN_JSON with refresh token required in CI")
-        raw_client = os.getenv("YOUTUBE_CLIENT_SECRETS_JSON")
+        raw_client = os.getenv(f"{env_prefix}YOUTUBE_CLIENT_SECRETS_JSON") or (None if channel else os.getenv("YOUTUBE_CLIENT_SECRETS_JSON"))
         flow = (InstalledAppFlow.from_client_config(json.loads(raw_client), SCOPES)
-                if raw_client else InstalledAppFlow.from_client_secrets_file(str(SECRETS), SCOPES))
+                if raw_client else InstalledAppFlow.from_client_secrets_file(str(secrets_file), SCOPES))
         creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
     if not creds.refresh_token:
         raise RuntimeError("Missing refresh token; run python upload.py --authorize locally")
     if bootstrap or (not raw and os.getenv("CI", "").lower() != "true"):
-        fd = os.open(str(TOKEN), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        token_file.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(str(token_file), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w") as f:
             f.write(creds.to_json())
-        TOKEN.chmod(0o600)
+        token_file.chmod(0o600)
     return creds
 
-def authenticate():
-    return build("youtube", "v3", credentials=get_credentials(), cache_discovery=False)
+def authenticate(channel=None):
+    return build("youtube", "v3", credentials=get_credentials(channel=channel), cache_discovery=False)
 
 def upload(args):
     path = Path(args.file)
@@ -60,7 +73,7 @@ def upload(args):
         status.update(privacyStatus="private", publishAt=date.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"))
     if (args.privacy != "private" or args.publish_at) and not args.approve_publish:
         raise ValueError("Use --approve-publish to authorize nonprivate or scheduled publication")
-    request = authenticate().videos().insert(
+    request = authenticate(channel=getattr(args, "channel", None)).videos().insert(
         part="snippet,status",
         body={"snippet": {"title": args.title, "description": args.description, "tags": args.tags, "categoryId": args.category}, "status": status},
         media_body=MediaFileUpload(str(path), chunksize=8*1024*1024, resumable=True),
@@ -76,13 +89,19 @@ def upload(args):
 
 def main():
     import sys
-    if sys.argv[1:] == ["--authorize"]:
+    if "--authorize" in sys.argv[1:]:
+        ap = argparse.ArgumentParser(description="Authorize a YouTube OAuth channel locally")
+        ap.add_argument("--authorize", action="store_true")
+        ap.add_argument("--channel", default=None)
+        aa = ap.parse_args()
         if os.getenv("CI", "").lower() == "true":
             raise RuntimeError("Authorization requires a local browser")
-        get_credentials(bootstrap=True)
-        print("Authorization saved to token.json; no video uploaded.")
+        get_credentials(bootstrap=True, channel=aa.channel)
+        tok, _ = _paths_for_channel(aa.channel)
+        print(f"Authorization saved to {tok.relative_to(BASE)}; no video uploaded.")
         return
     p = argparse.ArgumentParser(description="Upload an existing video to YouTube")
+    p.add_argument("--channel", default=None, help="Optional channel id for per-channel OAuth in secrets/youtube/")
     p.add_argument("--file", required=True)
     p.add_argument("--title", required=True)
     p.add_argument("--description", default="")
