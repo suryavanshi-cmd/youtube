@@ -174,6 +174,10 @@ T: dict[str, dict] = {
         "use": "Live head-to-head algorithm/inference speed simulation racing two strategies with token counters.",
         "params": {"slow": {"title": "No Cache", "sub": "O(n²)"}, "fast": {"title": "KV Cache", "sub": "O(n)"}, "tokens": 18, "badge": "10× वेगवान!"},
     },
+    "html:phone_screen": {
+        "use": "One big phone filling the stage: fake SMS thread (debit alert / scam link, optional red stamp, tap) or a dial-pad call.",
+        "params": {"mode": "sms|call", "name": "BK-ALERT", "msgs": [{"from": "BK-ALERT", "text": "...", "big": "-₹२५,०००", "kind": "debit|link|normal"}], "link": "text to tap", "tap": 1.8, "stamp": {"text": "₹२५,०००", "sub": "परत?", "at": 0.9}, "coins": True, "number": "1930", "banner": "..."},
+    },
     "html:macro_zoom": {
         "use": "Branch Education continuous macro-to-micro zoom across 3-5 nested layers.",
         "params": {"layers": [{"label": "फोन", "sub": "Prompt", "icon": "phone"}, {"label": "GPU क्लस्टर", "sub": "Weights", "icon": "chip"}]},
