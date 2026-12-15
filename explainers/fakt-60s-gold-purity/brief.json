@@ -1,0 +1,416 @@
+{
+  "id": "fakt-60s-gold-purity",
+  "channel": "fakt_60_seconds",
+  "language": "mr",
+  "kind": "factual",
+  "strategy": "bytebytego_arch",
+  "platform": "both",
+  "title": "सराफ सोनं न कापता सेकंदात कसं तपासतो? #Shorts",
+  "title_variants": [
+    "Gold rate पाहिला, पण सोनं खरं किती? XRF चं रहस्य! #Shorts",
+    "22K916 म्हणजे काय? Hallmark च्या ३ खुणा ६० सेकंदात #Shorts",
+    "X-ray ने सोनं कसं तपासतात? सराफाचं मशीन समजून घ्या #Shorts"
+  ],
+  "description": "सराफ XRF मशीनने सोनं न कापता काही सेकंदात कसं तपासतो, आणि मुलाम्यामुळे मशीनही कसं फसू शकतं — सोप्या मराठीत.\nHallmark च्या ३ खुणा: BIS लोगो, 22K916 (९१.६% सोनं) आणि ६ अंक-अक्षरी HUID; BIS CARE app मध्ये 'Verify HUID' वापरा. BIS नुसार hallmark पेक्षा शुद्धता कमी निघाल्यास फरकाच्या दुप्पट भरपाई + तपासणी खर्च मिळतो.\n(माहिती डिसेंबर २०२६ पर्यंतची. ही गुंतवणूक सल्ला नाही.)\n\nस्रोत: https://blog.google/intl/en-in/products/indias-year-in-search-2026-moments-looks-and-memes-that-trended-this-year/ https://www.deccanherald.com/technology/google-year-in-search-2026-gold-rate-ipl-claude-ai-trends-in-india-4248017 https://ppc.land/gold-price-checks-outrank-the-ipl-in-indias-2026-google-searches/ https://documents.thermofisher.com/TFS-Assets/CAD/Reference-Materials/XRF-in-Jewelry-Verification.pdf https://ims.evidentscientific.com/en/insights/faqs-about-testing-jewelry-with-benchtop-xrf-analyzers https://www.lbma.org.uk/wonders-of-gold/items/a-handheld-xrf-scanner https://www.gia.edu/gems-gemology/summer-2025-lab-notes-gold-plated-gold https://en.wikipedia.org/wiki/Fire_assay https://pib.gov.in/PressReleasePage.aspx?PRID=1727661 https://pib.gov.in/PressReleasePage.aspx?PRID=1904262 https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq/?lang=en https://www.bis.gov.in/hallmarking-overview/consumer-protection/?lang=en https://www.adityabirlacapital.com/abc-of-money/what-is-916-gold\n\nहा व्हिडिओ AI आवाज आणि ॲनिमेशन वापरून बनवला आहे.\n\n#फक्त६०सेकंद #मराठी #Shorts #सोनं #Hallmark",
+  "tags": [
+    "फक्त ६० सेकंद",
+    "मराठी",
+    "Marathi",
+    "सोनं",
+    "gold purity",
+    "hallmark",
+    "HUID",
+    "BIS CARE",
+    "XRF",
+    "22K916",
+    "gold rate today",
+    "Shorts"
+  ],
+  "sources": [
+    "https://blog.google/intl/en-in/products/indias-year-in-search-2026-moments-looks-and-memes-that-trended-this-year/",
+    "https://www.deccanherald.com/technology/google-year-in-search-2026-gold-rate-ipl-claude-ai-trends-in-india-4248017",
+    "https://ppc.land/gold-price-checks-outrank-the-ipl-in-indias-2026-google-searches/",
+    "https://documents.thermofisher.com/TFS-Assets/CAD/Reference-Materials/XRF-in-Jewelry-Verification.pdf",
+    "https://ims.evidentscientific.com/en/insights/faqs-about-testing-jewelry-with-benchtop-xrf-analyzers",
+    "https://www.lbma.org.uk/wonders-of-gold/items/a-handheld-xrf-scanner",
+    "https://www.gia.edu/gems-gemology/summer-2025-lab-notes-gold-plated-gold",
+    "https://en.wikipedia.org/wiki/Fire_assay",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=1727661",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=1904262",
+    "https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq/?lang=en",
+    "https://www.bis.gov.in/hallmarking-overview/consumer-protection/?lang=en",
+    "https://www.adityabirlacapital.com/abc-of-money/what-is-916-gold",
+    "https://www.businesstoday.in/latest/trends/photo/from-gold-rate-today-to-delimitation-meaning-what-india-searched-most-in-2026-572654-2026-12-11"
+  ],
+  "rights_confirmed": false,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": false,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+4%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "pronunciation": {
+    "XRF": "एक्स-आर-एफ",
+    "X-ray": "एक्स-रे",
+    "BIS": "बी-आय-एस",
+    "HUID": "एच-यू-आय-डी",
+    "GIA": "जी-आय-ए",
+    "BIS CARE": "बी-आय-एस केअर",
+    "app": "ॲप",
+    "hallmark": "हॉलमार्क",
+    "Google": "गूगल",
+    "trending": "ट्रेंडिंग",
+    "search": "सर्च",
+    "gold rate today": "गोल्ड रेट टुडे",
+    "Fire assay": "फायर असे",
+    "Follow": "फॉलो",
+    "Verify": "व्हेरिफाय",
+    "centre": "सेंटर",
+    "22K916": "बावीस के नऊशे सोळा"
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "C major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 3.2,
+      "ost": "सोनं किती खरं?",
+      "voiceover": "सोनं न कापता, काही सेकंदात शुद्धता कशी कळते?",
+      "spoken_voiceover": "सोनं न कापता, काही सेकंदात शुद्धता कशी कळते?",
+      "params": {
+        "big": "२२K?",
+        "sub": "न कापता, काही सेकंदात!",
+        "icons": [
+          "star",
+          "search",
+          "bolt",
+          "eye"
+        ]
+      },
+      "voice_override": {
+        "rate": "+6%"
+      },
+      "cues": [
+        {
+          "id": "hook_sec",
+          "word": "सेकंदात",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "TrendNo1",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 5.0,
+      "ost": "२०२६ चा #१ ट्रेंड",
+      "voiceover": "Google नुसार, २०२६ मध्ये भारताचा नंबर १ trending search — gold rate today!",
+      "spoken_voiceover": "गूगल नुसार, दोन हजार सव्वीस मध्ये भारताचा नंबर एक ट्रेंडिंग सर्च — गोल्ड रेट टुडे!",
+      "params": {
+        "value": 1,
+        "prefix": "#",
+        "decimals": 0,
+        "label": "Gold rate today",
+        "sub": "Google Year in Search 2026 • भारत",
+        "ring": 1.0
+      }
+    },
+    {
+      "name": "WhichPure",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 4.4,
+      "ost": "भाव कळला… शुद्धता?",
+      "voiceover": "भाव कळला, पण सोनं खरं किती? सराफ वापरतो — XRF मशीन.",
+      "spoken_voiceover": "भाव कळला, पण सोनं खरं किती? सराफ वापरतो — एक्स-आर-एफ मशीन.",
+      "params": {
+        "text": "भाव कळला… पण सोनं खरं किती?",
+        "highlight": [
+          "खरं"
+        ],
+        "by": "उत्तर: XRF मशीन"
+      }
+    },
+    {
+      "name": "XrayGlow",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 5.8,
+      "ost": "X-ray आत, X-ray परत!",
+      "voiceover": "मशीन दागिन्यावर X-ray सोडतं. आतले अणू स्वतःचे X-ray परत चमकवतात.",
+      "spoken_voiceover": "मशीन दागिन्यावर एक्स-रे सोडतं. आतले अणू स्वतःचे एक्स-रे — परत चमकवतात.",
+      "params": {
+        "nodes": [
+          {
+            "icon": "bolt",
+            "label": "X-ray"
+          },
+          {
+            "icon": "star",
+            "label": "दागिना"
+          },
+          {
+            "icon": "sun",
+            "label": "अणूंची चमक"
+          },
+          {
+            "icon": "chart",
+            "label": "स्क्रीन"
+          }
+        ],
+        "direction": "vertical"
+      },
+      "cues": [
+        {
+          "id": "glow",
+          "word": "चमकवतात",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "Fingerprint",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 5.6,
+      "ost": "प्रत्येक धातूचा 'आवाज'",
+      "voiceover": "प्रत्येक धातूचा हा 'आवाज' वेगळा. आवाजावरून आई ओळखता, तसं मशीन सोनं ओळखतं.",
+      "spoken_voiceover": "प्रत्येक धातूचा हा आवाज वेगळा. आवाजावरून आई ओळखता, तसं मशीन सोनं ओळखतं.",
+      "params": {
+        "items": [
+          {
+            "icon": "star",
+            "label": "सोनं (Au)"
+          },
+          {
+            "icon": "drop",
+            "label": "चांदी (Ag)"
+          },
+          {
+            "icon": "fort",
+            "label": "तांबं (Cu)"
+          },
+          {
+            "icon": "phone",
+            "label": "आईचा आवाज"
+          }
+        ],
+        "cols": 2
+      }
+    },
+    {
+      "name": "NoCut",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 5.4,
+      "ost": "न कापता तपासणी",
+      "voiceover": "Fire assay मध्ये तुकडा वितळवतात; XRF मध्ये दागिना सुरक्षित, उत्तर सेकंदात. पण थांबा…",
+      "spoken_voiceover": "फायर असे मध्ये तुकडा वितळवतात; एक्स-आर-एफ मध्ये दागिना सुरक्षित, उत्तर सेकंदात. पण थांबा…",
+      "params": {
+        "vs": "VS",
+        "left": {
+          "title": "Fire assay",
+          "icon": "sun",
+          "good": false,
+          "items": [
+            "तुकडा वितळवतात",
+            "वेळ लागतो",
+            "सर्वात अचूक"
+          ]
+        },
+        "right": {
+          "title": "XRF",
+          "icon": "bolt",
+          "good": true,
+          "items": [
+            "दागिना जसाच्या तसा",
+            "काही सेकंदात",
+            "दुकानातच"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "safe",
+          "word": "सुरक्षित",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "PlatingTwist",
+      "engine": "html",
+      "template": "bar_chart",
+      "seconds": 6.0,
+      "ost": "मशीनलाही फसवतात!",
+      "voiceover": "XRF फक्त वरचा थर वाचतो. GIA नुसार, मुलामा दिलेला 10K दागिना 18K सारखा दिसू शकतो!",
+      "spoken_voiceover": "एक्स-आर-एफ फक्त वरचा थर वाचतो. जी-आय-ए नुसार, मुलामा दिलेला — दहा कॅरेट दागिना, अठरा कॅरेट सारखा दिसू शकतो!",
+      "params": {
+        "title": "मुलामा दिलेला दागिना",
+        "bars": [
+          {
+            "label": "खरं",
+            "value": 10
+          },
+          {
+            "label": "XRF ला दिसलं",
+            "value": 18
+          }
+        ],
+        "unit": "K",
+        "highlight": 1,
+        "max": 24
+      },
+      "voice_override": {
+        "rate": "-3%"
+      }
+    },
+    {
+      "name": "ThreeMarks",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 5.6,
+      "ost": "३ खुणा तपासा",
+      "voiceover": "म्हणून hallmark बघा: BIS लोगो, शुद्धता — उदा. 22K916, आणि सहा अंक-अक्षरांचा HUID कोड.",
+      "spoken_voiceover": "म्हणून हॉलमार्क बघा: बी-आय-एस लोगो, शुद्धता — उदाहरणार्थ बावीस के नऊशे सोळा, आणि सहा अंक-अक्षरांचा एच-यू-आय-डी कोड.",
+      "params": {
+        "title": "Hallmark च्या ३ खुणा",
+        "points": [
+          "BIS लोगो",
+          "शुद्धता (उदा. 22K916)",
+          "HUID: ६ अंक-अक्षरी कोड"
+        ],
+        "icons": [
+          "shield",
+          "star",
+          "lock"
+        ]
+      }
+    },
+    {
+      "name": "Fineness916",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 5.0,
+      "ost": "९१६ = ९१.६%",
+      "voiceover": "916 म्हणजे हजारपैकी 916 भाग शुद्ध सोनं — ९१.६ टक्के!",
+      "spoken_voiceover": "नऊशे सोळा म्हणजे हजारपैकी नऊशे सोळा भाग शुद्ध सोनं — एक्याण्णव पूर्णांक सहा टक्के!",
+      "params": {
+        "value": 91.6,
+        "suffix": "%",
+        "decimals": 1,
+        "label": "22K = 916",
+        "sub": "१००० पैकी ९१६ भाग सोनं",
+        "ring": 0.916
+      }
+    },
+    {
+      "name": "BisCare",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 5.8,
+      "ost": "BIS CARE ॲपवर तपासा",
+      "voiceover": "BIS CARE app मध्ये Verify HUID टाका — सराफ, शुद्धता, hallmark centre लगेच दिसतात.",
+      "spoken_voiceover": "बी-आय-एस केअर ॲप मध्ये व्हेरिफाय एच-यू-आय-डी टाका — सराफ, शुद्धता, हॉलमार्क सेंटर लगेच दिसतात.",
+      "params": {
+        "nodes": [
+          {
+            "icon": "phone",
+            "label": "BIS CARE"
+          },
+          {
+            "icon": "search",
+            "label": "Verify HUID"
+          },
+          {
+            "icon": "check",
+            "label": "सराफ + शुद्धता"
+          }
+        ],
+        "direction": "horizontal"
+      },
+      "cues": [
+        {
+          "id": "verify",
+          "word": "दिसतात",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "Outro",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 4.4,
+      "ost": "फक्त ६० सेकंद!",
+      "voiceover": "सोनं न कापता, सेकंदात तपासणी! पुढच्या ६० सेकंदासाठी Follow करा!",
+      "spoken_voiceover": "सोनं न कापता, सेकंदात तपासणी! पुढच्या साठ सेकंदासाठी फॉलो करा!",
+      "params": {
+        "channel": "फक्त ६० सेकंद",
+        "line": "रोजच्या गोष्टी कशा चालतात — सोप्या मराठीत",
+        "button": "SUBSCRIBE",
+        "icon": "clock"
+      },
+      "cues": [
+        {
+          "id": "cta",
+          "word": "Follow",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    }
+  ]
+}

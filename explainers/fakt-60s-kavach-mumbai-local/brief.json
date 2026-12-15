@@ -1,0 +1,400 @@
+{
+  "id": "fakt-60s-kavach-mumbai-local",
+  "channel": "fakt_60_seconds",
+  "language": "mr",
+  "kind": "factual",
+  "strategy": "bytebytego_arch",
+  "platform": "both",
+  "title": "मोटरमन चुकला तरी ट्रेन थांबेल? Kavach कसं काम करतं #Shorts",
+  "title_variants": [
+    "समोरासमोर दोन इंजिनं, ३८० मीटर आधी थांबली! Kavach #Shorts",
+    "मुंबई लोकलला Kavach कधी? ६० सेकंदात समजून घ्या #Shorts",
+    "ट्रेनला लाल signal कसा कळतो? Kavach चं गुपित #Shorts"
+  ],
+  "description": "मोटरमन चुकला तरी ट्रेन आपोआप कशी थांबते? RDSO ची भारतीय Kavach यंत्रणा: रुळातले RFID tags, radio आणि automatic brake — ६० सेकंदात सोप्या मराठीत.\nमुंबई लोकलसाठी Kavach अजून योजना आहे; Western Railway नुसार नोव्हेंबर २०२६ मध्ये विरार–मुंबई सेंट्रल इंजिन चाचणी पूर्ण झाली. (माहिती डिसेंबर २०२६ पर्यंतची)\n\nस्रोत:\nhttps://pib.gov.in/PressReleasePage.aspx?PRID=2112824\nhttps://pib.gov.in/PressReleasePage.aspx?PRID=1802968\nhttps://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/dec/doc20241210468801.pdf\nhttps://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/mar/doc202231424701.pdf\nhttps://pib.gov.in/PressReleasePage.aspx?PRID=2221028\nhttps://www.freepressjournal.in/mumbai/mumbai-local-trains-set-for-safety-upgrade-as-western-railway-completes-kavach-trial-on-50-km-stretch\nhttps://www.freepressjournal.in/mumbai/mumbai-locals-to-get-kavach-anti-collision-system-by-end-of-2026-western-railway\nhttps://swarajyamag.com/news-brief/mumbai-local-trains-may-run-every-2-minutes-as-indian-railways-develops-kavach-50-safety-system\nhttps://en.wikipedia.org/wiki/Kavach_(train_protection_system)\n\nहा व्हिडिओ AI आवाज आणि ॲनिमेशन वापरून बनवला आहे.\n\n#फक्त६०सेकंद #मराठी #Shorts #Kavach #MumbaiLocal",
+  "tags": [
+    "फक्त ६० सेकंद",
+    "मराठी",
+    "Marathi",
+    "Kavach",
+    "कवच",
+    "Mumbai Local",
+    "मुंबई लोकल",
+    "Indian Railways",
+    "Train Safety",
+    "RDSO",
+    "Shorts"
+  ],
+  "sources": [
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2112824",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=1802968",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/dec/doc20241210468801.pdf",
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/mar/doc202231424701.pdf",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2221028",
+    "https://www.freepressjournal.in/mumbai/mumbai-local-trains-set-for-safety-upgrade-as-western-railway-completes-kavach-trial-on-50-km-stretch",
+    "https://www.freepressjournal.in/mumbai/mumbai-locals-to-get-kavach-anti-collision-system-by-end-of-2026-western-railway",
+    "https://swarajyamag.com/news-brief/mumbai-local-trains-may-run-every-2-minutes-as-indian-railways-develops-kavach-50-safety-system",
+    "https://en.wikipedia.org/wiki/Kavach_(train_protection_system)"
+  ],
+  "rights_confirmed": false,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": false,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+4%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "pronunciation": {
+    "Kavach": "कवच",
+    "RFID": "आरएफआयडी",
+    "RDSO": "आरडीएसओ",
+    "SIL-4": "सिल फोर",
+    "ATP": "एटीपी",
+    "signal": "सिग्नल",
+    "brake": "ब्रेक",
+    "radio": "रेडिओ",
+    "cab": "कॅब",
+    "station": "स्टेशन",
+    "Follow": "फॉलो",
+    "Western Railway": "वेस्टर्न रेल्वे",
+    "Virar": "विरार",
+    "Mumbai Central": "मुंबई सेंट्रल"
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 2.8,
+      "ost": "ब्रेक कोण लावतं?",
+      "voiceover": "मोटरमन चुकला, तरी ट्रेन थांबेल — कशी?",
+      "params": {
+        "big": "Kavach",
+        "sub": "ट्रेनचा दुसरा सावध डोळा",
+        "icons": [
+          "shield",
+          "bolt",
+          "eye",
+          "clock"
+        ]
+      },
+      "spoken_voiceover": "मोटरमन चुकला, तरी ट्रेन थांबेल — कशी?",
+      "voice_override": {
+        "rate": "+8%"
+      },
+      "cues": [
+        {
+          "id": "hook_stop",
+          "word": "थांबेल",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "LocalRisk",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 4.8,
+      "ost": "एक लाल signal चुकला तर?",
+      "voiceover": "मुंबई लोकल दर काही मिनिटांनी धावते. एक लाल signal चुकला, तर?",
+      "params": {
+        "text": "एक लाल signal चुकला, तर?",
+        "highlight": [
+          "लाल",
+          "signal"
+        ],
+        "by": "— रोजची मुंबई लोकल"
+      },
+      "spoken_voiceover": "मुंबई लोकल दर काही मिनिटांनी धावते. एक लाल सिग्नल चुकला, तर?"
+    },
+    {
+      "name": "WhatIsKavach",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 4.6,
+      "ost": "Kavach = भारतीय ATP",
+      "voiceover": "उत्तर आहे Kavach — RDSO ची भारतीय Automatic Train Protection यंत्रणा.",
+      "params": {
+        "items": [
+          {
+            "icon": "flag",
+            "label": "RDSO, भारतात बनलेलं"
+          },
+          {
+            "icon": "shield",
+            "label": "SIL-4 सुरक्षा"
+          },
+          {
+            "icon": "target",
+            "label": "RFID tags"
+          },
+          {
+            "icon": "wifi",
+            "label": "Radio towers"
+          }
+        ],
+        "cols": 2
+      },
+      "spoken_voiceover": "उत्तर आहे कवच — आरडीएसओ ची भारतीय ऑटोमॅटिक ट्रेन प्रोटेक्शन यंत्रणा.",
+      "cues": [
+        {
+          "id": "kavach_name",
+          "word": "Kavach",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "RfidPosition",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 5.4,
+      "ost": "रुळावरचा किलोमीटर दगड",
+      "voiceover": "रुळांमध्ये RFID tags असतात. रस्त्यावरच्या किलोमीटर दगडासारखे, ते इंजिनला अचूक जागा सांगतात.",
+      "params": {
+        "nodes": [
+          {
+            "icon": "target",
+            "label": "RFID tag (रुळांमध्ये)"
+          },
+          {
+            "icon": "chip",
+            "label": "इंजिनचा reader"
+          },
+          {
+            "icon": "check",
+            "label": "अचूक जागा"
+          }
+        ],
+        "direction": "vertical"
+      },
+      "spoken_voiceover": "रुळांमध्ये आरएफआयडी टॅग्ज असतात. रस्त्यावरच्या किलोमीटर दगडासारखे, ते इंजिनला अचूक जागा सांगतात.",
+      "cues": [
+        {
+          "id": "rfid_hit",
+          "word": "जागा",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "RadioTalk",
+      "engine": "html",
+      "template": "cycle_loop",
+      "seconds": 7.0,
+      "ost": "इंजिन ⇄ स्टेशन: radio",
+      "voiceover": "इंजिनमधलं Kavach, station Kavach शी radio ने सतत बोलतं. पुढचा signal आणि वेग मर्यादा cab मध्ये दिसते.",
+      "params": {
+        "steps": [
+          "इंजिन Kavach",
+          "Radio tower",
+          "Station Kavach",
+          "Signal + वेग मर्यादा"
+        ],
+        "center": "Kavach",
+        "center_icon": "wifi",
+        "laps": 1.2
+      },
+      "spoken_voiceover": "इंजिनमधलं कवच, स्टेशन कवच शी रेडिओ ने सतत बोलतं. पुढचा सिग्नल आणि वेग मर्यादा कॅब मध्ये दिसते."
+    },
+    {
+      "name": "AutoBrake",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 7.2,
+      "ost": "Kavach स्वतः brake लावतं",
+      "voiceover": "ड्रायव्हिंग स्कूलच्या गाडीत शिक्षकाकडे दुसरा brake असतो ना? तसंच — मोटरमन चुकला, तर Kavach स्वतः brake लावतं.",
+      "params": {
+        "vs": "VS",
+        "left": {
+          "title": "मोटरमन वेळेत थांबला",
+          "icon": "user",
+          "good": true,
+          "items": [
+            "Kavach फक्त लक्ष ठेवतं",
+            "signal, वेग तपासतं"
+          ]
+        },
+        "right": {
+          "title": "मोटरमन चुकला",
+          "icon": "shield",
+          "good": true,
+          "items": [
+            "लाल signal जवळ / वेग जास्त",
+            "Kavach स्वतः brake लावतं"
+          ]
+        }
+      },
+      "spoken_voiceover": "ड्रायव्हिंग स्कूलच्या गाडीत शिक्षकाकडे दुसरा ब्रेक असतो ना? तसंच — मोटरमन चुकला, तर कवच स्वतः ब्रेक लावतं.",
+      "cues": [
+        {
+          "id": "auto_brake",
+          "word": "स्वतः",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "HeadOnTrial",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 5.6,
+      "ost": "३८० मीटर आधीच थांबली!",
+      "voiceover": "2022 च्या चाचणीत, समोरासमोर येणारी दोन इंजिनं Kavach ने 380 मीटर अंतर ठेवून थांबवली!",
+      "params": {
+        "value": 380,
+        "suffix": " m",
+        "decimals": 0,
+        "label": "दोन इंजिनांमधलं अंतर",
+        "sub": "Railway चाचणी, ४ मार्च २०२२",
+        "ring": 0.75,
+        "indian": true
+      },
+      "spoken_voiceover": "दोन हजार बावीसच्या चाचणीत, समोरासमोर येणारी दोन इंजिनं कवच ने — तीनशे ऐंशी मीटर अंतर ठेवून थांबवली!",
+      "voice_override": {
+        "rate": "-1%"
+      },
+      "cues": [
+        {
+          "id": "wow_380",
+          "word": "380",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "MumbaiTrial",
+      "engine": "html",
+      "template": "timeline",
+      "seconds": 6.2,
+      "ost": "मुंबईत Kavach कुठवर?",
+      "voiceover": "Western Railway नुसार, नोव्हेंबर 2026 मध्ये Virar ते Mumbai Central मार्गावर इंजिनची Kavach चाचणी पूर्ण झाली.",
+      "params": {
+        "events": [
+          {
+            "year": "२०२२",
+            "label": "समोरासमोर चाचणी यशस्वी",
+            "icon": "check"
+          },
+          {
+            "year": "जाने २०२६",
+            "label": "विरार–वडोदरा मुख्य मार्ग सुरू",
+            "icon": "flag"
+          },
+          {
+            "year": "नोव्हें २०२६",
+            "label": "विरार–मुंबई सेंट्रल चाचणी",
+            "icon": "target"
+          },
+          {
+            "year": "पुढे",
+            "label": "लोकलसाठी Kavach (योजना)",
+            "icon": "clock"
+          }
+        ]
+      },
+      "spoken_voiceover": "वेस्टर्न रेल्वे नुसार, नोव्हेंबर दोन हजार सव्वीस मध्ये विरार ते मुंबई सेंट्रल मार्गावर इंजिनची कवच चाचणी पूर्ण झाली."
+    },
+    {
+      "name": "LocalPlan",
+      "engine": "html",
+      "template": "bar_chart",
+      "seconds": 6.6,
+      "ost": "लोकल दर २ मिनिटांनी? (योजना)",
+      "voiceover": "पण सगळ्या लोकलमध्ये Kavach अजून योजनाच आहे. Kavach 5.0 ने लोकल सुमारे 2 मिनिटांनी चालवण्याचं लक्ष्य आहे.",
+      "params": {
+        "bars": [
+          {
+            "label": "आज (सुमारे)",
+            "value": 3
+          },
+          {
+            "label": "Kavach 5.0 लक्ष्य",
+            "value": 2
+          }
+        ],
+        "unit": " मिनिटं",
+        "highlight": 1,
+        "max": 4,
+        "title": "दोन लोकलमधलं अंतर"
+      },
+      "spoken_voiceover": "पण सगळ्या लोकलमध्ये कवच अजून योजनाच आहे. कवच पाच पॉइंट ओ ने लोकल सुमारे दोन मिनिटांनी चालवण्याचं लक्ष्य आहे."
+    },
+    {
+      "name": "Outro60s",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 4.6,
+      "ost": "फक्त ६० सेकंद!",
+      "voiceover": "मोटरमनसोबत एक दुसरा सावध डोळा — Kavach! पुढच्या 60 सेकंदासाठी Follow करा!",
+      "params": {
+        "channel": "फक्त ६० सेकंद",
+        "line": "पुढच्या ६० सेकंदासाठी Follow करा!",
+        "button": "SUBSCRIBE",
+        "icon": "shield"
+      },
+      "spoken_voiceover": "मोटरमनसोबत एक दुसरा सावध डोळा — कवच! पुढच्या साठ सेकंदासाठी फॉलो करा!",
+      "cues": [
+        {
+          "id": "cta",
+          "word": "Follow",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    }
+  ]
+}

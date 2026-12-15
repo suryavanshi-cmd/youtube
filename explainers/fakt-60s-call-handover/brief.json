@@ -1,0 +1,401 @@
+{
+  "id": "fakt-60s-call-handover",
+  "channel": "fakt_60_seconds",
+  "language": "mr",
+  "kind": "factual",
+  "strategy": "bytebytego_arch",
+  "platform": "both",
+  "title": "लोकलमध्ये Tower बदलतो, तरी कॉल कट का होत नाही? #Shorts",
+  "title_variants": [
+    "तुमचा कॉल ०.१ सेकंदात दुसऱ्या Tower वर! #Shorts",
+    "बोगद्यात कॉल कट का होतो? ६० सेकंदात उत्तर #Shorts",
+    "Handover म्हणजे काय? फोन Tower कसा बदलतो #Shorts"
+  ],
+  "description": "धावत्या लोकलमध्ये किंवा Expressway वर तुमचा कॉल एका tower कडून दुसऱ्या tower कडे कसा जातो? Cell, signal मोजणं, network चा निर्णय आणि handover — सोप्या मराठीत.\nबोगद्यात आणि घाटात कॉल कट का होतो, तेही समजून घ्या.\n\nस्रोत: https://en.wikipedia.org/wiki/Cellular_network https://en.wikipedia.org/wiki/Handover https://vbn.aau.dk/ws/files/232547880/Mobility_Performance_in_Slow_and_High_Speed_LTE_Real_Scenarios.pdf https://www.ericsson.com/en/reports-and-papers/ericsson-technology-review/articles/reducing-handover-interruption-l1l2-triggered-mobility https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/propelling_5g_forward_-_a_closer_look_at_r16.pdf https://cordis.europa.eu/article/id/436158-why-does-my-mobile-signal-drop-when-i-m-on-a-train https://trai.gov.in/sites/default/files/2026-01/PR_No.06of2026.pdf\nहा व्हिडिओ AI आवाज आणि ॲनिमेशन वापरून बनवला आहे.\n\n#फक्त६०सेकंद #मराठी #Shorts",
+  "tags": [
+    "फक्त ६० सेकंद",
+    "मराठी",
+    "Marathi",
+    "Handover",
+    "मोबाईल टॉवर",
+    "Call Drop",
+    "4G",
+    "5G",
+    "Mumbai Local",
+    "Shorts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Cellular_network",
+    "https://en.wikipedia.org/wiki/Handover",
+    "https://vbn.aau.dk/ws/files/232547880/Mobility_Performance_in_Slow_and_High_Speed_LTE_Real_Scenarios.pdf",
+    "https://www.ericsson.com/en/reports-and-papers/ericsson-technology-review/articles/reducing-handover-interruption-l1l2-triggered-mobility",
+    "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/propelling_5g_forward_-_a_closer_look_at_r16.pdf",
+    "https://cordis.europa.eu/article/id/436158-why-does-my-mobile-signal-drop-when-i-m-on-a-train",
+    "https://trai.gov.in/sites/default/files/2026-01/PR_No.06of2026.pdf"
+  ],
+  "rights_confirmed": false,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": false,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+4%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "pronunciation": {
+    "tower": "टॉवर",
+    "towers": "टॉवर्स",
+    "signal": "सिग्नल",
+    "cell": "सेल",
+    "network": "नेटवर्क",
+    "report": "रिपोर्ट",
+    "strong": "स्ट्राँग",
+    "handover": "हँडओव्हर",
+    "standard": "स्टँडर्ड",
+    "Follow": "फॉलो",
+    "4G": "फोर-जी",
+    "5G": "फाइव्ह-जी",
+    "LTE": "एलटीई",
+    "Ericsson": "एरिक्सन",
+    "TRAI": "ट्राय",
+    "CSMT": "सीएसएमटी",
+    "ms": "मिलिसेकंद"
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 112,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.24
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 3.0,
+      "ost": "कॉल कट का होत नाही?",
+      "voiceover": "लोकलमध्ये फोनचा tower बदलतो, तरी कॉल कट का नाही?",
+      "spoken_voiceover": "लोकलमध्ये फोनचा टॉवर बदलतो, तरी कॉल कट का नाही?",
+      "params": {
+        "big": "Tower बदलला!",
+        "sub": "तरी कॉल चालूच…",
+        "icons": [
+          "phone",
+          "wifi",
+          "bolt",
+          "clock"
+        ]
+      },
+      "voice_override": {
+        "rate": "+6%"
+      },
+      "cues": [
+        {
+          "id": "hook_tower",
+          "word": "tower",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "Cells",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 6.4,
+      "ost": "शहर = छोटे-छोटे Cells",
+      "voiceover": "शहर छोट्या भागांत वाटलंय — त्यांना cell म्हणतात. प्रत्येक cell ला एक tower सेवा देतो, जसा वॉर्डचा पोस्टमन.",
+      "spoken_voiceover": "शहर छोट्या भागांत वाटलंय — त्यांना सेल म्हणतात. प्रत्येक सेलला एक टॉवर सेवा देतो, जसा वॉर्डचा पोस्टमन.",
+      "params": {
+        "items": [
+          {
+            "icon": "network",
+            "label": "Cell १"
+          },
+          {
+            "icon": "network",
+            "label": "Cell २"
+          },
+          {
+            "icon": "network",
+            "label": "Cell ३"
+          },
+          {
+            "icon": "phone",
+            "label": "तुमचा फोन"
+          },
+          {
+            "icon": "user",
+            "label": "वॉर्डचा पोस्टमन"
+          },
+          {
+            "icon": "wifi",
+            "label": "Tower"
+          }
+        ],
+        "cols": 3
+      }
+    },
+    {
+      "name": "Measure",
+      "engine": "html",
+      "template": "bar_chart",
+      "seconds": 5.6,
+      "ost": "फोन सतत मोजतो",
+      "voiceover": "बोलत असतानाही तुमचा फोन शेजारच्या towers चा signal सतत मोजून network ला report पाठवतो.",
+      "spoken_voiceover": "बोलत असतानाही तुमचा फोन शेजारच्या टॉवर्सचा सिग्नल सतत मोजून नेटवर्कला रिपोर्ट पाठवतो.",
+      "params": {
+        "title": "Signal ताकद (उदाहरण)",
+        "bars": [
+          {
+            "label": "आत्ताचा Tower",
+            "value": 45
+          },
+          {
+            "label": "पुढचा Tower",
+            "value": 70
+          },
+          {
+            "label": "मागचा Tower",
+            "value": 20
+          }
+        ],
+        "unit": "",
+        "highlight": 1,
+        "max": 100
+      },
+      "cues": [
+        {
+          "id": "measure_report",
+          "word": "report",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "Decide",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 5.8,
+      "ost": "Network ठरवतो",
+      "voiceover": "पुढचा tower काही क्षण जास्त strong दिसला, की network ठरवतो — कॉल पुढे द्या!",
+      "spoken_voiceover": "पुढचा टॉवर काही क्षण जास्त स्ट्राँग दिसला, की नेटवर्क ठरवतो — कॉल पुढे द्या!",
+      "params": {
+        "nodes": [
+          {
+            "icon": "phone",
+            "label": "फोन: Report"
+          },
+          {
+            "icon": "network",
+            "label": "Network: निर्णय"
+          },
+          {
+            "icon": "wifi",
+            "label": "नवा Tower"
+          }
+        ],
+        "direction": "vertical"
+      },
+      "cues": [
+        {
+          "id": "decide",
+          "word": "ठरवतो",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "Baton",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 3.8,
+      "ost": "Handover = बॅटन",
+      "voiceover": "रिलेमध्ये बॅटन पुढे देतात, तसंच — याला handover म्हणतात.",
+      "spoken_voiceover": "रिलेमध्ये बॅटन पुढे देतात, तसंच — याला हँडओव्हर म्हणतात.",
+      "params": {
+        "text": "रिलेमधला बॅटन = Handover",
+        "highlight": [
+          "Handover"
+        ],
+        "by": "— कॉल एका tower कडून दुसऱ्याकडे"
+      }
+    },
+    {
+      "name": "Speed",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 6.2,
+      "ost": "०.१ सेकंदापेक्षा कमी!",
+      "voiceover": "आणि किती वेगात? Ericsson नुसार 50 ते 90 मिलिसेकंद — सेकंदाच्या दहाव्या भागापेक्षाही कमी!",
+      "spoken_voiceover": "आणि किती वेगात? एरिक्सन नुसार — पन्नास ते नव्वद मिलिसेकंद — सेकंदाच्या दहाव्या भागापेक्षाही कमी!",
+      "params": {
+        "value": 90,
+        "prefix": "50–",
+        "suffix": " ms",
+        "decimals": 0,
+        "label": "Handover चा खंड",
+        "sub": "Ericsson नुसार (चांगल्या network मध्ये)",
+        "ring": 0.09,
+        "indian": false
+      },
+      "voice_override": {
+        "rate": "-3%"
+      },
+      "cues": [
+        {
+          "id": "speed_num",
+          "word": "मिलिसेकंद",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "BreakMake",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 6.8,
+      "ost": "जुनी पद्धत विरुद्ध नवा नियम",
+      "voiceover": "साध्या handover मध्ये फोन आधी जुना tower सोडतो, मग नवा पकडतो. नव्या Release 16 standard मध्ये दोन्ही एकत्र शक्य — पण अजून फार कमी network मध्ये.",
+      "spoken_voiceover": "साध्या हँडओव्हर मध्ये फोन आधी जुना टॉवर सोडतो, मग नवा पकडतो. नव्या रिलीज सोळा स्टँडर्डमध्ये दोन्ही एकत्र शक्य — पण अजून फार कमी नेटवर्कमध्ये.",
+      "params": {
+        "vs": "VS",
+        "left": {
+          "title": "साधा Handover",
+          "icon": "phone",
+          "good": false,
+          "items": [
+            "आधी सोडतो, मग पकडतो",
+            "काही ms चा खंड"
+          ]
+        },
+        "right": {
+          "title": "Release 16 (DAPS)",
+          "icon": "bolt",
+          "good": true,
+          "items": [
+            "दोन्ही एकाच वेळी",
+            "अजून फार कमी network मध्ये"
+          ]
+        }
+      }
+    },
+    {
+      "name": "WhyDrop",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 6.6,
+      "ost": "मग कॉल कट का होतो?",
+      "voiceover": "मग कॉल कट का होतो? बोगदा, घाटातले डोंगर, लोखंडी डबा signal अडवतात — पुढचा tower दिसतच नाही!",
+      "spoken_voiceover": "मग कॉल कट का होतो? बोगदा, घाटातले डोंगर, लोखंडी डबा सिग्नल अडवतात — पुढचा टॉवर दिसतच नाही!",
+      "params": {
+        "title": "Signal चे ३ शत्रू",
+        "points": [
+          "बोगदा",
+          "घाटातले डोंगर",
+          "लोखंडी डबा"
+        ],
+        "icons": [
+          "cross",
+          "target",
+          "shield"
+        ]
+      },
+      "cues": [
+        {
+          "id": "drop",
+          "word": "अडवतात",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "TipTRAI",
+      "engine": "html",
+      "template": "cycle_loop",
+      "seconds": 5.2,
+      "ost": "टीप: बोगद्याआधी बोलून घ्या",
+      "voiceover": "TRAI ने मुंबई लोकल मार्गावरही कॉल तपासले. टीप: बोगद्याआधी महत्त्वाचं बोलणं उरका!",
+      "spoken_voiceover": "ट्रायने मुंबई लोकल मार्गावरही कॉल तपासले. टीप: बोगद्याआधी महत्त्वाचं बोलणं उरका!",
+      "params": {
+        "steps": [
+          "मोजणे",
+          "Report",
+          "निर्णय",
+          "Handover"
+        ],
+        "center": "तुमचा कॉल",
+        "center_icon": "phone",
+        "laps": 1.0
+      }
+    },
+    {
+      "name": "Outro60s",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 4.4,
+      "ost": "फक्त ६० सेकंद!",
+      "voiceover": "Tower बदलू दे, चॅनेल नाही — पुढच्या ६० सेकंदासाठी Follow करा!",
+      "spoken_voiceover": "टॉवर बदलू दे, चॅनेल नाही — पुढच्या साठ सेकंदासाठी फॉलो करा!",
+      "params": {
+        "channel": "फक्त ६० सेकंद",
+        "line": "रोजच्या गोष्टी कशा चालतात — ६० सेकंदात",
+        "button": "SUBSCRIBE",
+        "icon": "phone"
+      },
+      "cues": [
+        {
+          "id": "cta",
+          "word": "Follow",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 """Video factory scheduler: pick next brief -> validate -> build -> QA -> R2 -> policy gate -> YouTube upload.
 
-Runs once a day in GitHub Actions; `cadence` in schedule.json decides whether today builds a Short, the weekly
-long-form lesson, or nothing (ADR 0009: 1 lesson + 3-5 Shorts a week, chosen by Gaurav 2026-12-14). Designed to run unattended in GitHub Actions (ubuntu-latest) or via a
+Runs once a day (Mac launchd); `cadence` in schedule.json decides whether today builds a Short, the weekly
+long-form lesson, or nothing (ADR 0009: 1 lesson + 3-5 Shorts a week, chosen by Gaurav 2026-12-14).
+`channel_cadence.<channel>` gives a channel its own weekly cadence; then each queue channel gets at most one build
+a day under its own rules (Fakt 60 Seconds: 2 Shorts a week, Gaurav 2026-12-15). Designed to run unattended in GitHub Actions (ubuntu-latest) or via a
 Cloudflare Worker Cron triggering GitHub `workflow_dispatch`.
 
 Safety invariants:
@@ -119,11 +121,38 @@ def item_format(item: dict[str, Any]) -> str:
     return "longform" if wide or float(f.get("max_seconds", 0) or 0) > 180 else "shorts"
 
 
-def cadence_slot(schedule: dict[str, Any], ledger: dict[str, Any], now: datetime | None = None) -> str | None:
+def entry_channel(entry: dict[str, Any]) -> str:
+    """Channel of a queue item or ledger entry; entries from before multi-channel runs were all Marathi Sense."""
+    return str(entry.get("channel") or "marathi_sense")
+
+
+def channel_cadence(schedule: dict[str, Any], channel: str | None) -> dict[str, Any] | None:
+    """The weekly cadence for one channel: `channel_cadence.<channel>`, else the global `cadence` block."""
+    per = schedule.get("channel_cadence") or {}
+    if channel and channel in per:
+        return per[channel]
+    return schedule.get("cadence")
+
+
+def queue_channels(schedule: dict[str, Any]) -> list[str]:
+    """Channels that have enabled items in the queue, in first-appearance order."""
+    seen: list[str] = []
+    for item in schedule.get("queue", []):
+        ch = entry_channel(item)
+        if item.get("enabled", True) is not False and ch not in seen:
+            seen.append(ch)
+    return seen
+
+
+def cadence_slot(
+    schedule: dict[str, Any], ledger: dict[str, Any], now: datetime | None = None, *, channel: str | None = None
+) -> str | None:
     """Which format today's run may build under the weekly cadence, or None (rest day / quota met).
 
-    No `cadence` block in schedule.json means the old behaviour: any format, every run."""
-    cad = schedule.get("cadence")
+    With `channel`, that channel's cadence (`channel_cadence`, falling back to `cadence`) is applied to that
+    channel's ledger entries only: one build per channel per day. Without it, the global cadence counts every entry.
+    No cadence at all means the old behaviour: any format, every run."""
+    cad = channel_cadence(schedule, channel)
     if not cad:
         return "any"
     now = (now or datetime.now(timezone.utc)).astimezone(IST)
@@ -132,6 +161,8 @@ def cadence_slot(schedule: dict[str, Any], ledger: dict[str, Any], now: datetime
     built = {"shorts": 0, "longform": 0}
     today = now.date()
     for e in ledger.get("entries", []):
+        if channel and entry_channel(e) != channel:
+            continue
         try:
             at = datetime.fromisoformat(str(e.get("built_at", "")).replace("Z", "+00:00")).astimezone(IST)
         except ValueError:
@@ -147,14 +178,32 @@ def cadence_slot(schedule: dict[str, Any], ledger: dict[str, Any], now: datetime
     return None
 
 
+def todays_slots(
+    schedule: dict[str, Any], ledger: dict[str, Any], now: datetime | None = None
+) -> list[tuple[str | None, str]]:
+    """(channel, format) pairs to build today. Without `channel_cadence`: the single global slot (channel None).
+    With it: one slot per queue channel whose own cadence allows a build today."""
+    if not schedule.get("channel_cadence"):
+        slot = cadence_slot(schedule, ledger, now)
+        return [(None, slot)] if slot else []
+    out: list[tuple[str | None, str]] = []
+    for ch in queue_channels(schedule):
+        slot = cadence_slot(schedule, ledger, now, channel=ch)
+        if slot:
+            out.append((ch, slot))
+    return out
+
+
 def pick_next_item(
     schedule: dict[str, Any],
     ledger: dict[str, Any],
     *,
     explicit_id: str | None = None,
     fmt: str = "any",
+    channel: str | None = None,
 ) -> dict[str, Any] | None:
-    """Select the next enabled, uncompleted item from schedule.json (or explicit_id), of format `fmt` unless 'any'."""
+    """Select the next enabled, uncompleted item from schedule.json (or explicit_id), of format `fmt` unless 'any',
+    and of `channel` when given."""
     queue = schedule.get("queue", [])
     if explicit_id:
         for item in queue:
@@ -169,6 +218,8 @@ def pick_next_item(
     done = completed_ids(ledger)
     for item in queue:
         if item.get("enabled", True) is False:
+            continue
+        if channel and entry_channel(item) != channel:
             continue
         if item.get("id") not in done and (fmt == "any" or item_format(item) == fmt):
             return item
@@ -380,7 +431,11 @@ def run_item(
     # 6. Upload to YouTube: scheduled public if the policy gate passes (spec 006), else a PRIVATE draft
     yt_channel = entry["channel"]
     yt_env_key = f"{yt_channel.upper()}_YOUTUBE_TOKEN_JSON" if yt_channel != "marathi_sense" else "YOUTUBE_TOKEN_JSON"
-    has_yt_token = bool(os.environ.get(yt_env_key) or (yt_channel == "marathi_sense" and (ROOT / "token.json").is_file()))
+    has_yt_token = bool(
+        os.environ.get(yt_env_key)
+        or (yt_channel == "marathi_sense" and (ROOT / "token.json").is_file())
+        or (ROOT / "secrets" / "youtube" / f"{yt_channel}.json").is_file()  # per-channel OAuth on the Mac (upload.py)
+    )
     if not skip_youtube and has_yt_token and youtube_cap_reached(schedule, ledger):
         cap = int(schedule.get("youtube_daily_cap", DEFAULT_YOUTUBE_DAILY_CAP))
         print(f"[youtube] skipped: {cap} uploads in the last 24 h (API quota); the MP4 is in R2 and the run artifact.", flush=True)
@@ -462,6 +517,7 @@ def main(argv: list[str] | None = None) -> None:
             "runs_per_day": sched.get("runs_per_day", 2),
             "cadence": sched.get("cadence"),
             "today_slot": cadence_slot(sched, ledger),
+            "today_builds": [{"channel": ch or "any", "format": f} for ch, f in todays_slots(sched, ledger)],
             "timezone": sched.get("timezone", "Asia/Kolkata"),
             "completed_count": len(done),
             "pending_count": len(pending),
@@ -500,27 +556,32 @@ def main(argv: list[str] | None = None) -> None:
         print(f"added '{a.id}' to {SCHEDULE_PATH.relative_to(ROOT)}")
         return
 
-    slot = "any" if a.id else cadence_slot(sched, ledger)
-    if slot is None:
-        print("Weekly cadence: no build today (rest day or this week's quota is met).")
-        _append_step_summary("### Cloud Video Factory\n- Rest day under the weekly cadence (ADR 0009).")
-        return
-    item = pick_next_item(sched, ledger, explicit_id=a.id, fmt=slot)
-    if item is None:
-        print("No pending items in factory/schedule.json; nothing to build.")
-        _append_step_summary("### Cloud Video Factory\n- Queue empty — add new briefs to `factory/schedule.json`.")
-        return
-    res = run_item(
-        item,
-        schedule=sched,
-        ledger=ledger,
-        dry_run=a.dry_run,
-        skip_r2=a.skip_r2,
-        skip_youtube=a.skip_youtube,
-        voice_provider_override=a.voice_provider,
-        voice_override=a.voice,
-    )
-    print(json.dumps(res, ensure_ascii=False, indent=2))
+    if a.id:
+        plan = [(None, "any")]
+    else:
+        plan = todays_slots(sched, ledger)
+        if not plan:
+            print("Weekly cadence: no build today (rest day or this week's quota is met).")
+            _append_step_summary("### Cloud Video Factory\n- Rest day under the weekly cadence (ADR 0009).")
+            return
+    for channel, slot in plan:
+        item = pick_next_item(sched, ledger, explicit_id=a.id, fmt=slot, channel=channel)
+        if item is None:
+            who = f" for {channel}" if channel else ""
+            print(f"No pending {slot if slot != 'any' else ''} items{who} in factory/schedule.json; nothing to build.")
+            _append_step_summary(f"### Cloud Video Factory\n- Queue empty{who} — add new briefs to `factory/schedule.json`.")
+            continue
+        res = run_item(
+            item,
+            schedule=sched,
+            ledger=ledger,
+            dry_run=a.dry_run,
+            skip_r2=a.skip_r2,
+            skip_youtube=a.skip_youtube,
+            voice_provider_override=a.voice_provider,
+            voice_override=a.voice,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

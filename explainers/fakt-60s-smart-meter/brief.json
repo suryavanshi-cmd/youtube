@@ -1,0 +1,467 @@
+{
+  "id": "fakt-60s-smart-meter",
+  "channel": "fakt_60_seconds",
+  "language": "mr",
+  "kind": "factual",
+  "strategy": "bytebytego_arch",
+  "platform": "both",
+  "title": "Smart meter दर १५ मिनिटांनी काय लिहितो? ६० सेकंदात! #Shorts",
+  "title_variants": [
+    "Smart meter म्हणजे prepaid? महावितरण काय म्हणतं? #Shorts",
+    "तुमच्या घरचा Smart Meter आतून कसा चालतो? #Shorts",
+    "१ कोटीहून जास्त Smart Meter: वीज कशी मोजली जाते? #Shorts"
+  ],
+  "description": "नवा smart meter voltage आणि current मोजून units कसे बनवतो, दर १५ मिनिटांचा वापर कसा दिसतो आणि prepaid बद्दल MSEDCL काय सांगतं — सोप्या मराठीत.\n(माहिती डिसेंबर २०२६ पर्यंतची.)\n\nस्रोत: https://www.freepressjournal.in/mumbai/msedcl-clarifies-smart-meter-fears-no-prepaid-system-transparent-billing-and-15-minute-usage-tracking https://www.freepressjournal.in/mumbai/msedcl-urges-consumers-to-adopt-smart-meters-citing-accuracy-rebates-and-transparency-benefits https://www.mahadiscom.in/wp-content/uploads/2026/05/Varta-May-2026-1.pdf https://navbharatlive.com/maharashtra/nagpur/smart-meter-confusion-postpaid-not-prepaid-meter-replacement-mandatory-nagpur-1805494.html https://www.freepressjournal.in/amp/mumbai/thane-msedcl-steps-in-as-smart-meter-complaints-rise-check-meters-to-be-installed-for-accuracy-audits https://pib.gov.in/PressReleasePage.aspx?PRID=2246897 https://en.wikipedia.org/wiki/Electricity_meter https://en.wikipedia.org/wiki/Smart_meter\n\nहा व्हिडिओ AI आवाज आणि ॲनिमेशन वापरून बनवला आहे.\n\n#फक्त६०सेकंद #मराठी #Shorts #SmartMeter #महावितरण",
+  "tags": [
+    "फक्त ६० सेकंद",
+    "मराठी",
+    "Marathi",
+    "Smart Meter",
+    "स्मार्ट मीटर",
+    "महावितरण",
+    "MSEDCL",
+    "Mahavitaran",
+    "वीज बिल",
+    "RDSS",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.freepressjournal.in/mumbai/msedcl-clarifies-smart-meter-fears-no-prepaid-system-transparent-billing-and-15-minute-usage-tracking",
+    "https://www.freepressjournal.in/mumbai/msedcl-urges-consumers-to-adopt-smart-meters-citing-accuracy-rebates-and-transparency-benefits",
+    "https://www.mahadiscom.in/wp-content/uploads/2026/05/Varta-May-2026-1.pdf",
+    "https://navbharatlive.com/maharashtra/nagpur/smart-meter-confusion-postpaid-not-prepaid-meter-replacement-mandatory-nagpur-1805494.html",
+    "https://www.freepressjournal.in/amp/mumbai/thane-msedcl-steps-in-as-smart-meter-complaints-rise-check-meters-to-be-installed-for-accuracy-audits",
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=2246897",
+    "https://en.wikipedia.org/wiki/Electricity_meter",
+    "https://en.wikipedia.org/wiki/Smart_meter"
+  ],
+  "rights_confirmed": false,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": false,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+4%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "pronunciation": {
+    "MSEDCL": "एमएसईडीसीएल",
+    "kWh": "केडब्ल्यूएच",
+    "RDSS": "आरडीएसएस",
+    "Smart": "स्मार्ट",
+    "smart": "स्मार्ट",
+    "meter": "मीटर",
+    "Voltage": "व्होल्टेज",
+    "current": "करंट",
+    "sensor": "सेन्सर",
+    "chip": "चिप",
+    "power": "पॉवर",
+    "units": "युनिट्स",
+    "prepaid": "प्रीपेड",
+    "postpaid": "पोस्टपेड",
+    "app": "ॲप",
+    "display": "डिस्प्ले",
+    "Tip": "टिप",
+    "Follow": "फॉलो",
+    "network": "नेटवर्क",
+    "module": "मॉड्यूल",
+    "communication": "कम्युनिकेशन",
+    "reading": "रीडिंग",
+    "cricket": "क्रिकेट",
+    "over": "ओव्हर"
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 112,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.24
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 3.4,
+      "ost": "दर १५ मिनिटं!",
+      "voiceover": "तुमचा नवा smart meter दर १५ मिनिटांनी काय लिहून ठेवतो?",
+      "spoken_voiceover": "तुमचा नवा स्मार्ट मीटर दर पंधरा मिनिटांनी काय लिहून ठेवतो?",
+      "params": {
+        "big": "१५ मिनिटं",
+        "sub": "Smart meter चा हिशेब",
+        "icons": [
+          "bolt",
+          "clock",
+          "chip",
+          "wifi"
+        ]
+      },
+      "cues": [
+        {
+          "id": "hook_15",
+          "word": "मिनिटांनी",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
+        }
+      ],
+      "voice_override": {
+        "rate": "+6%"
+      }
+    },
+    {
+      "name": "OldVsNew",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 5.4,
+      "ost": "जुना vs Smart मीटर",
+      "voiceover": "आधी माणूस येऊन reading लिहायचा. आता smart meter स्वतःच दिवसभर हिशेब ठेवतो.",
+      "spoken_voiceover": "आधी माणूस येऊन रीडिंग लिहायचा. आता स्मार्ट मीटर स्वतःच दिवसभर हिशेब ठेवतो.",
+      "params": {
+        "vs": "VS",
+        "left": {
+          "title": "जुना मीटर",
+          "icon": "user",
+          "good": false,
+          "items": [
+            "महिन्यातून एकदा reading",
+            "माणूस येऊन लिहितो"
+          ]
+        },
+        "right": {
+          "title": "Smart meter",
+          "icon": "chip",
+          "good": true,
+          "items": [
+            "दिवसभर स्वतः नोंद",
+            "reading आपोआप जाते"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "old_self",
+          "word": "स्वतःच",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "VoltCurrent",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 5.8,
+      "ost": "दाब आणि प्रवाह",
+      "voiceover": "Voltage म्हणजे नळातला दाब, current म्हणजे वाहणारं पाणी. आतले दोन sensor दोन्ही मोजतात.",
+      "spoken_voiceover": "व्होल्टेज म्हणजे नळातला दाब, करंट म्हणजे वाहणारं पाणी. आतले दोन सेन्सर दोन्ही मोजतात.",
+      "params": {
+        "items": [
+          {
+            "icon": "bolt",
+            "label": "Voltage = दाब"
+          },
+          {
+            "icon": "drop",
+            "label": "Current = प्रवाह"
+          }
+        ],
+        "cols": 2
+      },
+      "cues": [
+        {
+          "id": "vc_sensor",
+          "word": "मोजतात",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "ChipMath",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 5.8,
+      "ost": "गुणाकार → Units",
+      "voiceover": "छोटी chip दोन्हींचा गुणाकार करून power काढते, आणि वेळेनुसार बेरीज करून units बनवते.",
+      "spoken_voiceover": "छोटी चिप दोन्हींचा गुणाकार करून पॉवर काढते, आणि वेळेनुसार बेरीज करून युनिट्स बनवते.",
+      "params": {
+        "nodes": [
+          {
+            "icon": "bolt",
+            "label": "V × I"
+          },
+          {
+            "icon": "chip",
+            "label": "Chip"
+          },
+          {
+            "icon": "clock",
+            "label": "× वेळ"
+          },
+          {
+            "icon": "chart",
+            "label": "Units (kWh)"
+          }
+        ],
+        "direction": "vertical"
+      },
+      "cues": [
+        {
+          "id": "chip_units",
+          "word": "बेरीज",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "FifteenMin",
+      "engine": "html",
+      "template": "timeline",
+      "seconds": 6.2,
+      "ost": "१५ मिनिटांचे तुकडे",
+      "voiceover": "MSEDCL नुसार, वापर दर १५ मिनिटांच्या तुकड्यांत दिसतो — cricket मधल्या प्रत्येक over च्या स्कोअरसारखा.",
+      "spoken_voiceover": "एमएसईडीसीएल नुसार, वापर दर — पंधरा मिनिटांच्या तुकड्यांत दिसतो — क्रिकेट मधल्या प्रत्येक ओव्हर च्या स्कोअरसारखा.",
+      "params": {
+        "events": [
+          {
+            "year": "६:००",
+            "label": "नोंद",
+            "icon": "clock"
+          },
+          {
+            "year": "६:१५",
+            "label": "नोंद",
+            "icon": "clock"
+          },
+          {
+            "year": "६:३०",
+            "label": "नोंद",
+            "icon": "clock"
+          },
+          {
+            "year": "६:४५",
+            "label": "नोंद",
+            "icon": "clock"
+          }
+        ]
+      },
+      "cues": [
+        {
+          "id": "min_over",
+          "word": "over",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "SendData",
+      "engine": "html",
+      "template": "system_arch",
+      "seconds": 5.8,
+      "ost": "मीटर → महावितरण",
+      "voiceover": "मग communication module हा डेटा network वरून महावितरणकडे पाठवतं. पण मग भीती कसली?",
+      "spoken_voiceover": "मग कम्युनिकेशन मॉड्यूल हा डेटा नेटवर्क वरून महावितरणकडे पाठवतं. पण मग भीती कसली?",
+      "params": {
+        "load": "Meter Data • दर १५ मिनिटं",
+        "nodes": [
+          {
+            "id": "meter",
+            "icon": "bolt",
+            "label": "Smart meter",
+            "sub": "Reading",
+            "role": "client"
+          },
+          {
+            "id": "mod",
+            "icon": "wifi",
+            "label": "Module",
+            "sub": "Network",
+            "role": "compute",
+            "cue": "send_net"
+          },
+          {
+            "id": "msedcl",
+            "icon": "database",
+            "label": "महावितरण",
+            "sub": "Billing",
+            "role": "db"
+          }
+        ]
+      },
+      "cues": [
+        {
+          "id": "send_net",
+          "word": "पाठवतं",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "name": "MythFact",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 6.2,
+      "ost": "Prepaid? नाही!",
+      "voiceover": "भीती: हा prepaid आहे. पण MSEDCL म्हणतं, हे मीटर postpaid आहेत — बिलाची पद्धत पूर्वीसारखीच.",
+      "spoken_voiceover": "भीती: हा प्रीपेड आहे. पण एमएसईडीसीएल म्हणतं, हे मीटर पोस्टपेड आहेत — बिलाची पद्धत पूर्वीसारखीच.",
+      "params": {
+        "vs": "VS",
+        "left": {
+          "title": "भीती",
+          "icon": "question",
+          "good": false,
+          "items": [
+            "Recharge संपला की अंधार?",
+            "मीटर जास्त पळतो?"
+          ]
+        },
+        "right": {
+          "title": "MSEDCL म्हणतं",
+          "icon": "check",
+          "good": true,
+          "items": [
+            "घरगुती मीटर postpaid",
+            "बिलाची पद्धत तीच",
+            "शंका? check meter तपासणी"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "myth_post",
+          "word": "postpaid",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ],
+      "voice_override": {
+        "rate": "-3%"
+      }
+    },
+    {
+      "name": "CroreMeters",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 5.0,
+      "ost": "१ कोटी+ मीटर",
+      "voiceover": "महावितरणच्या माहितीनुसार, राज्यात एक कोटीहून जास्त ग्राहकांकडे smart meter बसले आहेत!",
+      "spoken_voiceover": "महावितरणच्या माहितीनुसार, राज्यात — एक कोटीहून जास्त ग्राहकांकडे स्मार्ट मीटर बसले आहेत!",
+      "params": {
+        "value": 10000000,
+        "prefix": "",
+        "suffix": "+",
+        "decimals": 0,
+        "label": "Smart meter ग्राहक",
+        "sub": "महाराष्ट्र • महावितरण, २०२६",
+        "ring": 0.5,
+        "indian": true
+      },
+      "cues": [
+        {
+          "id": "crore_hit",
+          "word": "कोटीहून",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "thud"
+        }
+      ]
+    },
+    {
+      "name": "ReadTip",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 7.0,
+      "ost": "तुमचा वापर तपासा",
+      "voiceover": "Tip: मीटरच्या display वरचा kWh आकडा बिलाशी जुळवा. आणि smart meter च्या मोबाईल app मध्ये रोजचा वापर तपासा.",
+      "spoken_voiceover": "टिप: मीटरच्या डिस्प्ले वरचा केडब्ल्यूएच आकडा बिलाशी जुळवा. आणि स्मार्ट मीटरच्या मोबाईल ॲप मध्ये रोजचा वापर तपासा.",
+      "params": {
+        "title": "२ सोप्या Tips",
+        "points": [
+          "Display वरचा kWh = बिलावरचं reading",
+          "मोबाईल app मध्ये रोजचा वापर"
+        ],
+        "icons": [
+          "eye",
+          "phone"
+        ]
+      },
+      "cues": [
+        {
+          "id": "tip_app",
+          "word": "app",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "Outro",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 6.0,
+      "ost": "फक्त ६० सेकंद!",
+      "voiceover": "आता मीटर बघाल, तेव्हा आठवा — दर १५ मिनिटांचा हिशेब! पुढच्या ६० सेकंदासाठी Follow करा!",
+      "spoken_voiceover": "आता मीटर बघाल, तेव्हा आठवा — दर पंधरा मिनिटांचा हिशेब! पुढच्या साठ सेकंदासाठी फॉलो करा!",
+      "params": {
+        "channel": "फक्त ६० सेकंद",
+        "line": "रोजच्या गोष्टी कशा चालतात — ६० सेकंदात",
+        "button": "SUBSCRIBE",
+        "icon": "bolt"
+      },
+      "cues": [
+        {
+          "id": "cta_follow",
+          "word": "Follow",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "id": "fakt-60s-fan-regulator",
+  "channel": "fakt_60_seconds",
+  "language": "mr",
+  "kind": "factual",
+  "strategy": "bytebytego_arch",
+  "platform": "both",
+  "title": "फॅन हळू केला तर वीजबिल कमी होतं? नेहमीच नाही! #Shorts",
+  "title_variants": [
+    "तुमचा फॅन regulator गरम का होतो? वीज तिथेच जळते! #Shorts",
+    "जुना ७५ watt फॅन vs ३० watt BLDC: बिल किती कमी? #Shorts",
+    "फॅनचा स्पीड १ वर ठेवला तरी बिल का येतं? #Shorts"
+  ],
+  "description": "फॅनचा स्पीड कमी केला की वीज वाचते का? जुना resistor regulator जास्तीची वीज उष्णतेत घालवतो, तर electronic regulator खरंच वीज कमी करतो.\nसगळ्यात मोठी बचत: ५ star BLDC फॅन (साधारण २५-३५ watt).\n\nस्रोत: https://electricalvolt.com/2019/05/what-is-the-effect-of-the-speed-regulator-of-a-ceiling-fan-on-power-consumption https://www.circuitbread.com/ee-faq/how-is-the-electronic-fan-regulator-different-from-the-conventional-fan-regulator https://eshop.se.com/in/blog/post/types-of-fan-regulators.html https://consumeraffairs.nic.in/sites/default/files/file-uploads/ctocpas/BLDC_Ceiling_Fans_Choosing_Efficiency.pdf https://www.ceew.in/blogs/how-mandatory-standard-and-labelling-programme-affects-indian-fan-market https://www.tribuneindia.com/news/business/ceiling-fans-get-costlier-by-8-to-20-per-cent-as-bees-revised-norms-mandate-star-labelling-468576\nहा व्हिडिओ AI आवाज आणि ॲनिमेशन वापरून बनवला आहे.\n\n#फक्त६०सेकंद #मराठी #Shorts",
+  "tags": [
+    "फक्त ६० सेकंद",
+    "मराठी",
+    "Marathi",
+    "फॅन regulator",
+    "fan regulator",
+    "BLDC fan",
+    "वीज बचत",
+    "electricity saving",
+    "BEE star rating",
+    "Shorts"
+  ],
+  "sources": [
+    "https://electricalvolt.com/2019/05/what-is-the-effect-of-the-speed-regulator-of-a-ceiling-fan-on-power-consumption",
+    "https://www.circuitbread.com/ee-faq/how-is-the-electronic-fan-regulator-different-from-the-conventional-fan-regulator",
+    "https://eshop.se.com/in/blog/post/types-of-fan-regulators.html",
+    "https://consumeraffairs.nic.in/sites/default/files/file-uploads/ctocpas/BLDC_Ceiling_Fans_Choosing_Efficiency.pdf",
+    "https://www.ceew.in/blogs/how-mandatory-standard-and-labelling-programme-affects-indian-fan-market",
+    "https://www.tribuneindia.com/news/business/ceiling-fans-get-costlier-by-8-to-20-per-cent-as-bees-revised-norms-mandate-star-labelling-468576"
+  ],
+  "rights_confirmed": false,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": false,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+4%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "pronunciation": {
+    "BLDC": "बीएलडीसी",
+    "BEE": "बीईई",
+    "TRIAC": "ट्रायॅक",
+    "CEEW": "सीईईडब्ल्यू",
+    "regulator": "रेग्युलेटर",
+    "resistor": "रेझिस्टर",
+    "capacitor": "कपॅसिटर",
+    "electronic": "इलेक्ट्रॉनिक",
+    "watt": "वॅट",
+    "star": "स्टार",
+    "label": "लेबल",
+    "Follow": "फॉलो"
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 112,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.24
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 3.0,
+      "ost": "स्पीड कमी = बिल कमी?",
+      "voiceover": "फॅन हळू केला, तर बिल कमी? नेहमीच नाही!",
+      "spoken_voiceover": "फॅन हळू केला, तर बिल कमी? — नेहमीच नाही!",
+      "params": {
+        "big": "बिल कमी?",
+        "sub": "फॅन हळू केला तर… नेहमीच नाही!",
+        "icons": [
+          "bolt",
+          "rupee",
+          "gear",
+          "question"
+        ]
+      },
+      "voice_override": {
+        "rate": "+8%"
+      },
+      "cues": [
+        {
+          "id": "hook_no",
+          "word": "नेहमीच",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "WarmRegulator",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 5.0,
+      "ost": "regulator कोमट का?",
+      "voiceover": "रात्री फॅन एकवर ठेवता? जुन्या regulator ला हात लावून बघा, तो कोमट लागतो.",
+      "spoken_voiceover": "रात्री फॅन एकवर ठेवता? जुन्या रेग्युलेटरला हात लावून बघा, तो कोमट लागतो.",
+      "params": {
+        "items": [
+          {
+            "icon": "clock",
+            "label": "रात्र"
+          },
+          {
+            "icon": "gear",
+            "label": "फॅन स्पीड १"
+          },
+          {
+            "icon": "sun",
+            "label": "regulator कोमट"
+          }
+        ],
+        "cols": "3"
+      },
+      "cues": [
+        {
+          "id": "warm",
+          "word": "कोमट",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "ResistorPath",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 6.0,
+      "ost": "जुना regulator: वीज → उष्णता",
+      "voiceover": "जुना resistor regulator जास्तीची वीज अडवतो, आणि ती उष्णता बनून वाया जाते.",
+      "spoken_voiceover": "जुना रेझिस्टर रेग्युलेटर जास्तीची वीज अडवतो, आणि ती उष्णता बनून वाया जाते.",
+      "params": {
+        "nodes": [
+          {
+            "icon": "bolt",
+            "label": "मीटर"
+          },
+          {
+            "icon": "sun",
+            "label": "Resistor = उष्णता"
+          },
+          {
+            "icon": "gear",
+            "label": "फॅन हळू"
+          }
+        ],
+        "direction": "vertical"
+      },
+      "cues": [
+        {
+          "id": "heat",
+          "word": "उष्णता",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "TapAnalogy",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 5.0,
+      "ost": "नळ उघडा, पाणी वाया",
+      "voiceover": "जसं नळ पूर्ण उघडा, पण अर्धं पाणी मोरीत वाहून जातं. बचत थोडीच!",
+      "spoken_voiceover": "जसं नळ पूर्ण उघडा, पण अर्धं पाणी मोरीत वाहून जातं. — बचत थोडीच!",
+      "params": {
+        "text": "नळ पूर्ण उघडा, अर्धं पाणी मोरीत — बचत थोडीच!",
+        "highlight": [
+          "मोरीत",
+          "थोडीच"
+        ]
+      },
+      "cues": [
+        {
+          "id": "little",
+          "word": "थोडीच",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "OldVsNew",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 6.5,
+      "ost": "जुना vs नवा regulator",
+      "voiceover": "नवा electronic regulator, TRIAC किंवा capacitor वाला, जवळपास उष्णता करत नाही. स्पीड कमी, तर वीजही खरंच कमी.",
+      "spoken_voiceover": "नवा इलेक्ट्रॉनिक रेग्युलेटर, ट्रायॅक किंवा कपॅसिटर वाला, जवळपास उष्णता करत नाही. स्पीड कमी, तर वीजही खरंच कमी.",
+      "params": {
+        "vs": "VS",
+        "left": {
+          "title": "Resistor regulator",
+          "icon": "sun",
+          "good": false,
+          "items": [
+            "वीज → उष्णता",
+            "गरम होतो",
+            "बचत थोडीच"
+          ]
+        },
+        "right": {
+          "title": "Electronic regulator",
+          "icon": "chip",
+          "good": true,
+          "items": [
+            "TRIAC / capacitor",
+            "उष्णता जवळपास नाही",
+            "स्पीड कमी = वीज कमी"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "real",
+          "word": "खरंच",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "BLDCWatts",
+      "engine": "html",
+      "template": "bar_chart",
+      "seconds": 7.5,
+      "ost": "७५W विरुद्ध ३०W",
+      "voiceover": "खरी मोठी बचत BLDC फॅनची! जुना साधा फॅन पूर्ण स्पीडला साधारण 75 watt, तर BLDC फक्त 25 ते 35 watt.",
+      "spoken_voiceover": "खरी मोठी बचत — बीएलडीसी फॅनची! जुना साधा फॅन पूर्ण स्पीडला साधारण पंचाहत्तर वॉट, तर बीएलडीसी फक्त पंचवीस ते पस्तीस वॉट.",
+      "params": {
+        "title": "फॅनची वीज (पूर्ण स्पीड)",
+        "bars": [
+          {
+            "label": "जुना साधा फॅन",
+            "value": 75
+          },
+          {
+            "label": "BLDC फॅन",
+            "value": 30
+          }
+        ],
+        "unit": "W",
+        "highlight": 1,
+        "max": 80
+      },
+      "cues": [
+        {
+          "id": "bldc",
+          "word": "BLDC",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "HouseShare",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 4.5,
+      "ost": "बिलाचा २०% फॅन!",
+      "voiceover": "एका बातमीनुसार, घरच्या विजेपैकी जवळपास 20 टक्के वापर फॅनचा असतो!",
+      "spoken_voiceover": "एका बातमीनुसार, घरच्या विजेपैकी — जवळपास वीस टक्के वापर फॅनचा असतो!",
+      "params": {
+        "value": 20,
+        "prefix": "~",
+        "suffix": "%",
+        "decimals": 0,
+        "label": "घरच्या विजेत फॅनचा वाटा",
+        "sub": "बातमीनुसार (Tribune, २०२३)",
+        "ring": 0.2
+      },
+      "voice_override": {
+        "rate": "-3%"
+      },
+      "cues": [
+        {
+          "id": "pct",
+          "word": "टक्के",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "StarLabel",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 6.0,
+      "ost": "BEE ⭐ label: २०२३ पासून",
+      "voiceover": "2023 पासून नव्या फॅनवर BEE star label बंधनकारक. 5 star म्हणजे कमी watt, जास्त हवा.",
+      "spoken_voiceover": "दोन हजार तेवीस पासून नव्या फॅनवर बीईई स्टार लेबल बंधनकारक. पाच स्टार म्हणजे कमी वॅट, जास्त हवा.",
+      "params": {
+        "items": [
+          {
+            "icon": "star",
+            "label": "BEE लेबल"
+          },
+          {
+            "icon": "flag",
+            "label": "जाने. २०२३ पासून"
+          },
+          {
+            "icon": "bolt",
+            "label": "कमी watt"
+          },
+          {
+            "icon": "leaf",
+            "label": "जास्त हवा"
+          }
+        ],
+        "cols": "2"
+      },
+      "cues": [
+        {
+          "id": "star",
+          "word": "स्टार",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "Tips",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 7.0,
+      "ost": "वीज वाचवायच्या २ टिप्स",
+      "voiceover": "टिप: जुना resistor regulator बदला, नवा फॅन 5 star BLDC घ्या. CEEW नुसार वर्षाला 500 रुपयांपर्यंत बचत!",
+      "spoken_voiceover": "टिप: जुना रेझिस्टर रेग्युलेटर बदला, नवा फॅन पाच स्टार बीएलडीसी घ्या. सीईईडब्ल्यू नुसार वर्षाला — पाचशे रुपयांपर्यंत बचत!",
+      "params": {
+        "title": "२ सोप्या टिप्स",
+        "points": [
+          "जुना resistor regulator बदला",
+          "नवा फॅन: ५ star BLDC",
+          "CEEW: वर्षाला ₹५०० पर्यंत बचत"
+        ],
+        "icons": [
+          "tool",
+          "star",
+          "rupee"
+        ]
+      },
+      "cues": [
+        {
+          "id": "save",
+          "word": "बचत",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "Outro",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 4.5,
+      "ost": "फक्त ६० सेकंद!",
+      "voiceover": "स्पीड कमी, बिल कमी? उत्तर regulator मध्ये! पुढच्या 60 सेकंदासाठी Follow करा!",
+      "spoken_voiceover": "स्पीड कमी, बिल कमी? उत्तर रेग्युलेटरमध्ये! पुढच्या साठ सेकंदासाठी फॉलो करा!",
+      "params": {
+        "channel": "फक्त ६० सेकंद",
+        "line": "पुढच्या ६० सेकंदासाठी Follow करा!",
+        "button": "SUBSCRIBE",
+        "icon": "clock"
+      },
+      "cues": [
+        {
+          "id": "cta",
+          "word": "फॉलो",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    }
+  ]
+}

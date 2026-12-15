@@ -14,6 +14,18 @@
       "sat"
     ]
   },
+  "channel_cadence": {
+    "fakt_60_seconds": {
+      "note": "Gaurav 2026-12-15: Fakt 60 Seconds posts 2 everyday-science Shorts a week. Mon/Fri so the Mac never builds two videos on one day (Marathi Sense uses Tue/Thu/Sat/Sun). Channels not listed here use `cadence`.",
+      "longform_per_week": 0,
+      "longform_days": [],
+      "shorts_per_week": 2,
+      "shorts_days": [
+        "mon",
+        "fri"
+      ]
+    }
+  },
   "schedule_ist": [
     "09:00"
   ],
@@ -29,6 +41,49 @@
       "id": "fakt-60s-ai-agents",
       "brief": "explainers/fakt-60s-ai-agents",
       "channel": "fakt_60_seconds",
+      "enabled": false,
+      "note": "Disabled 2026-12-15: uploaded privately by hand on 13 Dec, and Fakt 60 Seconds no longer covers AI topics (Gaurav's niche choice, PR 20)."
+    },
+    {
+      "id": "fakt-60s-kavach-mumbai-local",
+      "brief": "explainers/fakt-60s-kavach-mumbai-local",
+      "channel": "fakt_60_seconds",
+      "format": "shorts",
+      "enabled": true
+    },
+    {
+      "id": "fakt-60s-lift-safety-brake",
+      "brief": "explainers/fakt-60s-lift-safety-brake",
+      "channel": "fakt_60_seconds",
+      "format": "shorts",
+      "enabled": true
+    },
+    {
+      "id": "fakt-60s-gold-purity",
+      "brief": "explainers/fakt-60s-gold-purity",
+      "channel": "fakt_60_seconds",
+      "format": "shorts",
+      "enabled": true
+    },
+    {
+      "id": "fakt-60s-call-handover",
+      "brief": "explainers/fakt-60s-call-handover",
+      "channel": "fakt_60_seconds",
+      "format": "shorts",
+      "enabled": true
+    },
+    {
+      "id": "fakt-60s-smart-meter",
+      "brief": "explainers/fakt-60s-smart-meter",
+      "channel": "fakt_60_seconds",
+      "format": "shorts",
+      "enabled": true
+    },
+    {
+      "id": "fakt-60s-fan-regulator",
+      "brief": "explainers/fakt-60s-fan-regulator",
+      "channel": "fakt_60_seconds",
+      "format": "shorts",
       "enabled": true
     },
     {
