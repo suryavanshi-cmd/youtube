@@ -138,14 +138,16 @@
       "id": "fakt_60_seconds",
       "name": "Fakt 60 Seconds",
       "language": "mr",
-      "topic": "60-second Marathi explainers and tech knowledge",
+      "topic": "How everyday things work: 60-second Marathi science/engineering Shorts (UPI, fridge, trains, mobile towers); never repeats Marathi Sense AI topics",
       "enabled": false,
       "platforms": [
         "youtube",
         "instagram"
       ],
       "daily_limit": 1,
-      "secret_prefix": "FAKT_60_SECONDS"
+      "secret_prefix": "FAKT_60_SECONDS",
+      "audience": "All Marathi speakers in Maharashtra",
+      "format": "shorts_only, 2 per week (Gaurav 2026-12-15)"
     }
   ]
 }
