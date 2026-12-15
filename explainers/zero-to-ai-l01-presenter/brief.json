@@ -149,15 +149,14 @@
     "grid": false
   },
   "host": {
-    "enabled": true,
+    "enabled": false,
     "name": "Gappu",
     "skin": "#C68B59",
     "hair": "#22201F",
     "shirt": "#FF7A1A",
     "pants": "#2B2D42",
     "side": "left",
-    "mode": "half",
-    "look": "video"
+    "mode": "off"
   },
   "captions": {
     "enabled": true,
@@ -196,10 +195,7 @@
         "icons": [
           "text",
           "chip"
-        ],
-        "host": {
-          "pose": "wow"
-        }
+        ]
       },
       "voice_override": {
         "rate": "+6%"
@@ -240,10 +236,7 @@
           "bolt",
           "chart",
           "brain"
-        ],
-        "host": {
-          "pose": "explain"
-        }
+        ]
       }
     },
     {
@@ -259,10 +252,7 @@
         "highlight": [
           "थेट"
         ],
-        "by": "— अनेकांचा गैरसमज",
-        "host": {
-          "pose": "think"
-        }
+        "by": "— अनेकांचा गैरसमज"
       }
     },
     {
@@ -288,10 +278,7 @@
             "icon": "question",
             "label": "आणखी काहीतरी?"
           }
-        ],
-        "host": {
-          "pose": "think"
-        }
+        ]
       }
     },
     {
@@ -317,10 +304,7 @@
             "icon": "question",
             "label": "फक्त आकडे?"
           }
-        ],
-        "host": {
-          "pose": "point"
-        }
+        ]
       }
     },
     {
@@ -333,10 +317,7 @@
       "spoken_voiceover": "आधी आजचे पाच शब्द ओळखून घेऊ. बिट म्हणजे एक दिवा: चालू किंवा बंद. बाइट म्हणजे अशा आठ दिव्यांची एक रांग.",
       "params": {
         "bits": "01001101",
-        "label": "८ बिट = १ बाइट",
-        "host": {
-          "pose": "explain"
-        }
+        "label": "८ बिट = १ बाइट"
       }
     },
     {
@@ -366,10 +347,7 @@
           ],
           "good": true
         },
-        "vs": "VS",
-        "host": {
-          "pose": "explain"
-        }
+        "vs": "VS"
       }
     },
     {
@@ -395,10 +373,7 @@
             "icon": "database",
             "label": "UTF-8 = bytes"
           }
-        ],
-        "host": {
-          "pose": "point"
-        }
+        ]
       }
     },
     {
@@ -430,10 +405,7 @@
         "bits": 1,
         "to": 1,
         "label": "चालू = १ • बंद = ०",
-        "place_label": "",
-        "host": {
-          "pose": "point"
-        }
+        "place_label": ""
       }
     },
     {
@@ -446,10 +418,7 @@
       "spoken_voiceover": "कॉम्प्युटरच्या चिपमध्ये अशीच बटणं असतात, त्यांना म्हणतात ट्रान्झिस्टर. फरक एवढाच: ती हाताने नाही, तर विजेने चालू-बंद होतात.",
       "params": {
         "count": "अब्जावधी बटणं",
-        "caption": "ट्रान्झिस्टर",
-        "host": {
-          "pose": "explain"
-        }
+        "caption": "ट्रान्झिस्टर"
       }
     },
     {
@@ -465,10 +434,7 @@
         "suffix": " अब्ज",
         "label": "ट्रान्झिस्टर्स",
         "sub": "आरटीएक्स ५०९० जीपीयूच्या एका चिपमध्ये (सुमारे)",
-        "ring": 0.92,
-        "host": {
-          "pose": "wow"
-        }
+        "ring": 0.92
       }
     },
     {
@@ -481,10 +447,7 @@
       "spoken_voiceover": "पण चिपला चालू कसं कळतं? तारेतली वीज, म्हणजे व्होल्टेज, जास्त असेल तर एक, कमी असेल तर शून्य. फक्त दोन पातळ्या: हाय आणि लो.",
       "params": {
         "bits": "10110010",
-        "label": "high = १ • low = ०",
-        "host": {
-          "pose": "point"
-        }
+        "label": "high = १ • low = ०"
       }
     },
     {
@@ -510,10 +473,7 @@
             "icon": "check",
             "label": "बरोबर ओळखतो"
           }
-        ],
-        "host": {
-          "pose": "explain"
-        }
+        ]
       }
     },
     {
@@ -534,9 +494,6 @@
           "title": "२ levels",
           "code": "1 → 1",
           "stat": "बरोबर"
-        },
-        "host": {
-          "pose": "explain"
         }
       }
     },
@@ -559,10 +516,7 @@
             "icon": "eye",
             "label": "दहापैकी किती प्रकाश? अवघड"
           }
-        ],
-        "host": {
-          "pose": "think"
-        }
+        ]
       }
     },
     {
@@ -578,10 +532,7 @@
         "highlight": [
           "पुरेल?"
         ],
-        "by": "— आधी थोडा इतिहास",
-        "host": {
-          "pose": "think"
-        }
+        "by": "— आधी थोडा इतिहास"
       }
     },
     {
@@ -609,10 +560,7 @@
             "label": "क्लॉड शॅनन: छापील लेख",
             "icon": "book"
           }
-        ],
-        "host": {
-          "pose": "point"
-        }
+        ]
       }
     },
     {
@@ -638,10 +586,7 @@
             "icon": "book",
             "label": "शॅनन (१९४८)"
           }
-        ],
-        "host": {
-          "pose": "explain"
-        }
+        ]
       }
     },
     {
@@ -657,10 +602,7 @@
         "suffix": " उत्तरं",
         "label": "१ बिट = एक दिवा",
         "sub": "० किंवा १ • हो किंवा नाही",
-        "ring": 0.5,
-        "host": {
-          "pose": "point"
-        }
+        "ring": 0.5
       }
     },
     {
@@ -690,10 +632,7 @@
             "icon": "shield",
             "label": "noise मध्येही ओळख"
           }
-        ],
-        "host": {
-          "pose": "thumbs"
-        }
+        ]
       }
     },
     {
@@ -745,10 +684,7 @@
         "mode": "count",
         "bits": 2,
         "to": 3,
-        "label": "४ प्रकार: ००, ०१, १०, ११",
-        "host": {
-          "pose": "point"
-        }
+        "label": "४ प्रकार: ००, ०१, १०, ११"
       }
     },
     {
@@ -763,10 +699,7 @@
         "mode": "count",
         "bits": 3,
         "to": 7,
-        "label": "८ प्रकार",
-        "host": {
-          "pose": "point"
-        }
+        "label": "८ प्रकार"
       }
     },
     {
@@ -788,10 +721,7 @@
           "bulb",
           "bolt",
           "star"
-        ],
-        "host": {
-          "pose": "explain"
-        }
+        ]
       }
     },
     {
@@ -821,10 +751,7 @@
           ],
           "good": true
         },
-        "vs": "VS",
-        "host": {
-          "pose": "explain"
-        }
+        "vs": "VS"
       }
     },
     {
@@ -839,10 +766,7 @@
         "mode": "count",
         "bits": 4,
         "to": 13,
-        "label": "८ + ४ + १ = १३",
-        "host": {
-          "pose": "point"
-        }
+        "label": "८ + ४ + १ = १३"
       }
     },
     {
@@ -857,10 +781,7 @@
         "mode": "show",
         "bits": 4,
         "to": 5,
-        "label": "४ + १ = ५",
-        "host": {
-          "pose": "point"
-        }
+        "label": "४ + १ = ५"
       }
     },
     {
@@ -876,10 +797,7 @@
         "suffix": " संख्या",
         "label": "४ bits = ० ते १५",
         "sub": "४ bits च्या गटाला nibble म्हणतात",
-        "ring": 0.4,
-        "host": {
-          "pose": "explain"
-        }
+        "ring": 0.4
       }
     },
     {
@@ -912,10 +830,7 @@
         ],
         "unit": "",
         "highlight": 3,
-        "max": 256,
-        "host": {
-          "pose": "wow"
-        }
+        "max": 256
       }
     },
     {
@@ -929,10 +844,7 @@
       "params": {
         "bits": "11111111",
         "label": "८ बिट = १ बाइट",
-        "value": "२५५",
-        "host": {
-          "pose": "explain"
-        }
+        "value": "२५५"
       }
     },
     {
@@ -948,10 +860,7 @@
         "prefix": "० ते ",
         "label": "एका बाइटमध्ये कमाल",
         "sub": "सगळे बंद = ० • सगळे चालू = २५५",
-        "ring": 1.0,
-        "host": {
-          "pose": "point"
-        }
+        "ring": 1.0
       }
     },
     {
@@ -973,10 +882,7 @@
             "icon": "image",
             "label": "एका रंगाचं प्रमाण = १ बाइट"
           }
-        ],
-        "host": {
-          "pose": "explain"
-        }
+        ]
       }
     },
     {
@@ -1015,10 +921,7 @@
             "detail": "१ लाख कोटी बाइट",
             "icon": "database"
           }
-        ],
-        "host": {
-          "pose": "explain"
-        }
+        ]
       }
     },
     {
@@ -1048,10 +951,7 @@
           ],
           "good": true
         },
-        "vs": "VS",
-        "host": {
-          "pose": "explain"
-        }
+        "vs": "VS"
       }
     },
     {
@@ -1067,10 +967,7 @@
         "highlight": [
           "KiB"
         ],
-        "by": "— नाव छोटं, पण मोठ्या आकड्यांत फरक",
-        "host": {
-          "pose": "point"
-        }
+        "by": "— नाव छोटं, पण मोठ्या आकड्यांत फरक"
       }
     },
     {
@@ -1086,10 +983,7 @@
         "suffix": " GB",
         "label": "१ TB ची ड्राइव्ह Windows मध्ये",
         "sub": "६९ GB गेले कुठे?",
-        "ring": 0.93,
-        "host": {
-          "pose": "think"
-        }
+        "ring": 0.93
       },
       "voice_override": {
         "rate": "-3%"
@@ -1117,10 +1011,7 @@
         ],
         "unit": " GB",
         "highlight": 1,
-        "max": 1000,
-        "host": {
-          "pose": "explain"
-        }
+        "max": 1000
       }
     },
     {
@@ -1142,10 +1033,7 @@
           "bulb",
           "chip",
           "database"
-        ],
-        "host": {
-          "pose": "thumbs"
-        }
+        ]
       }
     },
     {
@@ -1212,10 +1100,7 @@
           ],
           "good": true
         },
-        "vs": "=",
-        "host": {
-          "pose": "explain"
-        }
+        "vs": "="
       }
     },
     {
@@ -1231,10 +1116,7 @@
         "suffix": " codes",
         "label": "ASCII (७ bits)",
         "sub": "पहिला standard १९६३ • मोठा A = ६५",
-        "ring": 0.5,
-        "host": {
-          "pose": "explain"
-        }
+        "ring": 0.5
       }
     },
     {
@@ -1250,10 +1132,7 @@
         "bits": 8,
         "letter": "A",
         "code": 65,
-        "word": "A = 65 = 01000001",
-        "host": {
-          "pose": "point"
-        }
+        "word": "A = 65 = 01000001"
       }
     },
     {
@@ -1285,10 +1164,7 @@
             "label": "देवनागरी",
             "value": "स्वतःचा block"
           }
-        ],
-        "host": {
-          "pose": "explain"
-        }
+        ]
       }
     },
     {
@@ -1313,10 +1189,7 @@
         ],
         "unit": "",
         "highlight": 1,
-        "max": 2400,
-        "host": {
-          "pose": "explain"
-        }
+        "max": 2400
       }
     },
     {
@@ -1342,10 +1215,7 @@
             "icon": "database",
             "label": "३ बाइट्स"
           }
-        ],
-        "host": {
-          "pose": "point"
-        }
+        ]
       },
       "voice_override": {
         "rate": "-3%"
@@ -1364,10 +1234,7 @@
         "suffix": " दिवे",
         "label": "'क' = E0 • A4 • 95 (३ बाइट्स)",
         "sub": "English A = फक्त ८ दिवे",
-        "ring": 0.75,
-        "host": {
-          "pose": "wow"
-        }
+        "ring": 0.75
       }
     },
     {
@@ -1401,10 +1268,7 @@
             "icon": "text",
             "label": "वेलांटी = ३ बाइट्स"
           }
-        ],
-        "host": {
-          "pose": "point"
-        }
+        ]
       },
       "voice_override": {
         "rate": "-3%"
@@ -1437,10 +1301,7 @@
           ],
           "good": false
         },
-        "vs": "VS",
-        "host": {
-          "pose": "explain"
-        }
+        "vs": "VS"
       }
     },
     {
@@ -1458,10 +1319,7 @@
           255,
           200,
           61
-        ],
-        "host": {
-          "pose": "point"
-        }
+        ]
       }
     },
     {
@@ -1477,10 +1335,7 @@
         "label": "रंग",
         "sub": "३ बाइट्स = २४ bits",
         "indian": true,
-        "ring": 1.0,
-        "host": {
-          "pose": "wow"
-        }
+        "ring": 1.0
       }
     },
     {
@@ -1506,10 +1361,7 @@
             "icon": "database",
             "label": "≈ ६.२ MB (raw)"
           }
-        ],
-        "host": {
-          "pose": "explain"
-        }
+        ]
       }
     },
     {
@@ -1525,10 +1377,7 @@
         "label": "मोजमापं / सेकंद",
         "sub": "प्रत्येक मोजमाप = १६ bits (सीडी)",
         "ring": 0.8,
-        "indian": false,
-        "host": {
-          "pose": "explain"
-        }
+        "indian": false
       }
     },
     {
@@ -1567,10 +1416,7 @@
             "detail": "सगळ्या संख्या",
             "icon": "database"
           }
-        ],
-        "host": {
-          "pose": "explain"
-        }
+        ]
       }
     },
     {
@@ -1595,10 +1441,7 @@
         ],
         "unit": " GB",
         "highlight": 1,
-        "max": 16,
-        "host": {
-          "pose": "wow"
-        }
+        "max": 16
       }
     },
     {
@@ -1626,10 +1469,7 @@
           ],
           "good": true
         },
-        "vs": "VS",
-        "host": {
-          "pose": "explain"
-        }
+        "vs": "VS"
       },
       "voice_override": {
         "rate": "-3%"
@@ -1665,10 +1505,7 @@
             "sub": "चालू-बंद bits",
             "icon": "bulb"
           }
-        ],
-        "host": {
-          "pose": "explain"
-        }
+        ]
       }
     },
     {
@@ -1684,10 +1521,7 @@
         "highlight": [
           "code"
         ],
-        "by": "— सगळ्यांनी मान्य केलेली यादी",
-        "host": {
-          "pose": "thumbs"
-        }
+        "by": "— सगळ्यांनी मान्य केलेली यादी"
       }
     },
     {
@@ -1713,10 +1547,7 @@
             "icon": "users",
             "label": "हजेरी क्रमांक = code ची यादी"
           }
-        ],
-        "host": {
-          "pose": "thumbs"
-        }
+        ]
       }
     },
     {
@@ -1776,10 +1607,7 @@
         "icons": [
           "bulb",
           "chip"
-        ],
-        "host": {
-          "pose": "wow"
-        }
+        ]
       }
     },
     {
@@ -1794,10 +1622,7 @@
         "channel": "शून्य ते AI",
         "line": "पुढे: लेसन २ — Logic Gates",
         "button": "SUBSCRIBE",
-        "icon": "bulb",
-        "host": {
-          "pose": "wave"
-        }
+        "icon": "bulb"
       }
     }
   ]
