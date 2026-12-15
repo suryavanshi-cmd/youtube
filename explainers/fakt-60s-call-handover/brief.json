@@ -33,9 +33,9 @@
     "https://cordis.europa.eu/article/id/436158-why-does-my-mobile-signal-drop-when-i-m-on-a-train",
     "https://trai.gov.in/sites/default/files/2026-01/PR_No.06of2026.pdf"
   ],
-  "rights_confirmed": false,
+  "rights_confirmed": true,
   "made_for_kids": false,
-  "synthetic_media_reviewed": false,
+  "synthetic_media_reviewed": true,
   "format": {
     "width": 1080,
     "height": 1920,

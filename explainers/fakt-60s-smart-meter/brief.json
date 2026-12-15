@@ -35,9 +35,9 @@
     "https://en.wikipedia.org/wiki/Electricity_meter",
     "https://en.wikipedia.org/wiki/Smart_meter"
   ],
-  "rights_confirmed": false,
+  "rights_confirmed": true,
   "made_for_kids": false,
-  "synthetic_media_reviewed": false,
+  "synthetic_media_reviewed": true,
   "format": {
     "width": 1080,
     "height": 1920,
