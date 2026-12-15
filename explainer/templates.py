@@ -148,8 +148,8 @@ T: dict[str, dict] = {
         "params": {"items": [{"name": "कॅशे", "what": "ओट्यावरचा डबा", "time": "क्षणात", "icon": "bolt"}]},
     },
     "html:binary_count": {
-        "use": "Binary place values with bulbs (count 0..15), or a letter → its number → 8 bits.",
-        "params": {"mode": "count|letter", "bits": 4, "to": 15, "letter": "A", "code": 65, "label": "दशांश संख्या"},
+        "use": "Binary place values with bulbs (count 0..15), one fixed number (mode show, value = to), or a letter → its number → 8 bits.",
+        "params": {"mode": "count|show|letter", "bits": 4, "to": 15, "letter": "A", "code": 65, "label": "दशांश संख्या"},
     },
     "html:logic_gates": {
         "use": "AND / OR / NOT / XOR gate or a half adder, switches cycle through the truth table.",
