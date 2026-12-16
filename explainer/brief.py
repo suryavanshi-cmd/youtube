@@ -111,7 +111,7 @@ class Host(BaseModel):
     pants: str = "#2B2D42"
     side: Literal["left", "right"] = "left"
     mode: Literal["corner", "half", "full", "off"] = "corner"
-    look: Literal["flat", "shaded"] = "flat"  # shaded = soft light, gradients, iris, nose (more realistic)
+    look: Literal["flat", "shaded", "video"] = "flat"  # shaded = soft light, gradients, iris, nose; video = draw nothing, keep the stage space for a composited real presenter
     backdrop: Literal["none", "circle"] = "none"  # circle = round colour badge behind the presenter
     backdrop_color: str = "#FFD43B"
 
