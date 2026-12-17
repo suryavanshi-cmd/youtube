@@ -277,6 +277,58 @@ class CloudSchedulerTests(unittest.TestCase):
         self.assertIsNone(cs.cadence_slot(sched, {"entries": two["entries"][:1] + [
             {"id": "x", "format": "shorts", "status": "uploaded_private", "built_at": "2026-12-15T03:40:00Z"}]}, tue_again))    # no cadence block: old behaviour
 
+    def test_per_channel_cadence(self):
+        """Fakt 60 Seconds gets its own 2-Shorts-a-week cadence; Marathi Sense keeps the global one."""
+        from datetime import datetime, timezone
+        sched = {
+            "cadence": {"longform_per_week": 1, "longform_days": ["sun"], "shorts_per_week": 3,
+                        "shorts_days": ["tue", "thu", "sat"]},
+            "channel_cadence": {"fakt_60_seconds": {"longform_per_week": 0, "longform_days": [],
+                                                    "shorts_per_week": 2, "shorts_days": ["mon", "fri"]}},
+            "queue": [{"id": "f1", "channel": "fakt_60_seconds", "format": "shorts"},
+                      {"id": "m1", "format": "shorts"},
+                      {"id": "f2", "channel": "fakt_60_seconds", "format": "shorts"},
+                      {"id": "off", "channel": "other", "format": "shorts", "enabled": False}],
+        }
+        empty = {"entries": []}
+        mon = datetime(2026, 12, 14, 4, 0, tzinfo=timezone.utc)
+        tue = datetime(2026, 12, 15, 4, 0, tzinfo=timezone.utc)
+        wed = datetime(2026, 12, 16, 4, 0, tzinfo=timezone.utc)
+        fri = datetime(2026, 12, 18, 4, 0, tzinfo=timezone.utc)
+        self.assertEqual(cs.queue_channels(sched), ["fakt_60_seconds", "marathi_sense"])
+        self.assertEqual(cs.todays_slots(sched, empty, mon), [("fakt_60_seconds", "shorts")])
+        self.assertEqual(cs.todays_slots(sched, empty, tue), [("marathi_sense", "shorts")])
+        self.assertEqual(cs.todays_slots(sched, empty, wed), [])
+        # each channel picks only its own items
+        self.assertEqual(cs.pick_next_item(sched, empty, fmt="shorts", channel="marathi_sense")["id"], "m1")
+        self.assertEqual(cs.pick_next_item(sched, empty, fmt="shorts", channel="fakt_60_seconds")["id"], "f1")
+        # a Marathi Sense build today does not use up Fakt's day or week, and old entries without channel are Marathi Sense
+        ms_today = {"entries": [{"id": "m0", "format": "shorts", "status": "uploaded_private", "built_at": "2026-12-14T03:40:00Z"}]}
+        self.assertEqual(cs.todays_slots(sched, ms_today, mon), [("fakt_60_seconds", "shorts")])
+        self.assertIsNone(cs.cadence_slot(sched, ms_today, mon))  # global view (no channel) keeps one build a day
+        # Fakt's weekly quota of 2 is met after Mon + an extra build -> nothing on Fri
+        two = {"entries": [
+            {"id": "f1", "channel": "fakt_60_seconds", "format": "shorts", "status": "scheduled_public", "built_at": "2026-12-14T03:40:00Z"},
+            {"id": "f2", "channel": "fakt_60_seconds", "format": "shorts", "status": "uploaded_private", "built_at": "2026-12-16T03:40:00Z"}]}
+        self.assertIsNone(cs.cadence_slot(sched, two, fri, channel="fakt_60_seconds"))
+        self.assertEqual(cs.cadence_slot(sched, {"entries": two["entries"][:1]}, fri, channel="fakt_60_seconds"), "shorts")
+        # no channel_cadence block: exactly the old single global slot
+        old = {k: v for k, v in sched.items() if k != "channel_cadence"}
+        self.assertEqual(cs.todays_slots(old, empty, tue), [(None, "shorts")])
+
+    def test_schedule_json_fakt_cadence(self):
+        sched = cs.load_schedule()
+        fakt = sched["channel_cadence"]["fakt_60_seconds"]
+        self.assertEqual(fakt["shorts_per_week"], 2)
+        self.assertEqual(fakt["longform_per_week"], 0)
+        # Fakt days never overlap the global (Marathi Sense) build days: the Mac builds at most one video a day
+        glob = set(sched["cadence"]["shorts_days"]) | set(sched["cadence"]["longform_days"])
+        self.assertFalse(glob & set(fakt["shorts_days"]))
+        fakt_items = [i for i in sched["queue"] if i.get("channel") == "fakt_60_seconds" and i.get("enabled", True)]
+        self.assertGreaterEqual(len(fakt_items), 6)
+        for item in fakt_items:
+            self.assertEqual(cs.item_format(item), "shorts", item)
+
     def test_r2_account_id_normalization(self):
         from explainer import storage
         self.assertEqual(
