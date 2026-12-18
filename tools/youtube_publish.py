@@ -8,6 +8,7 @@ secrets/youtube/manage_token.json (never committed) and reuses client_secrets.js
   python tools/youtube_publish.py list [--match TEXT]  # id, visibility, AI flag, title
   python tools/youtube_publish.py publish ID [ID ...] --owner-approved
   python tools/youtube_publish.py plan [--out videos/publish-plan.json]   # match channel videos to briefs + gate
+  python tools/youtube_publish.py make-private ID [ID ...] --owner-approved   # e.g. a duplicate upload
   python tools/youtube_publish.py publish-seo --plan videos/publish-plan.json [--dry-run] [--owner-approved]
 
 `publish-seo` also rewrites title, full Marathi description (chapters or key points, series line, CTA,
@@ -93,6 +94,17 @@ def publish(ids: list[str]) -> None:
         new.update(privacyStatus="public", selfDeclaredMadeForKids=False, containsSyntheticMedia=True)
         s = yt.videos().update(part="status", body={"id": v["id"], "status": new}).execute()["status"]
         print(v["id"], "->", s.get("privacyStatus"), "AI:", s.get("containsSyntheticMedia"), v["snippet"]["title"])
+
+
+def make_private(ids: list[str]) -> None:
+    yt = service()
+    for v in yt.videos().list(part="status,snippet", id=",".join(ids)).execute()["items"]:
+        st = v["status"]
+        new = {k: st[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids",
+                                  "containsSyntheticMedia") if k in st}
+        new["privacyStatus"] = "private"
+        s = yt.videos().update(part="status", body={"id": v["id"], "status": new}).execute()["status"]
+        print(v["id"], "->", s.get("privacyStatus"), v["snippet"]["title"])
 
 
 def _norm(t: str) -> str:
@@ -189,6 +201,9 @@ def main(argv=None) -> None:
     pp = sub.add_parser("publish")
     pp.add_argument("ids", nargs="+")
     pp.add_argument("--owner-approved", action="store_true")
+    mp = sub.add_parser("make-private")
+    mp.add_argument("ids", nargs="+")
+    mp.add_argument("--owner-approved", action="store_true")
     pl = sub.add_parser("plan")
     pl.add_argument("--out", default=str(BASE / "videos" / "publish-plan.json"))
     ps = sub.add_parser("publish-seo")
@@ -201,6 +216,10 @@ def main(argv=None) -> None:
         print("Signed in. Token saved to", TOKEN)
     elif a.cmd == "list":
         list_videos(a.match)
+    elif a.cmd == "make-private":
+        if not a.owner_approved:
+            raise SystemExit("Refusing: pass --owner-approved only when the owner asked to change these videos.")
+        make_private(a.ids)
     elif a.cmd == "plan":
         make_plan(Path(a.out))
     elif a.cmd == "publish-seo":
