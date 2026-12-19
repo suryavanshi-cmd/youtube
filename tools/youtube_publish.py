@@ -172,18 +172,28 @@ def publish_seo(plan: Path, dry_run: bool) -> None:
     rows = [r for r in json.loads(plan.read_text(encoding="utf-8")) if not r["action"].startswith("skip")]
     yt = None if dry_run else service()
     for r in rows:
-        status, blocks = _gate(r["brief"])  # re-check: briefs may have changed since the plan
-        if status == "BLOCK":
-            print(r["video_id"], "SKIPPED, gate BLOCK:", "; ".join(blocks))
-            continue
-        meta = seo.metadata(briefs[r["brief"]])
+        if r.get("meta"):  # hand-written metadata for a video with no brief: text only, never a visibility change
+            meta = dict(r["meta"])
+        else:
+            status, blocks = _gate(r["brief"])  # re-check: briefs may have changed since the plan
+            if status == "BLOCK":
+                print(r["video_id"], "SKIPPED, gate BLOCK:", "; ".join(blocks))
+                continue
+            meta = seo.metadata(briefs[r["brief"]])
         if dry_run:
-            print(f"=== {r['video_id']} ({r['brief']}) -> public\n{meta['title']}\n\n{meta['description']}\n\ntags: {meta['tags']}\n")
+            print(f"=== {r['video_id']} ({r.get('brief')}) -> public\n{meta['title']}\n\n{meta['description']}\n\ntags: {meta['tags']}\n")
             continue
         v = yt.videos().list(part="status,snippet", id=r["video_id"]).execute()["items"][0]
+        meta.setdefault("title", v["snippet"]["title"])
+        meta.setdefault("categoryId", "27")
+        meta.setdefault("defaultLanguage", "mr")
+        meta.setdefault("defaultAudioLanguage", "mr")
         snippet = {k: meta[k] for k in ("title", "description", "tags", "categoryId", "defaultLanguage",
                                         "defaultAudioLanguage")}
         st = v["status"]
+        if r.get("meta") and st["privacyStatus"] != "public":
+            print(r["video_id"], "SKIPPED: hand-written metadata is only applied to videos that are already public")
+            continue
         new = {k: st[k] for k in ("license", "embeddable", "publicStatsViewable") if k in st}
         new.update(privacyStatus="public", selfDeclaredMadeForKids=False, containsSyntheticMedia=True)
         res = yt.videos().update(part="snippet,status", body={"id": r["video_id"], "snippet": snippet,
