@@ -16,7 +16,7 @@
   let canvas, ctx, layer, lctx, grain, hostLayer, hctx;
   let brief = null, theme = null, timing = null;
   let cur = null; // {index, scene, start, dur, total, state, tpl}
-  let CARTOON = false, ARCHIVE = false, INK = '#1D1D24', GT = 0; // style flags + global time (for line boil)
+  let CARTOON = false, ARCHIVE = false, EPIC = false, INK = '#1D1D24', GT = 0; // style flags + global time (for line boil)
   let paperTex = null; // archive style: paper fibre texture (built once, seeded)
   const BOIL = () => (ARCHIVE ? 12 : 8); // line boil per second (archive = on 2s at 24fps)
 
@@ -429,6 +429,7 @@
   }
   function background(c, gt, sceneIdx) {
     if (ARCHIVE) return archiveBackground(c, gt);
+    if (EPIC) { c.fillStyle = theme.bg; c.fillRect(0, 0, W, H); return; } // cinematic: template paints the whole frame
     c.fillStyle = theme.bg; c.fillRect(0, 0, W, H);
     if (CARTOON) {
       if (theme.grid) { c.fillStyle = rgba(INK, 0.06); for (let y = 30; y < H; y += 48) for (let x = 30; x < W; x += 48) c.fillRect(x, y, 3, 3); }
@@ -454,6 +455,7 @@
   }
   function chrome(c, gt) {
     if (ARCHIVE) return archiveChrome(c, gt);
+    if (EPIC) return;
     if (CARTOON) {
       const k = clamp(gt / (cur?.total || 1));
       c.fillStyle = rgba(INK, 0.08); c.fillRect(0, 0, W, 10);
@@ -754,7 +756,7 @@
       MX.W = W; MX.H = H;
       computeStages();
       theme = Object.assign({ bg: '#05070D', primary: '#00D4FF', accent: '#FF6B00', good: '#3DFFA2', text: '#F4F6FB', muted: '#7C8BA6', grid: true, style: 'neon', ink: '#1D1D24' }, b.theme || {});
-      ARCHIVE = theme.style === 'archive'; CARTOON = theme.style === 'cartoon' || ARCHIVE; INK = theme.ink;
+      EPIC = theme.style === 'epic'; ARCHIVE = theme.style === 'archive'; CARTOON = theme.style === 'cartoon' || ARCHIVE; INK = theme.ink;
       if (CARTOON) { theme.text = INK; if (!b.theme || !b.theme.muted) theme.muted = '#6B6F80'; }
       hostLayer = document.createElement('canvas'); hostLayer.width = W; hostLayer.height = H; hctx = hostLayer.getContext('2d');
       canvas = document.getElementById('stage'); canvas.width = W; canvas.height = H; ctx = canvas.getContext('2d');
@@ -852,11 +854,11 @@
         drawHost(hg, t, dur, h, cur.hostMode, cur.words, p);
       }
       // enter / exit transition on the whole layer
-      const kin = ARCHIVE ? prog(t, 0, 0.12, E.outCubic) : CARTOON ? prog(t, 0, 0.4, E.outBack) : prog(t, 0, 0.45, E.outExpo);
-      const kout = ARCHIVE ? 0 : prog(t, dur - (CARTOON ? 0.15 : 0.22), dur, E.inCubic);
-      const sc = (ARCHIVE ? lerp(1.045, 1, kin) : CARTOON ? lerp(0.92, 1, kin) : lerp(1.06, 1, kin)) * lerp(1, 0.97, kout);
+      const kin = EPIC ? 1 : ARCHIVE ? prog(t, 0, 0.12, E.outCubic) : CARTOON ? prog(t, 0, 0.4, E.outBack) : prog(t, 0, 0.45, E.outExpo);
+      const kout = (ARCHIVE || EPIC) ? 0 : prog(t, dur - (CARTOON ? 0.15 : 0.22), dur, E.inCubic);
+      const sc = EPIC ? 1 : (ARCHIVE ? lerp(1.045, 1, kin) : CARTOON ? lerp(0.92, 1, kin) : lerp(1.06, 1, kin)) * lerp(1, 0.97, kout);
       ctx.save();
-      ctx.globalAlpha = ARCHIVE ? 1 : clamp(CARTOON ? prog(t, 0, 0.2) : kin) * (1 - kout * 0.85);
+      ctx.globalAlpha = (ARCHIVE || EPIC) ? 1 : clamp(CARTOON ? prog(t, 0, 0.2) : kin) * (1 - kout * 0.85);
       // Jordan-style archive wipe / rope-down / center-split transitions
       const wipe = ARCHIVE && p.wipe ? String(p.wipe) : '';
       const kw = wipe ? prog(t, 0, 0.26, E.outCubic) : 1;
@@ -917,7 +919,7 @@
       ctx.drawImage(hostLayer, 0, 0); // host stays put across cuts (continuity)
       // light flash on cut
       const fl = 1 - prog(t, 0, 0.18, E.linear);
-      if (fl > 0 && index > 0 && !CARTOON) { ctx.fillStyle = rgba(theme.text, 0.10 * fl); ctx.fillRect(0, 0, W, H); }
+      if (fl > 0 && index > 0 && !CARTOON && !EPIC) { ctx.fillStyle = rgba(theme.text, 0.10 * fl); ctx.fillRect(0, 0, W, H); }
       chrome(ctx, gt);
       return true;
     },

@@ -198,6 +198,11 @@ T: dict[str, dict] = {
         "use": "High-contrast reference cheat-sheet card with SAVE badge engineered for Instagram Saves and DM Sends.",
         "params": {"title": "CHEAT SHEET", "badge": "SAVE 📌", "rows": [{"tag": "01", "title": "Tokens", "detail": "~0.75 words", "icon": "text"}]},
     },
+    "html:epic_story": {
+        "use": "Full-bleed cinematic 2D illustration shot (theme.style 'epic', 16:9): parallax, camera moves, rays, embers, dip transitions. Hanuman's leap to Lanka.",
+        "params": {"shot": "hook|shore|sage|grow|takeoff|ocean|mainaka|serpent|city|landing", "title": "...", "title_at": [0.3, 4.5], "sub": "...",
+                   "in": "cut|black|white", "out": "cut|black|white", "cam": {"z0": 1.0, "z1": 1.12, "x0": -30, "x1": 30, "y0": 0, "y1": 0}, "shake": 0},
+    },
     # ---------------------------------------------------- html, archive style (theme.style = "archive"; docs/styles/ARCHIVE_STYLE.md)
     "html:archive_type": {
         "use": "Archive kinetic type: words hard-snap in, marker circle/underline/strike on one word, handwritten note, blinking cursor. Hooks and punchlines.",

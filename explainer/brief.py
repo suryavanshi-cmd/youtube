@@ -77,7 +77,8 @@ NEW_BRIEF_CAMERA: dict = {"fill": True, "zoom": 1.08, "max_scale": 2.4, "host_sc
 
 
 class Theme(BaseModel):
-    style: Literal["neon", "cartoon", "archive"] = "neon"  # cartoon = white paper, ink outlines, hand-drawn wobble;
+    style: Literal["neon", "cartoon", "archive", "epic"] = "neon"  # cartoon = white paper, ink outlines, hand-drawn wobble;
+    # epic = full-bleed cinematic 2D illustration (template paints the frame, no chrome/transition; epic_story)
     # archive = paper/void canvases, 3 colours, 12fps boil, grain, hard cuts (docs/styles/ARCHIVE_STYLE.md)
     ink: str = "#1D1D24"  # outline / text colour in cartoon style
     bg: str = "#05070D"
