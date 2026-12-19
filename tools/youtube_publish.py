@@ -181,7 +181,7 @@ def publish_seo(plan: Path, dry_run: bool) -> None:
                 continue
             meta = seo.metadata(briefs[r["brief"]])
         if dry_run:
-            print(f"=== {r['video_id']} ({r.get('brief')}) -> public\n{meta['title']}\n\n{meta['description']}\n\ntags: {meta['tags']}\n")
+            print(f"=== {r['video_id']} ({r.get('brief')}) -> public\n{meta.get('title', '(keeps current title)')}\n\n{meta['description']}\n\ntags: {meta['tags']}\n")
             continue
         v = yt.videos().list(part="status,snippet", id=r["video_id"]).execute()["items"][0]
         meta.setdefault("title", v["snippet"]["title"])
