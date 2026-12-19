@@ -10,7 +10,9 @@ Sidecar `explainers/<id>/packaging.json` (optional; brief.json stays unchanged):
               "drawable": 2}}],                      # write 5, each check 0-2, score = sum (max 10)
    "titles": [{"text": "...", "angle": "curiosity|number|stakes|story|contrast"}],   # write 10, 2 per angle
    "thumbnails": [{"words": "≤4 words", "subject": "...", "emotion": "curiosity", "ctr_risk": "..."}],
-   "keyword": "exact search phrase from growth/data/keywords.md"}
+   "keyword": "exact search phrase from growth/data/keywords.md",
+   "click_test": [{"title": "...", "thumbnail": "...", "viewer": "12th student in Satara", "scores": {"clear": 2,
+                   "curious": 2, "honest": 2, "readable": 1, "for_them": 2}, "would_click": true}]}   # spec 007
 """
 from __future__ import annotations
 
@@ -18,6 +20,7 @@ import json
 from pathlib import Path
 
 HOOK_CHECKS = ("stop", "open_loop", "specific", "match", "drawable")
+CLICK_CHECKS = ("clear", "curious", "honest", "readable", "for_them")  # "would I click?" (spec 007, title-thumbnail-review)
 TITLE_ANGLES = ("curiosity", "number", "stakes", "story", "contrast")
 GREETINGS = ("नमस्कार", "नमस्ते", "मित्रांनो", "hello", "hi guys", "welcome", "आज आपण बघणार", "आज आपण पाहणार")
 TITLE_MAX = 60      # phone feed shows about 60 characters
@@ -89,7 +92,30 @@ def check(brief: dict, pkg: dict | None) -> dict:
             warns.append(f"thumbnail {i} repeats the title; say something different with the same promise")
         if not t.get("emotion"):
             warns.append(f"thumbnail {i}: name the one emotion it must trigger")
+    warns += click_warnings(title, pkg.get("click_test") or [], ok)
     return {"status": "WARN" if warns else "PASS", "warn": warns, "pass": ok}
+
+
+def click_score(row: dict) -> int:
+    c = row.get("scores") or {}
+    return sum(max(0, min(2, int(c.get(k, 0)))) for k in CLICK_CHECKS)
+
+
+def click_warnings(title: str, rows: list[dict], ok: list[str]) -> list[str]:
+    """Title + thumbnail pairs scored as a real viewer would see them on a phone (0-2 per check, max 10)."""
+    if not rows:  # optional: spec 004 packaging passes without it; the title-thumbnail-review skill adds it
+        return []
+    w = []
+    best = max(rows, key=click_score)
+    if click_score(best) < 7:
+        w.append(f"best title+thumbnail scores {click_score(best)}/10 on 'would I click' (< 7)")
+    else:
+        ok.append(f"would-click {click_score(best)}/10")
+    if int((best.get("scores") or {}).get("honest", 0)) < 2:
+        w.append("the best-clicking pair over-promises (honest < 2): the video must deliver what the title says")
+    if _strip_tags(best.get("title", "")) and _strip_tags(best.get("title", "")) != title:
+        w.append("brief title is not the best-scoring click_test title")
+    return w
 
 
 def check_dir(brief_dir: str | Path) -> dict:

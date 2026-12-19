@@ -19,6 +19,12 @@
   keywords --seed S [--seed S]    real search phrases from YouTube suggestions (Mac)
   package <brief_dir>             hook / title / thumbnail checks (WARN only), reads packaging.json
   poll <youtube_id> --option A --option B   count next-part votes in comments (Mac, read-only)
+  pacing <brief_dir>              hook by 3 s, a new scene/question at least every 40 s (spec 007)
+  funnel <brief_dir> | --map      series "next part" + playlist, Shorts -> full lesson links (spec 007)
+  repeats [--scope queue|all]     near-repeat pairs across both channels + channel-lane overlap (spec 007)
+  cadence                         weekly rhythm per channel, missed weeks, slots due, queue buffer (spec 007)
+  comments <youtube_id>           fetch + sort comments to answer (Mac, read-only; replies are drafts) (spec 007)
+  sharekit <brief_dir> [--url U]  ready-to-paste WhatsApp / Instagram / college-group messages (spec 007)
 """
 from __future__ import annotations
 
@@ -28,7 +34,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from . import economics, ledger, outliers, packaging, policy, review, topics
+from . import cadence, economics, funnel, ledger, outliers, overlap, packaging, pacing, policy, review, sharekit, topics
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -118,6 +124,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("package").add_argument("brief_dir")
     pl = sub.add_parser("poll"); pl.add_argument("youtube_id"); pl.add_argument("--option", action="append", required=True)
     pl.add_argument("--channel", default="marathi_sense")
+    sub.add_parser("pacing").add_argument("brief_dir")
+    fn = sub.add_parser("funnel"); fn.add_argument("brief_dir", nargs="?"); fn.add_argument("--map", action="store_true")
+    sub.add_parser("repeats").add_argument("--scope", choices=["queue", "all"], default="queue")
+    sub.add_parser("cadence")
+    cm = sub.add_parser("comments"); cm.add_argument("youtube_id"); cm.add_argument("--channel", default="marathi_sense")
+    sk = sub.add_parser("sharekit"); sk.add_argument("brief_dir"); sk.add_argument("--url")
     a = ap.parse_args(argv)
 
     if a.cmd == "report":
@@ -182,6 +194,24 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "poll":
         from . import poll
         _p(poll.run(a.channel, a.youtube_id, a.option))
+    elif a.cmd == "pacing":
+        _p(pacing.check_dir(a.brief_dir, root=ROOT))
+    elif a.cmd == "funnel":
+        if a.map or not a.brief_dir:
+            _p(funnel.map_all(ROOT))
+        else:
+            _p(funnel.check_dir(a.brief_dir))
+    elif a.cmd == "repeats":
+        res = overlap.report(ROOT, a.scope)
+        _p(res)
+        return 2 if res["status"] == "BLOCK" else 0
+    elif a.cmd == "cadence":
+        _p(cadence.report(ROOT))
+    elif a.cmd == "comments":
+        from . import comments
+        _p(comments.run(a.channel, a.youtube_id))
+    elif a.cmd == "sharekit":
+        _p(sharekit.write_dir(a.brief_dir, a.url))
     return 0
 
 
