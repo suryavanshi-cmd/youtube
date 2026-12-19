@@ -1,0 +1,58 @@
+[
+  {
+    "video_id": "AiYZtFTULmQ",
+    "title": "",
+    "privacy": "public",
+    "brief": null,
+    "action": "publish",
+    "meta": {
+      "description": "ChatGPT सारख्या AI ला एकाच वेळी लाखो प्रश्न येतात, तरी उत्तर लगेच कसं येतं? या भागात AI चं \"इंजिन\" म्हणजे Inference Engine आतून बघूया, सोप्या मराठीत.\n\n📌 या व्हिडिओत:\n• Prefill विरुद्ध Decode: AI एका वेळी एकच token का लिहितो?\n• Memory-bound: 7B मॉडेल = 14 GB, H100 वर कमाल ~239 token/s (साधं गणित, benchmark नाही)\n• KV Cache: प्रत्येक token साठी ~0.5 MB, 4096 tokens साठी ~2 GB\n• Batching आणि Continuous Batching (Orca, 2022)\n• PagedAttention: vLLM (UC Berkeley, 2023) ने KV memory ची नासाडी 60–80% वरून 4% च्या खाली आणली\n• vLLM पेपरनुसार तितक्याच latency मध्ये 2–4× जास्त throughput\n• SGLang, TensorRT-LLM, llama.cpp / Ollama: सगळ्यांमागे याच युक्त्या\n• TTFT, tokens/sec आणि throughput म्हणजे काय\n\n📚 मालिका: शून्य ते AI — ० आणि १ पासून AI पर्यंत, सोप्या मराठीत. सगळे भाग क्रमाने: प्लेलिस्ट \"शून्य ते AI — सगळे भाग\". मागचा भाग: Quantization • पुढचा भाग: Diffusion (noise पासून चित्र).\n\n👉 पुढचा भाग चुकवायचा नसेल तर Subscribe करा 🔔, आवडलं तर Like करा, आणि ज्याला हे समजायला हवं त्या मित्राला Share करा!\n\nℹ️ या व्हिडिओतला आवाज AI (text-to-speech) आहे आणि सगळी चित्रं code ने बनवली आहेत.\n\n🔗 स्रोत (Sources):\nhttps://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/\nhttps://www.nvidia.com/en-us/data-center/h100/\nhttps://www.usenix.org/conference/osdi22/presentation/yu\nhttps://vllm.ai/blog/2023-06-20-vllm\nhttps://arxiv.org/abs/2309.06180\nhttps://arxiv.org/abs/2312.07104\nhttps://github.com/NVIDIA/TensorRT-LLM\nhttps://github.com/ggml-org/llama.cpp\nhttps://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html\n\n#मराठी #Marathi #MarathiSense #शून्यतेAI #vLLM #KVCache #AIinMarathi #Shorts",
+      "tags": [
+        "मराठी",
+        "Marathi",
+        "शून्य ते AI",
+        "Zero to AI Marathi",
+        "inference engine",
+        "vLLM",
+        "KV cache",
+        "PagedAttention",
+        "batching",
+        "LLM inference",
+        "ChatGPT कसा चालतो",
+        "GPU",
+        "AI in Marathi",
+        "सोप्या मराठीत",
+        "Marathi Sense",
+        "technology in Marathi",
+        "मराठी माहिती"
+      ]
+    }
+  },
+  {
+    "video_id": "Jc8L29FpR0k",
+    "title": "",
+    "privacy": "public",
+    "brief": null,
+    "action": "publish",
+    "meta": {
+      "description": "फक्त ० आणि १ पासून AI कसं तयार झालं? एका मिनिटात संपूर्ण प्रवास, सोप्या मराठीत: transistor ते आजचे AI Agents.\n\n📌 या व्हिडिओत:\n• ० आणि १, 8 bits = 1 byte\n• Logic gates बेरीज कशी करतात (0101 + 0011 = 1000)\n• CPU, RAM आणि GPU\n• मजकूर, फोटो, आवाज → आकडे\n• Machine Learning: data → learning → prediction\n• Neural network: forward pass आणि backpropagation\n• Transformer: tokens → attention → prediction\n• Multimodal AI, AI Agents आणि Physical AI\n\n📚 हा शून्य ते AI मालिकेचा trailer आहे. प्रत्येक टप्पा पुढच्या भागांत सविस्तर: प्लेलिस्ट \"शून्य ते AI — सगळे भाग\".\n\n👉 पुढचा भाग चुकवायचा नसेल तर Subscribe करा 🔔, आवडलं तर Like करा, आणि ज्याला हे समजायला हवं त्या मित्राला Share करा!\n\nℹ️ या व्हिडिओतला आवाज AI (text-to-speech) आहे आणि सगळी चित्रं code ने बनवली आहेत.\n\n🔗 स्रोत (Sources):\nhttps://en.wikipedia.org/wiki/Transistor\nhttps://en.wikipedia.org/wiki/Adder_(electronics)\nhttps://en.wikipedia.org/wiki/Backpropagation\nhttps://arxiv.org/abs/1706.03762\n\n#मराठी #Marathi #MarathiSense #शून्यतेAI #AI #MachineLearning #AIinMarathi #Shorts",
+      "tags": [
+        "मराठी",
+        "Marathi",
+        "शून्य ते AI",
+        "Zero to AI Marathi",
+        "AI",
+        "कृत्रिम बुद्धिमत्ता",
+        "Machine Learning",
+        "Neural Network",
+        "Transformers",
+        "AI Agents",
+        "AI in Marathi",
+        "सोप्या मराठीत",
+        "Marathi Sense",
+        "technology in Marathi",
+        "मराठी माहिती"
+      ]
+    }
+  }
+]
