@@ -1,4 +1,4 @@
-const STORAGE_KEY = "yt_studio_architecture_v2";
+const STORAGE_KEY = "yt_studio_architecture_v3";
 
 function deepClone(obj) {
   return JSON.parse(JSON.stringify(obj));

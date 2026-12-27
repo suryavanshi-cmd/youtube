@@ -1,6 +1,7 @@
 """SQLite store (WAL) for the library, uploads, approvals and cached YouTube stats."""
 from __future__ import annotations
 
+import atexit
 import json
 import sqlite3
 import threading
@@ -43,6 +44,8 @@ def conn(path: Path | None = None) -> sqlite3.Connection:
     global _conn
     with _lock:
         if _conn is None or path is not None:
+            if _conn is not None:
+                _conn.close()
             p = path or config.DB_PATH
             p.parent.mkdir(parents=True, exist_ok=True)
             c = sqlite3.connect(str(p), check_same_thread=False, isolation_level=None)
@@ -52,6 +55,18 @@ def conn(path: Path | None = None) -> sqlite3.Connection:
             c.executescript(SCHEMA)
             _conn = c
         return _conn
+
+
+def close() -> None:
+    """Close the module-level SQLite connection if open."""
+    global _conn
+    with _lock:
+        if _conn is not None:
+            _conn.close()
+            _conn = None
+
+
+atexit.register(close)
 
 
 def q(sql: str, args: tuple = ()) -> list[dict]:

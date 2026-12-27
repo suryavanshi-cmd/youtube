@@ -16,15 +16,28 @@ BLENDER = PKG / "blender"
 def load_env(root: Path | None = None) -> None:
     """Load local .env without overriding explicit environment variables.
 
+    Uses python-dotenv when installed, with a stdlib KEY=VALUE fallback for minimal CI.
     An unreadable .env (permissions, sandbox) is skipped: keys can still come from the environment.
     """
     env_file = (root or ROOT) / ".env"
     try:
         if not env_file.is_file():
             return
-        from dotenv import load_dotenv
-        load_dotenv(env_file, override=False)
-    except (ImportError, OSError):
+        try:
+            from dotenv import load_dotenv
+            load_dotenv(env_file, override=False)
+            return
+        except ImportError:
+            pass
+        for raw in env_file.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            key = k.strip().removeprefix("export ").strip()
+            if key:
+                os.environ.setdefault(key, v.strip().strip('"').strip("'"))
+    except OSError:
         pass
 
 

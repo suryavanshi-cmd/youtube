@@ -331,6 +331,10 @@ def _rate_to_pace(rate: str) -> float:
     return round(min(2.0, max(0.5, 1 + int(m.group(1)) / 100)), 2) if m else 1.0
 
 
+def _sanitize_url(url: str) -> str:
+    return re.sub(r"([?&](?:key|api_key)=)[^&\s]+", r"\1REDACTED", url, flags=re.IGNORECASE)
+
+
 def _post_json(url: str, body: dict, headers: dict) -> dict:
     req = urllib.request.Request(url, data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
                                  headers={"Content-Type": "application/json", **headers})
@@ -338,7 +342,7 @@ def _post_json(url: str, body: dict, headers: dict) -> dict:
         with urllib.request.urlopen(req, timeout=120) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f"{url} -> HTTP {e.code}: {e.read()[:400].decode('utf-8', 'replace')}") from e
+        raise RuntimeError(f"{_sanitize_url(url)} -> HTTP {e.code}: {e.read()[:400].decode('utf-8', 'replace')}") from e
 
 
 # ------------------------------------------------------------------ providers
@@ -459,7 +463,22 @@ def google(text: str, v, wav: Path, lang: str = "mr-IN") -> list[dict]:
                 "speakingRate": _rate_to_pace(v.rate),
             },
         }
-        data = _post_json(url, body, headers)
+        try:
+            data = _post_json(url, body, headers)
+        except RuntimeError as e:
+            if key and idx == 0 and any(tok in str(e) for tok in ("HTTP 403", "ACCESS_DENIED", "API_KEY_INVALID", "SERVICE_DISABLED")):
+                adc = _gcloud_adc_auth(getattr(v, "project", None))
+                if not adc:
+                    raise
+                tok, proj = adc
+                url = "https://texttospeech.googleapis.com/v1/text:synthesize"
+                headers = {"Authorization": f"Bearer {tok}"}
+                if proj:
+                    headers["x-goog-user-project"] = proj
+                key = ""
+                data = _post_json(url, body, headers)
+            else:
+                raise
         raw = wav.with_suffix(f".src{idx}.wav")
         raw.write_bytes(base64.b64decode(data["audioContent"]))
         part = wav.with_suffix(f".part{idx}.wav") if len(chunks) > 1 else wav

@@ -530,11 +530,14 @@ class ExplainerTests(unittest.TestCase):
             ass_r = captions.build(B.Brief.model_validate(b_right), tm, root / "wide_r.ass").read_text(encoding="utf-8")
             self.assertIn(",2,120,460,72,1\n", ass_r)
 
+            import importlib.util
+            has_playwright = importlib.util.find_spec("playwright") is not None
             bj = json.loads(b.model_dump_json())
-            for idx in (1, 2, 4, 8):
-                still_path = html_engine.still(bj, tm, idx, 1.5, root / f"wide_{idx}.png")
-                with Image.open(still_path) as im:
-                    self.assertEqual(im.size, (1920, 1080))
+            if has_playwright:
+                for idx in (1, 2, 4, 8):
+                    still_path = html_engine.still(bj, tm, idx, 1.5, root / f"wide_{idx}.png")
+                    with Image.open(still_path) as im:
+                        self.assertEqual(im.size, (1920, 1080))
 
             # Blender still must honor brief format instead of hardcoded 1080x1920
             recorded = {}
@@ -550,7 +553,7 @@ class ExplainerTests(unittest.TestCase):
 
             # Full offline 16:9 end-to-end assemble + QA (with 2 short scenes rendered cleanly)
             ff = ffmpeg_bin()
-            if shutil.which(ff) or Path(ff).is_file():
+            if has_playwright and (shutil.which(ff) or Path(ff).is_file()):
                 vo_src = root / "vo.wav"
                 subprocess.run([ff, "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
                                 "-i", "sine=frequency=440:duration=1.2", "-ac", "1", "-ar", "48000", str(vo_src)], check=True)
@@ -703,6 +706,24 @@ class ExplainerTests(unittest.TestCase):
                     self.assertNotIn("Authorization", headers)
                     self.assertLessEqual(len(body["input"]["text"]), 1200)
                     self.assertEqual(body["voice"]["languageCode"], "mr-IN")
+
+            # Verify HTTP 403 from blocked API key falls back cleanly to gcloud ADC Bearer auth
+            calls.clear()
+            def _post_403_then_ok(url, body, headers=None):
+                calls.append((url, dict(headers or {})))
+                if "?key=" in url:
+                    raise RuntimeError(f"{tts._sanitize_url(url)} -> HTTP 403: PERMISSION_DENIED")
+                return {"audioContent": wav_b64}
+
+            env_fb = {"GOOGLE_TTS_API_KEY": "AIza-blocked", "GOOGLE_TTS_ACCESS_TOKEN": "ya29.adc-fallback", "GOOGLE_TTS_PROJECT": "p1"}
+            with mock.patch.dict(os.environ, env_fb, clear=True), \
+                 mock.patch.object(tts, "_post_json", side_effect=_post_403_then_ok):
+                tts.google("चाचणी fallback.", v_mr, Path(td) / "fb.wav", lang="mr-IN")
+                self.assertEqual(len(calls), 2)
+                self.assertEqual(tts._sanitize_url(calls[0][0]), "https://texttospeech.googleapis.com/v1/text:synthesize?key=REDACTED")
+                self.assertEqual(calls[1][0], "https://texttospeech.googleapis.com/v1/text:synthesize")
+                self.assertEqual(calls[1][1].get("Authorization"), "Bearer ya29.adc-fallback")
+                self.assertEqual(calls[1][1].get("x-goog-user-project"), "p1")
 
         with mock.patch.dict(os.environ, {"MX_VOICE_PROVIDER": "google"}, clear=False):
             os.environ.pop("MX_VOICE", None)

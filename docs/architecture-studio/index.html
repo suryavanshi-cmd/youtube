@@ -10,11 +10,11 @@
   <header class="app-header">
     <div class="header-main">
       <div class="brand-block">
-        <span class="badge-pill badge-v2">Architecture Studio v2</span>
+        <span class="badge-pill badge-v2">Architecture Studio v3</span>
         <h1>YouTube &amp; Instagram Automation — Unified System &amp; Optimized Algorithms</h1>
         <p class="subtitle">
-          Synthesizes <code>origin/main</code> (Marathi Explainer Factory &amp; <code>.claude/</code>) +
-          <code>origin/claude/agents-structure</code> (10-Agent Gated SQLite Studio) + Colab GPU/TPU &amp; YT/IG UX.
+          Synthesizes <code>main</code> (Explainer Factory, <code>dashboard/</code> Mac Mini Studio, Cloud Scheduler, Archive/Studio Styles) +
+          <code>agents/</code> FSM + Colab GPU/TPU &amp; YT/IG UX.
         </p>
       </div>
       <div class="header-actions">
@@ -33,7 +33,7 @@
         <button type="button" role="tab" id="tab-algos" aria-selected="false">2. Core &amp; Optimized Algos</button>
         <button type="button" role="tab" id="tab-compute" aria-selected="false">3. Colab GPU / TPU &amp; Subscriptions</button>
         <button type="button" role="tab" id="tab-ux" aria-selected="false">4. YouTube &amp; Instagram UX + Algos</button>
-        <button type="button" role="tab" id="tab-channels" aria-selected="false">5. 10-Channel Matrix</button>
+        <button type="button" role="tab" id="tab-channels" aria-selected="false">5. 11-Channel Matrix</button>
         <button type="button" role="tab" id="tab-suggest" aria-selected="false">6. Update &amp; Suggest Changes</button>
       </div>
     </div>
@@ -168,13 +168,13 @@
       </div>
     </section>
 
-    <!-- TAB 5: 10-CHANNEL MATRIX -->
+    <!-- TAB 5: 11-CHANNEL MATRIX -->
     <section role="tabpanel" aria-labelledby="tab-channels" hidden="until-found">
       <div class="panel-inner">
         <div class="section-head">
           <div>
-            <h2>Multi-Brand Studio Portfolio (<code>config/channels.json</code>)</h2>
-            <p>All 10 channels are strictly isolated by OAuth prefix, daily cap (1/day/platform), and global cap (5/day IST). Currently all disabled by default.</p>
+            <h2>Multi-Brand Studio Portfolio (<code>factory/channels.json</code>)</h2>
+            <p>All 11 channels are strictly isolated by OAuth token path/prefix and daily cap (`daily_limit: 5`). Currently disabled by default (private drafts only until enabled).</p>
           </div>
         </div>
         <div class="table-wrap card">
@@ -337,6 +337,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="architecture-data.js"></script>
-  <script src="app.js" type="module"></script>
+  <script src="app.js"></script>
 </body>
 </html>
