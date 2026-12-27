@@ -284,6 +284,50 @@ class CloudSchedulerTests(unittest.TestCase):
             "0123456789abcdef0123456789abcdef",
         )
 
+    def test_voice_provider_override_clears_incompatible_default_voice_and_private_only(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            bid = "demo-edge"
+            (root / "explainers" / bid).mkdir(parents=True)
+            (root / "explainers" / bid / "brief.json").write_text("{}", encoding="utf-8")
+            (root / "build" / bid / "qa").mkdir(parents=True)
+            (root / "build" / bid / "qa" / "report.json").write_text(json.dumps({"ok": True}), encoding="utf-8")
+            (root / "videos").mkdir()
+            (root / "videos" / f"{bid}.mp4").write_bytes(b"m")
+            (root / "videos" / f"{bid}.json").write_text(json.dumps({"file": f"videos/{bid}.mp4", "title": "T"}), encoding="utf-8")
+            seen_envs = []
+            calls = []
+            def _fake_run(cmd, *, env=None):
+                calls.append(cmd)
+                seen_envs.append(dict(env or {}))
+                res = mock.MagicMock()
+                res.stdout = "Upload accepted: https://www.youtube.com/watch?v=AbCdEf12345\n" if any("upload.py" in str(c) for c in cmd) else "OK\n"
+                return res
+            sched = {
+                "default_voice_provider": "google",
+                "default_voice": "mr-IN-Chirp3-HD-Charon",
+                "queue": [],
+                "publish": {"mode": "scheduled_public"},
+            }
+            with mock.patch.object(cs, "ROOT", root), \
+                 mock.patch.object(cs, "_run_cmd", side_effect=_fake_run), \
+                 mock.patch.object(cs, "run_policy_gate", return_value={"status": "PASS", "block": []}), \
+                 mock.patch.object(cs.storage, "r2_ready", return_value=(False, ["R2"])), \
+                 mock.patch.dict(os.environ, {"YOUTUBE_TOKEN_JSON": "{}", "MX_VOICE": "mr-IN-Chirp3-HD-Charon"}, clear=False):
+                entry = cs.run_item(
+                    {"id": bid, "brief": f"explainers/{bid}"},
+                    schedule=sched,
+                    ledger={"entries": []},
+                    ledger_path=root / "ledger.json",
+                    voice_provider_override="edge",
+                    private_only=True,
+                )
+            self.assertEqual(seen_envs[0].get("MX_VOICE_PROVIDER"), "edge")
+            self.assertNotIn("MX_VOICE", seen_envs[0])
+            up = next(c for c in calls if any("upload.py" in str(x) for x in c))
+            self.assertNotIn("--publish-at", up)
+            self.assertEqual(entry["status"], "uploaded_private")
+
 
 if __name__ == "__main__":
     unittest.main()

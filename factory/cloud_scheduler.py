@@ -286,6 +286,7 @@ def run_item(
     skip_youtube: bool = False,
     voice_provider_override: str | None = None,
     voice_override: str | None = None,
+    private_only: bool = False,
 ) -> dict[str, Any]:
     """Execute full cloud pipeline for one scheduled item and record to ledger."""
     bid = str(item["id"])
@@ -295,7 +296,14 @@ def run_item(
 
     env = dict(os.environ)
     v_prov = voice_provider_override or item.get("voice_provider") or schedule.get("default_voice_provider")
-    v_name = voice_override or item.get("voice") or schedule.get("default_voice")
+    if voice_provider_override and not voice_override:
+        # Provider was overridden without an explicit voice: clear MX_VOICE so explainer.brief
+        # picks a provider-compatible default (e.g. mr-IN-ManoharNeural for edge) instead of
+        # forwarding schedule.default_voice (e.g. mr-IN-Chirp3-HD-Charon) to an incompatible TTS.
+        v_name = None
+        env.pop("MX_VOICE", None)
+    else:
+        v_name = voice_override or item.get("voice") or schedule.get("default_voice")
     if v_prov:
         env["MX_VOICE_PROVIDER"] = str(v_prov)
     if v_name:
@@ -387,7 +395,10 @@ def run_item(
         entry["youtube_deferred"] = True
     elif not skip_youtube and has_yt_token:
         gate = run_policy_gate(brief_dir, ledger)
-        plan = publish_plan(schedule, gate, env.get("MX_VOICE_PROVIDER", ""))
+        if private_only:
+            plan = {"mode": "private", "publish_at": None, "reason": "private_only override"}
+        else:
+            plan = publish_plan(schedule, gate, env.get("MX_VOICE_PROVIDER", ""))
         entry["gate"] = gate.get("status")
         if gate.get("block"):
             entry["gate_block"] = gate["block"][:5]
@@ -443,6 +454,7 @@ def main(argv: list[str] | None = None) -> None:
     rn.add_argument("--skip-youtube", action="store_true")
     rn.add_argument("--voice-provider", default=None, choices=["google", "sarvam", "edge", "none"])
     rn.add_argument("--voice", default=None)
+    rn.add_argument("--private-only", action="store_true", help="Upload as private draft only (override publish.mode)")
 
     ad = sub.add_parser("add")
     ad.add_argument("id")
@@ -519,6 +531,7 @@ def main(argv: list[str] | None = None) -> None:
         skip_youtube=a.skip_youtube,
         voice_provider_override=a.voice_provider,
         voice_override=a.voice,
+        private_only=a.private_only,
     )
     print(json.dumps(res, ensure_ascii=False, indent=2))
 

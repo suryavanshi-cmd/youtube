@@ -35,6 +35,11 @@ on:
         required: false
         type: boolean
         default: false
+      private_only:
+        description: Force private draft upload (override schedule.json publish.mode)
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -139,6 +144,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           SKIP_R2: ${{ inputs.skip_r2 }}
           SKIP_YOUTUBE: ${{ inputs.skip_youtube }}
+          PRIVATE_ONLY: ${{ inputs.private_only }}
         run: |
           set -euo pipefail
           args=(run)
@@ -147,6 +153,7 @@ jobs:
           if [[ "$DRY_RUN" == "true" ]]; then args+=(--dry-run); fi
           if [[ "$SKIP_R2" == "true" ]]; then args+=(--skip-r2); fi
           if [[ "$SKIP_YOUTUBE" == "true" ]]; then args+=(--skip-youtube); fi
+          if [[ "$PRIVATE_ONLY" == "true" ]]; then args+=(--private-only); fi
           python -m factory.cloud_scheduler "${args[@]}"
 
       - name: Upload build artifacts for review
