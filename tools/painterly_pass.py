@@ -10,18 +10,25 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--wings", action="store_true", help="Render Dusk Wings in portrait")
     parser.add_argument("--portrait", action="store_true")
     parser.add_argument("--final", action="store_true", help="1080p with two exposure samples")
-    parser.add_argument("--output", type=Path, default=ROOT / "build/painterly-pass.mp4")
+    parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
     width, height = (1920, 1080) if args.final else (640, 360)
-    if args.portrait:
+    template = "dusk_wings" if args.wings else "painterly_pass"
+    params = {"seed": 45, "haze": .002, "grain": .022} if args.wings else {"seed": 17}
+    if args.output is None:
+        args.output = ROOT / "build" / (template.replace("_", "-") + ".mp4")
+    if args.wings and not args.final:
+        width, height = 768, 432
+    if args.portrait or args.wings:
         width, height = height, width
     rate = 48 if args.final else 24
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "shot.json"
-        job = dict(scene={"template": "painterly_pass", "params": {"seed": 17}},
+        job = dict(scene={"template": template, "params": params},
                    width=width, height=height, frames=5*rate, fps=rate, out=directory,
                    samples=32 if args.final else 8, stride=1 if args.final else 2)
         path.write_text(json.dumps(job))
