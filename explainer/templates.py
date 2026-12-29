@@ -251,6 +251,10 @@ T: dict[str, dict] = {
         "params": {"text": "AI", "sub": "optional Latin"},
     },
     # ------------------------------------------- blender, studio style (realistic objects; docs/styles/STUDIO_STYLE.md)
+    "blender:painterly_pass": {
+        "use": "Painterly mountain pass, traveler reaction and slow camera move. Allow 5 seconds.",
+        "params": {"seed": 17, "haze": 0.005, "grain": 0.035, "shutter": 0.5},
+    },
     "blender:studio_gate": {
         "use": "Realistic PCB: toggle switches -> logic chip -> real glass bulb; steps through the truth table. NOT/AND/OR/XOR or a half adder (SUM + CARRY bulbs).",
         "params": {"gate": "AND", "rows": [[0, 0], [0, 1], [1, 0], [1, 1]], "hold": 1.0},
