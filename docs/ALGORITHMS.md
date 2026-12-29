@@ -177,3 +177,11 @@ travels on a smoothstep curve over the scene duration. A tanh head turn centers 
 box starts behind the character. Grain overlays the shared glare pass with a fixed,
 seeded monochrome field. The standalone final preset averages pairs of 48 Hz samples
 before delivering 24 fps. See [the shot guide](styles/PAINTERLY_PASS.md).
+
+### Dusk Wings
+Run `MX_BLENDER_ENGINE=cycles python3 tools/painterly_pass.py --wings` for a silent
+432×768 portrait at `build/dusk-wings.mp4`. The five-second shot uses the mountain
+pass geometry. A tapered lateral crossing and rising sine path drive a butterfly
+and its moving point light. Each trailing spark samples an earlier position.
+Mirrored wing rotations and the head turn are functions of time. Both template
+sources participate in the render cache key. The timing assumes a five-second scene.

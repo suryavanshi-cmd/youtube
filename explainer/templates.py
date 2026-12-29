@@ -251,6 +251,10 @@ T: dict[str, dict] = {
         "params": {"text": "AI", "sub": "optional Latin"},
     },
     # ------------------------------------------- blender, studio style (realistic objects; docs/styles/STUDIO_STYLE.md)
+    "blender:dusk_wings": {
+        "use": "Five-second twilight portrait. A traveler follows a luminous butterfly.",
+        "params": {"seed": 45, "haze": 0.002, "grain": 0.022},
+    },
     "blender:painterly_pass": {
         "use": "Painterly mountain pass, traveler reaction and slow camera move. Allow 5 seconds.",
         "params": {"seed": 17, "haze": 0.005, "grain": 0.035, "shutter": 0.5},
