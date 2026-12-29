@@ -169,3 +169,11 @@ suggestions; phrase score = Σ(10 − rank) over queries, plus how many distinct
 - Cache: `scene_key` = sha256(job without `out` + template, lib, render_scene sources); `NN.key` holds "key size".
   `--draft` renders at scale 0.5 (`MX_MANIM_SCALE` overrides) and upscales.
 
+## Painterly pass
+`blender:painterly_pass` uses fixed-depth painted planes for distant hills and clouds,
+3D curves and meshes for the traveler and scarf, and seeded meadow strokes. The camera
+travels on a smoothstep curve over the scene duration. A tanh head turn centers on
+2.1 seconds. Absolute-time sine waves drive hair, scarf and drifting pollen. A scattering
+box starts behind the character. Grain overlays the shared glare pass with a fixed,
+seeded monochrome field. The standalone final preset averages pairs of 48 Hz samples
+before delivering 24 fps. See [the shot guide](styles/PAINTERLY_PASS.md).
