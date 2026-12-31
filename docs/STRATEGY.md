@@ -49,12 +49,12 @@ Shorts can run up to 3 minutes; keep the first version of a topic ≤ 60 s and m
 - Safe zones: headline top (~y 180–300), visuals y 440–1380, nothing important bottom 330 px / right 150 px.
 - Presenter: `corner` for dense diagrams, `half` for talk-heavy explaining, `full` for intro/outro.
 
-## 6. Retention tactics
-- Progress bar + scene counter (built into the runtime) — viewers see how far they are.
-- Something moves in the first 0.3 s of every scene (pop-in transition) and every ~1.5 s after.
-- Karaoke captions: viewers read along with sound off.
-- Open loops: hook asks a question that the recap answers.
-- Music ducks under voice; risers/pops land on cuts.
+## 6. Retention tactics (Fast, Hooked, "Next-Next-Next" Momentum)
+- **Zero slow openings (0–2.5 s):** Hit with a shocking verified fact, contradiction, or high-stakes question immediately; set `voice_override: {"rate": "+12%"}` and `theme.fx: {"enabled": true, "three": true, "hook_punch": true}`.
+- **Fast cut rhythm (3.0–5.5 s/scene on Shorts):** Use tight breathing pauses (`lead: 0.08`, `tail: 0.18`) and energetic voice pace (`rate: "+8%"` to `"+10%"`, `mr-IN-Chirp3-HD-Orus` for high-energy Shorts) so there is zero dead air between cuts.
+- **Micro-hooks every 2nd scene ("next, next, next"):** Never close a scene flatly—bridge into the next second with a forward curiosity loop (*"पण थांबा — खरी गडबड आता सुरू होते…"*, *"पुढचा आकडा बघून थक्क व्हाल!"*, *"यामागचं खरं कारण पुढच्या सेकंदात बघा!"*).
+- **Visual & audio magnetism every 1.0–1.5 s:** Visible motion in the first `0.25 s`, `params.cam` zoom/pan keyframes, word-synced `cues` with micro-SFX (`pop`, `tick`, `whoosh`, `ding`, `buzz`), progress bar + scene counter, and karaoke captions.
+- **Seamless loop payoff:** Final line connects straight back into Scene 1's opening words, driving >100% average percentage viewed while staying 100% factual and source-backed.
 
 ## 7. Accuracy and trust
 - Every number/date/name → `research.md` with an https source; ≥ 2 sources for surprising numbers.

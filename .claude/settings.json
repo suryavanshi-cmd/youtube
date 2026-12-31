@@ -12,10 +12,6 @@
       "Bash(git diff *)",
       "Bash(git log *)"
     ],
-    "ask": [
-      "Bash(python upload.py *)",
-      "Bash(git push *)"
-    ],
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)",
@@ -26,6 +22,10 @@
       "Bash(git push -f *)",
       "Read(./.venv/**)",
       "Read(./**/__pycache__/**)"
+    ],
+    "ask": [
+      "Bash(python upload.py *)",
+      "Bash(git push *)"
     ]
   },
   "hooks": {
@@ -61,5 +61,8 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "just-add-z@just-add-z": true
   }
 }

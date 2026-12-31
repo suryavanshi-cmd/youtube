@@ -23,8 +23,9 @@ Write/update `explainers/<id>/brief.json` (create with `python -m explainer new 
   `name` (English, short), `seconds` (3–8), `voiceover` (clean display captions: Marathi + Latin tech/digits like `CPU`, `RTX 5090`),
   `spoken_voiceover` (100% phonetic Marathi Devanagari for TTS: `सीपीयू`, `जीपीयू`, `दोन हजार सव्वीस`, `टक्के`),
   `ost` (2–5 word headline, may use English terms; use Devanagari `५` in Kalam font).
-- **Scene 1 Hook (≤ 3.0s):** Open mid-action with impossible scale, a common mistake, or high-stakes contrast. NEVER start with "नमस्कार", "मित्रांनो", or definitions. Set `voice_override: {"rate": "+6%"}` on Scene 1 for urgent hook energy and `{"rate": "-3%"}` on dramatic reveals.
-- **Open Loops (Every 20–25s):** End every 3rd scene with a forward curiosity tease ("पण खरी गडबड इथेच सुरू होते…", "थांबा — सर्वात मोठा ट्विस्ट अजून बाकी आहे!"). Alternate short 5–8 word punches with 12–15 word home analogies.
+- **Fast Rhythm & Tight Pauses (Never Slow):** For Shorts, keep scenes snappy (**3.0–5.5 s** each, 8–14 words max per scene), set `voice.rate: "+8%"` (or `"+10%"` for Edge), `voice.lead: 0.08`, `voice.tail: 0.18` (zero dead air), and prefer energetic `mr-IN-Chirp3-HD-Orus` for fast explainers.
+- **Scene 1 Hook (≤ 2.5s):** Open mid-action with impossible scale, a shocking verified fact, or high-stakes contrast. NEVER start with "नमस्कार", "मित्रांनो", or definitions. Set `voice_override: {"rate": "+12%"}` on Scene 1 and add a `pop`/`whoosh` cue on the hook word.
+- **Continuous "Next, Next, Next" Open Loops (Every 2nd Scene / 5–10s):** Every 2nd scene must pull the viewer into the next second with a curiosity bridge ("पण थांबा — खरी गडबड इथेच सुरू होते…", "आता पुढचा आकडा बघून थक्क व्हाल!", "यामागचं खरं कारण अजून पुढे आहे!"). Alternate punchy 5–8 word revelations with 10–13 word home analogies. Every shocking number MUST stay 100% true and verified from `research.md`.
 - **Prosody Markers in `spoken_voiceover`:** Insert `—` right before shocking numbers for a 200 ms breath pause; use `?` and `!` intentionally.
 - **Last Scene (Loop & Funnel):** Callback directly to Scene 1's opening words so the Short loops seamlessly (driving >100% APV), or point to the full deep-dive video.
 - Leave `engine`/`template`/`params` as placeholders (`"html"`, `"quote_card"`, `{"text": "<ost>"}`) if the

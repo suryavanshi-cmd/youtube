@@ -1,0 +1,310 @@
+{
+  "id": "archive-mumbai-pune-missing-link",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "मुंबई–पुणे Missing Link: २३ मी. बोगदा आणि १८४ मी. Sky Bridge! #Shorts",
+  "description": "मुंबई–पुणे खंडाळा घाटातली ट्रॅफिक कशी संपली? १ मे २०२६ ला सुरू झालेल्या १३.३ किमी MSRDC Missing Link मध्ये ~२३ मीटर रुंद महाबोगदे (~१.६८ किमी आणि ~८.९ किमी) आणि टायगर व्हॅलीवर १८४ मीटर उंच (६५० मीटर लांब) केबल-स्टेड Sky Bridge आहे — यामुळे अंतर ~६ किमी आणि वेळ २५–३० मिनिटं वाचतो!\n\n(माहिती डिसेंबर २०२६ पर्यंतची)\n\n#मराठी #MumbaiPuneExpressway #MissingLink #Maharashtra #Engineering #Marathi #Shorts #KasaChalta",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "Mumbai Pune Expressway",
+    "Missing Link",
+    "MSRDC",
+    "Tiger Valley bridge",
+    "Maharashtra engineering",
+    "कसं चालतं",
+    "Shorts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Mumbai%E2%80%93Pune_Expressway"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "mr-IN-ManoharNeural",
+    "rate": "+28%",
+    "pitch": "-3Hz",
+    "lead": 0.05,
+    "tail": 0.08
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 112,
+    "key": "C major",
+    "mood": "lofi",
+    "volume": 0.23
+  },
+  "theme": {
+    "style": "archive",
+    "bg": "#FAF6EB",
+    "ink": "#141416",
+    "primary": "#FFD400",
+    "accent": "#D62828",
+    "good": "#FFD400",
+    "text": "#141416",
+    "muted": "#5C5B57",
+    "grid": false
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "max_chars": 18,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "archive_type",
+      "seconds": 3.4,
+      "voiceover": "घाटातली ट्रॅफिक संपली! पण कशी?",
+      "cues": [
+        { "id": "wrong", "word": "कशी", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "lines": [
+          "खंडाळा घाट",
+          "Traffic कायमचा संपला?"
+        ],
+        "strike": "Traffic",
+        "note": "कसं?!",
+        "canvas": "#FFD400",
+        "wipe": "center",
+        "sidebar": { "side": "left", "label": "01 · MISSING LINK" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.55, 0.49, 0.5, 1.08], [1, 0.5, 0.5, 1.04]]
+      }
+    },
+    {
+      "name": "Bottleneck",
+      "template": "archive_thermal",
+      "seconds": 3.6,
+      "voiceover": "दोन हायवे एकत्र — तिथेच रोजची कोंडी!",
+      "cues": [
+        { "id": "jam", "word": "कोंडी", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "words": [
+          "जुना घाट =",
+          "२ हायवे एकत्र,",
+          "रोजची कोंडी!"
+        ],
+        "side": "right",
+        "canvas": "void",
+        "wipe": "rope",
+        "cam": [[0, 0.5, 0.5, 0.98], [0.6, 0.53, 0.48, 1.08], [1, 0.5, 0.5, 1.04]]
+      }
+    },
+    {
+      "name": "Rehook1",
+      "template": "archive_type",
+      "seconds": 3.4,
+      "voiceover": "मग एमएसआरडीसी ने भन्नाट शॉर्टकट काढला!",
+      "cues": [
+        { "id": "mark", "word": "शॉर्टकट", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "lines": [
+          "घाटाला बायपास:",
+          "13.3 km Shortcut!"
+        ],
+        "circle": "Shortcut",
+        "canvas": "paper",
+        "wipe": "left",
+        "sidebar": { "side": "right", "label": "03 · BYPASS" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.6, 0.5, 0.5, 1.07], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "Compare3D",
+      "template": "archive_3d",
+      "seconds": 4.4,
+      "voiceover": "हा मार्ग सहा किमी छोटा — पंचवीस मिनिटं वाचतात!",
+      "cues": [
+        { "id": "vs", "word": "पंचवीस", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "mode": "split_3d",
+        "title": "Old Ghat vs Missing Link",
+        "left": { "title": "जुना घाट", "items": ["नागमोडी वळणं", "Traffic Jam", "+6 km जास्त"] },
+        "right": { "title": "Missing Link", "items": ["13.3 km सरळ", "-6 km अंतर", "-25 Min वेळ!"] },
+        "canvas": "paper",
+        "wipe": "down",
+        "sidebar": { "side": "left", "label": "04 · 3D COMPARE" }
+      }
+    },
+    {
+      "name": "Rehook2",
+      "template": "archive_type",
+      "seconds": 3.2,
+      "voiceover": "पण डोंगरात त्यांनी जगातला रेकॉर्ड केला!",
+      "cues": [
+        { "id": "mark", "word": "रेकॉर्ड", "action": "highlight", "sfx": "pop" }
+      ],
+      "params": {
+        "lines": [
+          "डोंगरात खोदला",
+          "World-Class बोगदा!"
+        ],
+        "underline": "World-Class",
+        "canvas": "#FFD400",
+        "wipe": "right",
+        "cam": [[0, 0.5, 0.5, 1.0], [0.6, 0.5, 0.5, 1.08], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "Tunnel3D",
+      "template": "archive_3d",
+      "seconds": 4.4,
+      "voiceover": "तेवीस मीटर रुंद बोगदे — नऊ किमी लांब!",
+      "cues": [
+        { "id": "core", "word": "तेवीस", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "mode": "cube_core",
+        "title": "Widest Twin Tunnels",
+        "core": "23m",
+        "nodes": ["8.9 km", "1.68 km", "Twin Tube", "Sahyadri"],
+        "caption": "जगातील सर्वात रुंद बोगद्यांपैकी एक!",
+        "canvas": "void",
+        "wipe": "down",
+        "sidebar": { "side": "right", "label": "06 · 3D TUNNEL" }
+      }
+    },
+    {
+      "name": "RouteFlow3D",
+      "template": "archive_3d",
+      "seconds": 5.0,
+      "voiceover": "खालापूर, पहिला बोगदा, स्काय ब्रिज, आणि नऊ किमी महाबोगदा!",
+      "cues": [
+        { "id": "loop", "word": "महाबोगदा", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "mode": "flow_3d",
+        "title": "Missing Link Route Flow",
+        "steps": [
+          { "label": "१. खालापूर Entry", "sub": "Expressway पासून सुरू" },
+          { "label": "२. 1.68 km बोगदा", "sub": "Twin Tube Tunnel 1" },
+          { "label": "३. 184m Sky Bridge", "sub": "Tiger Valley Crossing" },
+          { "label": "४. ~8.9 km महाबोगदा", "sub": "सरळ लोणावळा बाहेर!" }
+        ],
+        "loop": false,
+        "canvas": "#FFD400",
+        "wipe": "left",
+        "sidebar": { "side": "left", "label": "07 · ROUTE FLOW" }
+      }
+    },
+    {
+      "name": "ValleyTwist",
+      "template": "archive_duo",
+      "seconds": 4.2,
+      "voiceover": "बोगद्याबाहेर समोर एकशे चौऱ्याऐंशी मीटर खोल दरी!",
+      "cues": [
+        { "id": "bump", "word": "दरी", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "left": { "label": "दरी", "say": "184m खोल!" },
+        "right": { "label": "पूल", "say": "मी जोडतो!" },
+        "bump": 0.72,
+        "canvas": "red",
+        "wipe": "rope",
+        "sidebar": { "side": "right", "label": "08 · SKY BRIDGE" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.7, 0.5, 0.52, 1.08], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "BridgePixels",
+      "template": "archive_pixels",
+      "seconds": 4.8,
+      "voiceover": "एकशे चौऱ्याऐंशी मीटर उंच, सहाशे पन्नास लांब, साठ मजली!",
+      "cues": [
+        { "id": "a", "word": "उंच", "action": "highlight", "sfx": "shutter" },
+        { "id": "b", "word": "लांब", "action": "highlight", "sfx": "paper" },
+        { "id": "c", "word": "मजली", "action": "highlight", "sfx": "pop" }
+      ],
+      "params": {
+        "title": "Tiger Valley Sky Bridge!",
+        "canvas": "paper",
+        "wipe": "right",
+        "items": [
+          { "sprite": "star", "word": "184m उंच!" },
+          { "sprite": "globe", "word": "650m लांब!" },
+          { "sprite": "chip", "word": "~60 मजली!" }
+        ]
+      }
+    },
+    {
+      "name": "FactsSteps",
+      "template": "archive_sketch",
+      "seconds": 4.4,
+      "voiceover": "एक मे दोन हजार सव्वीसला सुरू — रोज वेळ वाचतोय!",
+      "cues": [
+        { "id": "mark", "word": "वाचतोय", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "mode": "steps",
+        "title": "Real Engineering Facts",
+        "items": [
+          "१. 1 May 2026: सुरू!",
+          "२. ~23m रुंद महाबोगदे",
+          "३. 25–30 Min वाचतात!"
+        ],
+        "mark": 2,
+        "loop": true,
+        "canvas": "paper",
+        "wipe": "down",
+        "sidebar": { "side": "left", "label": "10 · VERIFIED" },
+        "cam": [[0, 0.5, 0.5, 0.99], [0.55, 0.5, 0.5, 1.04], [1, 0.5, 0.5, 1.01]]
+      }
+    },
+    {
+      "name": "SpiralStats",
+      "template": "archive_sketch",
+      "seconds": 3.6,
+      "voiceover": "तेरा किमी, नऊ किमी बोगदा, एकशे चौऱ्याऐंशी मीटर पूल!",
+      "cues": [
+        { "id": "mark", "word": "पूल", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "mode": "spiral",
+        "title": "Mega Numbers!",
+        "items": [
+          "13.3 km",
+          "~8.9 km",
+          "184 m",
+          "-25 Min"
+        ],
+        "mark": 2,
+        "canvas": "#FFD400",
+        "wipe": "center",
+        "cam": [[0, 0.5, 0.5, 1.0], [0.6, 0.5, 0.5, 1.06], [1, 0.5, 0.5, 1.02]]
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "archive_type",
+      "seconds": 3.6,
+      "voiceover": "पुलावरून गेलात का? फॉलो करा, कसं चालतं!",
+      "params": {
+        "lines": [
+          "या पुलावरून गेलात?",
+          "Comment करा!",
+          "Follow: कसं चालतं?"
+        ],
+        "underline": "कसं",
+        "canvas": "#FFD400",
+        "align": "center",
+        "wipe": "rope",
+        "cam": [[0, 0.5, 0.5, 0.98], [0.5, 0.5, 0.5, 1.07], [1, 0.5, 0.5, 1.03]]
+      }
+    }
+  ]
+}

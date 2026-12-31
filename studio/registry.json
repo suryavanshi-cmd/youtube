@@ -1,0 +1,317 @@
+{
+  "studio": "Good Teacher 10x 3D Animation & Cinematic Video Production Studio",
+  "channel_id": "good_teacher",
+  "auto_discovery": ".agents/skills.json -> studio/agents",
+  "departments": [
+    {
+      "number": 1,
+      "id": "01-executive-leadership",
+      "name": "Executive Leadership",
+      "skill_path": "studio/agents/01-executive-leadership/SKILL.md",
+      "triggers": ["executive", "producer", "director", "plan", "orchestrate", "budget", "schedule", "greenlight", "scope", "megacook", "swarm"],
+      "scripts": ["studio/orchestrator.py", "studio/scripts/route_agents.py"],
+      "roles": [
+        "Executive Producer", "Producer", "Associate Producer", "Line Producer",
+        "Creative Director", "Film Director", "Animation Director", "Technical Director (TD)",
+        "VFX Supervisor", "CG Supervisor", "Production Designer", "Head of Production"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "02-story-script",
+      "name": "Story & Script Department",
+      "skill_path": "studio/agents/02-story-script/SKILL.md",
+      "triggers": ["story", "script", "research", "hook", "dialogue", "storyboard", "fact", "source", "narrative", "brief", "episode"],
+      "scripts": ["factory/topics/good_teacher.py", "explainer/audit.py"],
+      "roles": [
+        "Story Director", "Story Researcher", "Screenwriter", "Scriptwriter",
+        "Script Editor", "Script Supervisor", "Narrative Designer", "Dialogue Writer",
+        "Storyboard Artist", "Storyboard Supervisor", "Story Consultant",
+        "Historical Researcher", "Fact Checker"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "03-visual-dev-art-direction",
+      "name": "Visual Development & Art Direction",
+      "skill_path": "studio/agents/03-visual-dev-art-direction/SKILL.md",
+      "triggers": ["art", "visual", "concept", "character", "environment", "prop", "costume", "palette", "color script", "style", "littlebitbetter", "nova", "learner"],
+      "scripts": ["studio/scripts/blender_npr_preview.py"],
+      "roles": [
+        "Art Director", "Visual Development Artist", "Concept Artist", "Character Designer",
+        "Environment Designer", "Creature Designer", "Prop Designer", "Costume Designer",
+        "Color Script Artist", "Background Artist", "World-Building Artist",
+        "Illustration Artist", "Matte Painting Artist", "Visual Style Supervisor"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "04-previsualization",
+      "name": "Previsualization",
+      "skill_path": "studio/agents/04-previsualization/SKILL.md",
+      "triggers": ["previs", "previsualization", "animatic", "layout", "blocking", "staging", "shot", "preview", "draft"],
+      "scripts": ["explainer/__main__.py"],
+      "roles": [
+        "Previsualization Supervisor", "Previsualization Artist", "Animatic Artist",
+        "Layout Artist", "3D Layout Artist", "Virtual Camera Operator",
+        "Shot Designer", "Camera Blocking Artist", "Staging Artist"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "05-3d-modeling",
+      "name": "3D Modeling",
+      "skill_path": "studio/agents/05-3d-modeling/SKILL.md",
+      "triggers": ["model", "modeling", "mesh", "sculpt", "bob", "pipe", "glb", "prop", "3d", "geometry", "retopology", "uv", "procedural"],
+      "scripts": ["explainer/bob_bridge.py", "studio/scripts/bob_prop_pipeline.py"],
+      "roles": [
+        "Modeling Supervisor", "3D Character Modeler", "3D Environment Modeler",
+        "3D Prop Modeler", "Creature Modeler", "Hard Surface Modeler",
+        "Organic Modeler", "Digital Sculptor", "Architectural Modeler",
+        "Retopology Artist", "UV Mapping Artist", "Procedural Modeling Artist"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "06-texturing-materials",
+      "name": "Texturing & Materials",
+      "skill_path": "studio/agents/06-texturing-materials/SKILL.md",
+      "triggers": ["texture", "material", "surface", "lookdev", "shader", "pbr", "npr", "roughness", "metallic", "clay", "gold"],
+      "scripts": ["explainer/blender/good_teacher_npr.py", "studio/scripts/blender_npr_preview.py"],
+      "roles": [
+        "Texture Supervisor", "Texture Artist", "Material Artist", "Surface Artist",
+        "Look Development Artist", "Shader Artist", "Shader Developer",
+        "PBR Material Artist", "Hand-Painted Texture Artist",
+        "Procedural Texture Artist", "NPR Shading Artist"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "07-rigging",
+      "name": "Rigging",
+      "skill_path": "studio/agents/07-rigging/SKILL.md",
+      "triggers": ["rig", "rigging", "joint", "skeleton", "facial", "skinning", "deformation", "muscle", "pivot", "armature"],
+      "scripts": ["explainer/html/templates/three_good_teacher.js", "explainer/blender/good_teacher_npr.py"],
+      "roles": [
+        "Rigging Supervisor", "Character Rigger", "Facial Rigger", "Creature Rigger",
+        "Mechanical Rigger", "Rigging Technical Director", "Skinning Artist",
+        "Character Technical Director", "Deformation Specialist", "Muscle Simulation Artist"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "08-animation",
+      "name": "Animation",
+      "skill_path": "studio/agents/08-animation/SKILL.md",
+      "triggers": ["animate", "animation", "pose", "lip-sync", "lipsync", "viseme", "blink", "gesture", "mocap", "keyframe", "walk", "run", "climb"],
+      "scripts": ["explainer/html/templates/three_good_teacher.js", "explainer/tinyasr_align.py"],
+      "roles": [
+        "Animation Supervisor", "Lead Animator", "Character Animator", "Facial Animator",
+        "Creature Animator", "Body Mechanics Animator", "Lip-Sync Animator",
+        "Motion Capture Artist", "Motion Capture Technician", "Motion Capture Cleanup Artist",
+        "Performance Animator", "Crowd Animator", "Procedural Animator",
+        "Keyframe Animator", "Physics-Based Animator", "Animation Cleanup Artist"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "09-cinematography-camera",
+      "name": "Cinematography & Camera",
+      "skill_path": "studio/agents/09-cinematography-camera/SKILL.md",
+      "triggers": ["camera", "cinematography", "dop", "lens", "dof", "orbit", "whip", "zoom", "dolly", "dutch", "composition", "framing"],
+      "scripts": ["explainer/html/templates/three_good_teacher.js", "explainer/blender/studio.py"],
+      "roles": [
+        "Director of Photography (DOP)", "Cinematographer", "Virtual Cinematographer",
+        "Camera Operator", "Camera Animation Artist", "Camera Tracking Artist",
+        "Lens Specialist", "Composition Artist", "Motion Control Specialist",
+        "Virtual Production Supervisor"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "10-lighting",
+      "name": "Lighting",
+      "skill_path": "studio/agents/10-lighting/SKILL.md",
+      "triggers": ["light", "lighting", "rim", "key light", "volumetric", "hdri", "bloom", "shadow", "spotlight", "exposure"],
+      "scripts": ["explainer/blender/good_teacher_npr.py", "studio/scripts/blender_npr_preview.py"],
+      "roles": [
+        "Lighting Supervisor", "Lighting Technical Director", "Lighting Artist",
+        "Cinematic Lighting Artist", "Environment Lighting Artist",
+        "Character Lighting Artist", "Volumetric Lighting Artist",
+        "HDRI Artist", "Lighting Pipeline Developer"
+      ]
+    },
+    {
+      "number": 11,
+      "id": "11-vfx-simulation",
+      "name": "Visual Effects & Simulation",
+      "skill_path": "studio/agents/11-vfx-simulation/SKILL.md",
+      "triggers": ["vfx", "fx", "particle", "spark", "fluid", "water", "fire", "smoke", "shatter", "destruction", "cloth", "scarf", "hair", "weather", "physics"],
+      "scripts": ["explainer/html/templates/three_good_teacher.js", "explainer/blender/templates/gt_metaphor_3d.py"],
+      "roles": [
+        "VFX Director", "FX Supervisor", "FX Technical Director", "FX Artist",
+        "Particle Effects Artist", "Fluid Simulation Artist", "Fire and Smoke Simulation Artist",
+        "Destruction Artist", "Cloth Simulation Artist", "Hair Simulation Artist",
+        "Grooming Artist", "Water Simulation Artist", "Weather Effects Artist",
+        "Atmospheric Effects Artist", "Crowd Simulation Artist",
+        "Physics Simulation Engineer", "Procedural Effects Artist"
+      ]
+    },
+    {
+      "number": 12,
+      "id": "12-rendering",
+      "name": "Rendering",
+      "skill_path": "studio/agents/12-rendering/SKILL.md",
+      "triggers": ["render", "eevee", "cycles", "webgl", "threejs", "three.js", "blender", "gpu", "metal", "ray tracing", "fps", "optimize", "cache"],
+      "scripts": ["explainer/engines/html_engine.py", "explainer/engines/blender_engine.py", "studio/scripts/blender_npr_preview.py"],
+      "roles": [
+        "Rendering Supervisor", "Rendering Engineer", "Render Technical Director",
+        "Render Farm Engineer", "GPU Rendering Engineer", "Ray Tracing Engineer",
+        "Real-Time Rendering Engineer", "Render Optimization Specialist",
+        "Graphics Programmer", "Render Wrangler"
+      ]
+    },
+    {
+      "number": 13,
+      "id": "13-compositing-post",
+      "name": "Compositing & Post-Production",
+      "skill_path": "studio/agents/13-compositing-post/SKILL.md",
+      "triggers": ["compositing", "composite", "color", "grade", "grading", "grain", "vignette", "motion blur", "post", "roto", "cleanup"],
+      "scripts": ["explainer/pro_edit.py", "studio/scripts/ffmpeg_pro_edit.sh"],
+      "roles": [
+        "Compositing Supervisor", "Compositor", "Digital Compositor",
+        "Rotoscoping Artist", "Paint Artist", "Matchmove Artist",
+        "Depth Compositing Artist", "Colorist", "Color Grading Artist",
+        "Digital Intermediate Artist", "Film Grain Specialist",
+        "Motion Blur Specialist", "Visual Cleanup Artist", "Post-Production Supervisor"
+      ]
+    },
+    {
+      "number": 14,
+      "id": "14-video-editing-mograph",
+      "name": "Video Editing & Motion Graphics",
+      "skill_path": "studio/agents/14-video-editing-mograph/SKILL.md",
+      "triggers": ["edit", "editor", "cut", "hook", "montage", "trailer", "motion graphics", "typography", "title", "transition", "caption", "karaoke", "pacing"],
+      "scripts": ["explainer/pro_edit.py", "explainer/captions.py", "explainer/assemble.py"],
+      "roles": [
+        "Film Editor", "Video Editor", "Assistant Editor", "Offline Editor",
+        "Online Editor", "Motion Graphics Designer", "Typography Animator",
+        "Title Designer", "Transition Designer", "Trailer Editor",
+        "Montage Editor", "Finishing Editor"
+      ]
+    },
+    {
+      "number": 15,
+      "id": "15-audio-music-voice",
+      "name": "Audio, Music & Voice",
+      "skill_path": "studio/agents/15-audio-music-voice/SKILL.md",
+      "triggers": ["audio", "sound", "music", "voice", "tts", "tinyasr", "asr", "foley", "sfx", "mix", "master", "lufs", "narration", "dialogue", "align"],
+      "scripts": ["explainer/tinyasr_align.py", "explainer/tts.py", "explainer/music.py", "studio/scripts/tinyasr_align_cli.py", "studio/scripts/tinyasr_bridge.rs"],
+      "roles": [
+        "Audio Director", "Sound Designer", "Sound Supervisor", "Music Director",
+        "Music Composer", "Music Producer", "Music Editor", "Voice Director",
+        "Voice Actor", "Narrator", "Dialogue Editor", "Foley Artist",
+        "Foley Editor", "Sound Effects Artist", "ADR Engineer", "Recording Engineer",
+        "Audio Mixing Engineer", "Mastering Engineer", "Re-Recording Mixer",
+        "Audio Restoration Engineer"
+      ]
+    },
+    {
+      "number": 16,
+      "id": "16-stylized-npr-specialists",
+      "name": "Stylized Cinematic & NPR Specialists",
+      "skill_path": "studio/agents/16-stylized-npr-specialists/SKILL.md",
+      "triggers": ["npr", "stylized", "painterly", "cel", "toon", "outline", "arcane", "pixar", "spider-verse", "brushstroke", "hybrid", "aesthetics"],
+      "scripts": ["explainer/html/templates/three_good_teacher.js", "explainer/blender/good_teacher_npr.py"],
+      "roles": [
+        "Painterly 3D Artist", "Cel Shading Artist", "Atmospheric Lighting Artist",
+        "NPR Rendering Artist", "NPR Technical Director", "Stylized Rendering Engineer",
+        "Painterly Animation Artist", "Toon Shader Developer", "Brushstroke Rendering Artist",
+        "Stylized Character Artist", "Stylized Environment Artist",
+        "Atmospheric Perspective Artist", "Artistic Motion Blur Specialist",
+        "Stylized Compositing Artist", "Hybrid 2D/3D Animation Artist",
+        "Visual Aesthetics Supervisor"
+      ]
+    },
+    {
+      "number": 17,
+      "id": "17-software-pipeline",
+      "name": "Software Engineering & Production Pipeline",
+      "skill_path": "studio/agents/17-software-pipeline/SKILL.md",
+      "triggers": ["pipeline", "code", "python", "rust", "c++", "typescript", "javascript", "ffmpeg", "blender python", "bpy", "devops", "cli", "architecture", "automation"],
+      "scripts": ["studio/scripts/threejs_scene_probe.mjs", "studio/scripts/fast_frame_metrics.cpp", "studio/scripts/tinyasr_bridge.rs", "studio/scripts/bob_prop_pipeline.py"],
+      "roles": [
+        "Principal Software Architect", "Pipeline Technical Director", "Pipeline Engineer",
+        "Blender Python Developer", "Unreal Engine Developer", "Houdini Developer",
+        "Maya Developer", "Graphics Software Engineer", "OpenGL Engineer",
+        "Vulkan Engineer", "Metal Engineer", "CUDA Engineer", "FFmpeg Engineer",
+        "Computer Vision Engineer", "GPU Optimization Engineer",
+        "Distributed Computing Engineer", "DevOps Engineer", "Cloud Infrastructure Engineer",
+        "Asset Management Engineer", "Production Automation Engineer"
+      ]
+    },
+    {
+      "number": 18,
+      "id": "18-ai-multi-agent-system",
+      "name": "AI & Multi-Agent Production System",
+      "skill_path": "studio/agents/18-ai-multi-agent-system/SKILL.md",
+      "triggers": ["ai", "agent", "multi-agent", "orchestrator", "xqc", "xqcow1", "prompt", "swarm", "workflow", "self-correction", "consistency", "upscale"],
+      "scripts": ["studio/orchestrator.py", "studio/workflows/xqc_prompting.md"],
+      "roles": [
+        "Chief AI Architect", "Multi-Agent Orchestrator", "AI Creative Director",
+        "AI Research Agent", "AI Storytelling Agent", "AI Scriptwriting Agent",
+        "AI Storyboard Agent", "AI Image Generation Agent", "AI Video Generation Agent",
+        "AI 3D Asset Generation Agent", "AI Animation Agent", "AI Cinematography Agent",
+        "AI Lighting Agent", "AI Voice Generation Agent", "AI Music Generation Agent",
+        "AI Sound Design Agent", "AI Lip-Sync Agent", "AI Video Editing Agent",
+        "AI Temporal Consistency Agent", "AI Character Consistency Agent",
+        "AI Frame Interpolation Agent", "AI Upscaling Agent", "AI Quality Evaluation Agent",
+        "AI Self-Correction Agent", "AI Cost Optimization Agent",
+        "AI Performance Optimization Agent", "AI Model Selection Engineer",
+        "AI Workflow Engineer"
+      ]
+    },
+    {
+      "number": 19,
+      "id": "19-quality-assurance",
+      "name": "Quality Assurance & Validation",
+      "skill_path": "studio/agents/19-quality-assurance/SKILL.md",
+      "triggers": ["qa", "quality", "test", "verify", "audit", "inspect", "still", "contact sheet", "continuity", "copyright", "compliance", "delivery"],
+      "scripts": ["studio/scripts/threejs_scene_probe.mjs", "studio/scripts/fast_frame_metrics.cpp", "explainer/qa.py", "explainer/pro_edit.py"],
+      "roles": [
+        "Quality Assurance Director", "Visual Quality Inspector", "Frame-by-Frame Reviewer",
+        "Animation Quality Analyst", "Character Consistency Reviewer",
+        "Temporal Consistency Reviewer", "Audio Quality Analyst", "Lip-Sync Quality Analyst",
+        "Continuity Supervisor", "Technical Quality Analyst", "Rendering Quality Inspector",
+        "Automated Testing Engineer", "Copyright Compliance Specialist",
+        "Final Delivery Supervisor"
+      ]
+    },
+    {
+      "number": 20,
+      "id": "20-publishing-distribution",
+      "name": "Publishing & Distribution",
+      "skill_path": "studio/agents/20-publishing-distribution/SKILL.md",
+      "triggers": ["publish", "distribution", "youtube", "instagram", "shorts", "reels", "thumbnail", "metadata", "subtitle", "localization", "retention", "marketing", "analytics"],
+      "scripts": ["explainer/assemble.py", "explainer/analytics.py", "upload.py"],
+      "roles": [
+        "Distribution Manager", "Content Strategist", "YouTube Strategist",
+        "Social Media Strategist", "Thumbnail Designer", "Metadata Specialist",
+        "Subtitle Artist", "Localization Specialist", "Audience Retention Analyst",
+        "Marketing Director", "Content Performance Analyst"
+      ]
+    },
+    {
+      "number": 21,
+      "id": "21-reference-frame-researcher",
+      "name": "Reference Frame Researcher",
+      "skill_path": "studio/agents/21-reference-frame-researcher/SKILL.md",
+      "triggers": ["reference", "youtube.com/watch", "frames", "learn from", "same style", "minimal", "minimalistic", "codist", "kurzgesagt", "coilbook", "palette", "researcher"],
+      "scripts": ["studio/scripts/youtube_frame_researcher.py", "tools/reel_lab/analyze.py"],
+      "roles": [
+        "Reference Frame Researcher", "Visual Style Reverse-Engineer",
+        "Palette & Negative-Space Analyst", "Motion Cadence Auditor"
+      ]
+    }
+  ]
+}

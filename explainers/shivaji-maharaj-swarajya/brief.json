@@ -1,0 +1,292 @@
+{
+  "id": "shivaji-maharaj-swarajya",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "शिवनेरी ते रायगड: छत्रपती शिवाजी महाराजांचे स्वराज्य! (3D Animated) #Shorts",
+  "title_variants": [
+    "छत्रपती शिवाजी महाराज: ५५ सेकंदांत स्वराज्याचा सुवर्ण इतिहास! #Shorts",
+    "स्वराज्याचे शिल्पकार छत्रपती शिवाजी महाराज — शिवनेरी ते रायगड #Marathi"
+  ],
+  "description": "१९ फेब्रुवारी १६३० रोजी शिवनेरी गडावर जन्मलेल्या छत्रपती शिवाजी महाराजांनी जिजाऊंच्या संस्कारांतून हिंदवी स्वराज्याचा पाया रचला.\n\nरायरेश्वराची शपथ, तोरणा किल्ल्याचा विजय, प्रतापगड आणि गनिमी काव्याची रणनीती, सिंधुदुर्ग व भारतीय आरमाराची उभारणी, अष्टप्रधान मंडळ आणि ६ जून १६७४ चा भव्य शिवराज्याभिषेक — 3D अॅनिमेशनसह स्वराज्याची गौरवगाथा!\n\nया व्हिडिओतील ऐतिहासिक चित्रे AI (Gemini) ने व 3D मोशन Three.js (WebGL) ने तयार केलेले आहेत.\n\nसंदर्भ:\n- Encyclopaedia Britannica: Shivaji\n- Wikipedia: Shivaji & Maratha Navy\n\n#छत्रपतीशिवाजीमहाराज #ShivajiMaharaj #Swarajya #Marathi #Maharashtra #MarathiSense #Shorts",
+  "strategy": "historical_epic_3d_hybrid",
+  "platform": "both",
+  "tags": [
+    "छत्रपती शिवाजी महाराज",
+    "Shivaji Maharaj",
+    "Swarajya",
+    "Marathi History",
+    "Raigad",
+    "Pratapgad",
+    "Maratha Navy",
+    "3D Animation",
+    "मराठी",
+    "Marathi Sense",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.britannica.com/biography/Shivaji",
+    "https://en.wikipedia.org/wiki/Shivaji",
+    "https://en.wikipedia.org/wiki/Maratha_Navy"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "mr-IN-ManoharNeural",
+    "rate": "+10%",
+    "pitch": "+0Hz",
+    "lead": 0.06,
+    "tail": 0.12
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 112,
+    "key": "D minor",
+    "mood": "epic",
+    "volume": 0.3,
+    "duck": true
+  },
+  "theme": {
+    "style": "neon",
+    "bg": "#0F0907",
+    "ink": "#1A120E",
+    "primary": "#FF7A00",
+    "accent": "#FFD166",
+    "good": "#FF9F1C",
+    "text": "#FFF8EE",
+    "muted": "#C8AE8C",
+    "grid": false,
+    "fx": {
+      "enabled": true,
+      "three": false,
+      "hook_punch": true,
+      "intensity": 0.95
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 20,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "three_shivaji",
+      "seconds": 5.0,
+      "ost": "स्वराज्याचे शिल्पकार",
+      "voiceover": "सह्याद्रीतून उभं राहिलं एक अजिंक्य स्वराज्य — छत्रपती शिवाजी महाराजांचं स्वराज्य!",
+      "spoken_voiceover": "सह्याद्रीतून उभं राहिलं, एक अजिंक्य स्वराज्य — छत्रपती शिवाजी महाराजांचं स्वराज्य!",
+      "voice_override": { "rate": "+12%" },
+      "cues": [
+        {
+          "id": "swarajya",
+          "word": "स्वराज्य",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "mode": "horse_ride",
+        "bpm": 112,
+        "label": "छत्रपती शिवाजी महाराज",
+        "credit": "3D: मूळ Three.js कॅरेक्टर"
+      }
+    },
+    {
+      "name": "ShivneriBirth",
+      "template": "three_shivaji",
+      "seconds": 5.5,
+      "ost": "शिवनेरी · १६३०",
+      "voiceover": "१९ फेब्रुवारी १६३० — शिवनेरीवर जन्म, आणि जिजाऊंचे स्वराज्य संस्कार.",
+      "spoken_voiceover": "एकोणीस फेब्रुवारी, सोळाशे तीस — शिवनेरीवर जन्म, आणि जिजाऊंचे स्वराज्य संस्कार.",
+      "voice_override": { "rate": "+11%" },
+      "cues": [
+        {
+          "id": "jijau",
+          "word": "जिजाऊंचे",
+          "action": "highlight",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "mode": "shivneri_dawn",
+        "label": "शिवनेरीचा सूर्योदय",
+        "credit": "3D: मूळ Three.js कॅरेक्टर"
+      }
+    },
+    {
+      "name": "RaireshwarOath",
+      "template": "three_shivaji",
+      "seconds": 5.5,
+      "ost": "रायरेश्वराची शपथ · १६४५",
+      "voiceover": "वयाच्या पंधराव्या वर्षी रायरेश्वरी मावळ्यांसह हिंदवी स्वराज्याची शपथ घेतली!",
+      "spoken_voiceover": "वयाच्या पंधराव्या वर्षी, रायरेश्वरी मावळ्यांसह, हिंदवी स्वराज्याची शपथ घेतली!",
+      "voice_override": { "rate": "+11%" },
+      "cues": [
+        {
+          "id": "oath",
+          "word": "शपथ",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "mode": "raireshwar_oath",
+        "label": "हिंदवी स्वराज्याची शपथ",
+        "credit": "3D: मूळ Three.js कॅरेक्टर"
+      }
+    },
+    {
+      "name": "SwarajyaTimeline",
+      "template": "timeline",
+      "seconds": 6.0,
+      "ost": "स्वराज्याची वाटचाल",
+      "voiceover": "१६४६ ला तोरणा, १६५९ ला प्रतापगड, आणि १६७४ ला रायगड राज्याभिषेक!",
+      "spoken_voiceover": "सोळाशे शेहेचाळीसला तोरणा, सोळाशे एकोणसाठला प्रतापगड, आणि सोळाशे चौऱ्याहत्तरला रायगड राज्याभिषेक!",
+      "voice_override": { "rate": "+16%" },
+      "cues": [
+        {
+          "id": "torna",
+          "word": "तोरणा",
+          "action": "highlight",
+          "sfx": "tick"
+        },
+        {
+          "id": "raigad",
+          "word": "राज्याभिषेक",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "events": [
+          { "year": "1630", "label": "शिवनेरी जन्म", "icon": "sun" },
+          { "year": "1645", "label": "रायरेश्वर शपथ", "icon": "flag" },
+          { "year": "1646", "label": "तोरणा विजय", "icon": "fort" },
+          { "year": "1659", "label": "प्रतापगड रणसंग्राम", "icon": "shield" },
+          { "year": "1674", "label": "रायगड राज्याभिषेक", "icon": "star" }
+        ]
+      }
+    },
+    {
+      "name": "PratapgadStrategy",
+      "template": "three_shivaji",
+      "seconds": 5.5,
+      "ost": "गनिमी कावा आणि रणनीती",
+      "voiceover": "गड-किल्ले आणि गनिमी काव्याने बलाढ्य शत्रूंनाही धूळ चारली!",
+      "spoken_voiceover": "गड किल्ले, आणि गनिमी काव्याने, बलाढ्य शत्रूंनाही धूळ चारली!",
+      "voice_override": { "rate": "+14%" },
+      "cues": [
+        {
+          "id": "ganimi",
+          "word": "गनिमी",
+          "action": "highlight",
+          "sfx": "whoosh"
+        }
+      ],
+      "params": {
+        "mode": "pratapgad_battle",
+        "label": "गनिमी कावा · प्रतापगड",
+        "credit": "3D: मूळ Three.js कॅरेक्टर"
+      }
+    },
+    {
+      "name": "MarathaNavy",
+      "template": "three_shivaji",
+      "seconds": 5.5,
+      "ost": "भारतीय आरमाराचे जनक",
+      "voiceover": "सिंधुदुर्ग आणि स्वतंत्र आरमार उभारून ते भारतीय नौदलाचे जनक ठरले.",
+      "spoken_voiceover": "सिंधुदुर्ग, आणि स्वतंत्र आरमार उभारून, ते भारतीय नौदलाचे जनक ठरले.",
+      "voice_override": { "rate": "+10%" },
+      "cues": [
+        {
+          "id": "navy",
+          "word": "आरमार",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "mode": "maratha_navy",
+        "label": "सिंधुदुर्ग व मराठा आरमार",
+        "credit": "3D: मूळ Three.js कॅरेक्टर"
+      }
+    },
+    {
+      "name": "FourPillars",
+      "template": "icon_grid",
+      "seconds": 6.0,
+      "ost": "स्वराज्याचे ४ स्तंभ",
+      "voiceover": "अष्टप्रधान मंडळ, ३००+ किल्ले, आरमार आणि रयतेला न्याय — हेच चार स्तंभ!",
+      "spoken_voiceover": "अष्टप्रधान मंडळ, तीनशेहून अधिक किल्ले, आरमार, आणि रयतेला न्याय — हेच चार स्तंभ!",
+      "voice_override": { "rate": "+11%" },
+      "cues": [
+        {
+          "id": "pillars",
+          "word": "स्तंभ",
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "cols": 2,
+        "items": [
+          { "icon": "users", "label": "अष्टप्रधान मंडळ" },
+          { "icon": "fort", "label": "३००+ गड-किल्ले" },
+          { "icon": "globe", "label": "सागरी आरमार" },
+          { "icon": "shield", "label": "रयतेचे राज्य" }
+        ]
+      }
+    },
+    {
+      "name": "RaigadCoronation",
+      "template": "three_shivaji",
+      "seconds": 6.0,
+      "ost": "६ जून १६७४ · रायगड",
+      "voiceover": "६ जून १६७४ रोजी रायगडावर राज्याभिषेक झाला — ते छत्रपती झाले!",
+      "spoken_voiceover": "सहा जून, सोळाशे चौऱ्याहत्तर रोजी, रायगडावर राज्याभिषेक झाला — ते छत्रपती झाले!",
+      "voice_override": { "rate": "+8%" },
+      "cues": [
+        {
+          "id": "chhatrapati",
+          "word": "छत्रपती",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "mode": "raigad_coronation",
+        "bpm": 112,
+        "label": "शिवराज्याभिषेक · रायगड",
+        "credit": "3D: मूळ Three.js कॅरेक्टर"
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "outro_cta",
+      "seconds": 4.0,
+      "ost": "जय शिवराय!",
+      "voiceover": "छत्रपती शिवाजी महाराज की जय! मराठी सेन्सला फॉलो करा.",
+      "spoken_voiceover": "छत्रपती शिवाजी महाराज की जय! मराठी सेन्सला फॉलो करा.",
+      "voice_override": { "rate": "+14%" },
+      "params": {
+        "channel": "मराठी सेन्स",
+        "line": "जय शिवराय! इतिहासासाठी फॉलो करा",
+        "button": "FOLLOW / SUBSCRIBE",
+        "icon": "flag"
+      }
+    }
+  ]
+}

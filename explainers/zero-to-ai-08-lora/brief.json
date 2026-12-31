@@ -3,21 +3,25 @@
   "channel": "marathi_sense",
   "language": "mr",
   "kind": "factual",
-  "title": "शून्य ते AI — भाग ८: LoRA — AI ला स्वस्तात कसं शिकवायचं? (६० सेकंदात) #Shorts",
-  "description": "पूर्ण fine-tuning म्हणजे अब्जावधी weights बदलणं. LoRA मूळ weights गोठवून फक्त दोन छोटे matrices (A, B) शिकवतो. GPT-3 वर 10,000 पट कमी trainable parameters. QLoRA: 65B मॉडेल एका 48GB GPU वर.\n\nमालिका: शून्य ते AI — ० आणि १ पासून AI engineering पर्यंत.\n\nSources:\nhttps://arxiv.org/abs/2106.09685\nhttps://arxiv.org/abs/2305.14314\n\n#मराठी #AI #Marathi #Shorts",
+  "strategy": "hyper_retention_short",
+  "platform": "both",
+  "title": "AI ला नवी स्किल शिकवायला १०,०००× कमी डेटा! LoRA रहस्य #Shorts",
+  "title_variants": [
+    "पूर्ण AI पुन्हा ट्रेन करू नका! LoRA ची १०,०००× जादू #Shorts",
+    "एकाच GPU वर 65B AI ट्रेन? LoRA आणि QLoRA कसं चालतं #Shorts",
+    "Sticky Note ने AI हुशार होतो! शून्य ते AI भाग ८ #Shorts"
+  ],
+  "description": "मोठ्या AI मॉडेलला मराठी किंवा नवीन स्किल शिकवायला कोट्यवधींचे GPU लागतात का? नाही! LoRA (Low-Rank Adaptation) मूळ मॉडेल न बदलता १०,००० पट कमी पॅरामीटर्सवर तेच काम करतं — आणि स्पीड अजिबात कमी होत नाही.\n\nकाही दृश्ये AI (Gemini) ने बनवलेली आहेत.\nस्रोत: Microsoft LoRA (Hu et al., 2021) आणि QLoRA (Dettmers et al., 2023).\nमालिका: शून्य ते AI — भाग ८.\n\n#मराठी #AI #LoRA #MachineLearning #Marathi #Shorts",
   "tags": [
     "मराठी",
     "Marathi",
     "शून्य ते AI",
-    "AI",
-    "Shorts",
-    "AI engineering",
-    "machine learning",
     "LoRA",
+    "Fine-tuning",
     "QLoRA",
-    "fine-tuning",
-    "PEFT",
-    "LLM"
+    "AI",
+    "LLM",
+    "Shorts"
   ],
   "sources": [
     "https://arxiv.org/abs/2106.09685",
@@ -30,23 +34,37 @@
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "max_seconds": 180.0
+    "max_seconds": 60.0
   },
   "voice": {
-    "provider": "google",
-    "voice": "mr-IN-Chirp3-HD-Charon",
+    "provider": "edge",
+    "voice": "mr-IN-ManoharNeural",
     "model": "",
-    "rate": "+10%",
-    "pitch": "+0Hz",
-    "lead": 0.15,
-    "tail": 0.3
+    "rate": "+28%",
+    "pitch": "+2Hz",
+    "lead": 0.03,
+    "tail": 0.08
+  },
+  "pronunciation": {
+    "AI": "एआय",
+    "LLM": "एलएलएम",
+    "LoRA": "लोरा",
+    "QLoRA": "क्यू-लोरा",
+    "GPU": "जीपीयू",
+    "VRAM": "व्ही-रॅम",
+    "GPT-3": "जीपीटी थ्री",
+    "GB": "जीबी",
+    "TB": "टीबी",
+    "65B": "पासष्ट अब्ज",
+    "175B": "एकशे पंच्याहत्तर अब्ज",
+    "4-bit": "चार-बिट"
   },
   "music": {
     "source": "procedural",
-    "bpm": 112,
+    "bpm": 132,
     "key": "G major",
     "mood": "playful",
-    "volume": 0.18
+    "volume": 0.25
   },
   "theme": {
     "style": "cartoon",
@@ -58,265 +76,279 @@
     "text": "#1D1D24",
     "muted": "#6B6F80",
     "grid": false,
-    "camera": {
-      "fill": true,
-      "zoom": 1.08,
-      "max_scale": 2.4,
-      "host_scale": 0.62
+    "fx": {
+      "enabled": true,
+      "three": true,
+      "hook_punch": true,
+      "intensity": 1.2
     }
   },
   "host": {
+    "enabled": false
+  },
+  "captions": {
     "enabled": true,
-    "name": "Gappu",
-    "skin": "#C68B59",
-    "hair": "#22201F",
-    "shirt": "#FF7A1A",
-    "pants": "#2B2D42",
-    "side": "left",
-    "mode": "corner"
+    "max_chars": 18,
+    "karaoke": true,
+    "ost": true
   },
   "scenes": [
     {
       "name": "Hook",
-      "template": "host_talk",
-      "seconds": 4,
-      "ost": "AI ला नवं काम कसं शिकवायचं?",
-      "voiceover": "तुम्हाला तुमचं स्वतःचं एआय हवंय? पूर्ण मॉडेल पुन्हा शिकवणं खूप महाग. उपाय आहे — लोरा!",
+      "engine": "html",
+      "template": "image_kenburns",
+      "seconds": 3.0,
+      "ost": "१०,०००× कमी मेहनत!",
+      "voiceover": "AI ला नवी स्किल? थांबा, फक्त स्टिकी नोट पुरते!",
+      "spoken_voiceover": "एआयला नवी स्किल? थांबा, फक्त स्टिकी नोट पुरते!",
+      "voice_override": {
+        "rate": "+32%"
+      },
       "params": {
-        "title": "शून्य ते AI",
-        "sub": "भाग ८: LoRA",
-        "icons": [
-          "robot",
-          "tool",
-          "bolt",
-          "rupee"
-        ],
-        "host": {
-          "mode": "full",
-          "pose": "wow"
-        }
-      }
-    },
-    {
-      "name": "Weights",
-      "template": "neural_net",
-      "seconds": 4,
-      "ost": "ज्ञान = Weights",
-      "voiceover": "मॉडेलचं सगळं ज्ञान असतं वेट्समध्ये, म्हणजे अब्जावधी आकडे. फुल फाइन-ट्यूनिंग म्हणजे हे सगळे आकडे बदलणं.",
-      "params": {
-        "layers": [
-          4,
-          6,
-          6,
-          3
-        ],
-        "inputs": [
-          "x1",
-          "x2",
-          "x3",
-          "x4"
-        ],
-        "outputs": [
-          "A",
-          "B",
-          "C"
-        ],
-        "backprop": true,
-        "loss": false
-      }
-    },
-    {
-      "name": "Problem",
-      "template": "bug_vs_fix",
-      "seconds": 4,
-      "ost": "Full fine-tuning = महाग",
-      "voiceover": "जीपीटी थ्रीमध्ये एकशे पंचाहत्तर बिलियन वेट्स. सगळे बदलायचे म्हणजे प्रचंड मेमरी. लोरा म्हणतो — मूळ वेट्स गोठवा, फक्त छोटा पॅच शिकवा.",
-      "params": {
-        "bad": {
-          "title": "Full Fine-tuning",
-          "code": "update(all 175B weights)",
-          "stat": "महाग + जड"
-        },
-        "good": {
-          "title": "LoRA",
-          "code": "W frozen  +  B·A trainable",
-          "stat": "छोटा पॅच ✓"
-        },
-        "fix_cue": "fix"
+        "src": "explainers/zero-to-ai-08-lora/assets/s01_hook_sticky_ai.jpg",
+        "label": "10,000× कमी मेहनत!",
+        "credit": "AI image",
+        "zoom": [1.04, 1.26],
+        "pan": [-0.03, 0.03]
       },
       "cues": [
         {
-          "id": "fix",
-          "word": "लोरा"
+          "id": "hook_pop",
+          "word": "थांबा,",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
         }
       ]
     },
     {
-      "name": "LowRank",
-      "template": "flow_chain",
-      "seconds": 4,
-      "ost": "LoRA = W + B·A",
-      "voiceover": "कसं? मोठा मॅट्रिक्स डब्ल्यू तसाच ठेवा. बाजूला दोन पातळ मॅट्रिक्स, ए आणि बी जोडा. शिकतात फक्त हे दोघे.",
+      "name": "FullFinetuneTrap",
+      "engine": "html",
+      "template": "bug_vs_fix",
+      "seconds": 4.2,
+      "ost": "पूर्ण ट्रेनिंग = महागडा सापळा",
+      "voiceover": "GPT-3 बदलायला १.२ TB VRAM लागायचं, पण खरी युक्ती बघा!",
+      "spoken_voiceover": "जीपीटी थ्री बदलायला एक पॉईंट दोन टीबी व्ही-रॅम लागायचं, पण खरी युक्ती बघा!",
       "params": {
-        "direction": "vertical",
-        "nodes": [
-          {
-            "icon": "lock",
-            "label": "W — गोठलेलं"
-          },
-          {
-            "icon": "tool",
-            "label": "B · A — छोटे, शिकणारे"
-          },
-          {
-            "icon": "check",
-            "label": "नवीन W′ = W + B·A"
-          }
-        ]
-      }
+        "bad": {
+          "title": "Full Fine-Tuning",
+          "code": "update_all(175B) # 1.2 TB VRAM",
+          "stat": "100% वजनं बदल • प्रचंड खर्च"
+        },
+        "good": {
+          "title": "LoRA Adapter",
+          "code": "freeze(W); train(A, B) # ~350 GB",
+          "stat": "3× कमी मेमरी • तेच रिझल्ट"
+        },
+        "fix_cue": "fix_lora"
+      },
+      "cues": [
+        {
+          "id": "trap",
+          "word": "VRAM",
+          "occurrence": 1,
+          "action": "error",
+          "sfx": "buzz"
+        },
+        {
+          "id": "fix_lora",
+          "word": "युक्ती",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
     },
     {
-      "name": "Math",
-      "template": "counter_stat",
-      "seconds": 4,
-      "ost": "४०९६×४०९६ vs rank ८",
-      "voiceover": "उदाहरण: चार हजार छण्णव बाय चार हजार छण्णवचा मॅट्रिक्स. रँक आठचे ए आणि बी घेतले, तर शिकायचे आकडे तब्बल दोनशे छप्पन पट कमी!",
+      "name": "StickyNoteAnalogy",
+      "engine": "html",
+      "template": "image_kenburns",
+      "seconds": 4.0,
+      "ost": "पुस्तक नाही — स्टिकी नोट!",
+      "voiceover": "पुस्तक पुन्हा छापू नका, फ्रीझ मॉडेलवर छोटी स्टिकी नोट लावा!",
+      "spoken_voiceover": "पुस्तक पुन्हा छापू नका, फ्रीझ मॉडेलवर छोटी स्टिकी नोट लावा!",
       "params": {
-        "value": 256,
-        "suffix": "×",
-        "decimals": 0,
-        "label": "कमी आकडे",
-        "sub": "1.68 कोटी → 65,536",
-        "ring": 0.8
-      }
+        "src": "explainers/zero-to-ai-08-lora/assets/s03_sticky_book.jpg",
+        "label": "Frozen Book + Sticky Note",
+        "credit": "AI image",
+        "zoom": [1.0, 1.22],
+        "pan": [0.03, -0.03]
+      },
+      "cues": [
+        {
+          "id": "zoom_note",
+          "word": "स्टिकी",
+          "occurrence": 1,
+          "action": "zoom",
+          "sfx": "whoosh"
+        }
+      ]
     },
     {
-      "name": "Paper",
+      "name": "TenThousandX",
+      "engine": "html",
       "template": "counter_stat",
-      "seconds": 4,
-      "ost": "GPT-3: १०,०००× कमी",
-      "voiceover": "मूळ पेपरनुसार, जीपीटी थ्रीवर लोरामुळे शिकवायचे पॅरामीटर्स दहा हजार पट कमी, आणि जीपीयू मेमरी सुमारे तीन पट कमी!",
+      "seconds": 3.8,
+      "ost": "१०,०००× कमी पॅरामीटर्स!",
+      "voiceover": "पॅरामीटर्स १०,००० पट कमी होतात, पण कसं चालतं?",
+      "spoken_voiceover": "पॅरामीटर्स दहा हजार पट कमी होतात, पण कसं चालतं?",
       "params": {
         "value": 10000,
         "suffix": "×",
-        "decimals": 0,
-        "label": "कमी trainable parameters",
-        "sub": "LoRA paper, 2021",
-        "ring": 0.95
-      }
-    },
-    {
-      "name": "Quality",
-      "template": "list_reveal",
-      "seconds": 4,
-      "ost": "स्वस्त, पण दर्जेदार",
-      "voiceover": "आणि गुणवत्ता? मूळ पेपरच्या चाचण्यांत फुल फाइन-ट्यूनिंगइतकीच. उत्तर देताना वेळ वाढत नाही, आणि पॅच फक्त काही एमबीचा.",
-      "params": {
-        "title": "LoRA चे फायदे",
-        "points": [
-          "गुणवत्ता: बहुतेक कामांत Full FT इतकीच",
-          "Inference मध्ये delay नाही",
-          "GPT-3 फाइल: 350GB ऐवजी 35MB"
-        ],
-        "icons": [
-          "star",
-          "bolt",
-          "database"
-        ]
-      }
-    },
-    {
-      "name": "Adapters",
-      "template": "icon_grid",
-      "seconds": 4,
-      "ost": "एक मॉडेल, अनेक पॅच",
-      "voiceover": "एकाच मॉडेलवर अनेक पॅच: एक मराठीसाठी, एक कायद्यासाठी, एक कोडसाठी. गरजेनुसार बदला!",
-      "params": {
-        "cols": 2,
-        "items": [
-          {
-            "icon": "brain",
-            "label": "मूळ मॉडेल"
-          },
-          {
-            "icon": "text",
-            "label": "मराठी LoRA"
-          },
-          {
-            "icon": "book",
-            "label": "कायदा LoRA"
-          },
-          {
-            "icon": "code",
-            "label": "Code LoRA"
-          }
-        ]
-      }
-    },
-    {
-      "name": "QLoRA",
-      "template": "bar_chart",
-      "seconds": 4,
-      "ost": "QLoRA: ७८० → ४८ GB",
-      "voiceover": "क्यूलोरा तर पुढे गेलं. मूळ मॉडेल फोर-बिटमध्ये दाबून, पासष्ट बिलियनचं मॉडेल एकाच अठ्ठेचाळीस जीबी जीपीयूवर शिकवलं!",
-      "params": {
-        "title": "65B मॉडेल शिकवायला GPU मेमरी",
-        "bars": [
-          {
-            "label": "16-bit Full FT",
-            "value": 780
-          },
-          {
-            "label": "QLoRA",
-            "value": 48
-          }
-        ],
-        "unit": " GB",
-        "highlight": 1,
-        "max": 800
-      }
-    },
-    {
-      "name": "Recap",
-      "template": "list_reveal",
-      "seconds": 4,
-      "ost": "थोडक्यात",
-      "voiceover": "थोडक्यात: मूळ वेट्स गोठवा, छोटे ए आणि बी शिकवा, आणि स्वस्तात स्वतःचं मॉडेल बनवा.",
-      "params": {
-        "title": "LoRA = ३ स्टेप्स",
-        "points": [
-          "Weights गोठवा (Freeze)",
-          "छोटे A, B शिकवा",
-          "पॅच बदला, काम बदला"
-        ],
-        "icons": [
-          "lock",
-          "tool",
-          "check"
-        ]
-      }
-    },
-    {
-      "name": "Outro",
-      "engine": "html",
-      "template": "host_talk",
-      "seconds": 9,
-      "ost": "सगळे भाग → Playlist | Like · Subscribe · Comment",
-      "voiceover": "शून्य ते AI चे सगळे भाग पाहा — playlist वर! आवडलं तर Like आणि Subscribe करा. पुढे काय शिकायचंय? Comment मध्ये सांगा! पुढचा भाग miss केलात, तर regret पक्का!",
-      "spoken_voiceover": "शून्य ते एआयचे सगळे भाग पाहा — प्लेलिस्टवर! आवडलं तर लाइक आणि सबस्क्राइब करा. पुढे काय शिकायचंय? कमेंटमध्ये सांगा! पुढचा भाग मिस केलात, तर रिग्रेट पक्का!",
-      "params": {
-        "title": "शून्य ते AI",
-        "sub": "भाग ८: LoRA",
-        "icons": [
-          "play",
-          "heart",
-          "bell"
-        ],
-        "host": {
-          "mode": "full",
-          "pose": "wave"
+        "label": "कमी ट्रेनेबल पॅरामीटर्स",
+        "sub": "GPT-3 175B · Hu et al. (2021)",
+        "ring": 1
+      },
+      "cues": [
+        {
+          "id": "ten_k",
+          "word": "१०,०००",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
         }
-      }
+      ]
+    },
+    {
+      "name": "LowRankMath",
+      "engine": "html",
+      "template": "image_kenburns",
+      "seconds": 4.2,
+      "ost": "मोठा मॅट्रिक्स → A × B तुकडे",
+      "voiceover": "LoRA फक्त दोन छोटे मॅट्रिक्स A आणि B शिकतं, उत्तर तितकंच अचूक!",
+      "spoken_voiceover": "लोरा फक्त दोन छोटे मॅट्रिक्स ए आणि बी शिकतं, उत्तर तितकंच अचूक!",
+      "params": {
+        "src": "explainers/zero-to-ai-08-lora/assets/s05_matrix_split.jpg",
+        "label": "ΔW = B × A (<0.1% वजनं)",
+        "credit": "AI image",
+        "zoom": [1.20, 1.02],
+        "pan": [-0.03, 0.03]
+      },
+      "cues": [
+        {
+          "id": "freeze",
+          "word": "LoRA",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        },
+        {
+          "id": "ab",
+          "word": "अचूक!",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "ZeroSlowdown",
+      "engine": "html",
+      "template": "algo_race",
+      "seconds": 4.2,
+      "ost": "स्पीड घटतो का? अजिबात नाही!",
+      "voiceover": "थांबा, स्पीड घटतो का? A, B वजनात मिसळतात, झिरो स्लोडाऊन!",
+      "spoken_voiceover": "थांबा, स्पीड घटतो का? ए, बी वजनात मिसळतात, झिरो स्लोडाऊन!",
+      "params": {
+        "slow": {"title": "Unmerged Adapter", "sub": "Extra step"},
+        "fast": {"title": "Merged W + B·A", "sub": "0 ms overhead"},
+        "tokens": 16,
+        "badge": "झिरो स्लोडाऊन!"
+      },
+      "cues": [
+        {
+          "id": "zero_lag",
+          "word": "झिरो",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "QLoRAMagic",
+      "engine": "html",
+      "template": "image_kenburns",
+      "seconds": 4.4,
+      "ost": "QLoRA: एकाच GPU वर 65B AI!",
+      "voiceover": "पुढचा ट्विस्ट: QLoRA ने 65B AI एकाच ४८ GB GPU वर ट्रेन होतं!",
+      "spoken_voiceover": "पुढचा ट्विस्ट, क्यू-लोराने पासष्ट अब्ज एआय एकाच अठ्ठेचाळीस जीबी जीपीयू वर ट्रेन होतं!",
+      "params": {
+        "src": "explainers/zero-to-ai-08-lora/assets/s07_single_gpu.jpg",
+        "label": "65B AI → 1 × 48 GB GPU",
+        "credit": "AI image",
+        "zoom": [1.0, 1.24],
+        "pan": [0.02, -0.02]
+      },
+      "cues": [
+        {
+          "id": "qlora_twist",
+          "word": "ट्विस्ट:",
+          "occurrence": 1,
+          "action": "zoom",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "single_gpu",
+          "word": "४८",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "CheatSheet",
+      "engine": "html",
+      "template": "cheat_sheet",
+      "seconds": 4.4,
+      "ost": "LoRA चीट शीट — सेव्ह करा!",
+      "voiceover": "Freeze, Adapter, Merge, QLoRA सेव्ह करा! पुढच्या भागात PDF वाला AI!",
+      "spoken_voiceover": "फ्रीझ, ॲडॅप्टर, मर्ज, क्यू-लोरा सेव्ह करा! पुढच्या भागात पीडीएफ वाला एआय!",
+      "params": {
+        "title": "LoRA & QLoRA",
+        "badge": "SAVE & SHARE",
+        "rows": [
+          {"tag": "FREEZE", "title": "मूळ मॉडेल न बदलता", "detail": "W weights locked", "icon": "book"},
+          {"tag": "ADAPTER", "title": "10,000× कमी वजनं", "detail": "Train tiny A × B", "icon": "code"},
+          {"tag": "MERGE", "title": "0 ms स्लोडाऊन", "detail": "W' = W + B·A", "icon": "bolt"},
+          {"tag": "QLORA", "title": "1 × 48 GB GPU", "detail": "65B in 4-bit NF4", "icon": "chip"}
+        ]
+      },
+      "cues": [
+        {
+          "id": "next_rag",
+          "word": "पुढच्या",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "OutroLoop",
+      "engine": "html",
+      "template": "image_kenburns",
+      "seconds": 2.6,
+      "ost": "पुढचा भाग: RAG (PDF → AI)",
+      "voiceover": "फॉलो करा, कारण स्टिकी नोटप्रमाणेच...",
+      "spoken_voiceover": "फॉलो करा, कारण स्टिकी नोटप्रमाणेच...",
+      "params": {
+        "src": "explainers/zero-to-ai-08-lora/assets/s09_rag_teaser.jpg",
+        "label": "भाग ९: RAG · फॉलो करा!",
+        "credit": "AI image",
+        "zoom": [1.02, 1.22],
+        "pan": [-0.02, 0.02]
+      },
+      "cues": [
+        {
+          "id": "loop_ding",
+          "word": "फॉलो",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
     }
   ]
 }

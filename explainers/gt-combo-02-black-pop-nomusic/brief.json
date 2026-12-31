@@ -1,0 +1,212 @@
+{
+  "id": "gt-combo-02-black-pop-nomusic",
+  "channel": "good_teacher",
+  "language": "en",
+  "kind": "factual",
+  "title": "1% Better Daily (Combo 2: Modern Black-Pop + NO Music + Brian US Deep)",
+  "title_variants": [
+    "Get 1% Better Daily = 37.78x in 1 Year (Simple 3-Step Rule) #Shorts",
+    "Why 20 Minutes a Day Gives You 121 Hours a Year"
+  ],
+  "description": "1% Better Daily (Combo 2: Modern Black-Pop + NO Music + Brian US Deep)\n\nSimple everyday guide to getting 1% better daily (37.78x in 1 year).\n#GoodTeacher #1PercentBetter #Shorts",
+  "strategy": "gt_combo_black_pop_nomusic",
+  "platform": "both",
+  "tags": [
+    "Good Teacher",
+    "1 Percent Better",
+    "37.78x",
+    "Daily Habits",
+    "Shorts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Compound_interest",
+    "https://en.wikipedia.org/wiki/Testing_effect",
+    "https://en.wikipedia.org/wiki/Implementation_intention"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 59.0
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "en-US-BrianMultilingualNeural",
+    "rate": "+22%",
+    "pitch": "+0Hz",
+    "lead": 0.04,
+    "tail": 0.14
+  },
+  "music": {
+    "source": "none",
+    "bpm": 100,
+    "key": "A minor",
+    "mood": "calm",
+    "volume": 0.0,
+    "duck": false
+  },
+  "theme": {
+    "style": "neon",
+    "ink": "#FFFFFF",
+    "bg": "#07080B",
+    "primary": "#3B82F6",
+    "accent": "#FFD60A",
+    "good": "#22C55E",
+    "text": "#FFFFFF",
+    "muted": "#94A3B8",
+    "grid": false,
+    "fx": {
+      "enabled": false,
+      "three": false,
+      "hook_punch": false,
+      "intensity": 0.5
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 26,
+    "karaoke": true,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "ScaleOrbHook",
+      "engine": "html",
+      "template": "gt_modern_intuitive",
+      "seconds": 9.0,
+      "ost": "",
+      "voiceover": "Get 1% better each day, and in one year you are 37.78 times stronger. Get 1% worse, and you drop to 0.03. Here's how.",
+      "cues": [
+        {
+          "id": "up",
+          "word": "37.78",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "ding"
+        },
+        {
+          "id": "down",
+          "word": "0.03",
+          "occurrence": 1,
+          "action": "pulse",
+          "sfx": "tick"
+        }
+      ],
+      "params": {
+        "mode": "scale_orb_hook",
+        "palette": "black_pop"
+      }
+    },
+    {
+      "name": "IceThermometer",
+      "engine": "html",
+      "template": "gt_modern_intuitive",
+      "seconds": 9.2,
+      "ost": "",
+      "voiceover": "First, don't quit in month one. Ice stays hard at 28 and 31 degrees, then melts at 32. Your daily work is building up.",
+      "cues": [
+        {
+          "id": "melt",
+          "word": "32",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "whoosh"
+        }
+      ],
+      "params": {
+        "mode": "ice_thermometer",
+        "palette": "black_pop"
+      }
+    },
+    {
+      "name": "ClockHabitLink",
+      "engine": "html",
+      "template": "gt_modern_intuitive",
+      "seconds": 9.2,
+      "ost": "",
+      "voiceover": "Step one: start small, never skip. Skip two-hour plans. Just do 20 minutes after morning tea or coffee. Same time, every day.",
+      "cues": [
+        {
+          "id": "floor",
+          "word": "20",
+          "occurrence": 1,
+          "action": "pop",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "mode": "clock_habit_link",
+        "palette": "black_pop"
+      }
+    },
+    {
+      "name": "RecallBentoGrid",
+      "engine": "html",
+      "template": "gt_modern_intuitive",
+      "seconds": 9.8,
+      "ost": "",
+      "voiceover": "Step two: test yourself. Close the book and say one idea out loud. Then push 1%: one harder question, one extra rep, or sleep early.",
+      "cues": [
+        {
+          "id": "recall",
+          "word": "book",
+          "occurrence": 1,
+          "action": "pulse",
+          "sfx": "tick"
+        }
+      ],
+      "params": {
+        "mode": "recall_bento_grid",
+        "palette": "black_pop"
+      }
+    },
+    {
+      "name": "ChainLinkNote",
+      "engine": "html",
+      "template": "gt_modern_intuitive",
+      "seconds": 9.2,
+      "ost": "",
+      "voiceover": "Step three: never miss two days. One miss is fine; two breaks the habit. Every night, write one line: how was I 1% better?",
+      "cues": [
+        {
+          "id": "audit",
+          "word": "line",
+          "occurrence": 1,
+          "action": "pop",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "mode": "chain_link_note",
+        "palette": "black_pop"
+      }
+    },
+    {
+      "name": "Bento121Loop",
+      "engine": "html",
+      "template": "gt_modern_intuitive",
+      "seconds": 7.0,
+      "ost": "",
+      "voiceover": "Just 20 minutes daily gives you 121 hours a year. Take one small win tonight, so you can...",
+      "cues": [
+        {
+          "id": "hrs",
+          "word": "121",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "mode": "bento_121_loop",
+        "palette": "black_pop"
+      }
+    }
+  ]
+}

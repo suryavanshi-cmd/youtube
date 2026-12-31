@@ -1,0 +1,116 @@
+{
+  "id": "good-teacher-1pct-5s",
+  "channel": "good_teacher",
+  "language": "en",
+  "kind": "factual",
+  "title": "1% Daily Improvement = 37.78x Better in 1 Year (Minimalist Study Preview)",
+  "title_variants": [
+    "Why 1% Better Every Day Makes You 37.78x Stronger in One Year",
+    "The 20-Minute Study Rule That Compounds to 37.78x #Shorts"
+  ],
+  "description": "5-second visual style approval test for Good Teacher (10x minimalistic Codist x Kurzgesagt x coilbook aesthetic).\n\nHook: Improving just 1% every day compounds to 1.01^365 = 37.78x in one year.\n\n#GoodTeacher #1PercentBetter #Compounding #StudyHabits #MinimalAnimation #Shorts",
+  "strategy": "good_teacher_minimal_codist",
+  "platform": "both",
+  "tags": [
+    "Good Teacher",
+    "1 Percent Better",
+    "37.78x",
+    "Atomic Habits",
+    "Study Habits",
+    "Minimalist Animation",
+    "Shorts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Compound_interest"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 6.5
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "+18%",
+    "pitch": "+0Hz",
+    "lead": 0.04,
+    "tail": 0.18
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 96,
+    "key": "A minor",
+    "mood": "calm",
+    "volume": 0.20,
+    "duck": true
+  },
+  "theme": {
+    "style": "neon",
+    "bg": "#0C1115",
+    "primary": "#4FA8FF",
+    "accent": "#F5B731",
+    "good": "#34D399",
+    "text": "#F1F5F9",
+    "muted": "#7B8A9C",
+    "grid": false,
+    "fx": {
+      "enabled": false,
+      "three": false,
+      "hook_punch": false,
+      "intensity": 0.5
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 24,
+    "karaoke": true,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "Hook37xMinimal",
+      "engine": "html",
+      "template": "gt_minimal_codist",
+      "seconds": 5.2,
+      "ost": "",
+      "voiceover": "1% better daily makes you 37.78 times stronger in a year. Take studying.",
+      "cues": [
+        {
+          "id": "pct",
+          "word": "1%",
+          "occurrence": 1,
+          "action": "pulse",
+          "sfx": "tick"
+        },
+        {
+          "id": "climax",
+          "word": "37.78",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "ding"
+        },
+        {
+          "id": "habit",
+          "word": "studying",
+          "occurrence": 1,
+          "action": "pop",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "mode": "hook_37x",
+        "topic": "study",
+        "example_tag": "STUDY · 20 MIN / DAY",
+        "example_sub": "120+ HRS DEEP MASTERY / YR",
+        "seed": 101
+      }
+    }
+  ]
+}

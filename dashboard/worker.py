@@ -59,14 +59,48 @@ def tick(do_stats: bool = False) -> None:
     library.scan()
     s = config.settings()
     limit = int(s.get("draft_uploads_per_day", 20))
-    for v in db.q("SELECT key, channel FROM videos WHERE status='local' AND silent=0 ORDER BY created_at"):
-        if _today_uploads() >= limit:
-            break
-        if auto_enabled(v["channel"]) and youtube.has_token(v["channel"]):
-            try:
-                upload_draft(v["key"])
-            except Exception:
-                STATE["errors"] += 1
+    today = datetime.now(config.IST).date().isoformat()
+    paused = STATE.setdefault("paused_today", {})
+    if STATE.get("quota_exhausted_day") != today:
+        uploaded_briefs = {
+            (r["channel"], r["brief_id"])
+            for r in db.q("SELECT DISTINCT channel, brief_id FROM videos WHERE youtube_id IS NOT NULL")
+        }
+        locals_desc = db.q(
+            "SELECT key, brief_id, channel, created_at FROM videos WHERE status='local' AND silent=0 ORDER BY created_at DESC"
+        )
+        latest_by_brief: list[dict] = []
+        seen_briefs: set[tuple[str, str]] = set()
+        for v in locals_desc:
+            ident = (v["channel"], v["brief_id"])
+            if ident in uploaded_briefs:
+                db.update_video(v["key"], status="skipped", note="skipped duplicate: already uploaded for channel")
+            elif ident in seen_briefs:
+                db.update_video(v["key"], status="skipped", note="skipped duplicate: superseded by newer render")
+            else:
+                seen_briefs.add(ident)
+                latest_by_brief.append(v)
+        for v in reversed(latest_by_brief):
+            if _today_uploads() >= limit:
+                break
+            ch = v["channel"]
+            if paused.get(ch) == today:
+                continue
+            if auto_enabled(ch) and youtube.has_token(ch):
+                try:
+                    upload_draft(v["key"])
+                except Exception as e:
+                    STATE["errors"] += 1
+                    msg = str(e)
+                    if "uploadLimitExceeded" in msg:
+                        paused[ch] = today
+                        db.update_video(v["key"], status="local", note="YouTube daily channel upload limit reached; retrying tomorrow IST")
+                        db.event("warn", ch, "YouTube channel daily upload limit reached; pausing channel until tomorrow IST")
+                    elif "quotaExceeded" in msg:
+                        STATE["quota_exhausted_day"] = today
+                        db.update_video(v["key"], status="local", note="YouTube API daily quota reached; retrying tomorrow IST")
+                        db.event("warn", ch, "YouTube API daily quota reached; pausing all drafts until tomorrow IST")
+                        break
     if do_stats:
         STATE["last_stats"] = datetime.now(config.IST).isoformat(timespec="seconds")
         for ch in {r["channel"] for r in db.q("SELECT DISTINCT channel FROM videos")} | {c["id"] for c in config.channels()}:

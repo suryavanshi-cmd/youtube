@@ -11,7 +11,7 @@ Read `.claude/skills/marathi-explainer/SKILL.md` and `references/templates-howto
 
 For each scene in `explainers/<id>/brief.json`:
 1. Ask: what exactly does the VO claim? Show *that* (the number, the process, the comparison), not decoration.
-   Ensure visible motion in the first **0.3s** of every scene and a state/focus shift every **1.5–2.5s**. For `marathi_sense`, always use white paper background (`theme.style: "cartoon"`, `bg: "#FFFFFF"`).
+   Ensure visible motion in the first **0.25s** of every scene and a state/focus shift every **1.0–1.5s**. Enable `theme.fx: {"enabled": true, "three": true, "hook_punch": true, "intensity": 1.0}` for high-impact cartoon/neon Shorts, and add `params.cam` zoom/pan keyframes + word-synced `cues` (`pop`, `tick`, `whoosh`, `ding`, `buzz`) on every reveal so visuals feel alive and magnetic. For `marathi_sense`, always use white paper background (`theme.style: "cartoon"`, `bg: "#FFFFFF"`).
 2. Pick `engine` + `template` + concrete `params` (real values from the script/research, Marathi labels in html params).
    Vary templates — don't use the same one twice in a row. Place Blender 3D (`chip_flythrough`, `data_towers`, `orbit_core`)
    at the Hook or Climax (~70% mark) with Latin/digit-only params.

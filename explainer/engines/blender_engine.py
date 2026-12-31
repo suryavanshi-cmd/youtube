@@ -46,7 +46,7 @@ def scene_key(job: dict) -> str:
     tpl = BLENDER / "templates" / f"{job['scene']['template']}.py"
     if tpl.name == "dusk_wings.py":
         h.update(tpl.with_name("painterly_pass.py").read_bytes())
-    for f in (tpl, BLENDER / "lib.py", BLENDER / "studio.py", BLENDER / "render_scene.py"):
+    for f in (tpl, BLENDER / "lib.py", BLENDER / "studio.py", BLENDER / "good_teacher_npr.py", BLENDER / "render_scene.py"):
         if f.exists():
             h.update(f.read_bytes())
     for var, default in (("MX_BLENDER_ENGINE", "eevee"), ("MX_RENDER_PROFILE", "preview")):

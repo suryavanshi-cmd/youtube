@@ -1,0 +1,490 @@
+{
+  "id": "hanuman-intro",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "हनुमान कोण होते? | Lord Hanuman 3D | #Shorts",
+  "description": "रामायणातील महाबली हनुमान कोण होते? अंजनी-केसरीपुत्र, पवनपुत्र, रामभक्त, संकटमोचन — ६० सेकंदांत ओळख! (पारंपरिक कथा आणि रामायणानुसार)\n\n3D: मूळ (original) Three.js मॉडेल — कोडने बनवलेलं. कोणतंही बाह्य 3D मॉडेल वापरलेलं नाही.\nआवाज: AI (Google Chirp 3 HD). दृश्ये संगणकाने बनवलेली (synthetic) आहेत.\n\nस्रोत:\nhttps://www.britannica.com/topic/Hanuman\nhttps://en.wikipedia.org/wiki/Hanuman\nhttps://en.wikipedia.org/wiki/Hanuman_Chalisa\nhttps://en.wikipedia.org/wiki/Hanuman_Jayanti\n\n#हनुमान #जयबजरंगबली #मराठी #Hanuman #Shorts #Ramayana",
+  "tags": [
+    "हनुमान",
+    "Hanuman",
+    "जय बजरंगबली",
+    "संकटमोचन",
+    "रामायण",
+    "Ramayana",
+    "मराठी",
+    "Marathi",
+    "3D",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.britannica.com/topic/Hanuman",
+    "https://en.wikipedia.org/wiki/Hanuman",
+    "https://en.wikipedia.org/wiki/Hanuman_Chalisa",
+    "https://en.wikipedia.org/wiki/Hanuman_Jayanti"
+  ],
+  "rights_confirmed": false,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": false,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+8%",
+    "pitch": "+0Hz",
+    "lead": 0.08,
+    "tail": 0.12
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 84,
+    "key": "D minor",
+    "mood": "epic",
+    "volume": 0.2
+  },
+  "theme": {
+    "style": "neon",
+    "bg": "#0B0A1E",
+    "primary": "#FF9933",
+    "accent": "#FFD166",
+    "good": "#FFB000",
+    "text": "#FFF4E0",
+    "muted": "#C9B99A",
+    "grid": false
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "max_chars": 18,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "three_hanuman",
+      "seconds": 4.5,
+      "ost": "सूर्य = फळ?",
+      "voiceover": "सूर्याला पिकलेलं फळ समजून आकाशात झेप घेणारा बालक — कोण होता तो? हनुमान!",
+      "params": {
+        "pose": "leap_up",
+        "fly": [
+          [
+            -1.6,
+            0.4,
+            0.0
+          ],
+          [
+            1.0,
+            5.2,
+            -2.0
+          ]
+        ],
+        "follow": true,
+        "cam": {
+          "from": [
+            28,
+            6,
+            8.5,
+            1.2
+          ],
+          "to": [
+            -12,
+            14,
+            6.0,
+            2.6
+          ]
+        },
+        "env": {
+          "sky": [
+            "#1a1148",
+            "#ff8a3d"
+          ],
+          "sun": [
+            2.4,
+            6.8,
+            -16,
+            3.4
+          ],
+          "clouds": true,
+          "stars": true
+        },
+        "credit": "3D: मूळ Three.js मॉडेल",
+        "zoom": 1.7,
+        "elev": 0.95
+      }
+    },
+    {
+      "name": "Parents",
+      "template": "three_hanuman",
+      "seconds": 4.5,
+      "ost": "अंजनी–केसरी पुत्र",
+      "voiceover": "रामायणानुसार हनुमान अंजनी-केसरी यांचे पुत्र. त्यांना पवनपुत्रही म्हणतात.",
+      "params": {
+        "pose": "stand_bless",
+        "cam": {
+          "from": [
+            -35,
+            6,
+            6.2,
+            1.45
+          ],
+          "to": [
+            30,
+            10,
+            5.0,
+            1.55
+          ]
+        },
+        "env": {
+          "sky": [
+            "#16336e",
+            "#9fd8ff"
+          ],
+          "clouds": true,
+          "wind": true,
+          "ground": true
+        },
+        "credit": "3D: मूळ Three.js मॉडेल"
+      }
+    },
+    {
+      "name": "Devotion",
+      "template": "three_hanuman",
+      "seconds": 4.5,
+      "ost": "रामभक्त हनुमान",
+      "voiceover": "श्रीरामांचे परमभक्त! भक्ती आणि सेवेचं सर्वात मोठं प्रतीक.",
+      "params": {
+        "pose": "anjali",
+        "cam": {
+          "from": [
+            22,
+            4,
+            6.0,
+            1.45
+          ],
+          "to": [
+            -8,
+            3,
+            3.4,
+            1.62
+          ]
+        },
+        "env": {
+          "sky": [
+            "#2a0f1e",
+            "#b0412a"
+          ],
+          "ground": true,
+          "diyas": true,
+          "petals": true,
+          "halo": true
+        },
+        "credit": "3D: मूळ Three.js मॉडेल"
+      }
+    },
+    {
+      "name": "Ocean",
+      "template": "three_hanuman",
+      "seconds": 4.5,
+      "ost": "समुद्र पार → लंका",
+      "voiceover": "सीतामातेच्या शोधात त्यांनी विशाल समुद्र ओलांडला आणि लंकेत पोहोचले.",
+      "params": {
+        "pose": "leap",
+        "fly": [
+          [
+            -3.5,
+            1.6,
+            0.0
+          ],
+          [
+            3.5,
+            3.4,
+            0.0
+          ]
+        ],
+        "follow": true,
+        "cam": {
+          "from": [
+            40,
+            8,
+            8.0,
+            2.0
+          ],
+          "to": [
+            10,
+            12,
+            6.0,
+            2.2
+          ]
+        },
+        "env": {
+          "sky": [
+            "#2b1650",
+            "#ff7a45"
+          ],
+          "sun": [
+            -6,
+            1.6,
+            -32,
+            4.2
+          ],
+          "ocean": true,
+          "lanka": [
+            12,
+            0,
+            -28
+          ],
+          "clouds": true
+        },
+        "credit": "3D: मूळ Three.js मॉडेल",
+        "zoom": 1.7,
+        "elev": 0.4
+      }
+    },
+    {
+      "name": "Sanjeevani",
+      "template": "three_hanuman",
+      "seconds": 4.5,
+      "ost": "संजीवनी पर्वत!",
+      "voiceover": "लक्ष्मण जखमी झाले, तेव्हा संजीवनी बुटीसाठी हनुमानांनी चक्क द्रोणागिरी पर्वतच उचलून आणला!",
+      "params": {
+        "pose": "carry",
+        "fly": [
+          [
+            -2.2,
+            1.8,
+            0.0
+          ],
+          [
+            2.2,
+            3.4,
+            0.0
+          ]
+        ],
+        "follow": true,
+        "cam": {
+          "from": [
+            -30,
+            6,
+            7.5,
+            2.3
+          ],
+          "to": [
+            20,
+            10,
+            6.5,
+            2.6
+          ]
+        },
+        "env": {
+          "sky": [
+            "#050818",
+            "#1b2a5e"
+          ],
+          "stars": true,
+          "moon": [
+            -5,
+            7,
+            -18,
+            1.4
+          ],
+          "clouds": true,
+          "mountain": true
+        },
+        "credit": "3D: मूळ Three.js मॉडेल",
+        "zoom": 1.7,
+        "elev": 1.0
+      }
+    },
+    {
+      "name": "Mace",
+      "template": "three_hanuman",
+      "seconds": 4.5,
+      "ost": "गदा · बळ · शेंदूर",
+      "voiceover": "हातात गदा, अंगावर शेंदूर — आणि अंगी अफाट बळ!",
+      "params": {
+        "pose": "mace",
+        "cam": {
+          "from": [
+            40,
+            3,
+            6.6,
+            1.3
+          ],
+          "to": [
+            -25,
+            8,
+            4.4,
+            1.5
+          ]
+        },
+        "env": {
+          "sky": [
+            "#12060a",
+            "#4a1208"
+          ],
+          "ground": true,
+          "embers": true,
+          "halo": true
+        },
+        "credit": "3D: मूळ Three.js मॉडेल"
+      }
+    },
+    {
+      "name": "Chalisa",
+      "template": "three_hanuman",
+      "seconds": 4.5,
+      "ost": "हनुमान चालीसा",
+      "voiceover": "संत तुलसीदासांनी रचलेली हनुमान चालीसा आजही घराघरात म्हटली जाते.",
+      "params": {
+        "pose": "stand_bless",
+        "cam": {
+          "from": [
+            0,
+            3,
+            7.6,
+            1.2
+          ],
+          "to": [
+            0,
+            24,
+            5.4,
+            1.7
+          ]
+        },
+        "env": {
+          "sky": [
+            "#1a0d3a",
+            "#e8903a"
+          ],
+          "ground": true,
+          "petals": true,
+          "halo": true,
+          "diyas": true
+        },
+        "credit": "3D: मूळ Three.js मॉडेल"
+      }
+    },
+    {
+      "name": "SankatMochan",
+      "template": "three_hanuman",
+      "seconds": 4.2,
+      "ost": "संकटमोचन",
+      "voiceover": "म्हणूनच त्यांना संकटमोचन म्हणतात — संकटातून सोडवणारा.",
+      "params": {
+        "pose": "portrait",
+        "cam": {
+          "from": [
+            -24,
+            2,
+            3.0,
+            1.72
+          ],
+          "to": [
+            18,
+            4,
+            2.4,
+            1.74
+          ]
+        },
+        "env": {
+          "sky": [
+            "#1d0b2e",
+            "#ff9a3c"
+          ],
+          "halo": true,
+          "petals": true
+        },
+        "credit": "3D: मूळ Three.js मॉडेल"
+      }
+    },
+    {
+      "name": "Jayanti",
+      "template": "three_hanuman",
+      "seconds": 4.5,
+      "ost": "हनुमान जयंती · चैत्र पौर्णिमा",
+      "voiceover": "चैत्र पौर्णिमेला हनुमान जयंती साजरी होते. मंगळवार आणि शनिवार त्यांचे खास वार.",
+      "params": {
+        "pose": "stand_bless",
+        "cam": {
+          "from": [
+            30,
+            5,
+            7.4,
+            1.6
+          ],
+          "to": [
+            -30,
+            9,
+            6.0,
+            1.9
+          ]
+        },
+        "env": {
+          "sky": [
+            "#070b2a",
+            "#2c2f66"
+          ],
+          "stars": true,
+          "moon": [
+            -3.2,
+            6.2,
+            -16,
+            2.4
+          ],
+          "ground": true,
+          "diyas": true
+        },
+        "credit": "3D: मूळ Three.js मॉडेल"
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "three_hanuman",
+      "seconds": 4.5,
+      "ost": "",
+      "voiceover": "तुम्हाला हनुमानाची कोणती गोष्ट आवडते? कमेंट करा! जय बजरंगबली!",
+      "params": {
+        "pose": "stand_bless",
+        "cam": {
+          "from": [
+            0,
+            6,
+            5.0,
+            1.55
+          ],
+          "to": [
+            0,
+            8,
+            8.2,
+            2.1
+          ]
+        },
+        "env": {
+          "sky": [
+            "#3a1259",
+            "#ffb347"
+          ],
+          "sun": [
+            0,
+            3.4,
+            -15,
+            3.8
+          ],
+          "ground": true,
+          "petals": true,
+          "halo": true,
+          "clouds": true
+        },
+        "big": "जय बजरंगबली!",
+        "credit": "3D: मूळ Three.js मॉडेल"
+      }
+    }
+  ]
+}

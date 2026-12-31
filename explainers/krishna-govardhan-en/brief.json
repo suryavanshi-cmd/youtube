@@ -1,0 +1,396 @@
+{
+  "id": "krishna-govardhan-en",
+  "channel": "krishna_tales_en",
+  "language": "en",
+  "kind": "factual",
+  "title": "Why a 7-Year-Old Lifted a Mountain on ONE Finger 🦚✨ #Shorts",
+  "title_variants": [
+    "Govardhan Hill: Krishna's Timeless Lesson on Humility 🦚 #Shorts",
+    "The Krishna Story Every Kid & Adult Should Know ✨ #Shorts"
+  ],
+  "description": "When a 7-day storm struck Vrindavan, young Krishna calmly lifted Govardhan Hill on his little finger!\nAn original 3D animated story for kids and adults — blending wonder with timeless wisdom on humility and protecting nature. (Based on the Bhagavata Purana)\n\n3D Visuals: Original procedural Three.js animation. Voice: AI (Google Chirp 3 HD).\n\nSources:\nhttps://www.britannica.com/topic/Krishna-Hindu-deity\nhttps://en.wikipedia.org/wiki/Govardhan_Hill\nhttps://en.wikipedia.org/wiki/Bhagavata_Purana\n\n#Krishna #KrishnaStories #Govardhan #IndianMythology #MoralStories #Shorts",
+  "strategy": "krishna_3d_story",
+  "platform": "both",
+  "tags": [
+    "Krishna",
+    "Krishna Stories",
+    "Govardhan Hill",
+    "Indian Mythology",
+    "Kids Moral Story",
+    "Bhagavata Purana",
+    "3D Animation",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.britannica.com/topic/Krishna-Hindu-deity",
+    "https://en.wikipedia.org/wiki/Govardhan_Hill",
+    "https://en.wikipedia.org/wiki/Bhagavata_Purana"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "en-IN-Chirp3-HD-Puck",
+    "rate": "+6%",
+    "pitch": "+0Hz",
+    "lead": 0.08,
+    "tail": 0.18
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 92,
+    "key": "G major",
+    "mood": "epic",
+    "volume": 0.24,
+    "duck": true
+  },
+  "theme": {
+    "style": "neon",
+    "bg": "#0B102B",
+    "primary": "#FFB703",
+    "accent": "#00D4E0",
+    "good": "#80ED99",
+    "text": "#FFF8E7",
+    "muted": "#B8C5E0",
+    "grid": false,
+    "fx": {
+      "enabled": true,
+      "three": false,
+      "hook_punch": true,
+      "intensity": 0.9
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 22,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "three_krishna",
+      "seconds": 3.0,
+      "ost": "A Mountain on ONE Finger?",
+      "voiceover": "Why did a 7-year-old boy lift an entire mountain on one little finger?",
+      "voice_override": {
+        "rate": "+10%"
+      },
+      "cues": [
+        {
+          "id": "lift",
+          "word": "mountain",
+          "action": "impact",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "pose": "govardhan",
+        "cam": {
+          "from": [
+            -24,
+            6,
+            6.2,
+            1.8
+          ],
+          "to": [
+            14,
+            10,
+            5.4,
+            1.9
+          ]
+        },
+        "env": {
+          "sky": [
+            "#0D1538",
+            "#2B3A67"
+          ],
+          "clouds": true,
+          "rain": true,
+          "vrindavan": true
+        },
+        "big": "GOVARDHAN",
+        "credit": "3D: Original Three.js Animation"
+      }
+    },
+    {
+      "name": "VrindavanPeace",
+      "template": "three_krishna",
+      "seconds": 4.8,
+      "ost": "Morning in Vrindavan",
+      "voiceover": "In the Bhagavata Purana, the villagers of Vrindavan prayed every year to Indra, the proud king of rain.",
+      "cues": [
+        {
+          "id": "flute_in",
+          "word": "Vrindavan",
+          "action": "glow",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "pose": "flute",
+        "cam": {
+          "from": [
+            20,
+            8,
+            5.4,
+            1.35
+          ],
+          "to": [
+            -14,
+            10,
+            4.7,
+            1.45
+          ]
+        },
+        "env": {
+          "sky": [
+            "#1B2A5E",
+            "#F4A261"
+          ],
+          "sun": [
+            -4,
+            4.5,
+            -16,
+            2.4
+          ],
+          "vrindavan": true,
+          "notes": true,
+          "fireflies": true
+        },
+        "credit": "3D: Original Three.js Animation"
+      }
+    },
+    {
+      "name": "KrishnaQuestion",
+      "template": "three_krishna",
+      "seconds": 5.0,
+      "ost": "Honor Nature First",
+      "voiceover": "But young Krishna asked — Govardhan Hill gives us trees, water, and food. Why not thank nature instead?",
+      "cues": [
+        {
+          "id": "ask",
+          "word": "nature",
+          "action": "pulse",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "pose": "teach",
+        "cam": {
+          "from": [
+            -18,
+            6,
+            4.8,
+            1.45
+          ],
+          "to": [
+            12,
+            8,
+            4.3,
+            1.5
+          ]
+        },
+        "env": {
+          "sky": [
+            "#153B6B",
+            "#76C7E8"
+          ],
+          "clouds": true,
+          "vrindavan": true,
+          "petals": true
+        },
+        "credit": "3D: Original Three.js Animation"
+      }
+    },
+    {
+      "name": "IndraStorm",
+      "template": "three_krishna",
+      "seconds": 4.8,
+      "ost": "7 Days of Fury!",
+      "voiceover": "Suddenly, furious with ego, Indra unleashed a terrifying storm of thunder and rain for seven nonstop days!",
+      "cues": [
+        {
+          "id": "storm",
+          "word": "storm",
+          "action": "shake",
+          "sfx": "whoosh"
+        }
+      ],
+      "params": {
+        "pose": "dance",
+        "cam": {
+          "from": [
+            28,
+            12,
+            5.8,
+            1.4
+          ],
+          "to": [
+            -22,
+            8,
+            5.0,
+            1.5
+          ]
+        },
+        "env": {
+          "sky": [
+            "#080B1E",
+            "#1F2A4D"
+          ],
+          "clouds": true,
+          "rain": true,
+          "vrindavan": true
+        },
+        "credit": "3D: Original Three.js Animation"
+      }
+    },
+    {
+      "name": "MiracleLift",
+      "template": "three_krishna",
+      "seconds": 5.2,
+      "ost": "The Giant Umbrella!",
+      "voiceover": "Then came the miracle — Krishna smiled calmly and lifted all of Govardhan Hill on his tiny pinky finger!",
+      "cues": [
+        {
+          "id": "miracle",
+          "word": "miracle",
+          "action": "burst",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "pose": "govardhan",
+        "cam": {
+          "from": [
+            18,
+            4,
+            5.8,
+            1.75
+          ],
+          "to": [
+            -18,
+            14,
+            5.2,
+            2.0
+          ]
+        },
+        "env": {
+          "sky": [
+            "#0D1840",
+            "#3D5A99"
+          ],
+          "clouds": true,
+          "rain": true,
+          "vrindavan": true,
+          "halo": true
+        },
+        "credit": "3D: Original Three.js Animation"
+      }
+    },
+    {
+      "name": "ShelterAndHumility",
+      "template": "three_krishna",
+      "seconds": 4.8,
+      "ost": "Ego Melts Away",
+      "voiceover": "Every person and animal stayed safe beneath it. Indra's pride melted, and he bowed to Krishna in humility.",
+      "cues": [
+        {
+          "id": "calm",
+          "word": "humility",
+          "action": "glow",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "pose": "bless",
+        "cam": {
+          "from": [
+            -15,
+            7,
+            5.0,
+            1.45
+          ],
+          "to": [
+            15,
+            9,
+            4.4,
+            1.55
+          ]
+        },
+        "env": {
+          "sky": [
+            "#1A2250",
+            "#FF9E6D"
+          ],
+          "sun": [
+            3,
+            4,
+            -15,
+            2.2
+          ],
+          "vrindavan": true,
+          "petals": true,
+          "halo": true,
+          "diyas": true
+        },
+        "credit": "3D: Original Three.js Animation"
+      }
+    },
+    {
+      "name": "LifeLesson",
+      "template": "quote_card",
+      "seconds": 5.2,
+      "ost": "Today's Wisdom ✨",
+      "voiceover": "The timeless lesson for kids and adults — true strength is never loud ego; it is calm courage that protects others.",
+      "cues": [
+        {
+          "id": "lesson",
+          "word": "strength",
+          "action": "highlight",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "text": "True strength is never ego — it is calm courage, humility, and caring for nature.",
+        "highlight": [
+          "True strength",
+          "courage",
+          "humility"
+        ],
+        "by": "— Govardhan Leela (Bhagavata Purana)"
+      }
+    },
+    {
+      "name": "OutroLoop",
+      "template": "outro_cta",
+      "seconds": 4.2,
+      "ost": "Next Krishna Tale?",
+      "voiceover": "Comment Jai Shri Krishna — and remember the secret behind how one small boy lifted a mountain!",
+      "cues": [
+        {
+          "id": "cta",
+          "word": "Krishna",
+          "action": "pop",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "channel": "Krishna Tales",
+        "line": "Follow for animated Krishna stories & daily wisdom",
+        "button": "SUBSCRIBE",
+        "icon": "star"
+      }
+    }
+  ]
+}

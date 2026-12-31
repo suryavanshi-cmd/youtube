@@ -65,10 +65,13 @@
       "zoom": 1.08,
       "max_scale": 2.4,
       "host_scale": 0.62
+    },
+    "fx": {
+      "enabled": true
     }
   },
   "host": {
-    "enabled": true,
+    "enabled": false,
     "name": "Gappu",
     "skin": "#C68B59",
     "hair": "#22201F",

@@ -9,20 +9,20 @@
 
 window.STUDIO_ARCHITECTURE = {
   meta: {
-    title: "YouTube & Instagram Automation Studio — Unified Architecture & Optimized v2",
-    version: "2.0.0-blueprint",
-    updatedAt: "2026-12-10",
+    title: "YouTube & Instagram Automation Studio — Unified Architecture & Optimized v3",
+    version: "3.0.0-blueprint",
+    updatedAt: "2026-12-13",
     branches: {
       main: {
-        ref: "3f587ee + local upgrades (main)",
-        summary: "Marathi Explainer Video Factory (explainer/, 40 HTML Canvas templates + 6 Blender 3D templates, 5 viral strategy generators in factory/strategies.py, Sarvam/Google/Edge/ElevenLabs TTS + WhisperX aligner hook, cue-synced micro-SFX, A/B covers, analytics bandit, IG container flow)"
+        ref: "f787f29 + Mac Mini Dashboard + Cloud Scheduler (main)",
+        summary: "Unified Studio (`explainer/` 46 HTML Canvas + 10 Blender 3D templates across neon/cartoon/archive/studio styles, dual 9:16 + 16:9, Mac mini Dashboard :8790 in `dashboard/`, 2x/day `factory/cloud_scheduler.py` + `daily-factory.yml` + Cloudflare Worker Cron, R2 SigV4 `storage.py`, IG `instagram.py`, `workers/colab_{gpu,tpu}_worker.py`)"
       },
       agentsStructure: {
-        ref: "320b195 (origin/claude/agents-structure)",
-        summary: "10-Agent Gated Studio Pipeline (agents/, SQLite BEGIN IMMEDIATE job FSM, 13-check QC, human review gate, atomic IST scheduler, YouTube publisher, CSV analytics, 10 channels)"
+        ref: "agents/ (SQLite FSM + 11-channel factory/)",
+        summary: "Gated Multi-Channel Pipeline (`agents/`, `factory/` SQLite caps, 13-check QC, private-first YouTube drafts + Dashboard owner `APPROVE` modal, Analytics v2 + Thompson Bandit, 11 isolated brands)"
       }
     },
-    tests: "31+ unit tests across tests/test_explainer.py & tests/test_factory.py"
+    tests: "66 offline unit tests across 6 suites (`-W error::ResourceWarning`), 26 briefs validated"
   },
 
   layers: [
@@ -56,15 +56,15 @@ window.STUDIO_ARCHITECTURE = {
       layer: "strategy",
       compute: "mac",
       modes: ["current_split", "unified_v1", "optimized_v2"],
-      status: "partial",
-      branch: "agents + main",
+      status: "live",
+      branch: "dashboard + explainer",
       x: 60, y: 120, w: 230, h: 112,
-      files: ["explainer/analytics.py", "workers/colab_tpu_worker.py", "agents/analytics/agent.py"],
-      inputs: ["YouTube Studio / IG Insights CSV", "YT Analytics API (v2)"],
-      outputs: ["logs/studio.sqlite3 metrics", "Bandit strategy recommendation"],
+      files: ["dashboard/youtube.py", "explainer/analytics.py", "workers/colab_tpu_worker.py", "agents/analytics/agent.py"],
+      inputs: ["YT Analytics v2 API (28d reports)", "YouTube Studio / IG Insights CSV"],
+      outputs: ["library/library.sqlite3 & studio.sqlite3", "Bandit strategy recommendation"],
       gate: "Flags avg_view_pct < 75% & feeds wins/losses to Thompson-Sampling bandit",
-      bottleneck: "Manual CSV import works today; direct API pulls need yt-analytics.readonly & IG Insights tokens.",
-      optimization: "Automate 48h API pulls into explainer/analytics.py for zero-touch Thompson Sampling."
+      bottleneck: "Dashboard YT Analytics v2 is live for authorized channels (`fakt_60_seconds`); `marathi_sense` still needs `dashboard auth marathi_sense` and IG Insights token.",
+      optimization: "Authorize `marathi_sense` in Dashboard + wire IG Insights webhook into `explainer/analytics.py`."
     },
     {
       id: "research",
@@ -119,37 +119,37 @@ window.STUDIO_ARCHITECTURE = {
     },
     {
       id: "reviewer",
-      title: "Human Review Gate",
-      subtitle: "Stills + Contact Sheet + Watch",
+      title: "Mac Mini Dashboard & QA",
+      subtitle: "Live :8790 Studio + Typed APPROVE",
       layer: "qc",
       compute: "human",
       modes: ["current_split", "unified_v1", "optimized_v2"],
       status: "live",
-      branch: "agents + main",
+      branch: "main (dashboard/)",
       x: 1190, y: 120, w: 230, h: 112,
-      files: ["agents/reviewer/agent.py", ".claude/agents/render-qa.md"],
-      inputs: ["final.mp4", "QC stills (10/50/90%) + contact.jpg"],
-      outputs: ["State: approved (or rejected -> brief_ready)"],
-      gate: "Explicit --approve --by <name> logged to SQLite events",
-      bottleneck: "Local file inspection on Mac; no mobile-preview safe-zone overlay check.",
-      optimization: "Serve interactive review card with YT Shorts / IG Reels safe-zone HUD overlay + R2 signed URL."
+      files: ["dashboard/server.py", "dashboard/worker.py", "dashboard/library.py", ".claude/agents/render-qa.md"],
+      inputs: ["videos/*.mp4 + contact.jpg", "costs & channel_stats"],
+      outputs: ["library/<ch>/ private draft upload", "Owner APPROVE publish / schedule"],
+      gate: "Explicit owner confirmation (`APPROVE` modal / CLI `--approve-publish`) before non-private visibility",
+      bottleneck: "`marathi_sense` local dashboard OAuth (`secrets/youtube/marathi_sense.json`) is pending (`fakt_60_seconds` is live).",
+      optimization: "Run `python -m dashboard auth marathi_sense` and serve dual YT/IG safe-zone preview cards."
     },
     {
       id: "scheduler",
-      title: "Atomic Slot Scheduler",
-      subtitle: "Daily Caps (IST)",
+      title: "2x/Day Cloud & Local Scheduler",
+      subtitle: "GitHub Actions + CF Worker + IST",
       layer: "publish",
-      compute: "mac",
+      compute: "cloud-api",
       modes: ["current_split", "unified_v1", "optimized_v2"],
       status: "live",
-      branch: "agents",
+      branch: "main (factory/)",
       x: 1470, y: 120, w: 230, h: 112,
-      files: ["agents/scheduler/agent.py", "config/channels.json"],
-      inputs: ["approved job", "slots table (Asia/Kolkata day)"],
-      outputs: ["State: scheduled (idempotent <job_id>:<platform>)"],
-      gate: "Global cap 5/day IST + per-channel 1/day limit via BEGIN IMMEDIATE",
-      bottleneck: "Local SQLite only safe on one Mac mini; GitHub CI runners cannot share caps.",
-      optimization: "Migrate jobs/events/slots/metrics to Supabase/Neon Postgres for Colab + Mac + CI concurrency."
+      files: ["factory/cloud_scheduler.py", ".github/workflows/daily-factory.yml", "cloudflare/scheduler-worker/worker.js", "factory/schedule.json"],
+      inputs: ["factory/schedule.json queue", "factory/published_ledger.json"],
+      outputs: ["09:00 & 20:00 IST cloud build -> R2 -> YT Private draft", "Updated ledger commit"],
+      gate: "Global cap 5/day IST + idempotent ledger + private-only cloud drafts",
+      bottleneck: "Cloudflare Worker cron deployment & `SARVAM_API_KEY` secret in GitHub still optional/pending; CI currently uses Google Chirp 3 HD.",
+      optimization: "Deploy `cloudflare/scheduler-worker` with `GITHUB_PAT` for zero-jitter 09:00/20:00 IST dispatches + Postgres lock."
     },
     {
       id: "publisher",
@@ -224,7 +224,7 @@ window.STUDIO_ARCHITECTURE = {
     {
       id: "html_engine",
       title: "Deterministic Canvas Engine",
-      subtitle: "40 Templates + Camera + IK Host",
+      subtitle: "46 Templates + Archive + 9:16/16:9",
       layer: "render",
       compute: "mac",
       modes: ["current_split", "unified_v1", "optimized_v2"],
@@ -233,27 +233,27 @@ window.STUDIO_ARCHITECTURE = {
       x: 960, y: 360, w: 255, h: 120,
       files: ["explainer/html/runtime.js", "explainer/engines/html_engine.py", "explainer/html/templates/index.json"],
       inputs: ["Pure frame(t), mulberry32(seed), cameraAt(cam), cue(id)"],
-      outputs: ["image2pipe JPEG/PNG -> scene video"],
-      gate: "100% pure deterministic frame(t); safe-zone stage (y 440-1380)",
-      bottleneck: "Mac headless Chrome captures sequentially at ~10-20 fps; shard scenes to Colab GPU for scale.",
-      optimization: "Parallelize scene shards on Colab GPU + h264_nvenc encoding across 10 channels."
+      outputs: ["image2pipe JPEG/PNG -> scene video (neon/cartoon/archive)"],
+      gate: "100% pure deterministic frame(t); dual 9:16 & 16:9 safe-zone stages",
+      bottleneck: "Mac/CI Playwright captures sequentially; heavy batch sharding can be offloaded to Colab.",
+      optimization: "Parallelize scene shards on Colab GPU + h264_nvenc / VideoToolbox encoding."
     },
     {
       id: "blender_engine",
-      title: "Blender 3D & GPU Gen-B-Roll",
-      subtitle: "6 bpy Templates + Cycles/OptiX",
+      title: "Blender 3D & Studio Style",
+      subtitle: "10 bpy Templates (AgX Studio + 3D)",
       layer: "render",
       compute: "colab-gpu",
       modes: ["current_split", "unified_v1", "optimized_v2"],
       status: "live",
       branch: "main + v2 Colab",
       x: 1265, y: 360, w: 255, h: 120,
-      files: ["explainer/engines/blender_engine.py", "explainer/blender/lib.py", "explainer/blender/templates/*.py"],
-      inputs: ["build(ctx)/update(ctx,t)", "Compositor Glare Bloom"],
-      outputs: ["3D 'Wow' scenes (chip_flythrough, neural_net_3d, etc.)"],
-      gate: "Blender 4.2-5.x compatible; EEVEE or Cycles fallback",
-      bottleneck: "Mac M-series renders 0.5-1.5 s/frame (~2-4 min for one 3s 3D clip); no AI video B-roll yet.",
-      optimization: "Offload Cycles OptiX + Flux.1/Wan2.1 B-roll + LivePortrait presenter to Colab L4/A100 GPU (10-30x faster)."
+      files: ["explainer/engines/blender_engine.py", "explainer/blender/studio.py", "explainer/blender/templates/*.py"],
+      inputs: ["build(ctx)/update(ctx,t)", "scene_key cache + MX_BLENDER_SCALE"],
+      outputs: ["6 neon/3D + 4 studio_* realistic AgX scenes"],
+      gate: "Blender 4.2-5.2 compatible; Latin/digits only in Blender params",
+      bottleneck: "Disabled in GitHub ubuntu-latest CI builds (HTML canvas only in cloud runner).",
+      optimization: "Offload heavy Cycles OptiX + Flux.1/Wan2.1 B-roll to Colab L4/A100 GPU (10-30x faster)."
     },
     {
       id: "music_mix",
@@ -311,70 +311,70 @@ window.STUDIO_ARCHITECTURE = {
     {
       id: "colab_gpu",
       title: "Colab GPU Worker (L4 / A100 / H100)",
-      subtitle: "OptiX 3D + GenAI B-Roll + WhisperX",
+      subtitle: "CTC/WhisperX Aligner + Cycles OptiX",
       layer: "compute",
       compute: "colab-gpu",
       modes: ["optimized_v2"],
-      status: "optimized-v2",
-      branch: "Proposed v2",
+      status: "partial",
+      branch: "main (workers/)",
       x: 380, y: 630, w: 280, h: 118,
-      files: ["workers/colab_gpu_worker.ipynb (proposed)"],
-      inputs: ["Job bundle from R2/Drive", "Blender bpy / Flux.1 / Wan2.1 / WhisperX"],
-      outputs: ["4K/1080p B-roll & 3D clips", "Exact ms word timestamps", "NVENC MP4"],
-      gate: "Signed artifact manifest + license tag (synthetic_media_reviewed)",
-      bottleneck: "Not yet wired; currently all rendering runs sequentially on Mac CPU/Metal.",
-      optimization: "Use Colab Pro/Pro+ L4 (24GB) for Blender OptiX + WhisperX, A100/H100 for Wan2.1/Flux.1 B-roll."
+      files: ["workers/colab_gpu_worker.py", "explainer/tts.py"],
+      inputs: ["WAV + spoken_voiceover via MX_ALIGNER_URL", "Blender GPU jobs"],
+      outputs: ["Exact ms word timestamps (`forced_aligned`)", "Cycles OPTIX renders"],
+      gate: "Validates monotonic bounds & frame parity before writing timing.json",
+      bottleneck: "Worker code is live, but `MX_ALIGNER_URL` is unset until a Colab L4/A100 runtime is started.",
+      optimization: "Launch `workers/colab_gpu_worker.py` in Colab L4 + set `MX_ALIGNER_URL` for ±20ms Marathi sync."
     },
     {
       id: "colab_tpu",
       title: "Colab TPU Worker (v5e / v2-8)",
-      subtitle: "JAX/XLA LoRA, Embeddings & Bandit",
+      subtitle: "JAX/XLA Dedup, Bandit & Scorer",
       layer: "compute",
       compute: "colab-tpu",
       modes: ["optimized_v2"],
-      status: "optimized-v2",
-      branch: "Proposed v2",
+      status: "partial",
+      branch: "main (workers/)",
       x: 710, y: 630, w: 280, h: 118,
-      files: ["workers/colab_tpu_trainer.ipynb (proposed)"],
-      inputs: ["10-channel scripts & transcripts", "48h YT/IG retention curves"],
-      outputs: ["Marathi LoRA weights", "Deduplication vector index", "MusicGen stems", "Hook Bandit scores"],
-      gate: "Never used for OpenGL/Playwright (routed strictly to XLA matrix workloads)",
-      bottleneck: "TPUs are idle/unused today; local Ollama 7B lacks Marathi nuance & retention modeling.",
-      optimization: "Batch-run semantic dedup, Marathi Gemma LoRA fine-tuning, and retention curve prediction on TPU v5e."
+      files: ["workers/colab_tpu_worker.py", "explainer/audit.py"],
+      inputs: ["Multi-channel scripts", "YT Analytics / Studio CSV metrics"],
+      outputs: ["Cosine dedup (<0.82)", "Thompson-Sampling hook wins", "Retention scores"],
+      gate: "Uses JAX on TPU when present, falling back to NumPy locally",
+      bottleneck: "NumPy local fallback is tested; batch XLA LoRA fine-tuning & MusicGen need active Colab TPU session.",
+      optimization: "Run Marathi Gemma LoRA fine-tuning + MusicGen stems on Colab TPU v5e and store in R2."
     },
     {
       id: "cloud_storage_db",
-      title: "Cloud Queue & Asset Store",
-      subtitle: "Supabase Postgres + Cloudflare R2",
+      title: "Cloud R2 & Hybrid State",
+      subtitle: "Cloudflare R2 + Ledger + SQLite WAL",
       layer: "compute",
       compute: "cloud-api",
-      modes: ["optimized_v2"],
-      status: "optimized-v2",
-      branch: "Proposed v2",
+      modes: ["unified_v1", "optimized_v2"],
+      status: "live",
+      branch: "main (explainer/storage.py)",
       x: 1040, y: 630, w: 270, h: 118,
-      files: ["agents/core/state.py (migrate from SQLite)"],
-      inputs: ["Distributed Mac / Colab / CI state updates", "Rendered MP4s"],
-      outputs: ["Transactional daily caps", "Zero-egress HTTPS MP4 URLs for IG Graph API"],
-      gate: "Advisory locks / serializable transactions + short-lived signed URLs",
-      bottleneck: "SQLite is single-machine only; Instagram Graph API REQUIRES a public HTTPS video URL.",
-      optimization: "Replace local SQLite with Postgres and add R2 upload step before Instagram container creation."
+      files: ["explainer/storage.py", "dashboard/db.py", "factory/published_ledger.json"],
+      inputs: ["Rendered MP4 + JPG covers", "Dashboard library + GitHub CI ledger"],
+      outputs: ["R2 SigV4 HTTPS signed URLs", "Mac SQLite (`library.sqlite3`) + CI ledger"],
+      gate: "Single-connection WAL cleanup (`db.close()`) + Git-committed ledger in CI",
+      bottleneck: "`MX_R2_*` keys are in GitHub Secrets (not Mac `.env`), and `MX_R2_PUBLIC_BASE_URL` / Postgres are unset.",
+      optimization: "Add `MX_R2_*` to Mac `.env` for local IG container publishing + optional Supabase Postgres lock."
     },
     {
       id: "channels_registry",
-      title: "10-Channel Portfolio & OAuth",
+      title: "11-Channel Portfolio & OAuth",
       subtitle: "mr / hi / en Multi-Brand Isolation",
       layer: "publish",
       compute: "cloud-api",
       modes: ["current_split", "unified_v1", "optimized_v2"],
       status: "partial",
-      branch: "agents + factory",
+      branch: "main (factory/channels.json)",
       x: 1360, y: 630, w: 260, h: 118,
-      files: ["config/channels.json", "docs/SECRETS.md"],
-      inputs: ["<PREFIX>_YOUTUBE_TOKEN_JSON", "<PREFIX>_IG_TOKEN (v2)"],
-      outputs: ["Channel-isolated voice, theme, daily_limit=1"],
-      gate: "All 10 disabled by default; zero cross-brand duplicate uploads",
-      bottleneck: "Upload OAuth scope cannot verify channel identity; 9 of 10 channels have no tokens yet.",
-      optimization: "Add channels.list(mine=True) pre-flight channel-ID assertion before uploading any video."
+      files: ["factory/channels.json", "secrets/youtube/", "dashboard/youtube.py"],
+      inputs: ["secrets/youtube/<ch>.json", "GitHub <CH>_YOUTUBE_TOKEN_JSON"],
+      outputs: ["`fakt_60_seconds` authorized locally + CI", "`marathi_sense` CI token"],
+      gate: "All 11 disabled for auto-public (private drafts only until owner approves)",
+      bottleneck: "`marathi_sense` Dashboard OAuth (`secrets/youtube/marathi_sense.json`) is missing; 9 other brands unlinked.",
+      optimization: "Run `python -m dashboard auth marathi_sense` + add pre-flight channel-ID mismatch assertion."
     },
     {
       id: "ux_distribution",
@@ -619,26 +619,27 @@ window.STUDIO_ARCHITECTURE = {
   ],
 
   channels: [
-    { id: "marathi_sense",    name: "Marathi Sense",    lang: "mr", topic: "Maharashtra culture and history",     tts: "Sarvam Bulbul (shubh/shreya)", visual: "Explainer Canvas + Blender 3D", status: "disabled (legacy token)" },
-    { id: "ai_tomorrow",      name: "AI Tomorrow",      lang: "en", topic: "AI tools and agents",                 tts: "ElevenLabs (char timestamps)",  visual: "Neon Canvas + neural_net_3d",   status: "disabled" },
-    { id: "epic_bharat",      name: "Epic Bharat",      lang: "hi", topic: "Indian epics with source attribution",tts: "Sarvam Bulbul (Hindi)",         visual: "Flux.1 B-Roll + KenBurns",      status: "disabled" },
-    { id: "cricket_decode",   name: "Cricket Decode",   lang: "hi", topic: "Cricket statistics and history",      tts: "Sarvam / Google Chirp 3 HD",    visual: "bar_chart + timeline + stat",   status: "disabled" },
-    { id: "cinema_lens",      name: "Cinema Lens",      lang: "hi", topic: "Original film analysis",              tts: "Sarvam / Recorded VO",          visual: "compare_split + quote_card",    status: "disabled" },
-    { id: "money_simplified", name: "Money Simplified", lang: "hi", topic: "Financial literacy",                  tts: "Sarvam Bulbul (Hindi)",         visual: "Cartoon Host + flow_chain",     status: "disabled" },
-    { id: "curious_universe", name: "Curious Universe", lang: "en", topic: "Science and space",                   tts: "ElevenLabs / Chirp 3 HD",       visual: "orbit_core + globe_arcs 3D",    status: "disabled" },
-    { id: "tiny_tales_studio",name: "Tiny Tales Studio",lang: "en", topic: "Original fictional animation",        tts: "ElevenLabs Expressive",         visual: "Wan2.1 / Blender Stylized 3D",  status: "disabled" },
-    { id: "taste_of_bharat",  name: "Taste of Bharat",  lang: "hi", topic: "Indian food culture",                 tts: "Sarvam Bulbul (Hindi)",         visual: "Licensed Footage + Cartoon",    status: "disabled" },
-    { id: "developer_mind",   name: "Developer Mind",   lang: "en", topic: "Software engineering",                tts: "ElevenLabs / Chirp 3 HD",       visual: "code_typing + simt_warp",       status: "disabled" }
+    { id: "marathi_sense",    name: "Marathi Sense",    lang: "mr", topic: "AI, tech & Maharashtra explainers",   tts: "Google Chirp 3 / Sarvam",       visual: "46 HTML + 10 Blender + Archive", status: "CI token live; Dashboard auth pending" },
+    { id: "fakt_60_seconds",  name: "Fakt 60 Seconds",  lang: "mr", topic: "Fast 60s Marathi tech & AI facts",    tts: "Google Chirp 3 HD Charon",      visual: "HTML Canvas / Archive",          status: "Dashboard + CI authorized (drafts)" },
+    { id: "ai_tomorrow",      name: "AI Tomorrow",      lang: "en", topic: "AI tools and agents",                 tts: "ElevenLabs (char timestamps)",  visual: "Neon Canvas + neural_net_3d",    status: "disabled" },
+    { id: "epic_bharat",      name: "Epic Bharat",      lang: "hi", topic: "Indian epics with source attribution",tts: "Sarvam Bulbul (Hindi)",         visual: "Flux.1 B-Roll + KenBurns",       status: "disabled" },
+    { id: "cricket_decode",   name: "Cricket Decode",   lang: "hi", topic: "Cricket statistics and history",      tts: "Sarvam / Google Chirp 3 HD",    visual: "bar_chart + timeline + stat",    status: "disabled" },
+    { id: "cinema_lens",      name: "Cinema Lens",      lang: "hi", topic: "Original film analysis",              tts: "Sarvam / Recorded VO",          visual: "compare_split + quote_card",     status: "disabled" },
+    { id: "money_simplified", name: "Money Simplified", lang: "hi", topic: "Financial literacy",                  tts: "Sarvam Bulbul (Hindi)",         visual: "Cartoon Host + flow_chain",      status: "disabled" },
+    { id: "curious_universe", name: "Curious Universe", lang: "en", topic: "Science and space",                   tts: "ElevenLabs / Chirp 3 HD",       visual: "orbit_core + globe_arcs 3D",     status: "disabled" },
+    { id: "tiny_tales_studio",name: "Tiny Tales Studio",lang: "en", topic: "Original fictional animation",        tts: "ElevenLabs Expressive",         visual: "Wan2.1 / Blender Stylized 3D",   status: "disabled" },
+    { id: "taste_of_bharat",  name: "Taste of Bharat",  lang: "hi", topic: "Indian food culture",                 tts: "Sarvam Bulbul (Hindi)",         visual: "Licensed Footage + Cartoon",     status: "disabled" },
+    { id: "developer_mind",   name: "Developer Mind",   lang: "en", topic: "Software engineering",                tts: "ElevenLabs / Chirp 3 HD",       visual: "code_typing + simt_warp",        status: "disabled" }
   ],
 
   suggestions: [
     {
       id: "SUG-01",
       priority: "P0",
-      target: "Unified Repo",
-      title: "Bridge agents/renderer & agents/narrator to main's explainer/ engines",
-      impact: "Replaces basic drawtext solid-background cards with 30 Canvas templates, 6 Blender 3D scenes, IK presenter, karaoke ASS & procedural music.",
-      effort: "Medium",
+      target: "Mac Mini Auth",
+      title: "Authorize `marathi_sense` in Mac Mini Dashboard (`python -m dashboard auth marathi_sense`)",
+      impact: "Unblocks local Dashboard private draft uploads and 28-day YouTube Analytics v2 sync for Marathi Sense (fixes the 1 local DB error).",
+      effort: "Low",
       status: "proposed"
     },
     {
@@ -646,7 +647,7 @@ window.STUDIO_ARCHITECTURE = {
       priority: "P0",
       target: "Instagram + Cloud",
       title: "Cloudflare R2 SigV4 Stager (explainer/storage.py) + IG Container Publisher (explainer/instagram.py)",
-      impact: "Both R2 SigV4 HTTPS URL staging (r2-upload) and IG container polling are implemented; configure MX_R2_* & IG token when going live.",
+      impact: "Both R2 SigV4 HTTPS URL staging and IG container polling are live in repo; copy MX_R2_* into Mac .env + add IG token to publish Reels.",
       effort: "Low",
       status: "accepted"
     },
@@ -654,26 +655,26 @@ window.STUDIO_ARCHITECTURE = {
       id: "SUG-03",
       priority: "P1",
       target: "Colab GPU",
-      title: "Offload CTC/WhisperX Marathi Forced Alignment (workers/colab_gpu_worker.py) + Blender OptiX",
-      impact: "10–30× faster 3D renders and ±20ms exact Marathi word sync via MX_ALIGNER_URL for Sarvam/Google TTS.",
-      effort: "Medium",
+      title: "Run CTC/WhisperX Marathi Forced Alignment (workers/colab_gpu_worker.py) + set MX_ALIGNER_URL",
+      impact: "Worker is implemented; starting Colab L4 and setting MX_ALIGNER_URL gives ±20ms exact Marathi word sync for Google Chirp 3 & Sarvam.",
+      effort: "Low",
       status: "accepted"
     },
     {
       id: "SUG-04",
       priority: "P1",
-      target: "Database & Caps",
-      title: "Migrate SQLite FSM (jobs/events/slots/metrics) to Supabase/Neon Postgres",
-      impact: "Enables safe concurrent execution across Mac Mini, Colab workers, and GitHub Actions without violating 5/day IST cap.",
-      effort: "Low-Medium",
+      target: "Cloud Cron & Keys",
+      title: "Deploy `cloudflare/scheduler-worker/` + add `SARVAM_API_KEY` & `MX_R2_PUBLIC_BASE_URL`",
+      impact: "Eliminates GitHub Actions cron jitter at 09:00/20:00 IST and unlocks native Sarvam Bulbul v3 Marathi synthesis.",
+      effort: "Low",
       status: "proposed"
     },
     {
       id: "SUG-05",
       priority: "P1",
       target: "YT/IG UX & QC",
-      title: "Dual YT Shorts + IG 4:5 Safe-Zone Preview Overlay & Audit CLI (python -m explainer audit)",
-      impact: "Preview HUD shows right rail (150px), bottom bar (330px), and IG 4:5 center crop; audit checks hook speed & Kalam digits.",
+      title: "Dual-Aspect (9:16 + 16:9) Rendering, Archive & Studio Blender Styles, and `explainer audit`",
+      impact: "46 HTML templates + 10 Blender templates (including 4 `studio_*` realistic models) + Archive 12fps boil + A/B covers are live and tested.",
       effort: "Low",
       status: "accepted"
     },
@@ -682,17 +683,17 @@ window.STUDIO_ARCHITECTURE = {
       priority: "P2",
       target: "Colab TPU",
       title: "Deploy Colab TPU Dedup Index, Thompson Hook Bandit & Retention Scorer (workers/colab_tpu_worker.py)",
-      impact: "Prevents topic overlap across 10 channels (cos < 0.82), learns best hook archetypes via Beta sampling, and scores scripts.",
-      effort: "High",
+      impact: "Prevents topic overlap across 11 channels (cos < 0.82), learns best hook archetypes via Beta sampling, and scores scripts.",
+      effort: "Medium",
       status: "accepted"
     },
     {
       id: "SUG-07",
-      priority: "P2",
-      target: "OAuth & Analytics",
-      title: "Add channels.list(mine=True) Token Verification + Automated 48h Analytics Pull",
-      impact: "Eliminates wrong-channel upload risk and closes the YT Analytics + IG Insights feedback loop automatically.",
-      effort: "Low",
+      priority: "P1",
+      target: "OAuth & Safety",
+      title: "Bridge `agents/` to `explainer/` + Pre-Flight Channel-ID Assertion Before Upload",
+      impact: "Verifies expected channel ID via `channels.list(mine=True)` before upload and aligns legacy `agents/` CLI with `explainer/`.",
+      effort: "Medium",
       status: "proposed"
     }
   ]

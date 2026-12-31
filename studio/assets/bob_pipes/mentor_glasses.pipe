@@ -1,0 +1,29 @@
+# Good Teacher 3D Prop — Professor Nova Signature Gold Spectacles (Bndrwe/bob .pipe DSL)
+
+left_rim = torus(0.46, 0.055)
+  | rot(90, 0, 0)
+  | move(-0.56, 0, 0.6)
+  | mat("nova_gold", color="#FFB703", metallic=0.92, roughness=0.18)
+
+right_rim = torus(0.46, 0.055)
+  | rot(90, 0, 0)
+  | move(0.56, 0, 0.6)
+  | mat("nova_gold", color="#FFB703", metallic=0.92, roughness=0.18)
+
+bridge = box(0.26, 0.06, 0.06)
+  | move(0, 0, 0.64)
+  | mat("nova_gold", color="#FFB703", metallic=0.92, roughness=0.18)
+
+left_lens = cyl(0.42, 0.03, segs=48)
+  | rot(90, 0, 0)
+  | move(-0.56, 0, 0.6)
+  | mat("glass_cyan", color="#A8F0FF", metallic=0.0, roughness=0.05)
+
+right_lens = cyl(0.42, 0.03, segs=48)
+  | rot(90, 0, 0)
+  | move(0.56, 0, 0.6)
+  | mat("glass_cyan", color="#A8F0FF", metallic=0.0, roughness=0.05)
+
+camera((0.0, -3.6, 1.1), (0.0, 0.0, 0.6), fov=32)
+light("area", at=(-2.2, -3.0, 3.2), look=(0, 0, 0.6), power=680, size=2.4)
+render(size=(1080, 1080), spp=48)

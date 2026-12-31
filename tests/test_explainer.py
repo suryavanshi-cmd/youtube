@@ -32,10 +32,26 @@ class ExplainerTests(unittest.TestCase):
                 self.assertTrue((ROOT / f"explainer/{eng}/templates/{name}.py").exists(), key)
         self.assertEqual(sorted(idx), sorted(k.split(":")[1] for k in registry() if k.startswith("html:")))
 
+    def test_fx_defaults_off_and_validated(self):
+        self.assertFalse(B.Theme().fx.enabled)
+        self.assertTrue(B.Fx(enabled=True).hook_punch)
+        with self.assertRaises(Exception):
+            B.Fx(intensity=3)
+
+    def test_fx_briefs_have_no_host(self):
+        for p in (ROOT / "explainers").glob("*/brief.json"):
+            b = B.load(p)
+            if b.theme.fx.enabled:
+                self.assertFalse(b.host.enabled, p.parent.name)
+
+    def test_qr_scan_registered(self):
+        self.assertIn("html:qr_scan", registry())
+
     def test_cartoon_example_valid(self):
         b = B.load(ROOT / "explainers" / "gpu-deep-dive" / "brief.json")
         self.assertEqual(b.theme.style, "cartoon")
-        self.assertTrue(b.host.enabled)
+        self.assertFalse(b.host.enabled)  # mascot removed; the FX layer replaces it
+        self.assertTrue(b.theme.fx.enabled)
         tm = planned_timing(b)
         with tempfile.TemporaryDirectory() as td:
             ass = captions.build(b, tm, Path(td) / "c.ass").read_text(encoding="utf-8")
@@ -43,6 +59,17 @@ class ExplainerTests(unittest.TestCase):
             self.assertIn("Style: OST,Kalam", ass)
             wav = music.render(5.0, [2.5], Path(td) / "p.wav", 108, "C major", "playful")
             self.assertTrue(wav.exists())
+
+    def test_cartoon_ost_digits_use_mukta(self):
+        self.assertEqual(captions.digit_font("₹500 वर = SMS"), "{\\fnMukta ExtraBold}₹500{\\fnKalam} वर = SMS")
+        self.assertEqual(captions.digit_font("८५%, कमाल ₹२५,०००"),
+                         "{\\fnMukta ExtraBold}८५%{\\fnKalam}, कमाल {\\fnMukta ExtraBold}₹२५,०००{\\fnKalam}")
+        self.assertEqual(captions.digit_font("SMS सक्तीचा"), "SMS सक्तीचा")
+        b = B.load(ROOT / "explainers" / "gpu-deep-dive" / "brief.json")
+        b.scenes[0].ost = "₹499 गेले"
+        with tempfile.TemporaryDirectory() as td:
+            ass = captions.build(b, planned_timing(b), Path(td) / "c.ass").read_text(encoding="utf-8")
+            self.assertIn("{\\fnMukta ExtraBold}₹499{\\fnKalam} गेले", ass)
 
     def test_sarvam_provider_parses_audio(self):
         import base64, io, os, wave
@@ -535,11 +562,14 @@ class ExplainerTests(unittest.TestCase):
             ass_r = captions.build(B.Brief.model_validate(b_right), tm, root / "wide_r.ass").read_text(encoding="utf-8")
             self.assertIn(",2,120,460,72,1\n", ass_r)
 
+            import importlib.util
+            has_playwright = importlib.util.find_spec("playwright") is not None
             bj = json.loads(b.model_dump_json())
-            for idx in (1, 2, 4, 8):
-                still_path = html_engine.still(bj, tm, idx, 1.5, root / f"wide_{idx}.png")
-                with Image.open(still_path) as im:
-                    self.assertEqual(im.size, (1920, 1080))
+            if has_playwright:
+                for idx in (1, 2, 4, 8):
+                    still_path = html_engine.still(bj, tm, idx, 1.5, root / f"wide_{idx}.png")
+                    with Image.open(still_path) as im:
+                        self.assertEqual(im.size, (1920, 1080))
 
             # Blender still must honor brief format instead of hardcoded 1080x1920
             recorded = {}
@@ -555,7 +585,7 @@ class ExplainerTests(unittest.TestCase):
 
             # Full offline 16:9 end-to-end assemble + QA (with 2 short scenes rendered cleanly)
             ff = ffmpeg_bin()
-            if shutil.which(ff) or Path(ff).is_file():
+            if has_playwright and (shutil.which(ff) or Path(ff).is_file()):
                 vo_src = root / "vo.wav"
                 subprocess.run([ff, "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi",
                                 "-i", "sine=frequency=440:duration=1.2", "-ac", "1", "-ar", "48000", str(vo_src)], check=True)
@@ -709,6 +739,24 @@ class ExplainerTests(unittest.TestCase):
                     self.assertLessEqual(len(body["input"]["text"]), 1200)
                     self.assertEqual(body["voice"]["languageCode"], "mr-IN")
 
+            # Verify HTTP 403 from blocked API key falls back cleanly to gcloud ADC Bearer auth
+            calls.clear()
+            def _post_403_then_ok(url, body, headers=None):
+                calls.append((url, dict(headers or {})))
+                if "?key=" in url:
+                    raise RuntimeError(f"{tts._sanitize_url(url)} -> HTTP 403: PERMISSION_DENIED")
+                return {"audioContent": wav_b64}
+
+            env_fb = {"GOOGLE_TTS_API_KEY": "AIza-blocked", "GOOGLE_TTS_ACCESS_TOKEN": "ya29.adc-fallback", "GOOGLE_TTS_PROJECT": "p1"}
+            with mock.patch.dict(os.environ, env_fb, clear=True), \
+                 mock.patch.object(tts, "_post_json", side_effect=_post_403_then_ok):
+                tts.google("चाचणी fallback.", v_mr, Path(td) / "fb.wav", lang="mr-IN")
+                self.assertEqual(len(calls), 2)
+                self.assertEqual(tts._sanitize_url(calls[0][0]), "https://texttospeech.googleapis.com/v1/text:synthesize?key=REDACTED")
+                self.assertEqual(calls[1][0], "https://texttospeech.googleapis.com/v1/text:synthesize")
+                self.assertEqual(calls[1][1].get("Authorization"), "Bearer ya29.adc-fallback")
+                self.assertEqual(calls[1][1].get("x-goog-user-project"), "p1")
+
         with mock.patch.dict(os.environ, {"MX_VOICE_PROVIDER": "google"}, clear=False):
             os.environ.pop("MX_VOICE", None)
             loaded = B.load(ROOT / "explainers" / "llm-inference-marathi" / "brief.json")
@@ -739,6 +787,104 @@ class ExplainerTests(unittest.TestCase):
         width = lambda b: b[2] - b[0]
         self.assertGreater(width(on), width(off) * 1.1)
         self.assertLessEqual(on[2], 930 + 40)  # keeps clear of the right-hand UI strip
+
+    def test_3d_character_animations_deterministic_and_pure(self):
+        import base64
+        import importlib.util
+        import io
+        import re
+        from PIL import Image, ImageChops
+        from explainer.engines import html_engine
+
+        for rel in (
+            "explainer/html/runtime.js",
+            "explainer/html/templates/three_hanuman.js",
+            "explainer/html/templates/three_krishna.js",
+            "explainer/html/templates/three_shivaji.js",
+        ):
+            src = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIsNone(re.search(r"\bDate\.now\s*\(", src), rel)
+            self.assertIsNone(re.search(r"\bMath\.random\s*\(", src), rel)
+
+        rt = (ROOT / "explainer/html/runtime.js").read_text(encoding="utf-8")
+        self.assertIn("speech: (t) =>", rt)
+        han = (ROOT / "explainer/html/templates/three_hanuman.js").read_text(encoding="utf-8")
+        self.assertIn("tailSegs", han)
+        self.assertIn("mouthCavity", han)
+        kri = (ROOT / "explainer/html/templates/three_krishna.js").read_text(encoding="utf-8")
+        self.assertIn("pinkyTip", kri)
+        self.assertIn("mouthCavity", kri)
+        shi = (ROOT / "explainer/html/templates/three_shivaji.js").read_text(encoding="utf-8")
+        self.assertIn("shelaTail", shi)
+        self.assertIn("animateMavalaIdle", shi)
+
+        if importlib.util.find_spec("playwright") is None:
+            self.skipTest("playwright not installed")
+
+        b_dict = json.loads(json.dumps(self.data))
+        b_dict["id"] = "test-3d-char-det"
+        b_dict["host"] = {"enabled": True, "mode": "full", "pose": "explain", "side": "left"}
+        b_dict["scenes"] = [
+            {
+                "name": "HanumanMace", "template": "three_hanuman", "seconds": 3.0,
+                "ost": "जय हनुमान!", "voiceover": "एक दोन तीन",
+                "params": {"pose": "mace", "env": {"sky": ["#14103a", "#ff9a3c"], "ground": True, "diyas": True}},
+            },
+            {
+                "name": "KrishnaGovardhan", "template": "three_krishna", "seconds": 3.0,
+                "ost": "जय श्री कृष्ण!", "voiceover": "एक दोन तीन",
+                "params": {"pose": "govardhan", "env": {"sky": ["#0B102B", "#2A4D8F"], "vrindavan": True, "cast": ["villagers", "cows"]}},
+            },
+            {
+                "name": "ShivajiRide", "template": "three_shivaji", "seconds": 3.0,
+                "ost": "जय शिवराय!", "voiceover": "एक दोन तीन",
+                "params": {"mode": "horse_ride"},
+            },
+            {
+                "name": "GappuTalk", "template": "host_talk", "seconds": 3.0,
+                "ost": "नमस्कार!", "voiceover": "एक दोन तीन",
+                "params": {"title": "नमस्कार", "host": {"mode": "full", "pose": "explain"}},
+            },
+        ]
+        tm_dict = {
+            "fps": 30,
+            "scenes": [
+                {
+                    "index": idx, "start": idx * 3.0, "seconds": 3.0, "frame_count": 90,
+                    "words": [{"text": "एक", "start": 0.2, "end": 0.8}, {"text": "दोन", "start": 1.1, "end": 2.0}],
+                    "cues": [],
+                }
+                for idx in range(4)
+            ],
+        }
+        from playwright.sync_api import sync_playwright
+        errors = []
+        with html_engine.serve() as base, sync_playwright() as pw:
+            browser = html_engine._launch(pw)
+            page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(f"{base}/explainer/html/runtime.html?render=1")
+            page.evaluate("() => window.MX_READY")
+            page.evaluate("([b, tm]) => MX.init(b, tm)", [b_dict, tm_dict])
+            page.evaluate("() => MX.preload()")
+            for idx in range(4):
+                page.evaluate("(i) => MX.setup(i)", idx)
+                def _snap(sec):
+                    url = page.evaluate("(t) => (MX.frame(t), MX.capture('image/png'))", sec)
+                    return Image.open(io.BytesIO(base64.b64decode(url.split(",", 1)[1]))).convert("RGB")
+                f1 = _snap(0.25)
+                f2 = _snap(1.65)
+                _ = _snap(0.25)
+                f2_repeat = _snap(1.65)
+                self.assertIsNotNone(ImageChops.difference(f1, f2).getbbox(), f"scene {idx} did not animate")
+                diff_rep = ImageChops.difference(f2, f2_repeat)
+                # WebGL shaders/anti-aliasing can vary at 0 LSB across draws; ensure exact or zero structural delta
+                bbox = diff_rep.getbbox()
+                if bbox is not None:
+                    max_delta = max(max(ch.getextrema()) for ch in diff_rep.split())
+                    self.assertLessEqual(max_delta, 2, f"scene {idx} non-deterministic delta={max_delta}")
+            browser.close()
+        self.assertEqual(errors, [], f"JS errors during 3D character render: {errors}")
 
 
 if __name__ == "__main__":

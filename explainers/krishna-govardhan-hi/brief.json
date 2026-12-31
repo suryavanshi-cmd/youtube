@@ -1,0 +1,422 @@
+{
+  "id": "krishna-govardhan-hi",
+  "channel": "krishna_katha_hi",
+  "language": "hi",
+  "kind": "factual",
+  "title": "7 साल के कृष्ण ने एक उंगली पर पहाड़ क्यों उठाया? 🦚✨ #Shorts",
+  "title_variants": [
+    "गोवर्धन लीला: अहंकार पर विनम्रता की जीत 🦚 #Shorts",
+    "कृष्ण की यह कहानी हर बच्चे और बड़े को देखनी चाहिए ✨ #Shorts"
+  ],
+  "description": "जब वृंदावन पर सात दिन का महातूफान आया, तब बाल कृष्ण ने अपनी छोटी उंगली पर पूरा गोवर्धन पर्वत उठा लिया!\nबच्चों के लिए रोमांचक 3D एनिमेटेड कथा और बड़ों के लिए अहंकार व प्रकृति-रक्षा की गहरी सीख। (श्रीमद्भागवत पुराण की पारंपरिक कथा पर आधारित)\n\n3D दृश्य: मूल (Original) Three.js कोड द्वारा निर्मित। आवाज़: AI (Google Chirp 3 HD)।\n\nस्रोत:\nhttps://www.britannica.com/topic/Krishna-Hindu-deity\nhttps://en.wikipedia.org/wiki/Govardhan_Hill\nhttps://en.wikipedia.org/wiki/Bhagavata_Purana\n\n#Krishna #Govardhan #KrishnaStories #HindiStories #MoralStories #Shorts",
+  "strategy": "krishna_3d_story",
+  "platform": "both",
+  "tags": [
+    "Krishna",
+    "कृष्ण कथा",
+    "Govardhan",
+    "गोवर्धन लीला",
+    "Hindi Moral Story",
+    "Kids Story",
+    "Bhagavata Purana",
+    "3D Animation",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.britannica.com/topic/Krishna-Hindu-deity",
+    "https://en.wikipedia.org/wiki/Govardhan_Hill",
+    "https://en.wikipedia.org/wiki/Bhagavata_Purana"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "hi-IN-Chirp3-HD-Puck",
+    "rate": "+6%",
+    "pitch": "+0Hz",
+    "lead": 0.08,
+    "tail": 0.18
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 92,
+    "key": "G major",
+    "mood": "epic",
+    "volume": 0.24,
+    "duck": true
+  },
+  "theme": {
+    "style": "neon",
+    "bg": "#0B102B",
+    "primary": "#FFB703",
+    "accent": "#00D4E0",
+    "good": "#80ED99",
+    "text": "#FFF8E7",
+    "muted": "#B8C5E0",
+    "grid": false,
+    "fx": {
+      "enabled": true,
+      "three": false,
+      "hook_punch": true,
+      "intensity": 0.9
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 20,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "three_krishna",
+      "seconds": 3.0,
+      "ost": "एक उंगली पर पूरा पहाड़?",
+      "voiceover": "सात साल के बच्चे ने एक छोटी उंगली पर पूरा पहाड़ क्यों उठाया?",
+      "voice_override": {
+        "rate": "+10%"
+      },
+      "cues": [
+        {
+          "id": "lift",
+          "word": "पहाड़",
+          "action": "impact",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "pose": "govardhan",
+        "cam": {
+          "from": [
+            -24,
+            6,
+            6.2,
+            1.8
+          ],
+          "to": [
+            14,
+            10,
+            5.4,
+            1.9
+          ]
+        },
+        "env": {
+          "sky": [
+            "#0D1538",
+            "#2B3A67"
+          ],
+          "clouds": true,
+          "rain": true,
+          "lightning": true,
+          "vrindavan": true,
+          "cast": [
+            "villagers",
+            "cows"
+          ]
+        },
+        "big": "गोवर्धन लीला",
+        "credit": "3D: मूल Three.js एनीमेशन"
+      }
+    },
+    {
+      "name": "VrindavanPeace",
+      "template": "three_krishna",
+      "seconds": 4.8,
+      "ost": "वृंदावन की सुबह",
+      "voiceover": "श्रीमद्भागवत पुराण के अनुसार, वृंदावन के लोग हर साल देवराज इंद्र की पूजा करते थे।",
+      "cues": [
+        {
+          "id": "flute_in",
+          "word": "वृंदावन",
+          "action": "glow",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "pose": "flute",
+        "cam": {
+          "from": [
+            20,
+            8,
+            5.4,
+            1.35
+          ],
+          "to": [
+            -14,
+            10,
+            4.7,
+            1.45
+          ]
+        },
+        "env": {
+          "sky": [
+            "#1B2A5E",
+            "#F4A261"
+          ],
+          "sun": [
+            -4,
+            4.5,
+            -16,
+            2.4
+          ],
+          "vrindavan": true,
+          "notes": true,
+          "fireflies": true,
+          "cast": [
+            "villagers",
+            "cows"
+          ]
+        },
+        "credit": "3D: मूल Three.js एनीमेशन"
+      }
+    },
+    {
+      "name": "KrishnaQuestion",
+      "template": "three_krishna",
+      "seconds": 5.0,
+      "ost": "प्रकृति का सम्मान",
+      "voiceover": "लेकिन छोटे कृष्ण ने पूछा — हमें तो गोवर्धन पर्वत और प्रकृति भोजन देते हैं, पहले उनका धन्यवाद क्यों नहीं?",
+      "cues": [
+        {
+          "id": "ask",
+          "word": "लेकिन",
+          "action": "pulse",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "pose": "teach",
+        "cam": {
+          "from": [
+            -18,
+            6,
+            4.8,
+            1.45
+          ],
+          "to": [
+            12,
+            8,
+            4.3,
+            1.5
+          ]
+        },
+        "env": {
+          "sky": [
+            "#153B6B",
+            "#76C7E8"
+          ],
+          "clouds": true,
+          "vrindavan": true,
+          "petals": true,
+          "cast": [
+            "villagers"
+          ]
+        },
+        "credit": "3D: मूल Three.js एनीमेशन"
+      }
+    },
+    {
+      "name": "IndraStorm",
+      "template": "three_krishna",
+      "seconds": 4.8,
+      "ost": "7 दिन का महातूफान!",
+      "voiceover": "तभी अहंकार से क्रोधित इंद्र ने सात दिन तक भयानक तूफान और मूसलाधार बारिश भेज दी!",
+      "cues": [
+        {
+          "id": "storm",
+          "word": "तूफान",
+          "action": "shake",
+          "sfx": "whoosh"
+        }
+      ],
+      "params": {
+        "pose": "dance",
+        "cam": {
+          "from": [
+            28,
+            12,
+            5.8,
+            1.4
+          ],
+          "to": [
+            -22,
+            8,
+            5.0,
+            1.5
+          ]
+        },
+        "env": {
+          "sky": [
+            "#080B1E",
+            "#1F2A4D"
+          ],
+          "clouds": true,
+          "rain": true,
+          "lightning": true,
+          "vrindavan": true,
+          "cast": [
+            "villagers"
+          ]
+        },
+        "credit": "3D: मूल Three.js एनीमेशन"
+      }
+    },
+    {
+      "name": "MiracleLift",
+      "template": "three_krishna",
+      "seconds": 5.2,
+      "ost": "कनिष्ठा पर गोवर्धन!",
+      "voiceover": "फिर जो हुआ वह चमत्कार था — कृष्ण ने मुस्कुराते हुए पूरा गोवर्धन पर्वत अपनी छोटी उंगली पर उठा लिया!",
+      "cues": [
+        {
+          "id": "miracle",
+          "word": "चमत्कार",
+          "action": "burst",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "pose": "govardhan",
+        "cam": {
+          "from": [
+            18,
+            4,
+            5.8,
+            1.75
+          ],
+          "to": [
+            -18,
+            14,
+            5.2,
+            2.0
+          ]
+        },
+        "env": {
+          "sky": [
+            "#0D1840",
+            "#3D5A99"
+          ],
+          "clouds": true,
+          "rain": true,
+          "lightning": true,
+          "vrindavan": true,
+          "halo": true,
+          "cast": [
+            "villagers",
+            "cows"
+          ]
+        },
+        "credit": "3D: मूल Three.js एनीमेशन"
+      }
+    },
+    {
+      "name": "ShelterAndHumility",
+      "template": "three_krishna",
+      "seconds": 4.8,
+      "ost": "अहंकार की हार",
+      "voiceover": "पूरा गाँव सुरक्षित रहा। आखिरकार इंद्र का घमंड टूट गया और उन्होंने कृष्ण से क्षमा माँगी।",
+      "cues": [
+        {
+          "id": "calm",
+          "word": "सुरक्षित",
+          "action": "glow",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "pose": "bless",
+        "cam": {
+          "from": [
+            -15,
+            7,
+            5.0,
+            1.45
+          ],
+          "to": [
+            15,
+            9,
+            4.4,
+            1.55
+          ]
+        },
+        "env": {
+          "sky": [
+            "#1A2250",
+            "#FF9E6D"
+          ],
+          "sun": [
+            3,
+            4,
+            -15,
+            2.2
+          ],
+          "vrindavan": true,
+          "petals": true,
+          "halo": true,
+          "diyas": true,
+          "cast": [
+            "villagers",
+            "cows"
+          ]
+        },
+        "credit": "3D: मूल Three.js एनीमेशन"
+      }
+    },
+    {
+      "name": "LifeLesson",
+      "template": "quote_card",
+      "seconds": 5.2,
+      "ost": "आज की सीख ✨",
+      "voiceover": "बच्चों और बड़ों के लिए असली सीख — सच्ची ताकत घमंड में नहीं, प्रकृति और अपनों की रक्षा करने में है!",
+      "cues": [
+        {
+          "id": "lesson",
+          "word": "ताकत",
+          "action": "highlight",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "text": "सच्ची ताकत घमंड में नहीं, विनम्रता और प्रकृति की रक्षा में है।",
+        "highlight": [
+          "सच्ची ताकत",
+          "विनम्रता",
+          "प्रकृति"
+        ],
+        "by": "— गोवर्धन लीला (श्रीमद्भागवत पुराण)"
+      }
+    },
+    {
+      "name": "OutroLoop",
+      "template": "outro_cta",
+      "seconds": 4.2,
+      "ost": "अगली कथा किसकी?",
+      "voiceover": "कमेंट में लिखें जय श्री कृष्ण — और जानिए क्यों एक छोटे से बच्चे ने उठाया पूरा पहाड़!",
+      "cues": [
+        {
+          "id": "cta",
+          "word": "कृष्ण",
+          "action": "pop",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "channel": "कृष्ण कथा हिंदी",
+        "line": "हर रोज़ नई कृष्ण कथा और जीवन की सीख के लिए फॉलो करें",
+        "button": "SUBSCRIBE",
+        "icon": "star"
+      }
+    }
+  ]
+}

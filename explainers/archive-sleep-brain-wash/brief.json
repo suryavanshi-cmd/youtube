@@ -1,0 +1,313 @@
+{
+  "id": "archive-sleep-brain-wash",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "झोपेत तुमचा मेंदू ६०% मोकळा होतो — स्वतःला धुण्यासाठी! Brain Wash Science #Shorts",
+  "description": "तुम्हाला वाटतं झोपल्यावर मेंदू बंद पडतो? बिलकुल चूक! Science (2013, Xie et al.) मधील प्राण्यांवरील संशोधनात झोपेत मेंदूच्या पेशींमधली जागा ६०% वाढते आणि CSF द्रव दिवसभराचा विषारी कचरा (β-amyloid) धुवून काढतो! त्याच वेळी NREM (75–80%) आणि REM (20–25%) झोपेत तुमच्या आठवणी पक्क्या होतात.\n\n(माहिती डिसेंबर २०२६ पर्यंतची)\n\n#मराठी #SleepScience #BrainHealth #StudyTips #Marathi #Shorts #KasaChalta",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "sleep science",
+    "glymphatic system",
+    "brain wash",
+    "memory consolidation",
+    "study tips marathi",
+    "कसं चालतं",
+    "Shorts"
+  ],
+  "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/24136970/",
+    "https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-understanding-sleep",
+    "https://en.wikipedia.org/wiki/Sleep"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "mr-IN-ManoharNeural",
+    "rate": "+29%",
+    "pitch": "-3Hz",
+    "lead": 0.05,
+    "tail": 0.08
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 112,
+    "key": "C major",
+    "mood": "lofi",
+    "volume": 0.23
+  },
+  "theme": {
+    "style": "archive",
+    "bg": "#FAF6EB",
+    "ink": "#141416",
+    "primary": "#FFD400",
+    "accent": "#D62828",
+    "good": "#FFD400",
+    "text": "#141416",
+    "muted": "#5C5B57",
+    "grid": false
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "max_chars": 18,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "archive_type",
+      "seconds": 3.5,
+      "voiceover": "झोपल्यावर मेंदू बंद पडतो? बिलकुल चूक!",
+      "cues": [
+        { "id": "wrong", "word": "चूक", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "lines": [
+          "झोपेत मेंदू",
+          "बंद पडतो?"
+        ],
+        "strike": "बंद",
+        "note": "चूक!",
+        "canvas": "#FFD400",
+        "wipe": "center",
+        "sidebar": { "side": "left", "label": "01 · BRAIN WASH" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.55, 0.49, 0.5, 1.08], [1, 0.5, 0.5, 1.04]]
+      }
+    },
+    {
+      "name": "NightShift",
+      "template": "archive_thermal",
+      "seconds": 3.8,
+      "voiceover": "रात्रीच तुमच्या मेंदूची सर्वात मोठी सफाई शिफ्ट सुरू होते!",
+      "cues": [
+        { "id": "clean", "word": "सफाई", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "words": [
+          "रात्रीची",
+          "Night Shift:",
+          "Brain Wash!"
+        ],
+        "side": "right",
+        "canvas": "void",
+        "wipe": "rope",
+        "cam": [[0, 0.5, 0.5, 0.98], [0.6, 0.53, 0.48, 1.08], [1, 0.5, 0.5, 1.04]]
+      }
+    },
+    {
+      "name": "Rehook1",
+      "template": "archive_type",
+      "seconds": 3.6,
+      "voiceover": "सायन्सच्या संशोधनात शास्त्रज्ञांनी एक धक्कादायक गोष्ट पाहिली!",
+      "cues": [
+        { "id": "mark", "word": "धक्कादायक", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "lines": [
+          "Science (2013):",
+          "६०% मोठी जागा!"
+        ],
+        "circle": "६०%",
+        "canvas": "paper",
+        "wipe": "left",
+        "sidebar": { "side": "right", "label": "03 · DISCOVERY" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.6, 0.5, 0.5, 1.07], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "Compare3D",
+      "template": "archive_3d",
+      "seconds": 4.6,
+      "voiceover": "जागेपणी कचरा साठतो — झोपेत जागा साठ टक्के वाढते!",
+      "cues": [
+        { "id": "vs", "word": "साठ", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "mode": "split_3d",
+        "title": "Awake vs Sleep Brain",
+        "left": { "title": "Awake (जागे)", "items": ["Tight Cells", "कचरा साठतो", "No Flush"] },
+        "right": { "title": "Sleep (झोप)", "items": ["+60% Space", "CSF Wash!", "Clean Brain!"] },
+        "canvas": "paper",
+        "wipe": "down",
+        "sidebar": { "side": "left", "label": "04 · 3D COMPARE" }
+      }
+    },
+    {
+      "name": "Rehook2",
+      "template": "archive_type",
+      "seconds": 3.4,
+      "voiceover": "प्राण्यांवरील प्रयोगात या जागेतून खास द्रव वेगाने वाहताना दिसला!",
+      "cues": [
+        { "id": "mark", "word": "वेगाने", "action": "highlight", "sfx": "pop" }
+      ],
+      "params": {
+        "lines": [
+          "CSF Fluid:",
+          "मेंदूचा Power Wash!"
+        ],
+        "underline": "Power",
+        "canvas": "#FFD400",
+        "wipe": "right",
+        "cam": [[0, 0.5, 0.5, 1.0], [0.6, 0.5, 0.5, 1.08], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "BrainCore3D",
+      "template": "archive_3d",
+      "seconds": 4.4,
+      "voiceover": "हा द्रव दिवसभराचा विषारी कचरा — बीटा अमायलॉईड — बाहेर धुवून काढतो!",
+      "cues": [
+        { "id": "core", "word": "बाहेर", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "mode": "cube_core",
+        "title": "Glymphatic 3D Core",
+        "core": "CSF",
+        "nodes": ["+60% Gap", "β-Amyloid", "NREM", "REM"],
+        "caption": "Nightly Toxin Clearance!",
+        "canvas": "void",
+        "wipe": "down",
+        "sidebar": { "side": "right", "label": "06 · 3D CORE" }
+      }
+    },
+    {
+      "name": "WashFlow3D",
+      "template": "archive_3d",
+      "seconds": 5.0,
+      "voiceover": "पूर्ण फ्लो बघा: गाढ झोप, साठ टक्के जागा, सीएसएफ धुलाई, आणि मेमरी सेव्ह!",
+      "cues": [
+        { "id": "loop", "word": "सेव्ह", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "mode": "flow_3d",
+        "title": "Nightly Brain Wash Flow",
+        "steps": [
+          { "label": "१. Deep Sleep", "sub": "मेंदू Night Mode वर" },
+          { "label": "२. +60% Space", "sub": "पेशींमधली जागा वाढते" },
+          { "label": "३. CSF Flush", "sub": "विषारी कचरा बाहेर!" },
+          { "label": "४. Memory Save", "sub": "आठवणी पक्क्या होतात!" }
+        ],
+        "loop": true,
+        "loopLabel": "EVERY NIGHT",
+        "canvas": "#FFD400",
+        "wipe": "left",
+        "sidebar": { "side": "left", "label": "07 · FULL FLOW" }
+      }
+    },
+    {
+      "name": "SleepDuo",
+      "template": "archive_duo",
+      "seconds": 4.2,
+      "voiceover": "अभ्यासासाठी जागरण? म्हणजे कचरा न काढता फाईल्स साठवणं!",
+      "cues": [
+        { "id": "bump", "word": "फाईल्स", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "left": { "label": "जागरण", "say": "मी वाचत राहीन!" },
+        "right": { "label": "झोप", "say": "मी Save करेन!" },
+        "bump": 0.72,
+        "canvas": "red",
+        "wipe": "rope",
+        "sidebar": { "side": "right", "label": "08 · EXAM TRAP" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.7, 0.5, 0.52, 1.08], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "StagesPixels",
+      "template": "archive_pixels",
+      "seconds": 4.8,
+      "voiceover": "पंच्याहत्तर टक्के एनआरईएम, पंचवीस टक्के आरईएम — आयुष्याचा एक तृतीयांश काळ!",
+      "cues": [
+        { "id": "a", "word": "पंच्याहत्तर", "action": "highlight", "sfx": "shutter" },
+        { "id": "b", "word": "पंचवीस", "action": "highlight", "sfx": "paper" },
+        { "id": "c", "word": "तृतीयांश", "action": "highlight", "sfx": "pop" }
+      ],
+      "params": {
+        "title": "Sleep Architecture!",
+        "canvas": "paper",
+        "wipe": "right",
+        "items": [
+          { "sprite": "bulb", "word": "75–80% NREM" },
+          { "sprite": "star", "word": "20–25% REM" },
+          { "sprite": "book", "word": "1/3 Life!" }
+        ]
+      }
+    },
+    {
+      "name": "RulesSteps",
+      "template": "archive_sketch",
+      "seconds": 4.2,
+      "voiceover": "तीन फायदे: स्वच्छ मेंदू, तेज मेमरी, शार्प फोकस!",
+      "cues": [
+        { "id": "mark", "word": "फोकस", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "mode": "steps",
+        "title": "झोपेचे ३ सुपरपॉवर्स",
+        "items": [
+          "१. Toxin Clean-up",
+          "२. Memory Lock-in",
+          "३. Sharp Focus!"
+        ],
+        "mark": 1,
+        "loop": true,
+        "canvas": "paper",
+        "wipe": "down",
+        "sidebar": { "side": "left", "label": "10 · BENEFITS" },
+        "cam": [[0, 0.5, 0.5, 0.99], [0.55, 0.5, 0.5, 1.04], [1, 0.5, 0.5, 1.01]]
+      }
+    },
+    {
+      "name": "SpiralStats",
+      "template": "archive_sketch",
+      "seconds": 3.5,
+      "voiceover": "साठ टक्के जागा, दोन स्टेप्स, रोज रात्री फ्री मेंदू सर्व्हिसिंग!",
+      "cues": [
+        { "id": "mark", "word": "सर्व्हिसिंग", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "mode": "spiral",
+        "title": "Nightly Reset!",
+        "items": [
+          "+60% Gap",
+          "CSF Wash",
+          "NREM+REM",
+          "Memory!"
+        ],
+        "mark": 0,
+        "canvas": "#FFD400",
+        "wipe": "center",
+        "cam": [[0, 0.5, 0.5, 1.0], [0.6, 0.5, 0.5, 1.06], [1, 0.5, 0.5, 1.02]]
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "archive_type",
+      "seconds": 3.5,
+      "voiceover": "आज रात्री वेळेवर झोपा! फॉलो करा, कसं चालतं!",
+      "params": {
+        "lines": [
+          "आज वेळेवर झोपा!",
+          "Smart Brain Science:",
+          "Follow: कसं चालतं?"
+        ],
+        "underline": "कसं",
+        "canvas": "#FFD400",
+        "align": "center",
+        "wipe": "rope",
+        "cam": [[0, 0.5, 0.5, 0.98], [0.5, 0.5, 0.5, 1.07], [1, 0.5, 0.5, 1.03]]
+      }
+    }
+  ]
+}

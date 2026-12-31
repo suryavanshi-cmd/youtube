@@ -76,16 +76,28 @@ class StrategySpec:
 
 
 STRATEGIES: dict[str, StrategySpec] = {
-    "fireship_speedrun": StrategySpec(
-        name="fireship_speedrun",
-        goal="High-velocity dev retention: <=3s crash/paradox hook, bug->fix flip, live speed race, seamless loop.",
+    "hyper_retention_short": StrategySpec(
+        name="hyper_retention_short",
+        goal="Maximum-velocity factual Short: <=2.5s shock/curiosity hook, 3-5s fast cuts, open-loop bridges every 2nd scene, 3D FX punch, seamless loop.",
         style="cartoon",
         platform="both",
-        bpm=120,
+        bpm=124,
+        mood="playful",
+        key="G major",
+        beat_templates=("hook_burst", "macro_zoom", "bug_vs_fix", "algo_race", "counter_stat", "cheat_sheet", "outro_cta"),
+        hook_rate="+14%",
+        google_voice="mr-IN-Chirp3-HD-Orus",
+    ),
+    "fireship_speedrun": StrategySpec(
+        name="fireship_speedrun",
+        goal="High-velocity dev retention: <=2.5s crash/paradox hook, bug->fix flip, live speed race, seamless loop.",
+        style="cartoon",
+        platform="both",
+        bpm=124,
         mood="playful",
         key="G major",
         beat_templates=("hook_burst", "bug_vs_fix", "code_typing", "algo_race", "outro_cta"),
-        hook_rate="+12%",
+        hook_rate="+14%",
         google_voice="mr-IN-Chirp3-HD-Orus",
     ),
     "bytebytego_arch": StrategySpec(
@@ -93,11 +105,11 @@ STRATEGIES: dict[str, StrategySpec] = {
         goal="System design authority & IG Saves/DM Sends: clean color-coded architecture, cache bottleneck, cheat sheet.",
         style="cartoon",
         platform="both",
-        bpm=112,
+        bpm=118,
         mood="playful",
         key="G major",
         beat_templates=("hook_burst", "system_arch", "bug_vs_fix", "compare_split", "cheat_sheet", "outro_cta"),
-        hook_rate="+10%",
+        hook_rate="+12%",
         google_voice="mr-IN-Chirp3-HD-Charon",
     ),
     "branch_macro_micro": StrategySpec(
@@ -105,23 +117,23 @@ STRATEGIES: dict[str, StrategySpec] = {
         goal="Everyday object anchor -> continuous macro-to-micro zoom -> physical/memory bottleneck -> payoff.",
         style="cartoon",
         platform="youtube",
-        bpm=106,
+        bpm=116,
         mood="playful",
         key="G major",
         beat_templates=("hook_burst", "macro_zoom", "neural_net", "memory_highway", "outro_cta"),
-        hook_rate="+8%",
-        google_voice="mr-IN-Chirp3-HD-Puck",
+        hook_rate="+12%",
+        google_voice="mr-IN-Chirp3-HD-Orus",
     ),
     "veritasium_paradox": StrategySpec(
         name="veritasium_paradox",
         goal="Counter-intuitive myth opener -> proof comparison -> live simulation -> big number payoff.",
         style="cartoon",
         platform="youtube",
-        bpm=108,
+        bpm=114,
         mood="playful",
         key="C major",
         beat_templates=("hook_burst", "compare_split", "algo_race", "counter_stat", "outro_cta"),
-        hook_rate="+8%",
+        hook_rate="+12%",
         google_voice="mr-IN-Chirp3-HD-Charon",
     ),
     "ig_save_cheatsheet": StrategySpec(
@@ -129,11 +141,11 @@ STRATEGIES: dict[str, StrategySpec] = {
         goal="Instagram Reels Sends-per-reach & Saves: 4:5 grid-safe OST, pipeline, speed diff, SAVE cheat sheet.",
         style="cartoon",
         platform="instagram",
-        bpm=116,
+        bpm=120,
         mood="playful",
         key="G major",
         beat_templates=("hook_burst", "system_arch", "algo_race", "cheat_sheet", "outro_cta"),
-        hook_rate="+10%",
+        hook_rate="+12%",
         google_voice="mr-IN-Chirp3-HD-Orus",
     ),
     "longform_documentary": StrategySpec(
@@ -166,20 +178,25 @@ def default_voice_config(
             resolved_voice = spec.google_voice
         else:
             resolved_voice = DEFAULT_VOICES_BY_PROVIDER.get(provider, "mr-IN-Chirp3-HD-Charon")
-    resolved_rate = rate or ("+2%" if provider == "google" else "+5%")
+    is_long = strategy == "longform_documentary"
+    resolved_rate = rate or (
+        ("+2%" if provider == "google" else "+5%")
+        if is_long
+        else ("+8%" if provider == "google" else "+10%")
+    )
     return {
         "provider": provider,
         "voice": resolved_voice,
         "rate": resolved_rate,
         "pitch": "+0Hz",
-        "lead": 0.15,
-        "tail": 0.35,
+        "lead": 0.15 if is_long else (0.06 if strategy == "hyper_retention_short" else 0.08),
+        "tail": 0.35 if is_long else (0.16 if strategy == "hyper_retention_short" else 0.18),
     }
 
 
-def estimate_seconds(voiceover: str, min_s: float = 2.8, max_s: float = 18.0) -> float:
+def estimate_seconds(voiceover: str, min_s: float = 2.4, max_s: float = 18.0) -> float:
     words = max(1, len(voiceover.split()))
-    return round(min(max_s, max(min_s, words / 2.3 + 0.9)), 1)
+    return round(min(max_s, max(min_s, words / 2.7 + 0.5)), 1)
 
 
 def scene(
@@ -252,10 +269,11 @@ def make_brief(
     resolved_max = max_seconds if max_seconds is not None else (900.0 if wide else 120.0)
     # Marathi Sense enforces clean white-paper cartoon theme (#FFFFFF) by default.
     st = "cartoon" if channel == "marathi_sense" and style is None else (style or spec.style)
+    fx_cfg = {"enabled": True, "three": True, "hook_punch": True, "intensity": 1.15 if strategy == "hyper_retention_short" else 1.0}
     theme = (
-        {"style": "cartoon", "bg": "#FFFFFF", "ink": "#1D1D24", "primary": "#2F6BFF", "accent": "#FF7A1A", "good": "#1FAA59", "text": "#1D1D24", "muted": "#6B6F80", "grid": False}
+        {"style": "cartoon", "bg": "#FFFFFF", "ink": "#1D1D24", "primary": "#2F6BFF", "accent": "#FF7A1A", "good": "#1FAA59", "text": "#1D1D24", "muted": "#6B6F80", "grid": False, "fx": fx_cfg}
         if st == "cartoon"
-        else {"style": "neon", "bg": "#05070D", "primary": "#00D4FF", "accent": "#FF6B00", "good": "#3DFFA2", "text": "#F4F6FB", "muted": "#7C8BA6", "grid": True}
+        else {"style": "neon", "bg": "#05070D", "primary": "#00D4FF", "accent": "#FF6B00", "good": "#3DFFA2", "text": "#F4F6FB", "muted": "#7C8BA6", "grid": True, "fx": fx_cfg}
     )
     if st == "cartoon" and not wide:
         theme["camera"] = dict(NEW_BRIEF_CAMERA)  # bigger, zoomed-in visuals for new portrait videos
@@ -282,8 +300,8 @@ def make_brief(
         "pronunciation": merged_pron,
         "music": music or {"source": "procedural", "bpm": spec.bpm, "key": spec.key, "mood": spec.mood, "volume": 0.24},
         "theme": theme,
-        "host": host or ({"enabled": True, "name": "Gappu", "mode": "half", "side": "left", "shirt": "#FF7A1A"} if st == "cartoon" else {"enabled": False}),
-        "captions": {"enabled": True, "max_chars": 26 if wide else (15 if st == "cartoon" else 20), "karaoke": True, "ost": True},
+        "host": host or {"enabled": False},
+        "captions": {"enabled": True, "max_chars": 26 if wide else 20, "karaoke": True, "ost": True},
         "scenes": scenes,
     }
     return brief

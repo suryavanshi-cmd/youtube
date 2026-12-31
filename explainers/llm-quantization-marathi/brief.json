@@ -1,0 +1,304 @@
+{
+  "id": "llm-quantization-marathi",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "140 GB चा AI ब्रेन लॅपटॉपमध्ये कसा बसतो? LLM Quantization मराठीत! #Shorts",
+  "description": "70B AI मॉडेलला 140 GB मेमरी लागते — मग तो लॅपटॉपवर ऑफलाईन कसा चालतो? LLM Quantization म्हणजे नेमकं काय, FP32 ते INT4 गणित, आणि 0.1% Outliers चा ट्विस्ट फक्त ६० सेकंदात सोप्या मराठीत!\n\n(माहिती डिसेंबर २०२६ पर्यंतची)\n\n#मराठी #AI #LLMQuantization #GGUF #AWQ #TechMarathi #MarathiSense #Shorts",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "LLM Quantization",
+    "AI in Marathi",
+    "GGUF",
+    "AWQ",
+    "Local AI",
+    "Tech Marathi",
+    "Marathi Sense",
+    "Shorts"
+  ],
+  "sources": [
+    "https://huggingface.co/docs/transformers/quantization/overview",
+    "https://huggingface.co/docs/transformers/quantization/concept_guide",
+    "https://arxiv.org/abs/2208.07339",
+    "https://arxiv.org/abs/2305.14314",
+    "https://arxiv.org/abs/2306.00978",
+    "https://github.com/ggml-org/llama.cpp"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "mr-IN-ManoharNeural",
+    "rate": "+26%",
+    "pitch": "+0Hz",
+    "lead": 0.02,
+    "tail": 0.04
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 126,
+    "key": "E minor",
+    "mood": "pulse",
+    "volume": 0.24
+  },
+  "theme": {
+    "style": "archive",
+    "bg": "#FAF6EB",
+    "ink": "#141416",
+    "primary": "#FFD400",
+    "accent": "#D62828",
+    "good": "#FFD400",
+    "text": "#141416",
+    "muted": "#5C5B57",
+    "grid": false,
+    "fx": {
+      "enabled": true,
+      "three": true,
+      "hook_punch": true,
+      "intensity": 1.0
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "skin": "#C68B59",
+    "hair": "#1C1A19",
+    "shirt": "#D62828",
+    "side": "left"
+  },
+  "captions": {
+    "max_chars": 18,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "archive_type",
+      "seconds": 4.2,
+      "ost": "140 GB → 35 GB!",
+      "voiceover": "140 GB चा प्रचंड AI ब्रेन एका साध्या लॅपटॉपमध्ये कसा बसतो?",
+      "spoken_voiceover": "एकशे चाळीस जीबीचा प्रचंड एआय ब्रेन एका साध्या लॅपटॉपमध्ये कसा बसतो?",
+      "voice_override": {
+        "rate": "+28%"
+      },
+      "cues": [
+        { "id": "hook", "word": "लॅपटॉपमध्ये", "action": "highlight", "sfx": "pop" }
+      ],
+      "params": {
+        "lines": [
+          "लॅपटॉपमध्ये",
+          "140GB AI?"
+        ],
+        "strike": "140GB",
+        "note": "~35–42 GB मध्ये!",
+        "cursor": true,
+        "canvas": "#FFD400",
+        "wipe": "center",
+        "sidebar": { "side": "left", "label": "01 · QUANTIZATION" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.6, 0.49, 0.5, 1.07], [1, 0.5, 0.5, 1.03]],
+        "host": { "mode": "half", "pose": "wow", "points": [[1.0, 0.55, 0.34]] }
+      }
+    },
+    {
+      "name": "Weights",
+      "template": "archive_3d",
+      "seconds": 5.0,
+      "ost": "70 अब्ज Weights",
+      "voiceover": "कारण प्रत्येक AI मेंदूत 70 अब्ज लांब डेसिमल नंबर्स म्हणजेच Weights असतात...",
+      "spoken_voiceover": "कारण प्रत्येक एआय मेंदूत सत्तर अब्ज लांब डेसिमल नंबर्स म्हणजेच वेट्स असतात...",
+      "cues": [
+        { "id": "weights", "word": "Weights", "action": "highlight", "sfx": "pop" }
+      ],
+      "params": {
+        "mode": "cube_core",
+        "title": "LLM Brain = Weights",
+        "core": "70B",
+        "nodes": ["0.384927", "-1.72940", "0.004918", "2.194812"],
+        "caption": "प्रत्येक नंबर = 16-bit Decimal",
+        "canvas": "void",
+        "wipe": "down",
+        "sidebar": { "side": "right", "label": "02 · WEIGHTS" },
+        "host": { "mode": "corner", "pose": "point", "points": [[0.8, 0.50, 0.46], [3.0, 0.64, 0.42]] }
+      }
+    },
+    {
+      "name": "Analogy",
+      "template": "archive_duo",
+      "seconds": 5.6,
+      "ost": "0.384927 → 0.4",
+      "voiceover": "पण जसा मोठा RAW फोटो कॉम्प्रेस करूनही अगदी तसाच दिसतो तसंच काम Quantization करतं!",
+      "spoken_voiceover": "पण जसा मोठा रॉ फोटो कॉम्प्रेस करूनही अगदी तसाच दिसतो तसंच काम कॉन्टायझेशन करतं!",
+      "cues": [
+        { "id": "quant", "word": "Quantization", "action": "highlight", "sfx": "whoosh" }
+      ],
+      "params": {
+        "left": { "label": "FP16", "say": "0.384927 (जड!)" },
+        "right": { "label": "INT4", "say": "0.4 (4× हलकं, तसंच!)" },
+        "bump": 0.72,
+        "canvas": "red",
+        "wipe": "rope",
+        "sidebar": { "side": "left", "label": "03 · ANALOGY" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.7, 0.5, 0.52, 1.07], [1, 0.5, 0.5, 1.03]],
+        "host": { "mode": "off" }
+      }
+    },
+    {
+      "name": "MemoryLadder",
+      "template": "bar_chart",
+      "seconds": 6.4,
+      "ost": "FP16 → INT4 (4× कमी)",
+      "voiceover": "म्हणजे 140 GB चा FP16 आधी 70 GB INT8 आणि थेट 35 GB INT4 मध्ये येतो!",
+      "spoken_voiceover": "म्हणजे एकशे चाळीस जीबीचा एफपी सोळा आधी सत्तर जीबी इन्ट आठ आणि थेट पस्तीस जीबी इन्ट चारमध्ये येतो!",
+      "cues": [
+        { "id": "int4", "word": "35", "action": "highlight", "sfx": "pop" }
+      ],
+      "params": {
+        "title": "70B LLM Raw Weights (GB)",
+        "unit": " GB",
+        "max": 280,
+        "highlight": 3,
+        "bars": [
+          { "label": "FP32", "value": 280, "color": "#141416" },
+          { "label": "FP16", "value": 140, "color": "#141416" },
+          { "label": "INT8", "value": 70, "color": "#141416" },
+          { "label": "INT4", "value": 35, "color": "#D62828" }
+        ],
+        "canvas": "#FFD400",
+        "wipe": "right",
+        "sidebar": { "side": "left", "label": "04 · MEMORY MATH" },
+        "host": { "mode": "corner", "pose": "point", "points": [[1.0, 0.62, 0.46], [3.2, 0.46, 0.54], [5.0, 0.32, 0.60]] }
+      }
+    },
+    {
+      "name": "ScaleBuckets",
+      "template": "flow_chain",
+      "seconds": 5.8,
+      "ost": "Scale → 16 बकेट्स",
+      "voiceover": "हे करण्यासाठी Scale आणि Zero-Point सर्व नंबर्स 16 बकेट्समध्ये बसवतात पण इथेच मोठा ट्विस्ट आहे!",
+      "spoken_voiceover": "हे करण्यासाठी स्केल आणि झिरो पॉईंट सर्व नंबर्स सोळा बकेट्समध्ये बसवतात पण इथेच मोठा ट्विस्ट आहे!",
+      "cues": [
+        { "id": "twist", "word": "ट्विस्ट", "action": "highlight", "sfx": "whoosh" }
+      ],
+      "params": {
+        "direction": "vertical",
+        "nodes": [
+          { "icon": "chart", "label": "FP16 (0.3849...)" },
+          { "icon": "gear", "label": "Scale (S) + Zero (Z)" },
+          { "icon": "database", "label": "INT4 (16 Buckets)" },
+          { "icon": "chip", "label": "GGUF · AWQ · NF4" }
+        ],
+        "canvas": "paper",
+        "wipe": "down",
+        "sidebar": { "side": "right", "label": "05 · MAPPING" },
+        "host": { "mode": "corner", "pose": "explain", "points": [[1.2, 0.52, 0.42], [3.8, 0.52, 0.60]] }
+      }
+    },
+    {
+      "name": "OutlierTrap",
+      "template": "archive_sketch",
+      "seconds": 5.8,
+      "ost": "0.1% ने AI तुटतो!",
+      "voiceover": "कारण फक्त 0.1% Outliers 20 पट मोठे असतात म्हणून साधं Rounding फेल होतं!",
+      "spoken_voiceover": "कारण फक्त शून्य पॉईंट एक टक्के आऊटलायर्स वीस पट मोठे असतात म्हणून साधं राउंडिंग फेल होतं!",
+      "cues": [
+        { "id": "mark", "word": "फेल", "action": "highlight", "sfx": "pop" }
+      ],
+      "params": {
+        "mode": "steps",
+        "title": "The 0.1% Outlier Trap!",
+        "items": [
+          "१. 99.9% = सामान्य Features",
+          "२. 0.1% = 20× पर्यंत Outliers!",
+          "३. साधं Rounding = AI तुटतो!"
+        ],
+        "mark": 1,
+        "loop": false,
+        "canvas": "red",
+        "wipe": "center",
+        "sidebar": { "side": "left", "label": "06 · OUTLIER TRAP" },
+        "cam": [[0, 0.5, 0.5, 0.99], [0.55, 0.5, 0.5, 1.05], [1, 0.5, 0.5, 1.02]],
+        "host": { "mode": "corner", "pose": "think", "points": [[1.8, 0.52, 0.48]] }
+      }
+    },
+    {
+      "name": "VipFix",
+      "template": "archive_3d",
+      "seconds": 6.0,
+      "ost": "1% VIP संरक्षण",
+      "voiceover": "म्हणून AWQ ते 1% VIP Weights जपून बाकी 99% थेट INT4 मध्ये दाबतं!",
+      "spoken_voiceover": "म्हणून एडब्ल्यूक्यू ते एक टक्का व्हीआयपी वेट्स जपून बाकी नव्व्याण्णव टक्के थेट इन्ट चारमध्ये दाबतं!",
+      "cues": [
+        { "id": "vip", "word": "VIP", "action": "highlight", "sfx": "ding" }
+      ],
+      "params": {
+        "mode": "split_3d",
+        "title": "Naive vs AWQ (INT4)",
+        "left": { "title": "Naive Round", "items": ["All Crushed", "Outliers Lost", "Gibberish!"] },
+        "right": { "title": "AWQ (INT4)", "items": ["1% VIP Safe", "99% → INT4", "~99% Quality!"] },
+        "canvas": "void",
+        "wipe": "left",
+        "sidebar": { "side": "right", "label": "07 · VIP FIX" },
+        "host": { "mode": "corner", "pose": "point", "points": [[1.4, 0.72, 0.46], [3.8, 0.72, 0.58]] }
+      }
+    },
+    {
+      "name": "SpeedPayoff",
+      "template": "archive_pixels",
+      "seconds": 6.0,
+      "ost": "4× छोटा, 3× वेगवान!",
+      "voiceover": "परिणामी मेमरी 4 पट कमी वेग 2 ते 3 पट जास्त आणि AI ऑफलाईन चालतो!",
+      "spoken_voiceover": "परिणामी मेमरी चार पट कमी वेग दोन ते तीन पट जास्त आणि एआय ऑफलाईन चालतो!",
+      "cues": [
+        { "id": "mem", "word": "मेमरी", "action": "highlight", "sfx": "pop" },
+        { "id": "fast", "word": "वेग", "action": "highlight", "sfx": "tick" },
+        { "id": "offline", "word": "ऑफलाईन", "action": "highlight", "sfx": "ding" }
+      ],
+      "params": {
+        "title": "Quantization चा फायदा!",
+        "canvas": "#FFD400",
+        "wipe": "right",
+        "sidebar": { "side": "left", "label": "08 · PAYOFF" },
+        "host": { "mode": "corner", "pose": "thumbs" },
+        "items": [
+          { "sprite": "chip", "word": "4× कमी RAM" },
+          { "sprite": "star", "word": "2–3× वेगवान" },
+          { "sprite": "globe", "word": "Offline AI" }
+        ]
+      }
+    },
+    {
+      "name": "OutroLoop",
+      "template": "archive_type",
+      "seconds": 4.8,
+      "ost": "मराठी सेन्स फॉलो करा",
+      "voiceover": "म्हणून GGUF पाहिलं की मराठी सेन्स फॉलो करा म्हणजे आठवेल की...",
+      "spoken_voiceover": "म्हणून जीजीयूएफ पाहिलं की मराठी सेन्स फॉलो करा म्हणजे आठवेल की...",
+      "cues": [
+        { "id": "cta", "word": "फॉलो", "action": "highlight", "sfx": "ding" }
+      ],
+      "params": {
+        "lines": [
+          "GGUF · AWQ",
+          "Quantization!",
+          "Follow: मराठी सेन्स"
+        ],
+        "circle": "Quantization!",
+        "cursor": true,
+        "canvas": "paper",
+        "align": "center",
+        "wipe": "rope",
+        "sidebar": { "side": "right", "label": "09 · MARATHI SENSE" },
+        "cam": [[0, 0.5, 0.5, 0.98], [0.5, 0.5, 0.5, 1.06], [1, 0.5, 0.5, 1.02]],
+        "host": { "mode": "half", "pose": "wave" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "id": "bank-complaint-45-days",
+  "channel": "fakt_60_seconds",
+  "language": "mr",
+  "kind": "factual",
+  "title": "फसवणुकीची तक्रार बँक ऐकत नाही? ४५ दिवसांचा नियम आणि RBI कडे मोफत तक्रार",
+  "description": "१ जानेवारी २०२७ पासून: फसवणुकीच्या तक्रारीचा निकाल बँकेने ४५ दिवसांत द्यायचा. प्रत्येक बँकेच्या ॲप/वेबसाइटवर फसवणूक कळवण्याची थेट लिंक हवी. बँकेने ३० दिवसांत उत्तर दिलं नाही किंवा उत्तर पटलं नाही, तर cms.rbi.org.in वर RBI लोकपालाकडे मोफत तक्रार (९० दिवसांच्या आत).\n(माहिती डिसेंबर २०२६ पर्यंतची)\n#मराठी #फक्त60सेकंद #RBI #बँकनियम",
+  "tags": [
+    "RBI ombudsman",
+    "cms.rbi.org.in",
+    "बँक तक्रार",
+    "RBI लोकपाल",
+    "RBI नवा नियम 2027",
+    "मराठी",
+    "Marathi"
+  ],
+  "sources": [
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0",
+    "https://www.rbi.org.in/scripts/FS_FAQs.aspx?Id=153"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+8%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "mode": "half",
+    "side": "left",
+    "shirt": "#FF7A1A"
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "phone_screen",
+      "seconds": 3,
+      "ost": "तक्रार केली… उत्तर नाही!",
+      "voiceover": "फसवणुकीची तक्रार केली, आणि बँक उत्तरच देत नाही?",
+      "spoken_voiceover": "फसवणुकीची तक्रार केली, आणि बँक उत्तरच देत नाही?",
+      "params": {
+        "mode": "sms",
+        "name": "BANK",
+        "msgs": [
+          {
+            "from": "तुम्ही",
+            "text": "माझी तक्रार…?",
+            "kind": "link",
+            "at": 0.0,
+            "size": 40
+          }
+        ],
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "45 days",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 4,
+      "ost": "45 दिवसांत निकाल",
+      "voiceover": "नव्या नियमानुसार, बँकेने 45 दिवसांत निकाल द्यायचा.",
+      "spoken_voiceover": "नव्या नियमानुसार, बँकेने पंचेचाळीस दिवसांत निकाल द्यायचा.",
+      "params": {
+        "big": "45",
+        "sub": "दिवसांत निकाल",
+        "color": "#2F6BFF",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Link",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 4,
+      "ost": "ॲपवर थेट लिंक",
+      "voiceover": "प्रत्येक बँकेच्या ॲप आणि वेबसाइटवर फसवणूक कळवायची थेट लिंक हवी.",
+      "spoken_voiceover": "प्रत्येक बँकेच्या ॲप आणि वेबसाइटवर फसवणूक कळवायची थेट लिंक हवी.",
+      "params": {
+        "items": [
+          {
+            "icon": "bolt",
+            "label": "ॲप / वेबसाइटवर लिंक"
+          }
+        ],
+        "cols": 1,
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Number",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 4,
+      "ost": "तक्रार क्रमांक जपा",
+      "voiceover": "तक्रार केल्यावर क्रमांक नक्की घ्या.",
+      "spoken_voiceover": "तक्रार केल्यावर क्रमांक नक्की घ्या.",
+      "params": {
+        "title": "लक्षात ठेवा",
+        "points": [
+          "तक्रार क्रमांक घ्या",
+          "स्क्रीनशॉट जपा"
+        ],
+        "icons": [
+          "book",
+          "shield"
+        ],
+        "big": true,
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Ombudsman",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 6,
+      "ost": "cms.rbi.org.in — मोफत",
+      "voiceover": "बँकेने 30 दिवसांत उत्तर दिलं नाही, किंवा उत्तर पटलं नाही, तर cms.rbi.org.in वर RBI कडे मोफत तक्रार करा.",
+      "spoken_voiceover": "बँकेने तीस दिवसांत उत्तर दिलं नाही, किंवा उत्तर पटलं नाही, तर सीएमएस डॉट आरबीआय डॉट ओआरजी डॉट इनवर RBI कडे मोफत तक्रार करा.",
+      "params": {
+        "nodes": [
+          {
+            "icon": "database",
+            "label": "बँक: 30 दिवस"
+          },
+          {
+            "icon": "clock",
+            "label": "उत्तर नाही?"
+          },
+          {
+            "icon": "shield",
+            "label": "cms.rbi.org.in"
+          }
+        ],
+        "direction": "vertical",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Share + loop",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 3,
+      "ost": "घरच्यांना पाठवा!",
+      "voiceover": "हा व्हिडिओ सेव्ह करा, गरज लागेल तेव्हा कामी येईल!",
+      "spoken_voiceover": "हा व्हिडिओ सेव्ह करा, गरज लागेल तेव्हा कामी येईल!",
+      "params": {
+        "channel": "फक्त ६० सेकंद",
+        "line": "ही माहिती घरच्यांना पाठवा",
+        "button": "SHARE",
+        "icon": "bulb",
+        "host": {
+          "mode": "off"
+        }
+      }
+    }
+  ]
+}

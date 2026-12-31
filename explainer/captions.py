@@ -21,6 +21,12 @@ def ass_color(hex_: str, alpha: int = 0) -> str:
     return f"&H{alpha:02X}{b}{g}{r}".upper()
 
 
+def _hex_luma(hex_: str) -> float:
+    h = hex_.lstrip("#")
+    r, g, b = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
 def ts(t: float) -> str:
     t = max(0.0, t)
     h = int(t // 3600)
@@ -31,6 +37,16 @@ def ts(t: float) -> str:
 
 def esc(s: str) -> str:
     return s.replace("\\", "\\\\").replace("{", "(").replace("}", ")").replace("\n", " ")
+
+
+# Kalam (cartoon OST) draws digits badly: Latin 5 looks like 'ऽ', ५/६ and ९/१ blur together.
+# Runs of digits (with ₹ , . % around them) are drawn in Mukta ExtraBold instead; the words stay in Kalam.
+DIGIT_RUN = re.compile(r"₹?[0-9०-९][0-9०-९,.]*%?")
+
+
+def digit_font(text: str, font: str = "Mukta ExtraBold", base: str = "Kalam") -> str:
+    """Wrap digit runs of an already-escaped ASS line in a font override."""
+    return DIGIT_RUN.sub(lambda m: f"{{\\fn{font}}}{m.group(0)}{{\\fn{base}}}", text)
 
 
 def chunk_words(words: list[dict], max_chars: int) -> list[list[dict]]:
@@ -82,6 +98,18 @@ Style: Cap,Mukta Bold,{cap_size},{acc},{ink},{paper},{paper},0,0,0,0,100,100,0,0
 """
 
 
+LIGHT_MINIMAL_STYLES = """Style: OSTGlow,Archivo,{ost_size},&HFF000000,&HFF000000,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,8,80,80,{ost_v},1
+Style: OST,Archivo,{ost_size},{ink},{ink},{bg},&H00000000,-1,0,0,0,100,100,0,0,1,3,0,8,80,80,{ost_v},1
+Style: Cap,Archivo,{cap_size},{ink},{muted},{bg},&H00000000,-1,0,0,0,100,100,0,0,1,4,0,2,90,150,{cap_v},1
+"""
+
+
+NOIR_MINIMAL_STYLES = """Style: OSTGlow,Archivo,{ost_size},&HFF000000,&HFF000000,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,8,80,80,{ost_v},1
+Style: OST,Archivo,{ost_size},{text},{text},{bg},&H00000000,-1,0,0,0,100,100,0,0,1,3,0,8,80,80,{ost_v},1
+Style: Cap,Archivo,{cap_size},{text},{muted},{bg},&H00000000,-1,0,0,0,100,100,0,0,1,5,0,2,90,150,{cap_v},1
+"""
+
+
 def build(brief: Brief, timing: dict, out: Path) -> Path:
     th, cc = brief.theme, brief.captions
     W, H = brief.format.width, brief.format.height
@@ -118,6 +146,24 @@ def build(brief: Brief, timing: dict, out: Path) -> Path:
             head = head.replace(f"2,90,150,{cap_y},1", f"2,120,120,{cap_y},1")
             ml, mr = ("120", "460") if brief.host.side == "right" else ("460", "120")
             head = head.replace(f"8,500,120,{c_half_v},1", f"2,{ml},{mr},{c_half_v},1")
+    elif th.style == "neon" and _hex_luma(th.bg) >= 180:
+        # Pure minimalist light/white canvas: crisp jet-black spoken words, slate-gray upcoming words, zero dark border.
+        styles = LIGHT_MINIMAL_STYLES.format(
+            ost_size=int((60 if wide else 74) * k), cap_size=int((52 if wide else 68) * k),
+            ost_v=ost_y, cap_v=cap_y, ink=ass_color(th.ink), muted=ass_color(th.muted), bg=ass_color(th.bg),
+        )
+        head = re.sub(r"Style: OSTGlow.*\nStyle: OST,.*\nStyle: Cap,.*\n", styles, head)
+        if wide:
+            head = head.replace(f"2,90,150,{cap_y},1", f"2,120,120,{cap_y},1")
+    elif th.style == "neon" and th.primary.upper() == "#FFFFFF" and th.accent.upper() == "#FFFFFF":
+        # Pure monochrome black-and-white noir canvas: crisp pure white spoken words, slate-gray upcoming words.
+        styles = NOIR_MINIMAL_STYLES.format(
+            ost_size=int((60 if wide else 74) * k), cap_size=int((52 if wide else 68) * k),
+            ost_v=ost_y, cap_v=cap_y, text=ass_color(th.text), muted=ass_color(th.muted), bg=ass_color(th.bg),
+        )
+        head = re.sub(r"Style: OSTGlow.*\nStyle: OST,.*\nStyle: Cap,.*\n", styles, head)
+        if wide:
+            head = head.replace(f"2,90,150,{cap_y},1", f"2,120,120,{cap_y},1")
     elif wide:
         head = head.replace(f"2,90,150,{cap_y},1", f"2,120,120,{cap_y},1")
     lines = [head]
@@ -126,8 +172,9 @@ def build(brief: Brief, timing: dict, out: Path) -> Path:
         b = a + dur - 0.04
         if cc.ost and s.ost.strip():
             pop = r"{\fad(120,100)\fscx70\fscy70\t(0,240,\fscx100\fscy100)}"
-            lines.append(f"Dialogue: 0,{ts(a + 0.08)},{ts(b)},OSTGlow,,0,0,0,,{{\\blur14}}{pop}{esc(s.ost)}")
-            lines.append(f"Dialogue: 1,{ts(a + 0.08)},{ts(b)},OST,,0,0,0,,{pop}{esc(s.ost)}")
+            ost = digit_font(esc(s.ost)) if th.style == "cartoon" else esc(s.ost)
+            lines.append(f"Dialogue: 0,{ts(a + 0.08)},{ts(b)},OSTGlow,,0,0,0,,{{\\blur14}}{pop}{ost}")
+            lines.append(f"Dialogue: 1,{ts(a + 0.08)},{ts(b)},OST,,0,0,0,,{pop}{ost}")
         if not cc.enabled or not sc.get("words"):
             continue
         hp = (s.params.get("host") or {}) if isinstance(s.params, dict) else {}

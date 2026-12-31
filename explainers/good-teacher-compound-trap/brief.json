@@ -1,0 +1,309 @@
+{
+  "id": "good-teacher-compound-trap",
+  "channel": "good_teacher",
+  "language": "en",
+  "kind": "factual",
+  "title": "Why Working Harder Keeps You Broke (The 37.7x Leverage Rule)",
+  "title_variants": [
+    "Once You See This 3D Leverage Rule, You'll Stop Chasing Hours",
+    "The 1% Compounding Trap Nobody Explains Clearly #Shorts"
+  ],
+  "description": "Working harder without leverage is like sprinting on a treadmill.\nProfessor Nova breaks down the 3D mathematics of leverage, compounding (1.01^365 = 37.78x), and why invisible systems drive 90% of long-term freedom.\n\nVisuals: Original 3D Three.js WebGL + Blender NPR animation. Alignment: TelegramMessenger/TinyASR ready.\n\n#GoodTeacher #MentalModels #Compounding #Leverage #SelfImprovement #3DAnimation #Shorts",
+  "strategy": "good_teacher_3d_npr",
+  "platform": "both",
+  "tags": [
+    "Good Teacher",
+    "Mental Models",
+    "Compounding",
+    "Leverage",
+    "Financial Literacy",
+    "Self Improvement",
+    "3D Animation",
+    "Shorts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Compound_interest",
+    "https://en.wikipedia.org/wiki/Pareto_principle",
+    "https://en.wikipedia.org/wiki/Lever"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "+8%",
+    "pitch": "+0Hz",
+    "lead": 0.08,
+    "tail": 0.18
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 114,
+    "key": "A minor",
+    "mood": "pulse",
+    "volume": 0.24,
+    "duck": true
+  },
+  "theme": {
+    "style": "neon",
+    "bg": "#090E1A",
+    "primary": "#00D4FF",
+    "accent": "#FFB703",
+    "good": "#22C55E",
+    "text": "#F8FAFC",
+    "muted": "#94A3B8",
+    "grid": false,
+    "fx": {
+      "enabled": true,
+      "three": false,
+      "hook_punch": true,
+      "intensity": 1.0
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 22,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "HookParadox",
+      "engine": "html",
+      "template": "three_good_teacher",
+      "seconds": 3.0,
+      "ost": "Working Harder = Trap?",
+      "voiceover": "Working harder is the exact trap keeping smart people broke!",
+      "voice_override": {
+        "rate": "+12%"
+      },
+      "cues": [
+        {
+          "id": "trap_hit",
+          "word": "trap",
+          "action": "impact",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "stage": "hook_paradox",
+        "world": "obsidian",
+        "whip": true,
+        "cam": {
+          "from": [
+            -20,
+            9,
+            6.2,
+            1.45
+          ],
+          "to": [
+            10,
+            11,
+            5.0,
+            1.5
+          ]
+        },
+        "badge": "GOOD TEACHER",
+        "big": "THE EFFORT TRAP"
+      }
+    },
+    {
+      "name": "TreadmillBlender",
+      "engine": "blender",
+      "template": "gt_metaphor_3d",
+      "seconds": 4.6,
+      "ost": "Linear Effort = 0% Escape",
+      "voiceover": "Wait — when you only trade hours for money, you sprint faster on a treadmill going nowhere.",
+      "cues": [
+        {
+          "id": "tm_whoosh",
+          "word": "Wait",
+          "action": "pulse",
+          "sfx": "whoosh"
+        }
+      ],
+      "params": {
+        "mode": "treadmill",
+        "world": "obsidian",
+        "label": "0% ESCAPE"
+      }
+    },
+    {
+      "name": "LeverageScale3D",
+      "engine": "html",
+      "template": "three_good_teacher",
+      "seconds": 4.8,
+      "ost": "The Leverage Multiplier",
+      "voiceover": "But Archimedes proved one small lever moves a boulder — in modern life, code, media, and systems are your lever!",
+      "cues": [
+        {
+          "id": "lever_but",
+          "word": "But",
+          "action": "pulse",
+          "sfx": "whoosh"
+        },
+        {
+          "id": "lever_pop",
+          "word": "lever",
+          "action": "burst",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "stage": "leverage_scale",
+        "world": "editorial",
+        "cam": {
+          "from": [
+            18,
+            10,
+            6.0,
+            1.35
+          ],
+          "to": [
+            -14,
+            12,
+            5.2,
+            1.42
+          ]
+        },
+        "badge": "MENTAL MODEL",
+        "sub": "HOURS vs. LEVERAGE"
+      }
+    },
+    {
+      "name": "NovaHeroBoard",
+      "engine": "blender",
+      "template": "gt_mentor_stage",
+      "seconds": 4.8,
+      "ost": "1% Better Every Day = 37.7x",
+      "voiceover": "Here is the math secret most people miss: improving a system just 1% daily compounds to 37.7x in one year!",
+      "cues": [
+        {
+          "id": "math_ding",
+          "word": "secret",
+          "action": "burst",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "world": "obsidian",
+        "mood": "teach",
+        "label": "1% DAILY",
+        "metric": "37.7x"
+      }
+    },
+    {
+      "name": "CompoundStairs3D",
+      "engine": "html",
+      "template": "three_good_teacher",
+      "seconds": 4.8,
+      "ost": "Why It Feels Invisible",
+      "voiceover": "Then why do most people quit? Because compounding looks flat at first before exploding vertically overnight!",
+      "cues": [
+        {
+          "id": "stair_pop",
+          "word": "exploding",
+          "action": "impact",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "stage": "compound_stairs",
+        "world": "obsidian",
+        "cam": {
+          "from": [
+            -22,
+            12,
+            6.6,
+            1.55
+          ],
+          "to": [
+            16,
+            14,
+            5.6,
+            1.85
+          ]
+        },
+        "badge": "COMPOUNDING"
+      }
+    },
+    {
+      "name": "IcebergSystems",
+      "engine": "blender",
+      "template": "gt_metaphor_3d",
+      "seconds": 4.6,
+      "ost": "10% Luck · 90% Systems",
+      "voiceover": "Everyone cheers the 10% tip above water, while 90% of real wealth is built silently beneath the surface.",
+      "cues": [
+        {
+          "id": "ice_ding",
+          "word": "silently",
+          "action": "glow",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "mode": "iceberg",
+        "world": "editorial",
+        "top_label": "10% RESULTS",
+        "bot_label": "90% SYSTEMS"
+      }
+    },
+    {
+      "name": "MentalModelTakeaway",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 4.6,
+      "ost": "Good Teacher Rule #1",
+      "voiceover": "Stop chasing harder hours. Build one repeatable skill or asset that works even while you sleep!",
+      "cues": [
+        {
+          "id": "rule_ding",
+          "word": "asset",
+          "action": "highlight",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "text": "Don't multiply your hours. Multiply your leverage — let systems compound for you.",
+        "highlight": [
+          "Multiply your leverage",
+          "systems compound"
+        ],
+        "by": "— Good Teacher Mental Models"
+      }
+    },
+    {
+      "name": "OutroLoop",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 3.8,
+      "ost": "Upgrade Your Mind Daily",
+      "voiceover": "Follow Good Teacher — and remember why working harder without leverage keeps you trapped!",
+      "cues": [
+        {
+          "id": "cta_pop",
+          "word": "Good",
+          "action": "pop",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "channel": "GOOD TEACHER",
+        "line": "3D mental models for wealth, focus & mastery",
+        "button": "SUBSCRIBE",
+        "icon": "bulb"
+      }
+    }
+  ]
+}

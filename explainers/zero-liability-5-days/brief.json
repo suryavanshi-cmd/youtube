@@ -1,0 +1,230 @@
+{
+  "id": "zero-liability-5-days",
+  "channel": "fakt_60_seconds",
+  "language": "mr",
+  "kind": "factual",
+  "title": "बँकेच्या चुकीने पैसे गेले? तुमचा ₹१ सुद्धा जाणार नाही — फक्त ५ दिवसांत हे करा",
+  "description": "१ जानेवारी २०२७ पासून RBI नियम: बँकेच्या चुकीने फसवणूक झाली तर तुमची जबाबदारी शून्य. तिसऱ्या पक्षामुळे झाली (ना तुमची ना बँकेची चूक), तर ५ दिवसांत बँकेला कळवल्यास जबाबदारी शून्य. तक्रारीनंतरचं नुकसान बँकेचं. तुमची चूक (OTP/PIN शेअर) असेल तर तक्रार करेपर्यंतचं नुकसान तुमचं.\n(माहिती डिसेंबर २०२६ पर्यंतची)\n#मराठी #फक्त60सेकंद #RBI #बँकनियम",
+  "tags": [
+    "zero liability RBI",
+    "फसवणूक पैसे परत",
+    "५ दिवस नियम",
+    "RBI नवा नियम 2027",
+    "बँक फ्रॉड",
+    "मराठी",
+    "Marathi"
+  ],
+  "sources": [
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+8%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "mode": "half",
+    "side": "left",
+    "shirt": "#FF7A1A"
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 3,
+      "ost": "नुकसान ₹0?",
+      "voiceover": "फसवणुकीत पैसे गेले, आणि तुमचं नुकसान शून्य? हो, शक्य आहे!",
+      "spoken_voiceover": "फसवणुकीत पैसे गेले, आणि तुमचं नुकसान शून्य? हो, शक्य आहे!",
+      "params": {
+        "big": "₹0",
+        "sub": "तुमचं नुकसान",
+        "color": "#1FAA59",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Bank fault",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 4,
+      "ost": "बँकेची चूक = पूर्ण परत",
+      "voiceover": "चूक बँकेची असेल, तर पूर्ण पैसे परत. तक्रार केली नसली तरी.",
+      "spoken_voiceover": "चूक बँकेची असेल, तर पूर्ण पैसे परत. तक्रार केली नसली तरी.",
+      "params": {
+        "text": "बँकेची चूक = पूर्ण पैसे परत",
+        "highlight": [
+          "पूर्ण"
+        ],
+        "by": "— RBI, 1 जाने 2027 पासून",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Third party",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 6,
+      "ost": "5 दिवसांत कळवा = ₹0",
+      "voiceover": "चूक ना तुमची, ना बँकेची? 5 दिवसांत कळवलं तर जबाबदारी शून्य. नंतर, बँकेच्या धोरणानुसार.",
+      "spoken_voiceover": "चूक ना तुमची, ना बँकेची? पाच दिवसांत कळवलं तर जबाबदारी शून्य. नंतर, बँकेच्या धोरणानुसार.",
+      "params": {
+        "left": {
+          "title": "5 दिवसांत",
+          "icon": "shield",
+          "items": [
+            "जबाबदारी ₹0"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "5 दिवसांनंतर",
+          "icon": "clock",
+          "items": [
+            "बँकेचं धोरण"
+          ],
+          "good": false
+        },
+        "vs": "VS",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "After report",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 4,
+      "ost": "कळवल्यानंतर = बँकेचं",
+      "voiceover": "आणि तक्रार केल्यानंतर गेलेले पैसे? ते बँकेच्या खिशातून.",
+      "spoken_voiceover": "आणि तक्रार केल्यानंतर गेलेले पैसे? ते बँकेच्या खिशातून.",
+      "params": {
+        "nodes": [
+          {
+            "icon": "text",
+            "label": "तुमची तक्रार"
+          },
+          {
+            "icon": "database",
+            "label": "नंतरचं नुकसान"
+          },
+          {
+            "icon": "shield",
+            "label": "बँक भरते"
+          }
+        ],
+        "direction": "vertical",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Your fault",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 5,
+      "ost": "तुमची चूक असेल तर?",
+      "voiceover": "पण OTP किंवा PIN तुम्ही स्वतः शेअर केला, तर तक्रार करेपर्यंतचं नुकसान तुमचं.",
+      "spoken_voiceover": "पण OTP किंवा PIN तुम्ही स्वतः शेअर केला, तर तक्रार करेपर्यंतचं नुकसान तुमचं.",
+      "params": {
+        "items": [
+          {
+            "icon": "bolt",
+            "label": "OTP/PIN शेअर = धोका"
+          }
+        ],
+        "cols": 1,
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Act",
+      "engine": "html",
+      "template": "phone_screen",
+      "seconds": 4,
+      "ost": "1930 + बँक — लगेच!",
+      "voiceover": "म्हणून लगेच बँकेला आणि 1930 ला कळवा.",
+      "spoken_voiceover": "म्हणून लगेच बँकेला आणि एक नऊ तीन शून्यला कळवा.",
+      "params": {
+        "mode": "call",
+        "number": "1930",
+        "status": "Calling...",
+        "banner": "लगेच कळवा",
+        "sub": "5 दिवस लक्षात ठेवा",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Share + loop",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 3,
+      "ost": "घरच्यांना पाठवा!",
+      "voiceover": "5 दिवस लक्षात ठेवा. घरच्यांनाही सांगा!",
+      "spoken_voiceover": "पाच दिवस लक्षात ठेवा. घरच्यांनाही सांगा!",
+      "params": {
+        "channel": "फक्त ६० सेकंद",
+        "line": "ही माहिती घरच्यांना पाठवा",
+        "button": "SHARE",
+        "icon": "bulb",
+        "host": {
+          "mode": "off"
+        }
+      }
+    }
+  ]
+}

@@ -18,7 +18,7 @@
   "format": { "width": 1080, "height": 1920, "fps": 30, "max_seconds": 75 },
   "voice": { "provider": "edge", "voice": "mr-IN-AarohiNeural", "rate": "+8%", "pitch": "+0Hz" },
   "music": { "source": "procedural", "bpm": 120, "key": "A minor", "mood": "pulse", "volume": 0.3 },
-  "theme": { "bg": "#05070D", "primary": "#00D4FF", "accent": "#FF6B00" },
+  "theme": { "bg": "#05070D", "primary": "#00D4FF", "accent": "#FF6B00", "fx": { "enabled": true } },
   "scenes": [
     { "name": "Hook", "engine": "html", "template": "hook_burst", "seconds": 4,
       "ost": "0 आणि 1",

@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -15,7 +16,9 @@ class DashboardTests(unittest.TestCase):
         import dashboard.config as c
         importlib.reload(c)
         import dashboard.db as d
-        d._conn = None
+        if getattr(d, "_conn", None) is not None:
+            d._conn.close()
+            d._conn = None
         importlib.reload(d)
         import dashboard.costs, dashboard.library, dashboard.youtube, dashboard.worker, dashboard.server
         for m in (dashboard.costs, dashboard.library, dashboard.youtube, dashboard.worker, dashboard.server):
@@ -24,6 +27,13 @@ class DashboardTests(unittest.TestCase):
         (self.tmp / "videos").mkdir()
         (self.tmp / "factory").mkdir()
         (self.tmp / "factory" / "channels.json").write_text(json.dumps({"channels": [{"id": "marathi_sense", "name": "Marathi Sense"}]}))
+
+    def tearDown(self):
+        if hasattr(self, "db") and getattr(self.db, "_conn", None) is not None:
+            self.db._conn.close()
+            self.db._conn = None
+        if hasattr(self, "tmp") and self.tmp.exists():
+            shutil.rmtree(self.tmp, ignore_errors=True)
 
     def _video(self, vid, provider="google", text="नमस्कार मित्रांनो", audio=True):
         mp4 = self.tmp / "videos" / f"{vid}.mp4"
@@ -76,26 +86,36 @@ class DashboardTests(unittest.TestCase):
 
     def test_server_state_and_csrf(self):
         import threading
+        import urllib.error
+        import urllib.parse
         import urllib.request
         from http.server import ThreadingHTTPServer
         from dashboard import server
         self._video("v4")
         self.lib.scan()
         httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
-        threading.Thread(target=httpd.serve_forever, daemon=True).start()
-        base = f"http://127.0.0.1:{httpd.server_address[1]}"
-        st = json.loads(urllib.request.urlopen(base + "/api/state").read())
-        self.assertEqual(st["totals"]["generated"], 1)
-        req = urllib.request.Request(base + "/api/scan", data=b"{}", method="POST")
-        with self.assertRaises(urllib.error.HTTPError) as e:
-            urllib.request.urlopen(req)
-        self.assertEqual(e.exception.code, 403)
-        key = st["videos"][0]["key"]
-        with self.assertRaises(urllib.error.HTTPError) as e2:
-            urllib.request.urlopen(base + f"/media?key={urllib.parse.quote(key)}&f=../../../factory/channels.json")
-        self.assertEqual(e2.exception.code, 404)
-        self.assertEqual(urllib.request.urlopen(base + f"/media?key={urllib.parse.quote(key)}&f=video.mp4").status, 200)
-        httpd.shutdown()
+        try:
+            threading.Thread(target=httpd.serve_forever, daemon=True).start()
+            base = f"http://127.0.0.1:{httpd.server_address[1]}"
+            with urllib.request.urlopen(base + "/api/state") as resp:
+                st = json.loads(resp.read())
+            self.assertEqual(st["totals"]["generated"], 1)
+            req = urllib.request.Request(base + "/api/scan", data=b"{}", method="POST")
+            with self.assertRaises(urllib.error.HTTPError) as e:
+                urllib.request.urlopen(req)
+            self.assertEqual(e.exception.code, 403)
+            e.exception.close()
+            key = st["videos"][0]["key"]
+            with self.assertRaises(urllib.error.HTTPError) as e2:
+                urllib.request.urlopen(base + f"/media?key={urllib.parse.quote(key)}&f=../../../factory/channels.json")
+            self.assertEqual(e2.exception.code, 404)
+            e2.exception.close()
+            with urllib.request.urlopen(base + f"/media?key={urllib.parse.quote(key)}&f=video.mp4") as resp2:
+                self.assertEqual(resp2.status, 200)
+                resp2.read()
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
 
     def test_per_channel_client_secrets_resolution(self):
         import dashboard.youtube as yt
@@ -111,6 +131,53 @@ class DashboardTests(unittest.TestCase):
         tok, sec = upload._paths_for_channel("fakt_60_seconds")
         self.assertEqual(tok.name, "fakt_60_seconds.json")
         self.assertTrue(sec.name in ("fakt_60_seconds_client_secrets.json", "client_secrets.json"))
+
+    def test_tick_skips_duplicate_renders_and_pauses_on_quota(self):
+        from unittest import mock
+        import dashboard.worker as w
+        import dashboard.youtube as yt
+        w.STATE["quota_exhausted_day"] = None
+        w.STATE["paused_today"] = {}
+        # Two renders of same brief 'dup-topic', one distinct brief on marathi_sense, one on fakt_60_seconds
+        for idx, (ch, folder, ts, bid) in enumerate([
+            ("marathi_sense", "2026-12-27_09-00-00_IST__dup-topic", "2026-12-27T09:00:00+05:30", "dup-topic"),
+            ("marathi_sense", "2026-12-27_10-00-00_IST__dup-topic", "2026-12-27T10:00:00+05:30", "dup-topic"),
+            ("marathi_sense", "2026-12-27_10-05-00_IST__fresh-topic", "2026-12-27T10:05:00+05:30", "fresh-topic"),
+            ("fakt_60_seconds", "2026-12-27_10-06-00_IST__fakt-topic", "2026-12-27T10:06:00+05:30", "fakt-topic"),
+        ]):
+            d = self.c.LIBRARY / ch / folder
+            d.mkdir(parents=True)
+            (d / "video.mp4").write_bytes(b"mp4")
+            self.db.x(
+                "INSERT INTO videos(key, brief_id, channel, folder, created_at, source_mtime, title, status, silent) VALUES (?,?,?,?,?,?,?,?,0)",
+                (f"{ch}/{folder}", bid, ch, str(d), ts, 1000.0 + idx, bid, "local"),
+            )
+        uploaded_keys = []
+        def fake_upload(v, meta):
+            uploaded_keys.append(v["key"])
+            if v["channel"] == "fakt_60_seconds":
+                return "YTID_FAKT"
+            if len(uploaded_keys) == 1:
+                return "YTID_LATEST"
+            raise RuntimeError("uploadLimitExceeded")
+
+        with mock.patch.object(yt, "has_token", return_value=True), \
+             mock.patch.object(yt, "upload_private", side_effect=fake_upload):
+            w.tick(do_stats=False)
+
+        # Older duplicate skipped, newer dup uploaded, fresh-topic restored to local on uploadLimitExceeded,
+        # while separate channel fakt_60_seconds still succeeded!
+        rows = {r["key"].split("/")[-1]: r["status"] for r in self.db.q("SELECT key, status FROM videos")}
+        self.assertEqual(rows["2026-12-27_09-00-00_IST__dup-topic"], "skipped")
+        self.assertEqual(rows["2026-12-27_10-00-00_IST__dup-topic"], "draft")
+        self.assertEqual(rows["2026-12-27_10-05-00_IST__fresh-topic"], "local")
+        self.assertEqual(rows["2026-12-27_10-06-00_IST__fakt-topic"], "draft")
+        self.assertIn("marathi_sense", w.STATE.get("paused_today", {}))
+        self.assertEqual(uploaded_keys, [
+            "marathi_sense/2026-12-27_10-00-00_IST__dup-topic",
+            "marathi_sense/2026-12-27_10-05-00_IST__fresh-topic",
+            "fakt_60_seconds/2026-12-27_10-06-00_IST__fakt-topic",
+        ])
 
 
 if __name__ == "__main__":

@@ -1,1 +1,2 @@
 - [Long-form lesson briefs](longform_lesson_briefs.md) — lowercase id vs L01 folder, seconds estimate rate, Latin 5 in hex OSTs
+- [Validate vs rights flags](validate-rights-flags.md) — validate fails until owner flags are true; check a $TMPDIR copy; Charon speed figure

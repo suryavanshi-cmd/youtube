@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-      - run: pip install pydantic numpy pillow
+      - run: pip install -r requirements.txt pydantic numpy pillow
       - run: python -m unittest discover -s tests -v
       - run: for b in explainers/*/brief.json; do python -m explainer validate "$b" || exit 1; done
       - run: bash -n .claude/hooks/*.sh

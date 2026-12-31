@@ -76,6 +76,19 @@ class Music(BaseModel):
 NEW_BRIEF_CAMERA: dict = {"fill": True, "zoom": 1.08, "max_scale": 2.4, "host_scale": 0.62}
 
 
+class Fx(BaseModel):
+    """Opt-in motion-graphics polish drawn by html/runtime.js (neon + cartoon; archive keeps its own look).
+    Every effect is a pure function of the global time, so renders stay reproducible.
+    enabled: master switch (default off keeps old briefs pixel-identical).
+    three: Three.js WebGL 3D shape backdrop (falls back to 2D glow if WebGL is unavailable).
+    hook_punch: first-second opener on scene 1: zoom punch, flash, speed lines, camera shake.
+    intensity: 0.3 (subtle) .. 1.5 (loud)."""
+    enabled: bool = False
+    three: bool = True
+    hook_punch: bool = True
+    intensity: float = Field(default=1.0, ge=0.3, le=1.5)
+
+
 class Theme(BaseModel):
     style: Literal["neon", "cartoon", "archive"] = "neon"  # cartoon = white paper, ink outlines, hand-drawn wobble;
     # archive = paper/void canvases, 3 colours, 12fps boil, grain, hard cuts (docs/styles/ARCHIVE_STYLE.md)
@@ -90,6 +103,7 @@ class Theme(BaseModel):
     # opt-in camera (runtime.js cameraFor): {"fill": true, "zoom": 1.08, "host_scale": 0.6, "max_scale": 2.4}
     # scene params.camera overrides it (False/{"fill": false} turns it off for one scene)
     camera: dict = {}
+    fx: Fx = Field(default_factory=Fx)
 
     @model_validator(mode="after")
     def _hex(self) -> "Theme":

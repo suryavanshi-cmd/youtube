@@ -82,10 +82,13 @@
     "good": "#1FAA59",
     "text": "#1D1D24",
     "muted": "#6B6F80",
-    "grid": false
+    "grid": false,
+    "fx": {
+      "enabled": true
+    }
   },
   "host": {
-    "enabled": true,
+    "enabled": false,
     "name": "Gappu",
     "mode": "half",
     "side": "left",
