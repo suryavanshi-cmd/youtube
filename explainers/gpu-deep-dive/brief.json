@@ -21,8 +21,8 @@
   "format": { "width": 1080, "height": 1920, "fps": 30, "max_seconds": 180 },
   "voice": { "provider": "edge", "voice": "mr-IN-AarohiNeural", "rate": "+6%", "pitch": "+0Hz" },
   "music": { "source": "procedural", "bpm": 108, "key": "C major", "mood": "playful", "volume": 0.22 },
-  "theme": { "style": "cartoon", "bg": "#FFFFFF", "ink": "#1D1D24", "primary": "#2F6BFF", "accent": "#FF7A1A", "good": "#1FAA59", "text": "#1D1D24", "muted": "#6B6F80", "grid": false },
-  "host": { "enabled": true, "name": "Gappu", "skin": "#C68B59", "hair": "#22201F", "shirt": "#2F6BFF", "pants": "#2B2D42", "side": "left", "mode": "corner" },
+  "theme": { "style": "cartoon", "bg": "#FFFFFF", "ink": "#1D1D24", "primary": "#2F6BFF", "accent": "#FF7A1A", "good": "#1FAA59", "text": "#1D1D24", "muted": "#6B6F80", "grid": false, "fx": { "enabled": true } },
+  "host": { "enabled": false, "name": "Gappu", "skin": "#C68B59", "hair": "#22201F", "shirt": "#2F6BFF", "pants": "#2B2D42", "side": "left", "mode": "corner" },
   "scenes": [
     { "name": "Hook", "template": "host_talk", "seconds": 6, "ost": "GPU म्हणजे काय?",
       "voiceover": "गेम्स, व्हिडिओ, आणि चॅटजीपीटी — या सगळ्यामागे एक खास चिप आहे. जीपीयू! पण ती एवढी खास का?",

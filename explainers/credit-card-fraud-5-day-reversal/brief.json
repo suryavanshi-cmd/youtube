@@ -1,0 +1,228 @@
+{
+  "id": "credit-card-fraud-5-day-reversal",
+  "channel": "fakt_60_seconds",
+  "language": "mr",
+  "kind": "factual",
+  "title": "क्रेडिट कार्डवर फ्रॉड? ५ दिवसांत रक्कम तात्पुरती परत — RBI चा नवा नियम",
+  "description": "१ जानेवारी २०२७ पासून RBI नियम: क्रेडिट कार्ड फसवणुकीची तक्रार केल्यापासून ५ दिवसांत बँकेने ती रक्कम तात्पुरती परत (shadow reversal) करायची. तपास पूर्ण होईपर्यंत ती वापरता येणार नाही, पण त्यावर व्याज/शुल्क नाही. तक्रारीचा निकाल ४५ दिवसांत.\n(माहिती डिसेंबर २०२६ पर्यंतची)\n#मराठी #फक्त60सेकंद #RBI #बँकनियम",
+  "tags": [
+    "credit card fraud",
+    "shadow reversal",
+    "क्रेडिट कार्ड फसवणूक",
+    "RBI नवा नियम 2027",
+    "मराठी",
+    "Marathi"
+  ],
+  "sources": [
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+8%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "mode": "half",
+    "side": "left",
+    "shirt": "#FF7A1A"
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 3,
+      "ost": "तुम्ही खरेदी केलंच नाही!",
+      "voiceover": "क्रेडिट कार्डवर 15,000 चा खर्च, जो तुम्ही केलाच नाही?",
+      "spoken_voiceover": "क्रेडिट कार्डवर पंधरा हजारांचा खर्च, जो तुम्ही केलाच नाही?",
+      "params": {
+        "value": 15000,
+        "prefix": "-₹",
+        "label": "अनोळखी खर्च",
+        "sub": "क्रेडिट कार्ड",
+        "indian": true,
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "5 days",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 4,
+      "ost": "5 दिवसांत",
+      "voiceover": "1 जानेवारीपासून, तक्रार केल्यापासून 5 दिवसांत…",
+      "spoken_voiceover": "एक जानेवारीपासून, तक्रार केल्यापासून पाच दिवसांत…",
+      "params": {
+        "text": "तक्रारीपासून 5 दिवसांत",
+        "highlight": [
+          "5"
+        ],
+        "by": "— RBI, 1 जाने 2027 पासून",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Reversal",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 5,
+      "ost": "रक्कम तात्पुरती परत",
+      "voiceover": "बँकेने ती रक्कम तात्पुरती तुमच्या खात्यात परत जमा करायची.",
+      "spoken_voiceover": "बँकेने ती रक्कम तात्पुरती तुमच्या खात्यात परत जमा करायची.",
+      "params": {
+        "nodes": [
+          {
+            "icon": "text",
+            "label": "तुमची तक्रार"
+          },
+          {
+            "icon": "clock",
+            "label": "5 दिवस"
+          },
+          {
+            "icon": "shield",
+            "label": "रक्कम तात्पुरती परत"
+          }
+        ],
+        "direction": "vertical",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "No interest",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 5,
+      "ost": "व्याज-शुल्क नाही",
+      "voiceover": "तपास पूर्ण होईपर्यंत ती रक्कम वापरता येणार नाही, पण त्यावर व्याज किंवा शुल्क लागणार नाही.",
+      "spoken_voiceover": "तपास पूर्ण होईपर्यंत ती रक्कम वापरता येणार नाही, पण त्यावर व्याज किंवा शुल्क लागणार नाही.",
+      "params": {
+        "items": [
+          {
+            "icon": "bolt",
+            "label": "व्याज नाही"
+          },
+          {
+            "icon": "book",
+            "label": "शुल्क नाही"
+          }
+        ],
+        "cols": 1,
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "45 days",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 4,
+      "ost": "45 दिवसांत निकाल",
+      "voiceover": "आणि 45 दिवसांत तक्रारीचा निकाल लागलाच पाहिजे.",
+      "spoken_voiceover": "आणि पंचेचाळीस दिवसांत तक्रारीचा निकाल लागलाच पाहिजे.",
+      "params": {
+        "big": "45",
+        "sub": "दिवसांत निकाल",
+        "color": "#2F6BFF",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Block",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 5,
+      "ost": "आधी हे करा",
+      "voiceover": "आधी कार्ड ब्लॉक करा, आणि बँकेत लेखी तक्रार करा.",
+      "spoken_voiceover": "आधी कार्ड ब्लॉक करा, आणि बँकेत लेखी तक्रार करा.",
+      "params": {
+        "title": "आधी हे करा",
+        "points": [
+          "कार्ड ब्लॉक",
+          "लेखी तक्रार",
+          "तक्रार क्रमांक जपा"
+        ],
+        "icons": [
+          "shield",
+          "text",
+          "book"
+        ],
+        "big": true,
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Share + loop",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 3,
+      "ost": "घरच्यांना पाठवा!",
+      "voiceover": "कार्ड वापरणाऱ्या प्रत्येकाला पाठवा!",
+      "spoken_voiceover": "कार्ड वापरणाऱ्या प्रत्येकाला पाठवा!",
+      "params": {
+        "channel": "फक्त ६० सेकंद",
+        "line": "ही माहिती घरच्यांना पाठवा",
+        "button": "SHARE",
+        "icon": "bulb",
+        "host": {
+          "mode": "off"
+        }
+      }
+    }
+  ]
+}

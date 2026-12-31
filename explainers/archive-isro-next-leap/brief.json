@@ -1,0 +1,287 @@
+{
+  "id": "archive-isro-next-leap",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "factual",
+  "title": "चंद्रावरून फक्त ३ किलो माती आणायला २ रॉकेट का? ISRO ची महाकाय झेप! #Shorts",
+  "description": "चंद्रयान-३ पेक्षा चंद्रयान-४ खूप कठीण का आहे? नियोजित २०२८ च्या Chandrayaan-4 मध्ये ९,६०० किलोचं यान २ LVM3 रॉकेटने सोडून अवकाशात Space Docking करून फक्त ३ किलो चंद्रमाती परत आणायची आहे! सोबतच गगनयान (३ अंतराळवीर, ४०० किमी कक्षा) आणि भारतीय अंतरिक्ष स्टेशन (२०२८–२०३५).\n\n(माहिती डिसेंबर २०२६ पर्यंतची; आगामी मोहिमा नियोजित आहेत.)\n\n#मराठी #ISRO #Chandrayaan4 #Gaganyaan #SpaceStation #Marathi #Shorts #KasaChalta",
+  "tags": [
+    "मराठी",
+    "Marathi",
+    "ISRO",
+    "Chandrayaan 4",
+    "Gaganyaan",
+    "Bharatiya Antariksh Station",
+    "space science marathi",
+    "कसं चालतं",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.isro.gov.in/recent_updates.html",
+    "https://en.wikipedia.org/wiki/Chandrayaan-4",
+    "https://en.wikipedia.org/wiki/Gaganyaan",
+    "https://en.wikipedia.org/wiki/Bharatiya_Antariksh_Station"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "mr-IN-ManoharNeural",
+    "rate": "+29%",
+    "pitch": "-3Hz",
+    "lead": 0.05,
+    "tail": 0.08
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 112,
+    "key": "C major",
+    "mood": "lofi",
+    "volume": 0.23
+  },
+  "theme": {
+    "style": "archive",
+    "bg": "#FAF6EB",
+    "ink": "#141416",
+    "primary": "#FFD400",
+    "accent": "#D62828",
+    "good": "#FFD400",
+    "text": "#141416",
+    "muted": "#5C5B57",
+    "grid": false
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "max_chars": 18,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "archive_type",
+      "seconds": 3.8,
+      "voiceover": "तीन किलो मातीसाठी दोन महाकाय रॉकेट? पण का!",
+      "cues": [
+        { "id": "wrong", "word": "का", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "lines": [
+          "३ किलो मातीसाठी",
+          "२ रॉकेट का?"
+        ],
+        "strike": "३",
+        "note": "का?!",
+        "canvas": "#FFD400",
+        "wipe": "center",
+        "sidebar": { "side": "left", "label": "01 · ISRO LEAP" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.55, 0.49, 0.5, 1.08], [1, 0.5, 0.5, 1.04]]
+      }
+    },
+    {
+      "name": "OrbitDock3D",
+      "template": "archive_3d",
+      "seconds": 4.8,
+      "voiceover": "कारण चंद्रयान चार मध्ये दोन यान अवकाशात जोडली जाणार आहेत!",
+      "cues": [
+        { "id": "dock", "word": "जोडली", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "mode": "orbit_3d",
+        "title": "3D Space Docking!",
+        "bodyA": "EARTH",
+        "bodyB": "MOON",
+        "caption": "2 × LVM3 Rockets Dock in Orbit!",
+        "canvas": "void",
+        "wipe": "rope",
+        "sidebar": { "side": "right", "label": "02 · 3D ORBIT" }
+      }
+    },
+    {
+      "name": "CartoonDuo1",
+      "template": "archive_duo",
+      "seconds": 4.4,
+      "voiceover": "चंद्रावर उतरणं सोपं — पण परत येणं दहापट कठीण!",
+      "cues": [
+        { "id": "bump", "word": "कठीण", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "left": { "label": "CY-3", "say": "मी फक्त उतरलो!" },
+        "right": { "label": "CY-4", "say": "मी परत येईन!" },
+        "bump": 0.72,
+        "canvas": "red",
+        "wipe": "left",
+        "sidebar": { "side": "left", "label": "03 · 3D CARTOON" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.7, 0.5, 0.52, 1.07], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "Compare3D",
+      "template": "archive_3d",
+      "seconds": 4.6,
+      "voiceover": "एक रॉकेट पुरत नाही! नऊ हजार सहाशे किलो यान दोन रॉकेटने जाणार!",
+      "cues": [
+        { "id": "vs", "word": "दोन", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "mode": "split_3d",
+        "title": "CY-3 vs Chandrayaan-4",
+        "left": { "title": "CY-3 (2023)", "items": ["1 Rocket", "Soft Landing", "One-Way"] },
+        "right": { "title": "CY-4 (2028*)", "items": ["2 × LVM3", "Space Docking", "3 kg Return!"] },
+        "canvas": "paper",
+        "wipe": "down",
+        "sidebar": { "side": "right", "label": "04 · 3D COMPARE" }
+      }
+    },
+    {
+      "name": "MissionFlow3D",
+      "template": "archive_3d",
+      "seconds": 5.2,
+      "voiceover": "पूर्ण फ्लो बघा: दोन लाँच, स्पेस डॉकिंग, चंद्रमाती गोळा, आणि पृथ्वीवर सेफ एन्ट्री!",
+      "cues": [
+        { "id": "loop", "word": "एन्ट्री", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "mode": "flow_3d",
+        "title": "Chandrayaan-4 Flow",
+        "steps": [
+          { "label": "१. 2 × LVM3 Launch", "sub": "9,600 kg Stack" },
+          { "label": "२. Space Docking", "sub": "अवकाशात यान जोडणी" },
+          { "label": "३. 3 kg Soil Grab", "sub": "चंद्रावरून उड्डाण!" },
+          { "label": "४. Earth Re-entry", "sub": "पृथ्वीवर सुरक्षित परत!" }
+        ],
+        "loop": false,
+        "canvas": "#FFD400",
+        "wipe": "right",
+        "sidebar": { "side": "left", "label": "05 · FULL FLOW" }
+      }
+    },
+    {
+      "name": "RehookGaganyaan",
+      "template": "archive_type",
+      "seconds": 3.4,
+      "voiceover": "पण इस्रो फक्त चंद्रावर थांबत नाहीये!",
+      "cues": [
+        { "id": "mark", "word": "थांबत", "action": "highlight", "sfx": "pop" }
+      ],
+      "params": {
+        "lines": [
+          "पुढचा टप्पा:",
+          "भारतीय अंतराळवीर!"
+        ],
+        "underline": "अंतराळवीर",
+        "canvas": "paper",
+        "wipe": "left",
+        "cam": [[0, 0.5, 0.5, 1.0], [0.6, 0.5, 0.5, 1.08], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "StationCore3D",
+      "template": "archive_3d",
+      "seconds": 4.8,
+      "voiceover": "गगनयान मध्ये तीन भारतीय चारशे किमी उंचीवर सात दिवस राहतील!",
+      "cues": [
+        { "id": "core", "word": "चारशे", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "mode": "cube_core",
+        "title": "Gaganyaan 3D Orbit",
+        "core": "400km",
+        "nodes": ["3 Crew", "7 Days", "HLVM3", "8,200 kg"],
+        "caption": "भारताची पहिली मानव मोहीम (नियोजित)!",
+        "canvas": "void",
+        "wipe": "down",
+        "sidebar": { "side": "right", "label": "07 · GAGANYAAN" }
+      }
+    },
+    {
+      "name": "CartoonDuo2",
+      "template": "archive_duo",
+      "seconds": 4.6,
+      "voiceover": "आणि शेवटचा धमाका — भारताचं स्वतःचं स्पेस स्टेशन!",
+      "cues": [
+        { "id": "bump", "word": "स्टेशन", "action": "highlight", "sfx": "thud" }
+      ],
+      "params": {
+        "left": { "label": "2028*", "say": "पहिलं Module!" },
+        "right": { "label": "2035*", "say": "पूर्ण Station!" },
+        "bump": 0.72,
+        "canvas": "red",
+        "wipe": "rope",
+        "sidebar": { "side": "left", "label": "08 · SPACE HOME" },
+        "cam": [[0, 0.5, 0.5, 1.0], [0.7, 0.5, 0.52, 1.08], [1, 0.5, 0.5, 1.03]]
+      }
+    },
+    {
+      "name": "BASPixels",
+      "template": "archive_pixels",
+      "seconds": 4.8,
+      "voiceover": "बावन्न टन वजन, शंभर घनमीटर जागा, चारशे किमी उंचीवर आपलं घर!",
+      "cues": [
+        { "id": "a", "word": "बावन्न", "action": "highlight", "sfx": "shutter" },
+        { "id": "b", "word": "शंभर", "action": "highlight", "sfx": "paper" },
+        { "id": "c", "word": "चारशे", "action": "highlight", "sfx": "pop" }
+      ],
+      "params": {
+        "title": "Bharatiya Antariksh Station!",
+        "canvas": "paper",
+        "wipe": "right",
+        "items": [
+          { "sprite": "chip", "word": "52 Tonnes!" },
+          { "sprite": "star", "word": "100 m³ Volume" },
+          { "sprite": "globe", "word": "400 km Orbit" }
+        ]
+      }
+    },
+    {
+      "name": "TripleSteps",
+      "template": "archive_sketch",
+      "seconds": 4.6,
+      "voiceover": "तीन नियोजित झेप: गगनयान, चंद्रयान चार, आणि स्पेस स्टेशन!",
+      "cues": [
+        { "id": "mark", "word": "स्टेशन", "action": "highlight", "sfx": "scribble" }
+      ],
+      "params": {
+        "mode": "steps",
+        "title": "ISRO Triple Leap (*Planned)",
+        "items": [
+          "१. Gaganyaan: 3 Crew (2028*)",
+          "२. Chandrayaan-4: 3 kg (2028*)",
+          "३. Space Station: 2028–2035*"
+        ],
+        "mark": 2,
+        "loop": true,
+        "canvas": "paper",
+        "wipe": "down",
+        "sidebar": { "side": "left", "label": "10 · ROADMAP" },
+        "cam": [[0, 0.5, 0.5, 0.99], [0.55, 0.5, 0.5, 1.04], [1, 0.5, 0.5, 1.01]]
+      }
+    },
+    {
+      "name": "Outro",
+      "template": "archive_type",
+      "seconds": 3.8,
+      "voiceover": "कोणती मोहीम सर्वात भारी वाटली? कमेंट करा, फॉलो करा कसं चालतं!",
+      "params": {
+        "lines": [
+          "कोणती मोहीम",
+          "सर्वात भारी?",
+          "Follow: कसं चालतं?"
+        ],
+        "underline": "कसं",
+        "canvas": "#FFD400",
+        "align": "center",
+        "wipe": "rope",
+        "cam": [[0, 0.5, 0.5, 0.98], [0.5, 0.5, 0.5, 1.07], [1, 0.5, 0.5, 1.03]]
+      }
+    }
+  ]
+}

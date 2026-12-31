@@ -1,0 +1,1511 @@
+Reading additional input from stdin...
+OpenAI Codex v0.176.0-alpha.10
+--------
+workdir: /Users/gaurav/youtube-automation
+model: gpt-6.2-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: xhigh
+reasoning summaries: detailed
+session id: 01a2754c-623c-76a3-bcbe-1a72781a32b0
+--------
+user
+# Codex → Blender: standing instructions
+
+You are building or animating a 3D scene for a **Marathi explainer Short (9:16)** in the owner's running Blender
+app. You reach Blender only through the `blender` MCP server (rust-blender-mcp, exec policy `guarded`).
+These rules apply to every job; the job text at the end says what to build.
+
+## Canvas
+- Output 1080×1920 (9:16), 30 fps. Set `scene.render.resolution_x/y` and `fps` first.
+- Keep the subject inside the Shorts safe zone: nothing important in the top 250 px or bottom 420 px.
+- Duration comes from the job (seconds × 30 frames). Frame 1 = scene start.
+
+## Style
+- Look: clean studio product shots. Dark or paper backdrop as the job says, soft area key + rim light,
+  one accent colour (default `#E63946` red), filmic view transform, EEVEE for previews.
+- Motion: ease-in/out keyframes (Bezier), one main move per scene, no constant spinning.
+  A short settle at the end so the cut lands.
+- Name every object, material and collection in English (`Battery_Body`, `Mat_Glow`), grouped in a collection
+  named after the job id.
+
+## Hard limits
+- **No Devanagari / Marathi text in Blender** (it cannot shape it). Latin, digits and symbols (`80%`) only.
+  Marathi words go in the video captions, not in 3D.
+- Images from Gemini: load them only from the path the job gives (`explainers/<id>/assets/…` or `build/…`),
+  as image textures or a backdrop plane. Do not download anything from the internet.
+- Do not delete the user's existing objects outside your job collection. Do not change Preferences or add-ons.
+- Write files only under the job's output folder. Never touch `.env*`, `client_secret*`, `token*`, `upload.py`.
+- No uploads, no paid APIs.
+
+## Deliver
+1. Save the scene to `<out>/scene.blend`.
+2. Render 3 preview stills (first, middle, last frame) with EEVEE at 50 % resolution to `<out>/still_###.png`.
+3. Only if the job says `render: full`, render the animation as PNG frames to `<out>/frames/` (EEVEE, 100 %).
+4. Reply with: what you built (5 lines max), the file paths, and anything you could not do.
+
+## Job template (copy into `explainers/<id>/blender_jobs/<scene>.md`)
+
+```
+id: <video id>            # e.g. phone-battery-80
+scene: <n>                # scene number in brief.json
+out: build/<id>/codex_blender/scene_<n>
+seconds: 6
+backdrop: dark | paper | <path to Gemini image>
+render: stills | full
+build:
+  - what objects to make
+  - how they move, with timings in seconds
+  - camera framing
+```
+
+---------------- JOB ----------------
+id: phone-battery-80-ai
+scene: 7
+out: build/phone-battery-80-ai/codex_blender/scene_7
+seconds: 7
+backdrop: explainers/phone-battery-80-ai/assets/gemini_phone_80.png
+render: full
+build:
+  - Start from build/ai-bridge-demo/blender/scene.blend (the 3D battery you built earlier). Open it as a separate scene/file; keep the user's current scene untouched and re-activate it when done.
+  - Extend to 7 s (210 frames at 30 fps). Fill rises 20% -> 80% between 0.3 s and 3.0 s, then STOPS at 80% with a small "bump" (a brief squash/overshoot) to show the charger cutting off.
+  - At 3.2 s a small Latin label "AUTO STOP" appears under the battery, and a thin red (#E63946) line marks the 80% level on the scale.
+  - Camera push-in continues gently to the end; last 0.5 s settles.
+  - Render the full animation with EEVEE at 100% (1080x1920) as JPEG (quality 90) frames named 0001.jpg ... 0210.jpg into explainers/phone-battery-80-ai/assets/codex_battery/ (create the folder). Also save the .blend to the out folder.
+2026-12-14T16:04:30.240774Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+codex
+I’ll inspect the source battery and the running Blender session, then build scene 7 in a separate scene. I’ll check the cutoff timing, review the three preview stills, and verify the full JPEG sequence.
+exec
+/bin/zsh -lc 'pwd && ls -la build/ai-bridge-demo/blender && ls -la explainers/phone-battery-80-ai/assets && ls -ld build/phone-battery-80-ai/codex_blender/scene_7 explainers/phone-battery-80-ai/assets/codex_battery' in /Users/gaurav/youtube-automation
+ exited 1 in 0ms:
+/Users/gaurav/youtube-automation
+total 5568
+drwxr-xr-x@ 6 gaurav  staff      192 Dec 14 21:30 .
+drwxr-xr-x@ 6 gaurav  staff      192 Dec 14 21:26 ..
+-rw-r--r--@ 1 gaurav  staff  1412860 Dec 14 21:30 scene.blend
+-rw-r--r--@ 1 gaurav  staff   471831 Dec 14 21:29 still_001.png
+-rw-r--r--@ 1 gaurav  staff   471811 Dec 14 21:29 still_060.png
+-rw-r--r--@ 1 gaurav  staff   484939 Dec 14 21:29 still_120.png
+total 2464
+drwxr-xr-x@ 4 gaurav  staff      128 Dec 14 21:34 .
+drwxr-xr-x@ 6 gaurav  staff      192 Dec 14 21:34 ..
+-rw-r--r--@ 1 gaurav  staff     1465 Dec 14 21:34 gemini_heat_sun.agy.jsonl
+-rw-r--r--@ 1 gaurav  staff  1254560 Dec 14 21:34 gemini_phone_80.png
+ls: build/phone-battery-80-ai/codex_blender/scene_7: No such file or directory
+ls: explainers/phone-battery-80-ai/assets/codex_battery: No such file or directory
+
+exec
+/bin/zsh -lc "rg -n -i 'youtube-automation|ai-bridge-demo|phone-battery-80|rust-blender' /Users/gaurav/.codex/memories/MEMORY.md" in /Users/gaurav/youtube-automation
+ exited 1 in 0ms:
+exec
+/bin/zsh -lc "rg --files -g 'AGENTS.md' -g 'spec.md' -g '"'!build'"' -g '"'!videos'"' -g '"'!**/.env*'"' -g '"'!**/token*'"' -g '"'!**/client_secret*'"' && rg --files explainers/phone-battery-80-ai -g '"'!assets'"' " in /Users/gaurav/youtube-automation
+ succeeded in 0ms:
+AGENTS.md
+specs/001-audio-sync/spec.md
+specs/002-video-done/spec.md
+specs/000-template/spec.md
+explainers/phone-battery-80-ai/blender_jobs/s07_smart80.codex.log
+explainers/phone-battery-80-ai/blender_jobs/s07_smart80.md
+explainers/phone-battery-80-ai/research.md
+explainers/phone-battery-80-ai/brief.json
+
+exec
+/bin/zsh -lc 'cat explainers/phone-battery-80-ai/blender_jobs/s07_smart80.md specs/002-video-done/spec.md && cat AGENTS.md && sips -g pixelWidth -g pixelHeight explainers/phone-battery-80-ai/assets/gemini_phone_80.png' in /Users/gaurav/youtube-automation
+ succeeded in 0ms:
+id: phone-battery-80-ai
+scene: 7
+out: build/phone-battery-80-ai/codex_blender/scene_7
+seconds: 7
+backdrop: explainers/phone-battery-80-ai/assets/gemini_phone_80.png
+render: full
+build:
+  - Start from build/ai-bridge-demo/blender/scene.blend (the 3D battery you built earlier). Open it as a separate scene/file; keep the user's current scene untouched and re-activate it when done.
+  - Extend to 7 s (210 frames at 30 fps). Fill rises 20% -> 80% between 0.3 s and 3.0 s, then STOPS at 80% with a small "bump" (a brief squash/overshoot) to show the charger cutting off.
+  - At 3.2 s a small Latin label "AUTO STOP" appears under the battery, and a thin red (#E63946) line marks the 80% level on the scale.
+  - Camera push-in continues gently to the end; last 0.5 s settles.
+  - Render the full animation with EEVEE at 100% (1080x1920) as JPEG (quality 90) frames named 0001.jpg ... 0210.jpg into explainers/phone-battery-80-ai/assets/codex_battery/ (create the folder). Also save the .blend to the out folder.
+# 002 — Definition of done for a video
+
+Status: active · Used by: `render-qa`, `publisher`, `spec-reviewer`, `/publish-video`.
+
+## Acceptance criteria
+- **AC-1** Given a brief, when `python -m explainer validate` runs, then it passes (schema, channel language, sources, rights flags).
+- **AC-2** Given `research.md`, when the `fact-checker` reviews the brief independently, then `factcheck.md` ends in PASS.
+- **AC-3** Given the final MP4, when QA runs, then duration ≤ `format.max_seconds`, the video is 1080×1920 with audio, and loudness is −14 ± 2 LUFS.
+- **AC-4** Given the QA contact sheet, when reviewed, then Marathi renders without broken conjuncts and nothing important sits in the bottom 330 px or right 150 px.
+- **AC-5** Given the voice, when the build ran, then the provider is not `none` (silent builds are previews only).
+- **AC-6** Given every scene, when reviewed, then its visual shows what its voiceover says.
+- **AC-7** Given `videos/<id>.json`, when publishing is prepared, then the description contains sources and the AI-voice note, and the upload command is private.
+
+## Verification
+`build/<id>/qa/report.json` (AC-3), `explainers/<id>/factcheck.md` (AC-2), contact sheet review notes (AC-4, AC-6).
+# YouTube automation — shared agent instructions
+
+Marathi informational video factory (Shorts/Reels, 9:16) plus a private-by-default YouTube uploader.
+Read by Claude Code (via `@AGENTS.md` in CLAUDE.md), Codex and other coding agents.
+
+## Commands
+- Single test: `python -m unittest tests.test_explainer.ExplainerTests.test_word_timing -v`
+- All tests: `python -m unittest discover -s tests -v`
+- Validate one video brief: `python -m explainer validate explainers/<id>`
+- One frame to look at (fast): `python -m explainer still explainers/<id> --scene 3 --t 1.5`
+- Offline draft build (no TTS network, silent): `MX_VOICE_PROVIDER=none python -m explainer build explainers/<id> --draft`
+- Real build: `python -m explainer build explainers/<id>` (TTS may cost money: ask first)
+- Setup: `pip install -r requirements.txt -r explainer/requirements.txt && python -m playwright install chromium && python -m explainer setup`
+- Evidence: paste the command and its last lines of output. Don't write "tests pass" without it.
+
+## Codebase map
+`explainer/` pipeline code · `explainers/<id>/` one video each · `factory/` drafts + `channels.json` ·
+`tests/` · `docs/` (STRATEGY, ALGORITHMS, decisions/, styles/) · `specs/` requirements · `codex/` GPT/Codex handoff · `upload.py` ·
+`tools/reel_lab/` reference-reel analyzer (cuts, palette, boil, sound sync).
+
+## Non-obvious
+- Timing words in `build/<id>/timing.json` already include the 0.15 s lead. Don't add it twice.
+- `timing.json` is reused when the scene count matches, even if text, voice or FPS changed (known gap, `specs/001-audio-sync`).
+  After changing a brief's voiceover, voice or fps, run `voice` again before `render`.
+- Sarvam and Google return no word timings; caption and lip timing are estimates. Edge/ElevenLabs timings are aligned.
+- Blender cannot shape Devanagari. Marathi text goes in captions (libass) or canvas templates; Blender params stay Latin/digits.
+- Chrome refuses fonts over `file://`; the html engine serves the repo over local HTTP. Keep it that way.
+- A new canvas template needs three things: `explainer/html/templates/<name>.js`, its name in `templates/index.json`,
+  and an entry in `explainer/templates.py`. A test enforces it.
+- Rendering must be a pure function of time: no `Date.now()`, no unseeded `Math.random()`, no state between frames.
+- In the Kalam headline font a Latin 5 looks like ऽ. Use Devanagari digits (५) in `ost` headlines.
+- Silent (`none`) builds are previews only. Never treat them as publishable.
+- `theme.style: "archive"` (docs/styles/ARCHIVE_STYLE.md) implies cartoon helpers, boils at 12/s and hard-cuts; `params.canvas` picks paper/void/red per scene.
+
+## Safety
+- Never run `upload.py` without the owner asking in the current conversation. Uploads are private. Public, unlisted or
+  scheduled publishing needs the owner's explicit approval for that video.
+- Never read or commit `.env*` (except `.env.example`), `client_secret*.json`, `token*.json`. Keys only from env vars:
+  `SARVAM_API_KEY`, `GOOGLE_TTS_API_KEY`, `ELEVENLABS_API_KEY`.
+- Factual videos need https sources in the brief. Attribute vendor claims, label rumours.
+- No paid API calls (TTS, generation) without the owner's go-ahead. No destructive cleanup of `build/` or `videos/`.
+
+## Requirements and decisions
+- Feature specs: `specs/<NNN-feature>/spec.md` with numbered AC-n (Given/When/Then). Read the spec before coding.
+- Decisions: `docs/decisions/NNNN-*.md` (MADR). Check one before changing voice providers, rendering engines,
+  captions or publishing.
+- When a spec is ambiguous, ask. Don't invent expected values.
+
+## Done means
+Tests run green with evidence, `validate` passes for touched briefs, a `still` of every touched scene was looked at,
+every AC of the spec you worked on maps to a test or a recorded check, and `docs/ALGORITHMS.md` is updated if an
+algorithm changed.
+/Users/gaurav/youtube-automation/explainers/phone-battery-80-ai/assets/gemini_phone_80.png
+  pixelWidth: 756
+  pixelHeight: 1344
+
+exec
+/bin/zsh -lc "ls -d .venv* && rg -n 'codex_battery|AUTO|smart|blender' explainers/phone-battery-80-ai/brief.json && df -h ." in /Users/gaurav/youtube-automation
+ succeeded in 0ms:
+.venv
+.venv-manim
+14:    "smartphone tips marathi",
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   228Gi   171Gi    28Gi    86%    2.0M  295M    1%   /System/Volumes/Data
+
+mcp: blender/session started
+mcp: blender/session (completed)
+mcp: blender/exec started
+mcp: blender/exec (completed)
+exec
+/bin/zsh -lc "mkdir -p build/phone-battery-80-ai/codex_blender/scene_7 explainers/phone-battery-80-ai/assets/codex_battery && python3 -c 'import json; print(json.load(open(\"explainers/phone-battery-80-ai/brief.json\"))[\"scenes\"][6])' " in /Users/gaurav/youtube-automation
+ succeeded in 0ms:
+{'name': 'SmartRules', 'template': 'archive_sketch', 'seconds': 5.8, 'voiceover': 'आधुनिक फोन ओव्हरचार्ज होत नाहीत. म्हणूनच नवे फोन स्वतः ऐंशी टक्के वर चार्जिंग थांबवतात!', 'cues': [{'id': 'mark', 'word': 'थांबवतात', 'action': 'highlight', 'sfx': 'scribble'}], 'params': {'mode': 'steps', 'title': 'Smart 80% System', 'items': ['१. Overnight = Auto Cut-off', '२. 80% Limit = कमी ताण', '३. 35°C खाली = Safe Zone!'], 'mark': 1, 'loop': True, 'canvas': 'paper', 'wipe': 'rope', 'sidebar': {'side': 'right', 'label': '07 · 80% RULE'}, 'cam': [[0, 0.5, 0.5, 0.99], [0.55, 0.5, 0.5, 1.04], [1, 0.5, 0.5, 1.01]]}}
+
+mcp: blender/session started
+mcp: blender/session (completed)
+mcp: blender/exec started
+mcp: blender/exec (completed)
+mcp: blender/exec started
+mcp: blender/exec (completed)
+exec
+/bin/zsh -lc "shasum -a 256 build/ai-bridge-demo/backdrop.png explainers/phone-battery-80-ai/assets/gemini_phone_80.png && rg -n '("'^| )((import|from) upload|'"\\.env|token\\.json|client_secret|TemporaryDirectory|setUp\\()' tests" in /Users/gaurav/youtube-automation
+ succeeded in 0ms:
+1b34b4108841f69b6908b2421608f8df0947e726f9e76d816a0b0f6a141db4c9  build/ai-bridge-demo/backdrop.png
+1b34b4108841f69b6908b2421608f8df0947e726f9e76d816a0b0f6a141db4c9  explainers/phone-battery-80-ai/assets/gemini_phone_80.png
+tests/test_dashboard.py:12:    def setUp(self):
+tests/test_dashboard.py:122:        import upload
+tests/test_dashboard.py:123:        # Falls back to default client_secrets.json when no per-channel file exists
+tests/test_explainer.py:16:    def setUp(self):
+tests/test_factory.py:9:    def setUp(self):
+
+mcp: blender/exec started
+mcp: blender/exec (completed)
+exec
+/bin/zsh -lc "rg --files tests && cat tests/test_dashboard.py && rg -n 'write|open\\(|mkdir|copy|setup|build|\\.env' tests/test_{factory,explainer}.py" in /Users/gaurav/youtube-automation
+ succeeded in 0ms:
+tests/test_studio_style.py
+tests/test_explainer.py
+tests/test_archive_style.py
+tests/test_factory.py
+tests/test_daily.py
+tests/test_dashboard.py
+tests/test_cloud_scheduler.py
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+
+class DashboardTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        os.environ["MX_ROOT"] = str(self.tmp)
+        import importlib
+        import dashboard.config as c
+        importlib.reload(c)
+        import dashboard.db as d
+        if getattr(d, "_conn", None) is not None:
+            d._conn.close()
+            d._conn = None
+        importlib.reload(d)
+        import dashboard.costs, dashboard.library, dashboard.youtube, dashboard.worker, dashboard.server
+        for m in (dashboard.costs, dashboard.library, dashboard.youtube, dashboard.worker, dashboard.server):
+            importlib.reload(m)
+        self.c, self.db, self.lib = c, d, dashboard.library
+        (self.tmp / "videos").mkdir()
+        (self.tmp / "factory").mkdir()
+        (self.tmp / "factory" / "channels.json").write_text(json.dumps({"channels": [{"id": "marathi_sense", "name": "Marathi Sense"}]}))
+
+    def tearDown(self):
+        if hasattr(self, "db") and getattr(self.db, "_conn", None) is not None:
+            self.db._conn.close()
+            self.db._conn = None
+        if hasattr(self, "tmp") and self.tmp.exists():
+            shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _video(self, vid, provider="google", text="नमस्कार मित्रांनो", audio=True):
+        mp4 = self.tmp / "videos" / f"{vid}.mp4"
+        args = ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=white:s=108x192:d=1"]
+        if audio:
+            args += ["-f", "lavfi", "-i", "sine=f=440:d=1", "-shortest"]
+        subprocess.run(args + [str(mp4)], check=True)
+        (self.tmp / "videos" / f"{vid}.json").write_text(json.dumps({"title": "शीर्षक", "channel": "marathi_sense", "seconds": 1.0, "tags": []}, ensure_ascii=False))
+        vo = self.tmp / "build" / vid / "vo"
+        vo.mkdir(parents=True)
+        (vo / "01.wav").write_bytes(b"RIFF")
+        entry = json.dumps([{"provider": provider, "voice": "mr-IN-Chirp3-HD-Charon"}, text], ensure_ascii=False)
+        (vo / "cache.json").write_text(json.dumps({"0": entry}, ensure_ascii=False))
+        old = time.time() - 60
+        os.utime(mp4, (old, old))
+        return mp4
+
+    def test_folder_name_has_channel_and_ist_timestamp(self):
+        name = self.lib.folder_name("zero-to-ai-01-bits", 1765371600.0)
+        self.assertRegex(name, r"^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}_IST__zero-to-ai-01-bits$")
+
+    def test_ingest_copies_everything_and_counts_chars(self):
+        self._video("v1")
+        keys = self.lib.scan()
+        self.assertEqual(len(keys), 1)
+        self.assertTrue(keys[0].startswith("marathi_sense/"))
+        row = self.db.q("SELECT * FROM videos")[0]
+        folder = Path(row["folder"])
+        for f in ("video.mp4", "metadata.json", "youtube.json", "audio/final_mix.m4a", "audio/voice/01.wav"):
+            self.assertTrue((folder / f).exists(), f)
+        self.assertEqual(row["tts_chars"], len("नमस्कार मित्रांनो"))
+        self.assertEqual(row["status"], "local")
+        self.assertEqual(self.lib.scan(), [])  # idempotent
+
+    def test_silent_preview_never_queued(self):
+        self._video("v2", provider="none")
+        self.lib.scan()
+        row = self.db.q("SELECT * FROM videos")[0]
+        self.assertEqual(row["silent"], 1)
+        self.assertEqual(row["status"], "skipped")
+
+    def test_cost_free_tier(self):
+        import dashboard.costs as costs
+        self.assertAlmostEqual(costs.tts_cost_inr("google", 1_000_000), 30 * 90, places=2)
+        self.assertAlmostEqual(costs.tts_cost_inr("sarvam", 10_000), 30, places=2)
+        self._video("v3")
+        self.lib.scan()
+        m = costs.summary()["months"][0]
+        self.assertEqual(m["total_inr"], 0.0)  # inside Google's 1M free chars
+
+    def test_server_state_and_csrf(self):
+        import threading
+        import urllib.error
+        import urllib.parse
+        import urllib.request
+        from http.server import ThreadingHTTPServer
+        from dashboard import server
+        self._video("v4")
+        self.lib.scan()
+        httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        try:
+            threading.Thread(target=httpd.serve_forever, daemon=True).start()
+            base = f"http://127.0.0.1:{httpd.server_address[1]}"
+            with urllib.request.urlopen(base + "/api/state") as resp:
+                st = json.loads(resp.read())
+            self.assertEqual(st["totals"]["generated"], 1)
+            req = urllib.request.Request(base + "/api/scan", data=b"{}", method="POST")
+            with self.assertRaises(urllib.error.HTTPError) as e:
+                urllib.request.urlopen(req)
+            self.assertEqual(e.exception.code, 403)
+            e.exception.close()
+            key = st["videos"][0]["key"]
+            with self.assertRaises(urllib.error.HTTPError) as e2:
+                urllib.request.urlopen(base + f"/media?key={urllib.parse.quote(key)}&f=../../../factory/channels.json")
+            self.assertEqual(e2.exception.code, 404)
+            e2.exception.close()
+            with urllib.request.urlopen(base + f"/media?key={urllib.parse.quote(key)}&f=video.mp4") as resp2:
+                self.assertEqual(resp2.status, 200)
+                resp2.read()
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
+    def test_per_channel_client_secrets_resolution(self):
+        import dashboard.youtube as yt
+        import upload
+        # Falls back to default client_secrets.json when no per-channel file exists
+        self.assertEqual(yt.client_secrets_path("fakt_60_seconds"), self.c.CLIENT_SECRETS)
+        # Prefers secrets/youtube/<channel>_client_secrets.json when present
+        self.c.SECRETS_DIR.mkdir(parents=True, exist_ok=True)
+        per_ch = self.c.SECRETS_DIR / "fakt_60_seconds_client_secrets.json"
+        per_ch.write_text("{}", encoding="utf-8")
+        self.assertEqual(yt.client_secrets_path("fakt_60_seconds"), per_ch)
+        self.assertEqual(yt.client_secrets_path("marathi_sense"), self.c.CLIENT_SECRETS)
+        tok, sec = upload._paths_for_channel("fakt_60_seconds")
+        self.assertEqual(tok.name, "fakt_60_seconds.json")
+        self.assertTrue(sec.name in ("fakt_60_seconds_client_secrets.json", "client_secrets.json"))
+
+
+if __name__ == "__main__":
+    unittest.main()
+tests/test_factory.py:1:import copy
+tests/test_factory.py:36:            changed = copy.deepcopy(self.brief)
+tests/test_factory.py:54:        from factory.topics.llm_inference import build_llm_inference_brief
+tests/test_factory.py:70:            llm_dict = build_llm_inference_brief(f"llm-{name.replace('_', '-')}", strategy=name)
+tests/test_factory.py:81:        wide_llm = Brief.model_validate(build_llm_inference_brief("llm-wide-test", strategy="bytebytego_arch", aspect="16:9"))
+tests/test_factory.py:89:        from factory.topics.transformer_vector_db import build_transformer_brief
+tests/test_factory.py:92:            b_dict = build_transformer_brief(aspect=aspect)
+tests/test_factory.py:106:        from factory.topics.fakt_60_seconds import build_fakt_60s_brief
+tests/test_factory.py:108:        b_dict = build_fakt_60s_brief()
+tests/test_explainer.py:41:            ass = captions.build(b, tm, Path(td) / "c.ass").read_text(encoding="utf-8")
+tests/test_explainer.py:52:        with wave.open(buf, "wb") as w:
+tests/test_explainer.py:53:            w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050); w.writeframes(b"\x00\x00" * 22050)
+tests/test_explainer.py:57:        with tempfile.TemporaryDirectory() as td, mock.patch.dict(os.environ, {"SARVAM_API_KEY": "x"}), \
+tests/test_explainer.py:125:            ass = captions.build(b, tm, Path(td) / "c.ass").read_text(encoding="utf-8")
+tests/test_explainer.py:166:            (bd / "timing.json").write_text(json.dumps({
+tests/test_explainer.py:170:            with mock.patch.object(tts, "build_dir", return_value=bd):
+tests/test_explainer.py:185:            wav.write_bytes(b"RIFFdata")
+tests/test_explainer.py:187:            with mock.patch.dict(os.environ, {"MX_ALIGNER_URL": "http://localhost:8787/align"}), \
+tests/test_explainer.py:198:        with wave.open(buf, "wb") as w:
+tests/test_explainer.py:199:            w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050); w.writeframes(b"\x00\x00" * 11025)
+tests/test_explainer.py:203:        with tempfile.TemporaryDirectory() as td, mock.patch.dict(os.environ, {"SARVAM_API_KEY": "x"}), \
+tests/test_explainer.py:228:            bd = root / "build" / b.id
+tests/test_explainer.py:230:            out_mp4.parent.mkdir(parents=True, exist_ok=True)
+tests/test_explainer.py:231:            with mock.patch.object(tts, "build_dir", return_value=bd), \
+tests/test_explainer.py:232:                 mock.patch.object(assemble, "build_dir", return_value=bd), \
+tests/test_explainer.py:235:                 mock.patch.object(qa, "build_dir", return_value=bd), \
+tests/test_explainer.py:239:                sd.mkdir(parents=True, exist_ok=True)
+tests/test_explainer.py:260:            (root / ".env").write_text("MX_TEST_DOTENV=from_dotenv\n", encoding="utf-8")
+tests/test_explainer.py:263:            fake_ff.write_text("", encoding="utf-8")
+tests/test_explainer.py:264:            fake_fp.write_text("", encoding="utf-8")
+tests/test_explainer.py:268:                with mock.patch.dict(os.environ, {"MX_FFMPEG": str(fake_ff)}, clear=False):
+tests/test_explainer.py:269:                    os.environ.pop("MX_TEST_DOTENV", None)
+tests/test_explainer.py:270:                    os.environ.pop("MX_FFPROBE", None)
+tests/test_explainer.py:272:                    self.assertEqual(os.environ.get("MX_TEST_DOTENV"), "from_dotenv")
+tests/test_explainer.py:275:                    os.environ.pop("MX_TEST_DOTENV", None)
+tests/test_explainer.py:276:                with mock.patch.dict(os.environ, {"MX_VOICE_PROVIDER": "edge", "MX_VOICE_RATE": "+5%"}, clear=False):
+tests/test_explainer.py:297:            with mock.patch.object(tts, "build_dir", return_value=bd):
+tests/test_explainer.py:351:            with mock.patch.object(tts, "build_dir", return_value=bd):
+tests/test_explainer.py:388:            bd = root / "build" / b.id
+tests/test_explainer.py:390:            out_mp4.parent.mkdir(parents=True, exist_ok=True)
+tests/test_explainer.py:391:            with mock.patch.object(tts, "build_dir", return_value=bd), \
+tests/test_explainer.py:392:                 mock.patch.object(assemble, "build_dir", return_value=bd), \
+tests/test_explainer.py:395:                 mock.patch.object(qa, "build_dir", return_value=bd), \
+tests/test_explainer.py:398:                captions.build(b, tm, bd / "captions.ass")
+tests/test_explainer.py:400:                sd.mkdir(parents=True, exist_ok=True)
+tests/test_explainer.py:443:            csv_path.write_text(
+tests/test_explainer.py:462:            instagram.build_container_payload("/tmp/local.mp4", "caption")
+tests/test_explainer.py:522:            ass = captions.build(b, tm, root / "wide.ass").read_text(encoding="utf-8")
+tests/test_explainer.py:530:            ass_r = captions.build(B.Brief.model_validate(b_right), tm, root / "wide_r.ass").read_text(encoding="utf-8")
+tests/test_explainer.py:539:                    with Image.open(still_path) as im:
+tests/test_explainer.py:546:                Path(job["out"]).mkdir(parents=True, exist_ok=True)
+tests/test_explainer.py:568:                bd = root / "build" / short_b.id
+tests/test_explainer.py:570:                out_mp4.parent.mkdir(parents=True, exist_ok=True)
+tests/test_explainer.py:571:                with mock.patch.object(tts, "build_dir", return_value=bd), \
+tests/test_explainer.py:572:                     mock.patch.object(assemble, "build_dir", return_value=bd), \
+tests/test_explainer.py:575:                     mock.patch.object(qa, "build_dir", return_value=bd), \
+tests/test_explainer.py:580:                    captions.build(short_b, wtm, bd / "captions.ass")
+tests/test_explainer.py:585:                    with Image.open(rep["frames"][0]) as qf:
+tests/test_explainer.py:617:            f.write_bytes(b"mp4bytes")
+tests/test_explainer.py:642:            ass = captions.build(b, tm, Path(td) / "ig.ass").read_text(encoding="utf-8")
+tests/test_explainer.py:663:        with wave.open(buf, "wb") as wf:
+tests/test_explainer.py:667:            wf.writeframes(b"\x00\x00" * 2400)
+tests/test_explainer.py:678:            env = {k: val for k, val in os.environ.items() if k not in ("GOOGLE_TTS_API_KEY",)}
+tests/test_explainer.py:680:            with mock.patch.dict(os.environ, env, clear=True), \
+tests/test_explainer.py:698:            env_key = {k: val for k, val in os.environ.items() if k not in ("GOOGLE_TTS_ACCESS_TOKEN",)}
+tests/test_explainer.py:700:            with mock.patch.dict(os.environ, env_key, clear=True), \
+tests/test_explainer.py:710:        with mock.patch.dict(os.environ, {"MX_VOICE_PROVIDER": "google"}, clear=False):
+tests/test_explainer.py:711:            os.environ.pop("MX_VOICE", None)
+
+exec
+/bin/zsh -lc 'cat tests/test_studio_style.py' in /Users/gaurav/youtube-automation
+ succeeded in 0ms:
+"""Studio style: realistic Blender scenes (docs/styles/STUDIO_STYLE.md, ADR 0007)."""
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from explainer import brief as B
+from explainer.engines import blender_engine
+from explainer.paths import BLENDER, ROOT
+from explainer.templates import registry
+
+STUDIO = ["studio_gate", "studio_switch", "studio_chip", "studio_pc"]
+BENCH = ROOT / "explainers" / "studio-benchmark-15s" / "brief.json"
+EP2 = ROOT / "explainers" / "zero-to-ai-02-logic-gates" / "brief.json"
+HAS_BPY = importlib.util.find_spec("bpy") is not None
+
+
+def _job(params=None, template="studio_gate"):
+    return {"scene": {"name": "AND", "engine": "blender", "template": template, "seconds": 5, "ost": "", "voiceover": "x",
+                      "params": params or {"gate": "AND"}},
+            "theme": {}, "frames": 30, "fps": 30, "width": 108, "height": 192, "cues": [], "samples": None,
+            "stride": 1, "out": "/tmp/a"}
+
+
+class StudioStyleTests(unittest.TestCase):
+    def test_templates_registered(self):
+        reg = registry()
+        for name in STUDIO:
+            with self.subTest(name=name):
+                self.assertIn(f"blender:{name}", reg)
+                self.assertTrue((BLENDER / "templates" / f"{name}.py").exists())
+
+    def test_briefs_validate_with_latin_only_blender_params(self):
+        for path in (BENCH, EP2):
+            with self.subTest(path=path.parent.name):
+                b = B.load(path)  # also enforces "no Devanagari in blender params"
+                self.assertTrue(any(s.engine == "blender" and s.template.startswith("studio_") for s in b.scenes))
+                self.assertLessEqual(b.planned_seconds(), b.format.max_seconds)
+
+    def test_benchmark_is_fifteen_seconds(self):
+        self.assertEqual(B.load(BENCH).planned_seconds(), 15.0)
+
+    def test_scene_key_is_content_addressed(self):
+        a, b = _job(), _job()
+        b["out"] = "/elsewhere"
+        self.assertEqual(blender_engine.scene_key(a), blender_engine.scene_key(b))  # output path is not content
+        self.assertNotEqual(blender_engine.scene_key(a), blender_engine.scene_key(_job({"gate": "OR"})))
+        base = blender_engine.scene_key(a)
+        for var, val in (("MX_BLENDER_ENGINE", "cycles"), ("MX_RENDER_PROFILE", "final")):
+            with mock.patch.dict(os.environ, {var: val}):
+                self.assertNotEqual(base, blender_engine.scene_key(_job()), var)
+
+    def test_unchanged_scene_is_not_rendered_again(self):
+        bj = {"id": "_studio_cache_test", "theme": {}, "format": {"width": 108, "height": 192},
+              "scenes": [_job()["scene"], _job({"gate": "OR"})["scene"]]}
+        tm = {"scenes": [{"seconds": 1.0, "cues": []}, {"seconds": 1.0, "cues": []}]}
+        runs = []
+
+        def fake_run(job, log=print):
+            runs.append(job["scene"]["params"]["gate"])
+
+        def fake_ffmpeg(cmd, check=True):
+            Path(cmd[-1]).write_bytes(b"mp4-" + cmd[-1].encode())
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(blender_engine, "_run", fake_run), \
+                mock.patch.object(blender_engine.subprocess, "run", fake_ffmpeg), \
+                mock.patch.object(blender_engine, "build_dir", lambda _id: Path(d) / "b"):
+            out = Path(d) / "scenes"
+            blender_engine.render_scenes(bj, tm, [0, 1], out, 30, log=lambda *_: None)
+            self.assertEqual(runs, ["AND", "OR"])
+            self.assertFalse(list(out.glob(".*.tmp.mp4")))  # atomic rename left no temp files
+            blender_engine.render_scenes(bj, tm, [0, 1], out, 30, log=lambda *_: None)
+            self.assertEqual(runs, ["AND", "OR"])  # both cached
+            bj["scenes"][1]["params"] = {"gate": "XOR"}
+            blender_engine.render_scenes(bj, tm, [0, 1], out, 30, log=lambda *_: None)
+            self.assertEqual(runs, ["AND", "OR", "XOR"])  # only the changed scene re-rendered
+            (out / "01.mp4").write_bytes(b"overwritten by another engine")
+            blender_engine.render_scenes(bj, tm, [0], out, 30, log=lambda *_: None)
+            self.assertEqual(runs[-1], "AND")  # size guard catches a foreign NN.mp4
+
+    def test_blender_scale_env_renders_fewer_pixels_and_keeps_output_size(self):
+        bj = {"id": "t", "format": {"width": 1080, "height": 1920}, "theme": {}, "scenes": [_job()["scene"]]}
+        tm = {"scenes": [{"seconds": 1.0, "cues": []}]}
+        jobs, cmds = [], []
+
+        def fake_ffmpeg(cmd, check=True):
+            cmds.append(cmd)
+            Path(cmd[-1]).write_bytes(b"x" * (len(cmds) + 10))
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(blender_engine, "_run", lambda j, log=print: jobs.append(j)), \
+                mock.patch.object(blender_engine.subprocess, "run", fake_ffmpeg), \
+                mock.patch.object(blender_engine, "build_dir", lambda _id: Path(d) / "b"):
+            out = Path(d) / "scenes"
+            blender_engine.render_scenes(bj, tm, [0], out, 30, log=lambda *_: None)
+            with mock.patch.dict(os.environ, {"MX_BLENDER_SCALE": "0.5"}):
+                blender_engine.render_scenes(bj, tm, [0], out, 30, log=lambda *_: None)  # new key -> re-render
+        self.assertEqual([(j["width"], j["height"]) for j in jobs], [(1080, 1920), (540, 960)])
+        vf = cmds[-1][cmds[-1].index("-vf") + 1]
+        self.assertIn("scale=1080:1920", vf)  # upscaled back to the brief's size
+        self.assertIn("yuvj420p", cmds[-1])  # same full-range format as html clips (concat hang fix)
+
+    @unittest.skipUnless(HAS_BPY, "needs the bpy module (pip install bpy==5.2.*)")
+    def test_truth_tables(self):
+        code = ("import sys; sys.path.insert(0, %r); sys.path.insert(0, %r)\n"
+                "from templates import studio_gate as g\n"
+                "rows = [(0,0),(0,1),(1,0),(1,1)]\n"
+                "print([[g.GATES[k](a,b) for a,b in rows] for k in ('AND','OR','XOR','ADDER')], [g.GATES['NOT'](a,0) for a in (0,1)])"
+                % (str(BLENDER), str(BLENDER / "templates")))
+        out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout.strip()
+        self.assertEqual(out, "[[(0,), (0,), (0,), (1,)], [(0,), (1,), (1,), (1,)], [(0,), (1,), (1,), (0,)], "
+                              "[(0, 0), (1, 0), (1, 0), (0, 1)]] [(1,), (0,)]")
+
+    @unittest.skipUnless(HAS_BPY, "needs the bpy module (pip install bpy==5.2.*)")
+    def test_every_studio_template_renders_a_frame(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name, params in (("studio_gate", {"gate": "adder"}), ("studio_switch", {}), ("studio_chip", {"count_to": 1000}),
+                                 ("studio_pc", {"focus": "flow"})):
+                with self.subTest(name=name):
+                    job = _job(params, name)
+                    job.update(out=str(Path(d) / name), only_frame=20)
+                    jp = Path(d) / f"{name}.json"
+                    jp.write_text(json.dumps(job))
+                    env = {**os.environ, "MX_RENDER_PROFILE": "draft"}
+                    res = subprocess.run([sys.executable, str(BLENDER / "render_scene.py"), "--", str(jp)],
+                                         capture_output=True, text=True, env=env)
+                    self.assertIn("MX_DONE", res.stdout, res.stderr[-2000:])
+                    self.assertEqual(len(list((Path(d) / name).glob("f_*.png"))), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+mcp: blender/material started
+mcp: blender/material (failed)
+mcp: blender/exec started
+mcp: blender/exec (failed)
+mcp: blender/exec started
+mcp: blender/exec (completed)
+mcp: blender/material started
+mcp: blender/material (completed)
+codex
+The source battery has an editable fill and an etched 80% tick. I’ll use both, with a brief sideways squash at cutoff so the fill still reads exactly 80%. The Blender job specifies seven seconds, so I’m following that timing even though the video brief lists 5.8 seconds for scene 7.
+mcp: blender/exec started
+mcp: blender/exec (completed)
+**Testing red line placement**
+mcp: blender/exec started
+mcp: blender/exec (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+exec
+/bin/zsh -lc 'sips -g pixelWidth -g pixelHeight -g format build/phone-battery-80-ai/codex_blender/scene_7/still_210.png && ls -lh build/phone-battery-80-ai/codex_blender/scene_7/' in /Users/gaurav/youtube-automation
+ succeeded in 0ms:
+/Users/gaurav/youtube-automation/build/phone-battery-80-ai/codex_blender/scene_7/still_210.png
+  pixelWidth: 1080
+  pixelHeight: 1920
+  format: png
+total 3608
+-rw-r--r--@ 1 gaurav  staff   1.8M Dec 14 21:37 still_210.png
+
+mcp: blender/exec started
+mcp: blender/exec (completed)
+mcp: blender/material started
+mcp: blender/material (completed)
+mcp: blender/exec started
+mcp: blender/exec (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/exec started
+mcp: blender/exec (completed)
+mcp: blender/file started
+mcp: blender/file (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+exec
+/bin/zsh -lc "file explainers/phone-battery-80-ai/assets/codex_battery/0001.jpg && sips -g format -g pixelWidth -g pixelHeight explainers/phone-battery-80-ai/assets/codex_battery/0001.jpg && ls -lh build/phone-battery-80-ai/codex_blender/scene_7 && .venv/bin/python -B -c 'from PIL import Image; im=Image.open(\"explainers/phone-battery-80-ai/assets/codex_battery/0001.jpg\"); print(im.format, getattr(im, \"quantization\", {}).get(0, [])[:8])' " in /Users/gaurav/youtube-automation
+ succeeded in 0ms:
+explainers/phone-battery-80-ai/assets/codex_battery/0001.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, comment: "Blender:File:/Users/gaurav/youtube-automation/build/phone-battery-80-ai/codex_blender/scene_7/scene.blend", comment: "Blender:Date:2026/12/14 21:38:26", comment: "Blender:Time:00:00:00:01", comment: "Blender:Frame:001", comment: "Blender:Camera:Studio_Camera", comment: "Blender:Scene:Smart_Charge_Cutoff", comment: "Blender:RenderTime:00:02.16", comment: "Blender:Memory:0M", baseline, precision 8, 1080x1920, components 3
+/Users/gaurav/youtube-automation/explainers/phone-battery-80-ai/assets/codex_battery/0001.jpg
+  format: jpeg
+  pixelWidth: 1080
+  pixelHeight: 1920
+total 8344
+-rw-r--r--@ 1 gaurav  staff   1.3M Dec 14 21:38 scene.blend
+-rw-r--r--@ 1 gaurav  staff   1.3M Dec 14 21:38 scene.blend1
+-rw-r--r--@ 1 gaurav  staff   458K Dec 14 21:37 still_001.png
+-rw-r--r--@ 1 gaurav  staff   473K Dec 14 21:37 still_105.png
+-rw-r--r--@ 1 gaurav  staff   475K Dec 14 21:37 still_210.png
+JPEG [3, 2, 2, 3, 5, 8, 10, 12]
+
+exec
+/bin/zsh -lc "stat -f '%N %Sm %z' -t '%H:%M:%S' build/phone-battery-80-ai/codex_blender/scene_7/scene.blend* && shasum -a 256 build/phone-battery-80-ai/codex_blender/scene_7/scene.blend* && ls -a explainers/phone-battery-80-ai/assets/codex_battery | head -12" in /Users/gaurav/youtube-automation
+ succeeded in 0ms:
+build/phone-battery-80-ai/codex_blender/scene_7/scene.blend 21:38:17 1410599
+build/phone-battery-80-ai/codex_blender/scene_7/scene.blend1 21:38:17 1410544
+51b42d78cc1a79af3795a8f7f0939fe987cea9f9bc7515ded1cc89a2a2d79780  build/phone-battery-80-ai/codex_blender/scene_7/scene.blend
+aaa3aabecd6c550a6302905af7ef58b5d378270fc87ee096640e8e81d3123ea6  build/phone-battery-80-ai/codex_blender/scene_7/scene.blend1
+.
+..
+0001.jpg
+
+codex
+I reviewed the first, middle, and last previews. The fill reaches 80% on frame 91, and “AUTO STOP” and the red line appear on frame 97. Both labels fit inside the safe zone at the closest camera position. I’ve also checked the first full-size JPEG and will render the remaining 209 frames.
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+exec
+/bin/zsh -lc "cat explainer/paths.py && cat explainer/__init__.py && cat explainer/__main__.py | head -90 && rg -n 'load_dotenv|\\.env|load_env' explainer/cli.py explainer/engines/blender_engine.py explainer/brief.py" in /Users/gaurav/youtube-automation
+ exited 2 in 0ms:
+from __future__ import annotations
+
+import functools
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+PKG = Path(__file__).resolve().parent
+ROOT = PKG.parent
+FONTS = Path(os.environ.get("MX_FONTS", ROOT / "assets" / "fonts"))
+HTML = PKG / "html"
+BLENDER = PKG / "blender"
+
+
+def load_env(root: Path | None = None) -> None:
+    """Load local .env without overriding explicit environment variables.
+
+    Uses python-dotenv when installed, with a stdlib KEY=VALUE fallback for minimal CI.
+    An unreadable .env (permissions, sandbox) is skipped: keys can still come from the environment.
+    """
+    env_file = (root or ROOT) / ".env"
+    try:
+        if not env_file.is_file():
+            return
+        try:
+            from dotenv import load_dotenv
+            load_dotenv(env_file, override=False)
+            return
+        except ImportError:
+            pass
+        for raw in env_file.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            key = k.strip().removeprefix("export ").strip()
+            if key:
+                os.environ.setdefault(key, v.strip().strip('"').strip("'"))
+    except OSError:
+        pass
+
+
+load_env()
+
+
+def _has_filter(exe: str, name: str) -> bool:
+    try:
+        out = subprocess.run([exe, "-hide_banner", "-filters"], capture_output=True, text=True, timeout=5).stdout
+        return f" {name} " in out
+    except Exception:  # noqa: BLE001
+        return False
+
+
+@functools.lru_cache(maxsize=1)
+def ffmpeg_bin() -> str:
+    """Resolve ffmpeg, preferring builds with libass (`ass` filter) such as Homebrew ffmpeg-full."""
+    if os.environ.get("MX_FFMPEG"):
+        return os.environ["MX_FFMPEG"]
+    candidates: list[str] = []
+    for p in (
+        "/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg",
+        "/usr/local/opt/ffmpeg-full/bin/ffmpeg",
+        shutil.which("ffmpeg"),
+    ):
+        if p and Path(p).is_file() and p not in candidates:
+            candidates.append(p)
+    for exe in candidates:
+        if _has_filter(exe, "ass"):
+            return exe
+    return candidates[0] if candidates else "ffmpeg"
+
+
+@functools.lru_cache(maxsize=1)
+def ffprobe_bin() -> str:
+    """Resolve ffprobe paired with ffmpeg_bin() when available."""
+    if os.environ.get("MX_FFPROBE"):
+        return os.environ["MX_FFPROBE"]
+    ff = Path(ffmpeg_bin())
+    sibling = ff.with_name("ffprobe")
+    if sibling.is_file():
+        return str(sibling)
+    return shutil.which("ffprobe") or "ffprobe"
+
+
+def build_dir(brief_id: str) -> Path:
+    d = ROOT / "build" / brief_id
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def out_video(brief_id: str) -> Path:
+    d = ROOT / "videos"
+    d.mkdir(parents=True, exist_ok=True)
+    return d / f"{brief_id}.mp4"
+"""Marathi informational video factory: brief -> voice -> scenes (canvas / Blender) -> captions -> mix."""
+"""Marathi explainer video factory — CLI.
+
+  python -m explainer setup                         fonts + dependency check
+  python -m explainer templates [--engine html]     catalogue for scene planning
+  python -m explainer new <id> --channel marathi_sense --title "..."
+  python -m explainer validate explainers/<id>
+  python -m explainer voice    explainers/<id>      TTS + timing.json
+  python -m explainer voice-samples explainers/<id> --provider sarvam --voices shubh,manan,shreya,ishita
+  python -m explainer still    explainers/<id> --scene 3 --t 1.5
+  python -m explainer preview  explainers/<id>      live scrub player in your browser
+  python -m explainer render   explainers/<id> [--scenes 2,5] [--draft]
+  python -m explainer assemble explainers/<id>      music + captions + mix -> videos/<id>.mp4
+  python -m explainer build    explainers/<id> [--draft]   all of the above
+  python -m explainer qa       explainers/<id>      checks + contact sheet
+  python -m explainer upload-cmd explainers/<id>    prints the (private) upload.py command
+Nothing here uploads or publishes.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+from . import brief as B
+from . import captions, music, qa, tts
+from .paths import FONTS, ROOT, build_dir, ffmpeg_bin, ffprobe_bin, out_video
+
+FONT_URLS = {
+    "Mukta-SemiBold.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/mukta/Mukta-SemiBold.ttf",
+    "Mukta-Bold.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/mukta/Mukta-Bold.ttf",
+    "Mukta-ExtraBold.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/mukta/Mukta-ExtraBold.ttf",
+    "IBMPlexMono-SemiBold.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-SemiBold.ttf",
+    "Archivo.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf",
+    "OFL-Mukta.txt": "https://raw.githubusercontent.com/google/fonts/main/ofl/mukta/OFL.txt",
+    # cartoon style: Baloo 2 (rounded, body + captions) and Kalam (hand-written headlines)
+    "Baloo2-VF.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloo2/Baloo2%5Bwght%5D.ttf",
+    "Kalam-Bold.ttf": "https://raw.githubusercontent.com/google/fonts/main/ofl/kalam/Kalam-Bold.ttf",
+    "OFL-Baloo2.txt": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloo2/OFL.txt",
+    "OFL-Kalam.txt": "https://raw.githubusercontent.com/google/fonts/main/ofl/kalam/OFL.txt",
+}
+
+
+def static_baloo():
+    """libass needs static weights; cut ExtraBold/Bold instances from the variable font."""
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib import instancer
+
+    for wght, style in ((800, "ExtraBold"), (700, "Bold")):
+        dst = FONTS / f"Baloo2-{style}.ttf"
+        if dst.exists():
+            continue
+        f = instancer.instantiateVariableFont(TTFont(FONTS / "Baloo2-VF.ttf"), {"wght": wght}, updateFontNames=True)
+        name = f["name"]
+        for rec in list(name.names):
+            if rec.nameID in (1, 4, 6, 16, 17):
+                name.removeNames(nameID=rec.nameID)
+        fam = f"Baloo 2 {style}"
+        name.setName(fam, 1, 3, 1, 0x409)
+        name.setName("Regular", 2, 3, 1, 0x409)
+        name.setName(fam, 4, 3, 1, 0x409)
+        name.setName(f"Baloo2-{style}", 6, 3, 1, 0x409)
+        f["OS/2"].usWeightClass = 400
+        f["OS/2"].fsSelection = (f["OS/2"].fsSelection | 0x40) & ~0x21
+        f["head"].macStyle = 0
+        f.save(dst)
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def parse_scenes(spec: str | None, n: int) -> list[int]:
+    if not spec:
+        return list(range(n))
+    out = set()
+    for part in spec.split(","):
+        if "-" in part:
+            a, b = part.split("-")
+            out.update(range(int(a) - 1, int(b)))
+        else:
+            out.add(int(part) - 1)
+    return sorted(i for i in out if 0 <= i < n)
+
+
+def get_timing(b: B.Brief, need_vo: bool) -> dict:
+rg: explainer/cli.py: No such file or directory (os error 2)
+explainer/brief.py:308:    if os.environ.get("MX_VOICE_PROVIDER"):  # e.g. MX_VOICE_PROVIDER=none|edge|google
+explainer/brief.py:309:        prov = os.environ["MX_VOICE_PROVIDER"]
+explainer/brief.py:313:        if prov == "edge" and not os.environ.get("MX_VOICE") and not cur_voice.endswith("Neural"):
+explainer/brief.py:315:        elif prov == "google" and not os.environ.get("MX_VOICE") and "-Chirp" not in cur_voice and "-Wavenet" not in cur_voice and "-Neural2" not in cur_voice:
+explainer/brief.py:317:    if os.environ.get("MX_VOICE"):
+explainer/brief.py:318:        data.setdefault("voice", {})["voice"] = os.environ["MX_VOICE"]
+explainer/brief.py:319:    if os.environ.get("MX_VOICE_RATE"):
+explainer/brief.py:320:        data.setdefault("voice", {})["rate"] = os.environ["MX_VOICE_RATE"]
+explainer/engines/blender_engine.py:23:    exe = os.environ.get("MX_BLENDER") or shutil.which("blender") or (MAC_APP if Path(MAC_APP).exists() else None)
+explainer/engines/blender_engine.py:51:        h.update(os.environ.get(var, default).encode())
+explainer/engines/blender_engine.py:58:    stride = int(os.environ.get("MX_BLENDER_STRIDE", stride))
+explainer/engines/blender_engine.py:61:    scale = float(os.environ.get("MX_BLENDER_SCALE", scale))
+explainer/engines/blender_engine.py:76:        if out.exists() and key_file.exists() and key_file.read_text().strip() == f"{key} {out.stat().st_size}" and not os.environ.get("MX_NO_CACHE"):
+
+exec
+/bin/zsh -lc "rg -n 'def test_|\\bsetUp' tests/test_explainer.py | head -18 && sed -n '1,44p' tests/test_explainer.py && python3 -c 'from pathlib import Path;print([(p.name,p.stat().st_size) for p in sorted(Path(\"build/phone-battery-80-ai/codex_blender/scene_7\").glob(\"still_*.png\"))])' " in /Users/gaurav/youtube-automation
+ succeeded in 0ms:
+16:    def setUp(self):
+19:    def test_example_valid(self):
+24:    def test_templates_have_files(self):
+35:    def test_cartoon_example_valid(self):
+47:    def test_sarvam_provider_parses_audio(self):
+66:    def test_claude_code_layout(self):
+96:    def test_all_example_briefs_valid(self):
+100:    def test_blender_rejects_devanagari(self):
+106:    def test_factual_needs_sources(self):
+111:    def test_word_timing(self):
+119:    def test_captions_and_music(self):
+131:    def test_pronunciation_and_spoken_voiceover(self):
+148:    def test_voice_override_and_fingerprint_invalidation(self):
+174:    def test_validate_word_timings_and_forced_align(self):
+193:    def test_sarvam_chunks_and_language(self):
+212:    def test_assemble_mastering_and_qa_checks(self):
+254:    def test_runtime_env_and_libass_ffmpeg_resolution(self):
+285:    def test_ac2_stale_timing_and_partial_resynthesis(self):
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from explainer import brief as B
+from explainer import captions, music
+from explainer.paths import ROOT
+from explainer.templates import registry
+from explainer.tts import align_to_text, estimate_words, planned_timing
+
+EXAMPLE = ROOT / "explainers" / "zero-to-ai" / "brief.json"
+
+
+class ExplainerTests(unittest.TestCase):
+    def setUp(self):
+        self.data = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+
+    def test_example_valid(self):
+        b = B.load(EXAMPLE)
+        self.assertEqual(B.check_channel(b)[0:0], [])
+        self.assertLessEqual(b.planned_seconds(), b.format.max_seconds)
+
+    def test_templates_have_files(self):
+        idx = json.loads((ROOT / "explainer/html/templates/index.json").read_text())
+        for key in registry():
+            eng, name = key.split(":")
+            if eng == "html":
+                self.assertIn(name, idx)
+                self.assertTrue((ROOT / f"explainer/html/templates/{name}.js").exists(), key)
+            else:
+                self.assertTrue((ROOT / f"explainer/blender/templates/{name}.py").exists(), key)
+        self.assertEqual(sorted(idx), sorted(k.split(":")[1] for k in registry() if k.startswith("html:")))
+
+    def test_cartoon_example_valid(self):
+        b = B.load(ROOT / "explainers" / "gpu-deep-dive" / "brief.json")
+        self.assertEqual(b.theme.style, "cartoon")
+        self.assertTrue(b.host.enabled)
+        tm = planned_timing(b)
+        with tempfile.TemporaryDirectory() as td:
+            ass = captions.build(b, tm, Path(td) / "c.ass").read_text(encoding="utf-8")
+            self.assertIn("Style: Cap,Baloo 2 ExtraBold", ass)
+            self.assertIn("Style: OST,Kalam", ass)
+            wav = music.render(5.0, [2.5], Path(td) / "p.wav", 108, "C major", "playful")
+[('still_001.png', 468939), ('still_105.png', 484089), ('still_210.png', 486064)]
+
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+exec
+/bin/zsh -lc "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B - <<'PY'
+from pathlib import Path
+from unittest.mock import patch
+import runpy
+import sys
+import unittest
+original = Path.is_file
+with patch.object(Path, \"is_file\", lambda path: False if path.name.startswith(\".env\") else original(path)):
+    from explainer import paths
+    sys.argv = [\"explainer\", \"validate\", \"explainers/phone-battery-80-ai\"]
+    try:
+        runpy.run_module(\"explainer\", run_name=\"__main__\")
+    except SystemExit as exit_code:
+        if exit_code.code:
+            raise
+    names = [\"tests.test_explainer.ExplainerTests.test_blender_rejects_devanagari\", \"tests.test_studio_style.StudioStyleTests.test_templates_registered\", \"tests.test_studio_style.StudioStyleTests.test_briefs_validate_with_latin_only_blender_params\"]
+    result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(names))
+    sys.exit(not result.wasSuccessful())
+PY" in /Users/gaurav/youtube-automation
+ succeeded in 414ms:
+warning: channel 'marathi_sense' is disabled in channels.json (drafts only)
+OK  phone-battery-80-ai: 10 scenes, planned 54.0s (max 60.0s)
+test_blender_rejects_devanagari (tests.test_explainer.ExplainerTests.test_blender_rejects_devanagari) ... ok
+test_templates_registered (tests.test_studio_style.StudioStyleTests.test_templates_registered) ... ok
+test_briefs_validate_with_latin_only_blender_params (tests.test_studio_style.StudioStyleTests.test_briefs_validate_with_latin_only_blender_params) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/file started
+mcp: blender/file (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+exec
+/bin/zsh -lc ".venv/bin/python -B - <<'PY'
+from pathlib import Path
+from PIL import Image
+root = Path('explainers/phone-battery-80-ai/assets/codex_battery')
+frames = sorted(root.glob('*.jpg'))
+with Image.open(frames[0]) as first:
+    print(f'{len(frames)} frames on disk, first {first.size}, JPEG quality-90 luma table starts {first.quantization[0][:8]}')
+out = Path('build/phone-battery-80-ai/codex_blender/scene_7')
+for p in sorted(out.glob('still_*.png')):
+    with Image.open(p) as im:
+        im.load()
+        assert (im.format, im.size) == ('PNG', (540,960))
+        print(p.name, im.size)
+PY" in /Users/gaurav/youtube-automation
+ succeeded in 1ms:
+22 frames on disk, first (1080, 1920), JPEG quality-90 luma table starts [3, 2, 2, 3, 5, 8, 10, 12]
+still_001.png (540, 960)
+still_105.png (540, 960)
+still_210.png (540, 960)
+
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+exec
+/bin/zsh -lc ".venv/bin/python -B - <<'PY'
+from pathlib import Path
+from PIL import Image,ImageDraw
+import base64,io
+root=Path('explainers/phone-battery-80-ai/assets/codex_battery')
+frames=[10,50,91,96,97]
+sheet=Image.new('RGB',(len(frames)*160,312),(22,22,22))
+draw=ImageDraw.Draw(sheet)
+for col,frame in enumerate(frames):
+    with Image.open(root/f'{frame:04d}.jpg') as im:
+        sheet.paste(im.resize((160,284),Image.Resampling.LANCZOS),(col*160,0))
+    draw.text((col*160+6,291),f'{(frame-1)/30:.2f} s / f{frame}',fill='white')
+buf=io.BytesIO()
+sheet.save(buf,format='JPEG',quality=82)
+print(base64.b64encode(buf.getvalue()).decode())
+PY" in /Users/gaurav/youtube-automation
+ succeeded in 197ms:
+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
+
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+codex
+The rendered frames confirm that “AUTO STOP” is absent on frame 96 and visible on frame 97. I also reopened the saved `.blend` in a fresh Blender process and verified that it finds the packed backdrop. The full-resolution render is past frame 100.
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+mcp: blender/render started
+mcp: blender/render (completed)
+exec
+/bin/zsh -lc ".venv/bin/python -B - <<'PY'
+from io import BytesIO
+from pathlib import Path
+import re
+from PIL import Image, ImageChops, ImageStat
+directory = Path('explainers/phone-battery-80-ai/assets/codex_battery')
+paths = sorted(directory.glob('*.jpg'))
+assert [p.name for p in paths] == [f'{n:04d}.jpg' for n in range(1,211)]
+buf = BytesIO()
+Image.new('RGB',(16,16)).save(buf, 'JPEG', quality=90)
+buf.seek(0)
+with Image.open(buf) as sample:
+    q90 = sample.quantization
+for frame, path in enumerate(paths, start=1):
+    with Image.open(path) as im:
+        assert (im.format, im.mode, im.size) == ('JPEG','RGB',(1080,1920)), path
+        assert im.quantization == q90, path
+        comments = [data.decode('ascii','replace') for name,data in im.applist if name == 'COM']
+        assert any(re.fullmatch(r'Blender:Frame:0*' + str(frame), c) for c in comments), (path,comments)
+        im.load()
+print('210/210 consecutive JPEGs decoded at 1080x1920, all quality 90 and stamped with the matching Blender frame number.')
+def read(frame):
+    with Image.open(paths[frame-1]) as im:
+        return im.convert('RGB')
+a,b=read(96),read(97)
+reg=(330,1380,750,1485)
+def bright(im):
+    return sum(n for val,n in enumerate(im.crop(reg).convert('L').histogram()) if val >= 140)
+assert bright(b) > bright(a)+500
+print(f'AUTO STOP region, bright pixels: frame 96 = {bright(a)}, frame 97 = {bright(b)}.')
+a,b=read(196),read(210)
+diff=ImageStat.Stat(ImageChops.difference(a,b))
+print('Frame 196 to frame 210 mean absolute RGB difference:',[round(v,3) for v in diff.mean])
+PY" in /Users/gaurav/youtube-automation
+exec
+/bin/zsh -lc 'ffprobe -v error -framerate 30 -start_number 1 -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,duration,nb_read_frames -of compact=p=0:nk=0 explainers/phone-battery-80-ai/assets/codex_battery/%04d.jpg' in /Users/gaurav/youtube-automation
+ succeeded in 595ms:
+codec_name=mjpeg|width=1080|height=1920|r_frame_rate=30/1|duration=7.000000|nb_read_frames=210
+
+ succeeded in 979ms:
+210/210 consecutive JPEGs decoded at 1080x1920, all quality 90 and stamped with the matching Blender frame number.
+AUTO STOP region, bright pixels: frame 96 = 0, frame 97 = 4851.
+Frame 196 to frame 210 mean absolute RGB difference: [0.0, 0.0, 0.0]
+
+mcp: blender/session started
+mcp: blender/session (completed)
+mcp: blender/session started
+mcp: blender/session (completed)
+mcp: blender/exec started
+mcp: blender/exec (completed)
+mcp: blender/session started
+mcp: blender/session (completed)
+codex
+Scene 7 is complete. The battery rises from 20% to 80% between 0.3 and 3.0 seconds, gives a brief sideways bump at cutoff, then holds at 80%. At 3.2 seconds, **AUTO STOP** appears beneath the battery and a red line marks the 80% tick. The camera settles for the final half-second.
+
+- [Editable Blender scene](</Users/gaurav/youtube-automation/build/phone-battery-80-ai/codex_blender/scene_7/scene.blend>)
+- [Full-resolution JPEG sequence, 0001.jpg–0210.jpg](</Users/gaurav/youtube-automation/explainers/phone-battery-80-ai/assets/codex_battery/>)
+- **540 × 960 preview stills** · [First](</Users/gaurav/youtube-automation/build/phone-battery-80-ai/codex_blender/scene_7/still_001.png>) · [Middle](</Users/gaurav/youtube-automation/build/phone-battery-80-ai/codex_blender/scene_7/still_105.png>) · [Last](</Users/gaurav/youtube-automation/build/phone-battery-80-ai/codex_blender/scene_7/still_210.png>)
+
+All 210 JPEGs decoded at **1080 × 1920, quality 90**. The render follows the job’s **7.0-second** duration. The video brief currently allocates **5.8 seconds** to scene 7. Your original Blender scene is active again with its unsaved edits intact.
+
+```text
+ffprobe -v error -framerate 30 -start_number 1 -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,duration,nb_read_frames -of compact=p=0:nk=0 explainers/phone-battery-80-ai/assets/codex_battery/%04d.jpg
+codec_name=mjpeg|width=1080|height=1920|r_frame_rate=30/1|duration=7.000000|nb_read_frames=210
+```
+tokens used
+75,941
+Scene 7 is complete. The battery rises from 20% to 80% between 0.3 and 3.0 seconds, gives a brief sideways bump at cutoff, then holds at 80%. At 3.2 seconds, **AUTO STOP** appears beneath the battery and a red line marks the 80% tick. The camera settles for the final half-second.
+
+- [Editable Blender scene](</Users/gaurav/youtube-automation/build/phone-battery-80-ai/codex_blender/scene_7/scene.blend>)
+- [Full-resolution JPEG sequence, 0001.jpg–0210.jpg](</Users/gaurav/youtube-automation/explainers/phone-battery-80-ai/assets/codex_battery/>)
+- **540 × 960 preview stills** · [First](</Users/gaurav/youtube-automation/build/phone-battery-80-ai/codex_blender/scene_7/still_001.png>) · [Middle](</Users/gaurav/youtube-automation/build/phone-battery-80-ai/codex_blender/scene_7/still_105.png>) · [Last](</Users/gaurav/youtube-automation/build/phone-battery-80-ai/codex_blender/scene_7/still_210.png>)
+
+All 210 JPEGs decoded at **1080 × 1920, quality 90**. The render follows the job’s **7.0-second** duration. The video brief currently allocates **5.8 seconds** to scene 7. Your original Blender scene is active again with its unsaved edits intact.
+
+```text
+ffprobe -v error -framerate 30 -start_number 1 -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,duration,nb_read_frames -of compact=p=0:nk=0 explainers/phone-battery-80-ai/assets/codex_battery/%04d.jpg
+codec_name=mjpeg|width=1080|height=1920|r_frame_rate=30/1|duration=7.000000|nb_read_frames=210
+```

@@ -1,0 +1,234 @@
+{
+  "id": "sms-alert-500-2027",
+  "channel": "fakt_60_seconds",
+  "language": "mr",
+  "kind": "factual",
+  "title": "₹५०० पर्यंतच्या UPI चा SMS बंद होणार? १ जानेवारीपासून हा नियम",
+  "description": "१ जानेवारी २०२७ पासून RBI नियम: ₹५०० पेक्षा जास्त व्यवहाराचा SMS सक्तीचा; ₹५०० पर्यंत SMS पाठवायचा की नाही हे बँक ठरवेल (पाठवल्यास मोफत). ईमेल नोंदवला असेल तर प्रत्येक व्यवहाराचा ईमेल येईल. आजच बँकेत ईमेल नोंदवा.\n(माहिती डिसेंबर २०२६ पर्यंतची)\n#मराठी #फक्त60सेकंद #RBI #बँकनियम",
+  "tags": [
+    "UPI SMS बंद",
+    "SMS alert rules 2027",
+    "RBI नवा नियम",
+    "₹500 SMS",
+    "बँक नियम 1 जानेवारी",
+    "मराठी",
+    "Marathi"
+  ],
+  "sources": [
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+8%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "mode": "half",
+    "side": "left",
+    "shirt": "#FF7A1A"
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "phone_screen",
+      "seconds": 3,
+      "ost": "₹499 गेले… SMS नाही?",
+      "voiceover": "499 रुपये कापले गेले, आणि SMS आलाच नाही?",
+      "spoken_voiceover": "चारशे नव्याण्णव रुपये कापले गेले, आणि SMS आलाच नाही?",
+      "params": {
+        "mode": "sms",
+        "name": "AX-BANKAL",
+        "msgs": [
+          {
+            "from": "AX-BANKAL • आत्ता",
+            "text": "Rs.499.00 debited from A/c XX4821 via UPI.",
+            "big": "-₹499",
+            "kind": "debit",
+            "at": 0.0
+          }
+        ],
+        "coins": false,
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Date",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 4,
+      "ost": "1 जानेवारी 2027",
+      "voiceover": "1 जानेवारी 2027 पासून RBI चा नवा नियम.",
+      "spoken_voiceover": "एक जानेवारी दोन हजार सत्तावीसपासून RBI चा नवा नियम.",
+      "params": {
+        "text": "1 जानेवारी 2027 पासून नवा नियम",
+        "highlight": [
+          "2027"
+        ],
+        "by": "— RBI",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Over 500",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 5,
+      "ost": "₹500 वर = SMS सक्तीचा",
+      "voiceover": "500 रुपयांपेक्षा जास्त व्यवहाराचा SMS बँकेला पाठवावाच लागेल. पण 500 पर्यंतचा, बँक ठरवू शकते.",
+      "spoken_voiceover": "पाचशे रुपयांपेक्षा जास्त व्यवहाराचा SMS बँकेला पाठवावाच लागेल. पण पाचशेपर्यंतचा, बँक ठरवू शकते.",
+      "params": {
+        "left": {
+          "title": "₹500 पेक्षा जास्त",
+          "icon": "shield",
+          "items": [
+            "SMS सक्तीचा"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "₹500 पर्यंत",
+          "icon": "bolt",
+          "items": [
+            "बँकेची मर्जी"
+          ],
+          "good": false
+        },
+        "vs": "VS",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Email",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 4,
+      "ost": "ईमेल = प्रत्येक व्यवहार",
+      "voiceover": "ईमेल बँकेत नोंदवला असेल, तर प्रत्येक व्यवहाराचा ईमेल येईल.",
+      "spoken_voiceover": "ईमेल बँकेत नोंदवला असेल, तर प्रत्येक व्यवहाराचा ईमेल येईल.",
+      "params": {
+        "items": [
+          {
+            "icon": "text",
+            "label": "प्रत्येक व्यवहाराचा ईमेल"
+          }
+        ],
+        "cols": 1,
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Do this",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 6,
+      "ost": "आजच हे करा",
+      "voiceover": "म्हणून आजच बँकेत ईमेल नोंदवा, ॲपचे नोटिफिकेशन चालू ठेवा, आणि छोटे व्यवहार पण तपासा.",
+      "spoken_voiceover": "म्हणून आजच बँकेत ईमेल नोंदवा, ॲपचे नोटिफिकेशन चालू ठेवा, आणि छोटे व्यवहार पण तपासा.",
+      "params": {
+        "title": "आजच हे करा",
+        "points": [
+          "बँकेत ईमेल नोंदवा",
+          "ॲप नोटिफिकेशन चालू",
+          "छोटे व्यवहारही तपासा"
+        ],
+        "icons": [
+          "text",
+          "bolt",
+          "shield"
+        ],
+        "big": true,
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Why",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 4,
+      "ost": "फसवणूक छोट्यापासून!",
+      "voiceover": "कारण फसवणूक बऱ्याचदा छोट्या रकमेपासूनच सुरू होते.",
+      "spoken_voiceover": "कारण फसवणूक बऱ्याचदा छोट्या रकमेपासूनच सुरू होते.",
+      "params": {
+        "big": "₹499",
+        "sub": "छोटी रक्कम, मोठा धोका",
+        "color": "#E5243B",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Share + loop",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 3,
+      "ost": "घरच्यांना पाठवा!",
+      "voiceover": "ही माहिती घरच्यांना पाठवा, नाहीतर पुढच्या वेळी 499 गेले तर…",
+      "spoken_voiceover": "ही माहिती घरच्यांना पाठवा, नाहीतर पुढच्या वेळी चारशे नव्याण्णव गेले तर…",
+      "params": {
+        "channel": "फक्त ६० सेकंद",
+        "line": "ही माहिती घरच्यांना पाठवा",
+        "button": "SHARE",
+        "icon": "bulb",
+        "host": {
+          "mode": "off"
+        }
+      }
+    }
+  ]
+}

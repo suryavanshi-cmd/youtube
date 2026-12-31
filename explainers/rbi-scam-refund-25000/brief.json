@@ -1,0 +1,344 @@
+{
+  "id": "rbi-scam-refund-25000",
+  "channel": "fakt_60_seconds",
+  "language": "mr",
+  "kind": "factual",
+  "title": "स्कॅममध्ये पैसे गेले? १ जानेवारीपासून ₹25,000 पर्यंत परत मिळू शकतात | ५ दिवसांत हे करा",
+  "description": "ऑनलाइन फसवणुकीत पैसे गेले? १ जानेवारी २०२७ पासूनच्या RBI नियमानुसार नुकसानाच्या ८५% (कमाल ₹२५,०००) परत मिळू शकतात — फक्त एकूण नुकसान ₹५०,००० पर्यंत असेल तर, आयुष्यात एकदाच.\nअट: व्यवहारापासून ५ दिवसांत बँकेला आणि 1930 / cybercrime.gov.in वर तक्रार करा. अर्ज मिळाल्यावर बँकेने ५ दिवसांत पैसे द्यायचे आहेत.\nही माहिती घरच्यांना नक्की पाठवा. (माहिती डिसेंबर २०२६ पर्यंतची)\n#मराठी #फक्त60सेकंद #RBI #ScamAlert #CyberFraud #1930",
+  "tags": [
+    "स्कॅम पैसे परत",
+    "RBI नवा नियम 2027",
+    "फसवणूक पैसे परत कसे मिळवायचे",
+    "सायबर फसवणूक",
+    "1930 helpline",
+    "cybercrime.gov.in",
+    "RBI fraud compensation",
+    "digital fraud refund",
+    "मराठी",
+    "Marathi"
+  ],
+  "sources": [
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0",
+    "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63011",
+    "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62340",
+    "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4922",
+    "https://currentaffairs.adda247.com/rbi-finalises-digital-fraud-compensation-framework-what-bank-customers-need-to-know/"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+8%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    },
+    "fx": {
+      "enabled": true
+    }
+  },
+  "host": {
+    "enabled": false,
+    "name": "Gappu",
+    "mode": "half",
+    "side": "left",
+    "shirt": "#FF7A1A"
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "phone_screen",
+      "seconds": 3,
+      "ost": "पैसे गेले? ₹25,000 पर्यंत परत?",
+      "voiceover": "स्कॅममध्ये तुमचे पैसे गेले? 25 हजारांपर्यंत परत मिळू शकतात!",
+      "spoken_voiceover": "स्कॅममध्ये तुमचे पैसे गेले? पंचवीस हजारांपर्यंत परत मिळू शकतात!",
+      "params": {
+        "mode": "sms",
+        "name": "BK-ALERT",
+        "msgs": [
+          {
+            "from": "BK-ALERT • आत्ता",
+            "text": "Rs.20,000.00 debited from A/c XX4821. Not you? Act now.",
+            "big": "-₹20,000",
+            "kind": "debit",
+            "at": 0.0
+          }
+        ],
+        "stamp": {
+          "text": "₹25,000",
+          "sub": "पर्यंत परत?",
+          "at": 0.9
+        },
+        "coins": false,
+        "host": {
+          "mode": "off"
+        }
+      },
+      "voice_override": {
+        "rate": "+10%"
+      }
+    },
+    {
+      "name": "New rule tease",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 4,
+      "ost": "फक्त 5 दिवस!",
+      "voiceover": "1 जानेवारी 2027 पासून नवा नियम… पण 5 दिवसांत हे केलं तरच!",
+      "spoken_voiceover": "एक जानेवारी दोन हजार सत्तावीसपासून नवा नियम… पण — पाच दिवसांत हे केलं तरच!",
+      "params": {
+        "text": "1 जानेवारी 2027 पासून नवा नियम — पण फक्त 5 दिवसांत!",
+        "highlight": [
+          "2027",
+          "5",
+          "दिवसांत!"
+        ],
+        "by": "— RBI चा नवा नियम",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "The rule",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 4,
+      "ost": "85% • कमाल ₹25,000",
+      "voiceover": "नियम: नुकसानाच्या 85 टक्के, जास्तीत जास्त 25,000 पर्यंत परत.",
+      "spoken_voiceover": "नियम: नुकसानाच्या — पंच्याऐंशी टक्के, जास्तीत जास्त पंचवीस हजारांपर्यंत परत.",
+      "params": {
+        "big": "85%",
+        "sub": "कमाल ₹25,000",
+        "color": "#1FAA59",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Example",
+      "engine": "html",
+      "template": "bar_chart",
+      "seconds": 5,
+      "ost": "₹20,000 → ₹17,000",
+      "voiceover": "समजा फसव्या लिंकमुळे 20,000 गेले, तर 17,000 परत मिळू शकतात. पण अट आहे!",
+      "spoken_voiceover": "समजा फसव्या लिंकमुळे वीस हजार गेले, तर — सतरा हजार परत मिळू शकतात! पण अट आहे!",
+      "params": {
+        "bars": [
+          {
+            "label": "खात्यातून गेले",
+            "value": 20000,
+            "color": "#E5243B"
+          },
+          {
+            "label": "परत मिळू शकतात",
+            "value": 17000
+          }
+        ],
+        "prefix": "₹",
+        "highlight": 1,
+        "max": 20000,
+        "title": "85% परत",
+        "big": true,
+        "host": {
+          "mode": "off"
+        }
+      },
+      "voice_override": {
+        "rate": "-3%"
+      }
+    },
+    {
+      "name": "Loss limit",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 4,
+      "ost": "₹50,000 पर्यंतच",
+      "voiceover": "एकूण नुकसान 50,000 रुपयांपर्यंत असेल, तरच ही मदत.",
+      "spoken_voiceover": "एकूण नुकसान — पन्नास हजार रुपयांपर्यंत असेल, तरच ही मदत.",
+      "params": {
+        "left": {
+          "title": "₹50,000 पर्यंत",
+          "icon": "shield",
+          "items": [
+            "मदत मिळू शकते",
+            "कमाल ₹25,000"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "₹50,000 पेक्षा जास्त",
+          "icon": "bolt",
+          "items": [
+            "या योजनेत नाही"
+          ],
+          "good": false
+        },
+        "vs": "VS",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Once only",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 4,
+      "ost": "आयुष्यात एकदाच!",
+      "voiceover": "मदत आयुष्यात एकदाच! आणि योजना सध्या फक्त एका वर्षासाठी.",
+      "spoken_voiceover": "मदत आयुष्यात एकदाच! आणि योजना सध्या फक्त एका वर्षासाठी.",
+      "params": {
+        "items": [
+          {
+            "icon": "users",
+            "label": "आयुष्यात एकदाच"
+          },
+          {
+            "icon": "clock",
+            "label": "सुरुवातीला 1 वर्ष"
+          },
+          {
+            "icon": "book",
+            "label": "पुढचं अजून ठरायचं"
+          }
+        ],
+        "cols": 1,
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Bank pays fast",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 4,
+      "ost": "बँक: 5 दिवसांत पैसे",
+      "voiceover": "अर्जानंतर बँकेने 5 दिवसांत पैसे द्यायचे. पण तुमचे 5 दिवस व्यवहारापासूनच!",
+      "spoken_voiceover": "अर्जानंतर बँकेने पाच दिवसांत पैसे द्यायचे. पण तुमचे पाच दिवस व्यवहारापासूनच!",
+      "params": {
+        "nodes": [
+          {
+            "icon": "text",
+            "label": "तुमचा अर्ज"
+          },
+          {
+            "icon": "database",
+            "label": "बँक"
+          },
+          {
+            "icon": "bolt",
+            "label": "5 दिवसांत पैसे"
+          }
+        ],
+        "direction": "vertical",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "What to do",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 5,
+      "ost": "5 दिवसांत 2 तक्रारी",
+      "voiceover": "5 दिवसांत काय करायचं? बँकेला कळवा, आणि 1930 किंवा cybercrime.gov.in वर तक्रार करा.",
+      "spoken_voiceover": "पाच दिवसांत काय करायचं? बँकेला कळवा, आणि एक नऊ तीन शून्य किंवा सायबरक्राइम डॉट जीओव्ही डॉट इनवर तक्रार करा!",
+      "params": {
+        "title": "5 दिवसांत हे करा",
+        "points": [
+          "बँकेला कळवा",
+          "1930 वर कॉल / cybercrime.gov.in",
+          "तक्रार क्रमांक जपून ठेवा"
+        ],
+        "icons": [
+          "database",
+          "bolt",
+          "shield"
+        ],
+        "host": {
+          "mode": "off"
+        },
+        "big": true
+      }
+    },
+    {
+      "name": "Call 1930 fast",
+      "engine": "html",
+      "template": "phone_screen",
+      "seconds": 4,
+      "ost": "1930 — लगेच कॉल!",
+      "voiceover": "1930 वर फोनने पैसे लवकर फ्रीज होऊ शकतात. जितक्या लवकर, तितकं चांगलं!",
+      "spoken_voiceover": "एक नऊ तीन शून्यवर फोनने पैसे लवकर फ्रीज होऊ शकतात. जितक्या लवकर, तितकं चांगलं!",
+      "params": {
+        "mode": "call",
+        "number": "1930",
+        "status": "Calling...",
+        "banner": "पैसे फ्रीज होऊ शकतात",
+        "sub": "जितक्या लवकर, तितकं चांगलं",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Share + loop",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 3,
+      "ost": "घरच्यांना पाठवा!",
+      "voiceover": "ही माहिती घरच्यांना पाठवा! कारण स्कॅममध्ये पैसे गेले, तर…",
+      "spoken_voiceover": "ही माहिती घरच्यांना पाठवा! कारण स्कॅममध्ये पैसे गेले, तर…",
+      "params": {
+        "channel": "फक्त ६० सेकंद",
+        "line": "ही माहिती घरच्यांना पाठवा",
+        "button": "SHARE",
+        "icon": "bulb",
+        "host": {
+          "mode": "off"
+        }
+      }
+    }
+  ]
+}

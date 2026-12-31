@@ -37,9 +37,13 @@
     "max_seconds": 60
   },
   "voice": {
-    "provider": "edge",
-    "voice": "mr-IN-ManoharNeural",
-    "rate": "+18%"
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "model": "",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
   },
   "music": {
     "source": "procedural",
@@ -57,10 +61,13 @@
     "good": "#1FAA59",
     "text": "#1D1D24",
     "muted": "#6B6F80",
-    "grid": false
+    "grid": false,
+    "fx": {
+      "enabled": true
+    }
   },
   "host": {
-    "enabled": true,
+    "enabled": false,
     "name": "Gappu",
     "mode": "half",
     "side": "left",
@@ -76,13 +83,15 @@
     {
       "name": "Hook",
       "engine": "html",
-      "template": "quote_card",
+      "template": "qr_scan",
       "seconds": 3,
       "ost": "फाटला तरी चालतो!",
       "voiceover": "थोडा फाटलेला QRही स्कॅन होतो!",
       "spoken_voiceover": "थोडा फाटलेला क्यूआरही स्कॅन होतो!",
       "params": {
-        "text": "फाटला तरी चालतो!"
+        "mode": "repair",
+        "loss": 0.12,
+        "label": "थोडा फाटला तरी चालतो!"
       },
       "voice_override": {
         "rate": "+18%"
@@ -91,73 +100,100 @@
     {
       "name": "UPI scale",
       "engine": "html",
-      "template": "quote_card",
+      "template": "counter_stat",
       "seconds": 5,
       "ost": "रोज ८२ कोटी व्यवहार",
       "voiceover": "नोव्हेंबरमध्ये UPI वर रोज सरासरी ८२ कोटी व्यवहार!",
       "spoken_voiceover": "नोव्हेंबरमध्ये यूपीआयवर रोज सरासरी — ब्याऐंशी कोटी व्यवहार!",
       "params": {
-        "text": "रोज ८२ कोटी व्यवहार"
+        "value": 82,
+        "suffix": " कोटी",
+        "label": "रोज UPI व्यवहार",
+        "sub": "नोव्हेंबर २०२६ · सरासरी",
+        "ring": 0.82,
+        "decimals": 0,
+        "indian": false
       }
     },
     {
       "name": "Dots are bits",
       "engine": "html",
-      "template": "quote_card",
+      "template": "qr_scan",
       "seconds": 6,
       "ost": "काळा = १, पांढरा = ०",
       "voiceover": "QR म्हणजे ठिपक्यांची रांगोळी. काळा १, पांढरा ०.",
       "spoken_voiceover": "क्यूआर म्हणजे ठिपक्यांची रांगोळी. काळा एक, पांढरा शून्य.",
       "params": {
-        "text": "काळा = १, पांढरा = ०"
+        "mode": "bits",
+        "label": "QR = ठिपक्यांची रांगोळी"
       }
     },
     {
       "name": "Finder squares",
       "engine": "html",
-      "template": "quote_card",
+      "template": "qr_scan",
       "seconds": 6,
       "ost": "३ चौकोन = होकायंत्र",
       "voiceover": "तीन कोपरे म्हणजे होकायंत्र: वर कुठे, कोन किती!",
       "spoken_voiceover": "तीन कोपरे म्हणजे होकायंत्र! वर कुठे, कोन किती!",
       "params": {
-        "text": "३ चौकोन = होकायंत्र"
+        "mode": "finders",
+        "label": "३ कोपरे = होकायंत्र",
+        "sub": "वर कुठे, कोन किती"
       }
     },
     {
       "name": "Sizes",
       "engine": "html",
-      "template": "quote_card",
+      "template": "qr_scan",
       "seconds": 5,
       "ost": "२१×२१ ते १७७×१७७",
       "voiceover": "मोठ्या QR मध्ये सुमारे ७,००० अंक! पण फाटला तर?",
       "spoken_voiceover": "मोठ्या क्यूआरमध्ये सुमारे — सात हजार अंक! पण फाटला तर?",
       "params": {
-        "text": "२१×२१ ते १७७×१७७"
+        "mode": "sizes",
+        "sub": "मोठ्या QR मध्ये सुमारे ७,००० अंक"
       }
     },
     {
       "name": "Reed-Solomon",
       "engine": "html",
-      "template": "quote_card",
+      "template": "flow_chain",
       "seconds": 5,
       "ost": "Reed–Solomon बाइट्स",
       "voiceover": "रीड-सॉलोमनचे 'तपासणी' बाइट्स! पुसलेला भाग हिशोबाने परत मिळतो.",
       "spoken_voiceover": "रीड सॉलोमनचे तपासणी बाइट्स! पुसलेला भाग हिशोबाने परत मिळतो.",
       "params": {
-        "text": "Reed–Solomon बाइट्स"
+        "direction": "vertical",
+        "nodes": [
+          {
+            "icon": "database",
+            "label": "डेटा"
+          },
+          {
+            "icon": "shield",
+            "label": "तपासणी बाइट्स (Reed–Solomon)"
+          },
+          {
+            "icon": "check",
+            "label": "पुसलेला भाग परत!"
+          }
+        ]
       }
     },
     {
       "name": "Up to 30%",
       "engine": "html",
-      "template": "quote_card",
+      "template": "qr_scan",
       "seconds": 6,
       "ost": "३०% पर्यंत दुरुस्ती",
       "voiceover": "मजबूत स्तरात ३०% पर्यंत हरवलं तरी चालतं! पण कोपरे शाबूत हवेत.",
       "spoken_voiceover": "मजबूत स्तरात — तीस टक्क्यांपर्यंत हरवलं तरी चालतं! पण कोपरे शाबूत हवेत.",
       "params": {
-        "text": "३०% पर्यंत दुरुस्ती"
+        "mode": "repair",
+        "loss": 0.3,
+        "label": "सुमारे ३०% पर्यंत",
+        "sub": "कोपरे शाबूत हवेत"
       },
       "voice_override": {
         "rate": "+12%"
@@ -166,25 +202,57 @@
     {
       "name": "UPI holds address",
       "engine": "html",
-      "template": "quote_card",
+      "template": "compare_split",
       "seconds": 6,
       "ost": "QR = पत्ता, पैसे नाही",
       "voiceover": "UPI QR मध्ये पैसे नसतात — फक्त नाव, UPI पत्ता, कधी रक्कम.",
       "spoken_voiceover": "यूपीआय क्यूआरमध्ये पैसे नसतात — फक्त नाव, यूपीआय पत्ता, कधी रक्कम.",
       "params": {
-        "text": "QR = पत्ता, पैसे नाही"
+        "left": {
+          "title": "QR मध्ये आहे",
+          "icon": "phone",
+          "items": [
+            "नाव",
+            "UPI पत्ता",
+            "कधी कधी रक्कम"
+          ],
+          "good": true
+        },
+        "right": {
+          "title": "QR मध्ये नाही",
+          "icon": "rupee",
+          "items": [
+            "पैसे"
+          ],
+          "good": false
+        },
+        "vs": "VS"
       }
     },
     {
       "name": "Recap + loop",
       "engine": "html",
-      "template": "quote_card",
+      "template": "icon_grid",
       "seconds": 5,
       "ost": "रांगोळी • होकायंत्र • बॅकअप",
       "voiceover": "रांगोळी, होकायंत्र, बॅकअप — म्हणूनच थोडा फाटलेला QRही स्कॅन होतो!",
       "spoken_voiceover": "रांगोळी, होकायंत्र, बॅकअप — म्हणूनच थोडा फाटलेला क्यूआरही स्कॅन होतो!",
       "params": {
-        "text": "रांगोळी • होकायंत्र • बॅकअप"
+        "items": [
+          {
+            "icon": "star",
+            "label": "रांगोळी"
+          },
+          {
+            "icon": "target",
+            "label": "होकायंत्र"
+          },
+          {
+            "icon": "shield",
+            "label": "बॅकअप"
+          }
+        ],
+        "cols": 3
       }
     }
   ]

@@ -1,0 +1,1 @@
+- [Validate vs rights flags](validate-rights-flags.md) — validate fails until owner flags are true; check a $TMPDIR copy; Charon speed figure

@@ -1,0 +1,155 @@
+{
+  "id": "good-teacher-1pct-viral-black",
+  "channel": "good_teacher",
+  "language": "en",
+  "kind": "factual",
+  "title": "How to Actually Improve 1% Every Day (37.78x System) — Noir Black Edition",
+  "title_variants": [
+    "1% Better Daily = 37.78x in 1 Year (The Exact 3-Step System) #Shorts",
+    "The 3-Step Blueprint to Actually Compound 1% Daily"
+  ],
+  "description": "How to actually improve 1% every single day — the exact 3-step science-backed system (Latent Potential 32°F threshold, 20-min floor + fixed trigger, Active Recall + 1% overload, Never Miss Twice + 30s nightly audit).\n\nVisual Edition: Minimalist Noir Pitch-Black Background + Pure White Ink & Alignment.\n\n#GoodTeacher #1PercentBetter #37x #SelfImprovement #StudyHabits #Minimalist #Shorts",
+  "strategy": "good_teacher_viral_black",
+  "platform": "both",
+  "tags": [
+    "Good Teacher",
+    "1 Percent Better",
+    "37.78x",
+    "How To Improve Daily",
+    "Active Recall",
+    "Atomic Habits",
+    "Minimalist Shorts",
+    "Shorts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Compound_interest",
+    "https://en.wikipedia.org/wiki/Testing_effect",
+    "https://en.wikipedia.org/wiki/Implementation_intention"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 59.0
+  },
+  "voice": {
+    "provider": "edge",
+    "voice": "en-US-AndrewMultilingualNeural",
+    "rate": "+24%",
+    "pitch": "+0Hz",
+    "lead": 0.04,
+    "tail": 0.14
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "A minor",
+    "mood": "pulse",
+    "volume": 0.20,
+    "duck": true
+  },
+  "theme": {
+    "style": "neon",
+    "ink": "#FFFFFF",
+    "bg": "#07080B",
+    "primary": "#FFFFFF",
+    "accent": "#FFFFFF",
+    "good": "#FFFFFF",
+    "text": "#FFFFFF",
+    "muted": "#8A94A6",
+    "grid": false,
+    "fx": {
+      "enabled": false,
+      "three": false,
+      "hook_punch": false,
+      "intensity": 0.5
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 26,
+    "karaoke": true,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "Hook37xSplit",
+      "engine": "html",
+      "template": "gt_viral_minimal",
+      "seconds": 9.0,
+      "ost": "",
+      "voiceover": "1% better daily makes you 37.78 times stronger in a year. 1% worse drops you to 0.03. Here's the exact system.",
+      "cues": [
+        { "id": "up", "word": "37.78", "occurrence": 1, "action": "burst", "sfx": "ding" },
+        { "id": "down", "word": "0.03", "occurrence": 1, "action": "pulse", "sfx": "tick" }
+      ],
+      "params": { "mode": "hook_37x_split", "palette": "black", "seed": 401 }
+    },
+    {
+      "name": "IceThreshold",
+      "engine": "html",
+      "template": "gt_viral_minimal",
+      "seconds": 9.5,
+      "ost": "",
+      "voiceover": "First, survive the invisible zone. Ice stays frozen at 28 and 31 degrees, until 32 melts it. Your effort isn't wasted; it's storing energy.",
+      "cues": [
+        { "id": "melt", "word": "32", "occurrence": 1, "action": "burst", "sfx": "whoosh" }
+      ],
+      "params": { "mode": "ice_threshold", "palette": "black", "seed": 402 }
+    },
+    {
+      "name": "Step1FloorCue",
+      "engine": "html",
+      "template": "gt_viral_minimal",
+      "seconds": 9.2,
+      "ost": "",
+      "voiceover": "Step one: shrink the floor, never the streak. Lock 20 focused minutes right after morning coffee. Same cue, zero willpower burned.",
+      "cues": [
+        { "id": "floor", "word": "20", "occurrence": 1, "action": "pop", "sfx": "pop" }
+      ],
+      "params": { "mode": "step1_floor_cue", "palette": "black", "seed": 403 }
+    },
+    {
+      "name": "Step2Upgrade1Pct",
+      "engine": "html",
+      "template": "gt_viral_minimal",
+      "seconds": 10.0,
+      "ost": "",
+      "voiceover": "Step two: upgrade quality. Close the book and recall one idea from memory. Then push 1%: one harder problem, one extra gym rep, or earlier sleep.",
+      "cues": [
+        { "id": "recall", "word": "memory", "occurrence": 1, "action": "pulse", "sfx": "tick" }
+      ],
+      "params": { "mode": "step2_upgrade_1pct", "palette": "black", "seed": 404 }
+    },
+    {
+      "name": "Step3NeverMissTwice",
+      "engine": "html",
+      "template": "gt_viral_minimal",
+      "seconds": 9.5,
+      "ost": "",
+      "voiceover": "Step three: never miss twice. One miss is an accident; two starts a habit. Each night, log one line: what made today 1% better?",
+      "cues": [
+        { "id": "audit", "word": "line", "occurrence": 1, "action": "pop", "sfx": "pop" }
+      ],
+      "params": { "mode": "step3_never_miss_twice", "palette": "black", "seed": 405 }
+    },
+    {
+      "name": "Proof120HrsLoop",
+      "engine": "html",
+      "template": "gt_viral_minimal",
+      "seconds": 7.0,
+      "ost": "",
+      "voiceover": "Twenty minutes daily equals 121 deep hours a year. Pick one tiny win tonight, because...",
+      "cues": [
+        { "id": "hrs", "word": "121", "occurrence": 1, "action": "burst", "sfx": "ding" }
+      ],
+      "params": { "mode": "proof_120hrs_loop", "palette": "black", "seed": 406 }
+    }
+  ]
+}

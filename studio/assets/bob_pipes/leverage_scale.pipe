@@ -1,0 +1,33 @@
+# Good Teacher 3D Prop — Golden Leverage Fulcrum & Balance Scale (Bndrwe/bob .pipe DSL)
+# Validate: python -m explainer.bob_bridge validate studio/assets/bob_pipes/leverage_scale.pipe
+# Export:   python -m explainer.bob_bridge export studio/assets/bob_pipes/leverage_scale.pipe --out build/props/leverage_scale.glb
+
+plinth = box(3.6, 1.8, 0.28)
+  | bevel(vertical, 0.14, segs=6)
+  | move(0, 0, 0.14)
+  | mat("obsidian", color="#181D29", metallic=0.15, roughness=0.42)
+
+fulcrum = cone(0.48, 0.08, 1.25, segs=4)
+  | rot(0, 0, 45)
+  | move(0, 0, 0.90)
+  | mat("brushed_gold", color="#FFB703", metallic=0.88, roughness=0.24)
+
+beam = box(4.2, 0.22, 0.16)
+  | bevel(vertical, 0.06, segs=4)
+  | rot(0, -10 + 18 * sin(t * 1.4), 0)
+  | move(0, 0, 1.56)
+  | mat("champagne_gold", color="#FFD166", metallic=0.85, roughness=0.22)
+
+effort_block = box(0.68, 0.68, 0.68)
+  | bevel(vertical, 0.08, segs=4)
+  | move(-1.75, 0, 1.98)
+  | mat("crimson_trap", color="#FF4D5A", metallic=0.1, roughness=0.38)
+
+leverage_orb = sphere(0.42)
+  | move(1.75, 0, 2.02)
+  | mat("cyan_leverage", color="#00D4FF", metallic=0.3, roughness=0.18, emission=2.4)
+
+camera((0.0, -12.8, 4.2), (0.0, 0.0, 1.35), fov=36)
+light("area", at=(-3.8, -4.2, 5.4), look=(0, 0, 1.2), power=920, size=3.2)
+light("area", at=(4.4, 3.2, 3.8), look=(0, 0, 1.2), power=460, size=4.0)
+render(size=(1080, 1920), spp=48)

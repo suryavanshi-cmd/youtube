@@ -28,7 +28,8 @@ Read by Claude Code (via `@AGENTS.md` in CLAUDE.md), Codex and other coding agen
 - A new canvas template needs three things: `explainer/html/templates/<name>.js`, its name in `templates/index.json`,
   and an entry in `explainer/templates.py`. A test enforces it.
 - Rendering must be a pure function of time: no `Date.now()`, no unseeded `Math.random()`, no state between frames.
-- In the Kalam headline font a Latin 5 looks like ऽ. Use Devanagari digits (५) in `ost` headlines.
+- Kalam (cartoon `ost` font) draws digits badly, so `captions.digit_font` draws digit runs (₹500, 85%) in Mukta ExtraBold.
+  Western digits are fine in `ost` now.
 - Silent (`none`) builds are previews only. Never treat them as publishable.
 - `theme.style: "archive"` (docs/styles/ARCHIVE_STYLE.md) implies cartoon helpers, boils at 12/s and hard-cuts; `params.canvas` picks paper/void/red per scene.
 

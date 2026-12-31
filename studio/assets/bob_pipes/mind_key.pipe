@@ -1,0 +1,27 @@
+# Good Teacher 3D Prop — Golden Insight Key (Mind Vault Unlock, Bndrwe/bob .pipe DSL)
+
+bow = torus(0.44, 0.09)
+  | rot(90, 0, 0)
+  | move(-0.95, 0, 0.9)
+  | mat("insight_gold", color="#FFD166", metallic=0.9, roughness=0.2, emission=1.1)
+
+shaft = cyl(0.085, 1.85, segs=32)
+  | rot(0, 90, 0)
+  | move(0.35, 0, 0.9)
+  | mat("insight_gold", color="#FFD166", metallic=0.9, roughness=0.2)
+
+tooth1 = box(0.14, 0.08, 0.34)
+  | move(0.88, 0, 0.72)
+  | mat("insight_gold", color="#FFD166", metallic=0.9, roughness=0.2)
+
+tooth2 = box(0.14, 0.08, 0.24)
+  | move(1.12, 0, 0.76)
+  | mat("insight_gold", color="#FFD166", metallic=0.9, roughness=0.2)
+
+gem = sphere(0.16)
+  | move(-0.95, 0, 0.9)
+  | mat("cyan_core", color="#00D4FF", metallic=0.2, roughness=0.1, emission=3.8)
+
+camera((0.0, -8.8, 1.9), (0.0, 0.0, 0.9), fov=34)
+light("area", at=(-2.5, -3.5, 4.0), look=(0, 0, 0.9), power=760, size=2.6)
+render(size=(1080, 1920), spp=48)

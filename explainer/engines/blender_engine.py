@@ -44,7 +44,7 @@ def scene_key(job: dict) -> str:
     h = hashlib.sha256()
     h.update(json.dumps({k: v for k, v in job.items() if k != "out"}, sort_keys=True, ensure_ascii=False).encode())
     tpl = BLENDER / "templates" / f"{job['scene']['template']}.py"
-    for f in (tpl, BLENDER / "lib.py", BLENDER / "studio.py", BLENDER / "render_scene.py"):
+    for f in (tpl, BLENDER / "lib.py", BLENDER / "studio.py", BLENDER / "good_teacher_npr.py", BLENDER / "render_scene.py"):
         if f.exists():
             h.update(f.read_bytes())
     for var, default in (("MX_BLENDER_ENGINE", "eevee"), ("MX_RENDER_PROFILE", "preview")):

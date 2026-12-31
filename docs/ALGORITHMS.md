@@ -117,7 +117,8 @@ Duration ≤ max, stream sanity (matching `brief.format` width×height, audio pr
 - HTML runtime exposes `g.cue(id)` / `g.cueProg(id, t, span)` at `frame / fps`; Blender `render_scene.py` exposes `ctx.cue(id)` / `ctx.cue_prog(id, t, dur)` with `blender_frame = 1 + frame`.
 
 ## 16. Retention audit, multi-strategy scaffolding & Colab TPU workers — `explainer/audit.py`, `factory/strategies.py`, `workers/colab_tpu_worker.py`
-- `python -m explainer audit` checks hook duration (`<= 4.5 s`), greeting-free openers, Kalam `5` digit traps, unmapped Latin acronyms in Marathi TTS, and back-to-back template repeats.
+- `python -m explainer audit` checks hook duration (`<= 4.5 s`), greeting-free openers, unmapped Latin acronyms in Marathi TTS, and back-to-back template repeats.
+- Cartoon OST digits: `captions.digit_font` wraps each digit run (`₹?[0-9०-९][0-9०-९,.]*%?`) in `{\fnMukta ExtraBold}…{\fnKalam}`, because Kalam's digits are hard to read (Latin 5 ≈ ऽ, ५ ≈ ६).
 - `factory/strategies.py` encodes 6 deterministic retention presets (`fireship_speedrun`, `bytebytego_arch`, `branch_macro_micro`, `veritasium_paradox`, `ig_save_cheatsheet`, and `16:9` `longform_documentary`) with built-in pronunciation maps, camera keyframes (`g.cameraAt`), and cue-synced micro-SFX (`tick`, `whoosh`, `ding`, `buzz`, `pop`).
 - **Dual-Aspect Rendering (`9:16` & `16:9`):** `runtime.js`, `runtime.html`, `html_engine.py`, `blender_engine.py`, `lib.py`, `captions.py` (including side-aware `CapHalf` margins), `qa.py`, `explainer new --aspect 16:9`, and `factory.strategies` (`--aspect 16:9` / `longform_documentary`) adapt stages, Gappu host placement, speech bubbles, ASS subtitle baselines (`ost_v = 305` for IG Reels `4:5` crop; scaled `1920×1080` layout for widescreen), and optional `MX_VIDEO_CODEC` (`libx264` / `h264_nvenc` / `h264_videotoolbox`), while `assemble.py` generates 3 A/B cover frames (`.jpg`, `_mid.jpg`, `_climax.jpg`).
 - `workers/colab_tpu_worker.py` + `explainer/analytics.py` provide JAX/NumPy character 3-gram cosine deduplication (`threshold = 0.82`), Studio/Insights CSV ingestion into `logs/studio.sqlite3`, and Thompson-Sampling strategy selection (`Beta(wins+1, losses+1)`).
@@ -133,3 +134,18 @@ Duration ≤ max, stream sanity (matching `brief.format` width×height, audio pr
   bass and drums mute in the 0.32 s before each scene boundary; thud + paper on the boundary.
 - reel_lab cut detection: HSV-histogram jump (adaptive threshold) OR large mean diff OR edge-layout overlap < 0.5
   (edge maps dilated 7 px so line boil does not count as a cut).
+
+## FX layer — `theme.fx` — `runtime.js: fxBackdrop / fxOpener / fxOverlay`
+Opt-in (`theme.fx.enabled`, default false; ignored for archive style). Pure functions of `(gt, idx, t)`; no state between frames.
+- **Backdrop:** moving glow blobs plus a vendored Three.js (r170) scene of 20 wireframe/translucent shapes, built once with a seeded rng and
+  rendered at 0.6× width; on any WebGL failure it silently falls back to blobs only. Drawn over the dot grid (cartoon) or under the vignette (neon).
+- **Opener (scene 1, first ~0.55 s):** zoom punch `1 + 0.16·I` easing out (outExpo), shake for t < 0.35 s, white flash plus 28 speed lines for gt < 0.6 s.
+  Scene 1 skips the fade-in so frame 0 is never blank. `I` is `fx.intensity` (0.3–1.5).
+- **Per scene:** slow 3 % push-in drift and a diagonal light sweep on every cut.
+- **`qr_scan` template:** illustrative QR-style grid (real finder squares, timing lines, alignment square; data modules are a seeded hash, never scannable).
+- **Good Teacher 3D NPR + BOB + TinyASR + Pro Edit (`ADR 0009` / `specs/003-good-teacher-studio`):**
+  - `three_good_teacher`: pure-function-of-`t` WebGL 3D with portrait aspect auto-framing (`W < H ? 1.48 : 1.0`), `THREE.BackSide` inverted-hull ink outlines, speech-driven mouth visemes, and 8 metaphor stages.
+  - `gt_mentor_stage` & `gt_metaphor_3d`: Blender 5.2 EEVEE/Cycles NPR via `ShaderNodeLayerWeight` Fresnel rim lights, Solidify flipped-normal ink outlines, matte floors (`rough=0.86`, `visible_glossy=False` area lights), and optional `Bndrwe/bob` `.glb` prop import.
+  - `tinyasr_align.py`: local `TelegramMessenger/TinyASR` (`en` / `hi-mr-ur` INT4 Zipformer) word-timestamp alignment wired into `tts.py::forced_align` (`MX_ALIGNER=tinyasr`) + `words_to_visemes()` phonetic bucket mapping (`A`/`E`/`O`/`M`).
+  - `pro_edit.py`: deterministic FFmpeg post-production filtergraph (`eq`, `colorbalance`, `unsharp`, `noise`, `vignette`) + hook/pattern-interrupt scorer.
+  - `studio/orchestrator.py`: keyword + role trigger routing across 20 department skills (`studio/agents/`, auto-discovered via `.agents/skills.json`) + xQcow1 Anchor/Delta/Scope-Lock meta-prompt translation.

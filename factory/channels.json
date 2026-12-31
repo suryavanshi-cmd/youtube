@@ -145,6 +145,45 @@
       ],
       "daily_limit": 1,
       "secret_prefix": "FAKT_60_SECONDS"
+    },
+    {
+      "id": "krishna_katha_hi",
+      "name": "Krishna Katha Hindi",
+      "language": "hi",
+      "topic": "Animated Lord Krishna stories with timeless life lessons for kids and adults",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "KRISHNA_KATHA_HI"
+    },
+    {
+      "id": "krishna_tales_en",
+      "name": "Krishna Tales English",
+      "language": "en",
+      "topic": "Animated Lord Krishna stories with timeless wisdom for kids and adults",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "KRISHNA_TALES_EN"
+    },
+    {
+      "id": "good_teacher",
+      "name": "Good Teacher",
+      "language": "en",
+      "topic": "10x stylized 3D animated self-improvement, mental models, wealth systems, psychology, and deep learning visual essays",
+      "enabled": false,
+      "platforms": [
+        "youtube",
+        "instagram"
+      ],
+      "daily_limit": 1,
+      "secret_prefix": "GOOD_TEACHER"
     }
   ]
 }

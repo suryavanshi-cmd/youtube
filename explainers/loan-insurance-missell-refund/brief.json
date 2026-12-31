@@ -1,0 +1,202 @@
+{
+  "id": "loan-insurance-missell-refund",
+  "channel": "fakt_60_seconds",
+  "language": "mr",
+  "kind": "factual",
+  "title": "कर्जासोबत इन्शुरन्स जबरदस्ती घ्यायला लावला? १ जानेवारीपासून पूर्ण पैसे परत मिळू शकतात",
+  "description": "१ जानेवारी २०२७ पासून RBI नियम: कर्ज/खात्यासोबत दुसरं प्रॉडक्ट घेण्याची सक्ती नाही. विमा गरजेचा असेल तर कोणत्याही कंपनीकडून घेऊ शकता. चुकीची विक्री (mis-selling) सिद्ध झाली तर भरलेले पूर्ण पैसे परत + नुकसानभरपाई. करारनामा मिळाल्यापासून ३० दिवसांत तक्रार करा.\n(माहिती डिसेंबर २०२६ पर्यंतची)\n#मराठी #फक्त60सेकंद #RBI #बँकनियम",
+  "tags": [
+    "loan insurance compulsory",
+    "mis selling RBI",
+    "कर्ज इन्शुरन्स",
+    "पैसे परत",
+    "RBI नवा नियम 2027",
+    "मराठी",
+    "Marathi"
+  ],
+  "sources": [
+    "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13485&Mode=0"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+8%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "G major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": true,
+    "name": "Gappu",
+    "mode": "half",
+    "side": "left",
+    "shirt": "#FF7A1A"
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "phone_screen",
+      "seconds": 3,
+      "ost": "कर्ज हवं? आधी इन्शुरन्स!",
+      "voiceover": "कर्ज हवं असेल तर आधी हा इन्शुरन्स घ्या, असं बँक म्हणाली?",
+      "spoken_voiceover": "कर्ज हवं असेल तर आधी हा इन्शुरन्स घ्या, असं बँक म्हणाली?",
+      "params": {
+        "mode": "sms",
+        "name": "BANK",
+        "msgs": [
+          {
+            "from": "बँक",
+            "text": "कर्ज मंजूर… पण आधी हा विमा घ्या!",
+            "kind": "link",
+            "at": 0.0,
+            "size": 40
+          }
+        ],
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Banned",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 4,
+      "ost": "1 जानेवारीपासून बंद",
+      "voiceover": "1 जानेवारीपासून RBI ने ही सक्ती बंद केली.",
+      "spoken_voiceover": "एक जानेवारीपासून RBI ने ही सक्ती बंद केली.",
+      "params": {
+        "text": "कर्जासोबत जबरदस्तीचं प्रॉडक्ट — बंद",
+        "highlight": [
+          "बंद"
+        ],
+        "by": "— RBI, 1 जाने 2027 पासून",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Your choice",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 5,
+      "ost": "विमा कंपनी तुम्ही निवडा",
+      "voiceover": "विमा गरजेचा असेल, तर तो कोणत्याही कंपनीकडून घेऊ शकता.",
+      "spoken_voiceover": "विमा गरजेचा असेल, तर तो कोणत्याही कंपनीकडून घेऊ शकता.",
+      "params": {
+        "items": [
+          {
+            "icon": "users",
+            "label": "कंपनी तुमची निवड"
+          }
+        ],
+        "cols": 1,
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Refund",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 5,
+      "ost": "पूर्ण पैसे परत",
+      "voiceover": "चुकीची विक्री सिद्ध झाली, तर भरलेले पूर्ण पैसे परत, आणि नुकसानभरपाईसुद्धा.",
+      "spoken_voiceover": "चुकीची विक्री सिद्ध झाली, तर भरलेले पूर्ण पैसे परत, आणि नुकसानभरपाईसुद्धा.",
+      "params": {
+        "big": "100%",
+        "sub": "पैसे परत",
+        "color": "#1FAA59",
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "30 days",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 6,
+      "ost": "30 दिवसांत तक्रार",
+      "voiceover": "करारनामा मिळाल्यापासून 30 दिवसांत तक्रार करा. आणि बँकेची कागदपत्रं समजणाऱ्या भाषेत मागा.",
+      "spoken_voiceover": "करारनामा मिळाल्यापासून तीस दिवसांत तक्रार करा. आणि बँकेची कागदपत्रं समजणाऱ्या भाषेत मागा.",
+      "params": {
+        "title": "हे करा",
+        "points": [
+          "30 दिवसांत तक्रार",
+          "कागदपत्रं मराठीत मागा",
+          "सही केलेली प्रत जपा"
+        ],
+        "icons": [
+          "clock",
+          "book",
+          "shield"
+        ],
+        "big": true,
+        "host": {
+          "mode": "off"
+        }
+      }
+    },
+    {
+      "name": "Share + loop",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 3,
+      "ost": "घरच्यांना पाठवा!",
+      "voiceover": "कर्ज घेणाऱ्या मित्राला नक्की पाठवा!",
+      "spoken_voiceover": "कर्ज घेणाऱ्या मित्राला नक्की पाठवा!",
+      "params": {
+        "channel": "फक्त ६० सेकंद",
+        "line": "ही माहिती घरच्यांना पाठवा",
+        "button": "SHARE",
+        "icon": "bulb",
+        "host": {
+          "mode": "off"
+        }
+      }
+    }
+  ]
+}

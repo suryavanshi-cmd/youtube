@@ -248,6 +248,7 @@
       devanagari: (s) => DEV.test(String(s)),
       img: (src) => IMAGES[src] || null,
       cues: cur ? cur.cues : [],
+      speech: (t) => (cur ? speech(t, cur.words, cur.dur) : 0),
       cue: (id) => (cur && cur.cues || []).find((q) => q.id === id) || null,
       cueProg: (id, t, span = 0.45) => {
         const q = (cur && cur.cues || []).find((x) => x.id === id);
@@ -320,6 +321,7 @@
       case 'star': P(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 17 : 40, a = -Math.PI / 2 + (i * Math.PI) / 5; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); S(); break;
       case 'heart': P(); c.moveTo(0, 34); c.bezierCurveTo(-50, 0, -30, -44, 0, -18); c.bezierCurveTo(30, -44, 50, 0, 0, 34); S(); break;
       case 'phone': R(-22, -40, 44, 80, 10); L(-6, 30, 6, 30); break;
+      case 'call': P(); c.moveTo(-30, -38); c.lineTo(-14, -42); c.lineTo(-4, -16); c.lineTo(-16, -6); c.quadraticCurveTo(-6, 14, 8, 20); c.lineTo(18, 8); c.lineTo(42, 18); c.lineTo(38, 34); c.quadraticCurveTo(30, 44, 14, 40); c.quadraticCurveTo(-30, 26, -42, -18); c.quadraticCurveTo(-42, -32, -30, -38); c.closePath(); F(); break;
       case 'search': C(-8, -8, 24); L(10, 10, 34, 34); break;
       case 'tool': P(); c.arc(-18, -18, 18, Math.PI * 0.25, Math.PI * 1.75); S(); L(-6, -6, 34, 34); break;
       case 'leaf': P(); c.moveTo(-34, 34); c.quadraticCurveTo(-34, -34, 34, -34); c.quadraticCurveTo(34, 34, -34, 34); S(); L(-34, 34, 10, -10); break;
@@ -432,6 +434,13 @@
     c.fillStyle = theme.bg; c.fillRect(0, 0, W, H);
     if (CARTOON) {
       if (theme.grid) { c.fillStyle = rgba(INK, 0.06); for (let y = 30; y < H; y += 48) for (let x = 30; x < W; x += 48) c.fillRect(x, y, 3, 3); }
+      if (FX) fxBackdrop(c, gt);
+      return;
+    }
+    const bgHex = theme.bg.replace('#', '');
+    const bgLuma = 0.2126 * parseInt(bgHex.slice(0, 2), 16) + 0.7152 * parseInt(bgHex.slice(2, 4), 16) + 0.0722 * parseInt(bgHex.slice(4, 6), 16);
+    if (bgLuma >= 180) {
+      if (FX) fxBackdrop(c, gt);
       return;
     }
     const blobs = [[theme.primary, 0.18, 0.28, 700], [theme.accent, 0.82, 0.72, 760], [theme.primary, 0.7, 0.1, 520]];
@@ -448,6 +457,7 @@
       for (let y = -60 + off; y <= H; y += 60) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
       c.restore();
     }
+    if (FX) fxBackdrop(c, gt);
     const v = c.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75);
     v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.65)');
     c.fillStyle = v; c.fillRect(0, 0, W, H);
@@ -477,6 +487,103 @@
     }
   }
 
+
+  // ---------- FX: opt-in motion-graphics polish (brief.theme.fx; see explainer/brief.py Fx) ----------
+  // Everything below is a pure function of the global time `gt` (+ seeded rng), so frames stay reproducible.
+  let FX = false, THREE_FX = null, FXR = null, FXS = null; // FXS = { scene, cam, items }
+
+  async function fxLoad3D() {
+    if (!FX || !theme.fx.three || THREE_FX) return;
+    try { THREE_FX = await import('/explainer/html/vendor/three.module.min.js'); } catch (e) { THREE_FX = null; }
+  }
+
+  /** floating low-poly shapes (wireframe + translucent solids) kept to the side columns, behind every template */
+  function fxBuild3D() {
+    if (FXS || !THREE_FX) return;
+    try {
+      const T = THREE_FX, w = Math.round(W * 0.6), h = Math.round(H * 0.6);
+      const cv = document.createElement('canvas');
+      FXR = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
+      FXR.setPixelRatio(1); FXR.setSize(w, h, false); FXR.setClearColor(0x000000, 0);
+      const scene = new T.Scene(), cam = new T.PerspectiveCamera(45, W / H, 0.1, 100);
+      cam.position.set(0, 0, 10);
+      const r = rng(20241214), cols = [theme.primary, theme.accent, theme.good], aspect = W / H;
+      const geos = [new T.IcosahedronGeometry(0.55, 0), new T.OctahedronGeometry(0.6, 0), new T.TorusGeometry(0.45, 0.14, 6, 14),
+        new T.BoxGeometry(0.7, 0.7, 0.7), new T.TetrahedronGeometry(0.65, 0)];
+      const items = [];
+      for (let i = 0; i < 20; i++) {
+        const z = -2 - r() * 6, halfH = Math.tan((22.5 * Math.PI) / 180) * (10 - z), halfW = halfH * aspect;
+        const wire = i % 2 === 0;
+        const mat = new T.MeshBasicMaterial({ color: cols[i % 3], wireframe: wire, transparent: true, opacity: wire ? 0.45 : 0.2 });
+        const m = new T.Mesh(geos[i % geos.length], mat);
+        const s = 0.8 + r() * 1.1; m.scale.set(s, s, s);
+        scene.add(m);
+        items.push({ m, x: (r() < 0.5 ? -1 : 1) * halfW * (0.6 + r() * 0.5), y0: r() * 2 - 1, z, halfH, vy: 0.05 + r() * 0.09, rx: 0.3 + r() * 0.7, ry: 0.3 + r() * 0.8 });
+      }
+      FXS = { scene, cam, items };
+    } catch (e) { FXS = null; FXR = null; THREE_FX = null; } // no WebGL: keep the 2D glow only
+  }
+
+  function fxBackdrop(c, gt) {
+    const I = theme.fx.intensity;
+    [[theme.primary, 0.15, 0.22], [theme.accent, 0.85, 0.78], [theme.good, 0.8, 0.12]].forEach(([col, bx, by], i) => {
+      const x = W * bx + Math.sin(gt * 0.4 + i * 2) * 80, y = H * by + Math.cos(gt * 0.33 + i * 1.7) * 110;
+      const gr = c.createRadialGradient(x, y, 0, x, y, 640);
+      gr.addColorStop(0, rgba(col, 0.13 * I)); gr.addColorStop(1, rgba(col, 0));
+      c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    });
+    if (!THREE_FX) return;
+    fxBuild3D();
+    if (!FXS) return;
+    FXS.items.forEach((it, i) => {
+      const span = it.halfH * 2.5; // wrap just outside the frame
+      it.m.position.set(it.x + Math.sin(gt * 0.5 + i) * 0.25, ((((it.y0 * it.halfH + gt * it.vy * it.halfH * 2) % span) + span) % span) - span / 2, it.z);
+      it.m.rotation.set(gt * it.rx + i, gt * it.ry, 0);
+    });
+    FXS.cam.position.x = Math.sin(gt * 0.35) * 0.6; FXS.cam.lookAt(0, 0, -4);
+    FXR.render(FXS.scene, FXS.cam);
+    c.drawImage(FXR.domElement, 0, 0, W, H);
+  }
+
+  /** first-second opener on scene 1: zoom punch + camera shake (scale/offset applied to the whole composite) */
+  function fxOpener(gt, idx) {
+    if (!FX || idx !== 0 || !theme.fx.hook_punch) return { s: 1, dx: 0, dy: 0 };
+    const I = theme.fx.intensity, k = 1 - prog(gt, 0, 0.55, E.outExpo), sh = Math.max(0, 1 - gt / 0.35), r = rng(Math.floor(gt * 30) + 91);
+    return { s: 1 + 0.16 * I * k, dx: (r() - 0.5) * 26 * I * sh, dy: (r() - 0.5) * 26 * I * sh };
+  }
+
+  /** light sweep on every cut, opener flash + speed lines on scene 1, soft vignette */
+  function fxOverlay(c, t, gt, idx) {
+    const I = theme.fx.intensity;
+    const ks = prog(t, 0.02, 0.5, E.outCubic);
+    if (ks > 0 && ks < 1) {
+      c.save(); c.translate(W / 2, H / 2); c.rotate(0.35);
+      const x = lerp(-W * 0.9, W * 0.9, ks), gr = c.createLinearGradient(x - 230, 0, x + 230, 0);
+      const col = CARTOON ? theme.accent : '#FFFFFF', a = (CARTOON ? 0.16 : 0.2) * I;
+      gr.addColorStop(0, rgba(col, 0)); gr.addColorStop(0.5, rgba(col, a)); gr.addColorStop(1, rgba(col, 0));
+      c.fillStyle = gr; c.fillRect(-W * 1.5, -H * 1.5, W * 3, H * 3); c.restore();
+    }
+    if (idx === 0 && theme.fx.hook_punch) {
+      const fl = 1 - prog(gt, 0, 0.16, E.linear);
+      if (fl > 0) { c.fillStyle = rgba(CARTOON ? theme.accent : '#FFFFFF', (CARTOON ? 0.4 : 0.7) * fl * I); c.fillRect(0, 0, W, H); }
+      const kl = prog(gt, 0, 0.6, E.outCubic);
+      if (kl < 1) {
+        const r = rng(7), N = 28; c.save(); c.lineCap = 'round';
+        for (let i = 0; i < N; i++) {
+          const ang = (i / N) * Math.PI * 2 + (r() - 0.5) * 0.12, r0 = lerp(160, 620, kl) + r() * 60, r1 = r0 + 260 + r() * 520;
+          c.strokeStyle = rgba(CARTOON ? (i % 2 ? theme.accent : INK) : theme.primary, (1 - kl) * 0.5 * Math.min(1, I));
+          c.lineWidth = 5 + r() * 7;
+          c.beginPath(); c.moveTo(W / 2 + Math.cos(ang) * r0, H * 0.42 + Math.sin(ang) * r0); c.lineTo(W / 2 + Math.cos(ang) * r1, H * 0.42 + Math.sin(ang) * r1); c.stroke();
+        }
+        c.restore();
+      }
+    }
+    if (CARTOON) {
+      const v = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.78);
+      v.addColorStop(0, rgba(INK, 0)); v.addColorStop(1, rgba(INK, 0.1 * I));
+      c.fillStyle = v; c.fillRect(0, 0, W, H);
+    }
+  }
 
   // ---------- stage layouts ----------
   let STAGE_FULL = { x: 90, y: 470, w: 900, h: 910, cx: 540, cy: 925 };
@@ -541,42 +648,57 @@
     const pose = h.pose || (half ? 'explain' : 'talk');
     const open = speech(t, words, dur);
     const talking = open > 0;
-    const bob = talking ? -Math.abs(Math.sin(t * 5.2)) * 5 : Math.sin(t * 2) * 2;
-    const jump = pose === 'wow' ? -Math.abs(Math.sin(t * 6)) * 14 * (t < 1.2 ? 1 : 0.3) : 0;
+    const bob = talking ? -Math.abs(Math.sin(t * 5.2)) * 6 : Math.sin(t * 2.1) * 2.5;
+    const breath = Math.sin(t * 2.3) * 0.018;
+    const jump = pose === 'wow' ? -Math.abs(Math.sin(t * 5.8)) * 16 * (t < 1.2 ? 1 : 0.35) : 0;
     const enter = full ? 1 : E.outBack(clamp(t / 0.35));
+    const stretchY = 1 + (pose === 'wow' && t < 1.2 ? Math.sin(t * 11.6) * 0.045 : 0) + breath * 0.6;
+    const squashX = 1 / Math.sqrt(Math.max(0.85, stretchY));
+    const lean = pose === 'wow' ? Math.sin(t * 3.0) * 0.04 : pose === 'point' ? 0.045 : talking ? Math.sin(t * 2.2) * 0.035 : Math.sin(t * 1.4) * 0.018;
     // local -> world
-    c.save(); c.translate(fx, fy); c.scale(s * mir, s * enter); c.translate(0, bob + jump);
+    c.save(); c.translate(fx, fy); c.scale(s * mir * squashX, s * enter * stretchY); c.translate(0, bob + jump);
     const ink = INK, lw = 5;
     // target for pointing (world -> local)
     const tw = h.at || [STAGE_CORNER.cx, STAGE_CORNER.cy];
     const tl = [((tw[0] - fx) / s) * mir, (tw[1] - fy) / s - bob - jump];
     // shadow
-    if (!half) { c.fillStyle = rgba(ink, 0.12); c.beginPath(); c.ellipse(0, 4 - bob - jump, 78, 13, 0, 0, Math.PI * 2); c.fill(); }
-    const fillStroke = (path, fill) => { path(); c.fillStyle = fill; c.fill(); c.lineWidth = lw; c.strokeStyle = ink; c.lineJoin = 'round'; c.stroke(); };
+    if (!half) { c.fillStyle = rgba(ink, 0.14); c.beginPath(); c.ellipse(0, 4 - bob - jump, 78, 13, 0, 0, Math.PI * 2); c.fill(); }
+    const fillStroke = (path, fill, shadeCol) => {
+      path(); c.fillStyle = fill; c.fill();
+      if (shadeCol) {
+        c.save(); c.clip(); c.fillStyle = rgba(shadeCol, 0.18);
+        c.translate(16, 12); path(); c.fill('evenodd'); c.restore();
+        path();
+      }
+      c.lineWidth = lw; c.strokeStyle = ink; c.lineJoin = 'round'; c.stroke();
+    };
     // legs + shoes
     if (!half) [-1, 1].forEach((d) => {
-      fillStroke(() => { c.beginPath(); c.roundRect(d * 20 - 13, -100, 26, 96, 10); }, h.pants);
+      const kneeLift = pose === 'wow' ? Math.sin(t * 6 + d) * 3 : 0;
+      fillStroke(() => { c.beginPath(); c.roundRect(d * 20 - 13, -100 + kneeLift, 26, 96 - kneeLift, 10); }, h.pants, '#000000');
       fillStroke(() => { c.beginPath(); c.ellipse(d * 24, -6, 28, 13, 0, 0, Math.PI * 2); }, '#3A3A46');
     });
-    // arms (behind torso for far arm? keep both in front for clarity)
-    const shoulderL = [-58, -198], shoulderR = [58, -198];
+    // upper-body group leans cleanly for dynamic cartoon anticipation & follow-through
+    c.save(); c.rotate(lean);
+    // arms (with natural shoulder bounce and elbow arc delay)
+    const shoulderL = [-58, -198 - breath * 80], shoulderR = [58, -198 - breath * 80];
     let hl = [-80, -96 + Math.sin(t * 2) * 3], hr = [80, -96 + Math.sin(t * 2 + 1) * 3], bendL = -1, bendR = 1;
-    const sw = Math.sin(t * 3.1), sw2 = Math.sin(t * 2.3 + 1);
-    if (pose === 'talk') { hr = [108 + sw * 10, -230 + sw2 * 26]; bendR = 1; }
+    const sw = Math.sin(t * 3.1 - 0.15), sw2 = Math.sin(t * 2.3 + 0.85);
+    if (pose === 'talk') { hr = [112 + sw * 14, -234 + sw2 * 28]; hl = [-84 + sw2 * 6, -106 + sw * 8]; bendR = 1; }
     if (pose === 'explain') {
-      // both hands "talk": open palms moving in an easy, alternating rhythm
-      const a = Math.sin(t * 2.7), b = Math.sin(t * 3.3 + 1.7), e = talking ? 1 : 0.35;
-      hl = [-100 + a * 18 * e, -150 + b * 34 * e]; hr = [132 + b * 22 * e, -165 + a * 38 * e]; bendL = 1; bendR = -1;
+      const a = Math.sin(t * 2.8 - 0.12), b = Math.sin(t * 3.4 + 1.5), e = talking ? 1 : 0.42;
+      hl = [-104 + a * 22 * e, -152 + b * 36 * e]; hr = [134 + b * 24 * e, -168 + a * 40 * e]; bendL = 1; bendR = -1;
     }
     if (pose === 'point') {
       let ang = Math.atan2(tl[1] - shoulderR[1], tl[0] - shoulderR[0]);
       if (half) ang = clamp(ang, -1.0, -0.15); // big presenter: point up-and-out, never across the face
-      hr = [shoulderR[0] + Math.cos(ang) * 130, shoulderR[1] + Math.sin(ang) * 130]; hl = half ? [-70, -120] : [-62, -122]; bendL = 1;
+      const reach = 132 + Math.sin(t * 4.5) * 4;
+      hr = [shoulderR[0] + Math.cos(ang) * reach, shoulderR[1] + Math.sin(ang) * reach]; hl = half ? [-72, -120 + sw * 6] : [-64, -122 + sw * 6]; bendL = 1;
     }
-    if (pose === 'wow') { hl = [-100, -330]; hr = [100, -330]; bendL = 1; bendR = -1; }
-    if (pose === 'think') { hr = [22, -242]; bendR = 1; hl = [-20, -128]; bendL = 1; }
-    if (pose === 'wave') { hr = [120 + Math.sin(t * 9) * 22, -330]; bendR = 1; }
-    if (pose === 'thumbs') { hr = [112, -262]; bendR = 1; }
+    if (pose === 'wow') { hl = [-104 + Math.sin(t * 7) * 8, -330 + Math.cos(t * 7) * 8]; hr = [104 - Math.sin(t * 7) * 8, -330 + Math.cos(t * 7) * 8]; bendL = 1; bendR = -1; }
+    if (pose === 'think') { hr = [22 + Math.sin(t * 2) * 3, -242]; bendR = 1; hl = [-20, -128]; bendL = 1; }
+    if (pose === 'wave') { hr = [122 + Math.sin(t * 9.5) * 26, -330 + Math.cos(t * 9.5) * 10]; hl = [-78, -110 + sw * 5]; bendR = 1; }
+    if (pose === 'thumbs') { hr = [114 + sw * 6, -264 + sw2 * 10]; bendR = 1; }
     const arm = (sh, hd, bend) => {
       const [ex, ey, hx, hy] = ik(sh[0], sh[1], hd[0], hd[1], 70, 66, bend);
       c.lineCap = 'round'; c.lineJoin = 'round';
@@ -584,55 +706,59 @@
       c.strokeStyle = h.skin; c.lineWidth = 24; c.stroke();
       c.beginPath(); c.moveTo(sh[0], sh[1]); c.lineTo(lerp(sh[0], ex, 0.55), lerp(sh[1], ey, 0.55)); c.strokeStyle = ink; c.lineWidth = 40; c.stroke(); c.strokeStyle = h.shirt; c.lineWidth = 30; c.stroke();
       if (pose === 'explain' || pose === 'wow' || pose === 'wave') {
-        // open palm: mitten + thumb + finger creases
         const sgn = hx < 0 ? -1 : 1;
-        fillStroke(() => { c.beginPath(); c.ellipse(hx, hy - 4, 18, 22, 0, 0, Math.PI * 2); }, h.skin);
-        fillStroke(() => { c.beginPath(); c.ellipse(hx - sgn * 17, hy + 4, 8, 12, sgn * 0.6, 0, Math.PI * 2); }, h.skin);
+        fillStroke(() => { c.beginPath(); c.ellipse(hx, hy - 4, 18, 22, sgn * 0.12, 0, Math.PI * 2); }, h.skin);
+        fillStroke(() => { c.beginPath(); c.ellipse(hx - sgn * 17, hy + 4, 8, 12, sgn * 0.65, 0, Math.PI * 2); }, h.skin);
         c.strokeStyle = ink; c.lineWidth = 3;
         for (const dx of [-6, 1, 8]) { c.beginPath(); c.moveTo(hx + dx * sgn, hy - 22); c.lineTo(hx + dx * sgn, hy - 12); c.stroke(); }
       } else fillStroke(() => { c.beginPath(); c.arc(hx, hy, 18, 0, Math.PI * 2); }, h.skin);
       return [hx, hy];
     };
-    // torso
-    fillStroke(() => { c.beginPath(); c.roundRect(-64, -222, 128, half ? 400 : 132, [40, 40, 22, 22]); }, h.shirt);
+    // torso with chest breath & cartoon cel highlight
+    fillStroke(() => { c.beginPath(); c.roundRect(-64 - breath * 90, -222, 128 + breath * 180, half ? 400 : 132, [40, 40, 22, 22]); }, h.shirt, '#000000');
     c.save(); c.translate(0, -158); drawIcon(c, h.logo || 'chip', 0, 0, 46, '#FFFFFF', 0.95); c.restore();
     const hand = arm(shoulderL, hl, bendL); const handR = arm(shoulderR, hr, bendR);
     if (pose === 'thumbs') fillStroke(() => { c.beginPath(); c.roundRect(handR[0] - 7, handR[1] - 40, 14, 30, 7); }, h.skin);
     if (pose === 'point') { const a = Math.atan2(hr[1] - shoulderR[1], hr[0] - shoulderR[0]); fillStroke(() => { c.beginPath(); c.save(); c.translate(handR[0], handR[1]); c.rotate(a); c.roundRect(8, -6, 26, 12, 6); c.restore(); }, h.skin); }
-    // neck + head
+    // neck + head (delayed secondary lag behind torso)
     fillStroke(() => { c.beginPath(); c.roundRect(-14, -238, 28, 24, 6); }, h.skin);
-    const hy = -318, tilt = pose === 'think' ? -0.08 : Math.sin(t * 1.7) * 0.04;
+    const tHead = t - 0.12;
+    const hy = -318 + Math.sin(tHead * 4.4) * (talking ? 2.5 : 1.0), tilt = (pose === 'think' ? -0.09 : Math.sin(tHead * 1.8) * 0.055) - lean * 0.4;
     c.save(); c.translate(0, hy); c.rotate(tilt);
     [-1, 1].forEach((d) => fillStroke(() => { c.beginPath(); c.arc(d * 86, 6, 17, 0, Math.PI * 2); }, h.skin));
-    fillStroke(() => { c.beginPath(); c.arc(0, 0, 88, 0, Math.PI * 2); }, h.skin);
+    fillStroke(() => { c.beginPath(); c.arc(0, 0, 88, 0, Math.PI * 2); }, h.skin, '#4B2A18');
     // hair: cap + fringe + cowlick
     fillStroke(() => { c.beginPath(); c.arc(0, 4, 92, Math.PI * 1.06, Math.PI * 1.94); c.quadraticCurveTo(60, -40, 30, -46); c.quadraticCurveTo(10, -30, -8, -48); c.quadraticCurveTo(-40, -30, -70, -44); c.closePath(); }, h.hair);
     fillStroke(() => { c.beginPath(); c.moveTo(4, -88); c.quadraticCurveTo(26, -122, 40, -104); c.quadraticCurveTo(22, -108, 18, -86); c.closePath(); }, h.hair);
-    // eyes
-    const blink = ((t + (cur ? cur.index * 0.7 : 0)) % 3.4) < 0.12;
-    const look = pose === 'point' ? (half ? [0.75, -0.6] : [Math.sign(tl[0]) * 0.8, tl[1] < -330 ? -0.6 : 0]) : full ? [0, 0] : half ? [0.35, -0.1] : [0.7, -0.3];
+    // eyes with smooth eyelid blink phase
+    const phBlink = (t + (cur ? cur.index * 0.7 : 0)) % 3.2;
+    const blinkAmt = phBlink < 0.14 ? Math.sin((phBlink / 0.14) * Math.PI) : 0;
+    const look = pose === 'point' ? (half ? [0.75, -0.6] : [Math.sign(tl[0]) * 0.8, tl[1] < -330 ? -0.6 : 0]) : full ? [Math.sin(t * 0.9) * 0.2, 0] : half ? [0.35 + Math.sin(t * 1.1) * 0.15, -0.1] : [0.7, -0.3];
     [-1, 1].forEach((d) => {
       const ex = d * 32, ey = -6;
-      if (blink) { c.beginPath(); c.moveTo(ex - 18, ey); c.quadraticCurveTo(ex, ey + 8, ex + 18, ey); c.strokeStyle = ink; c.lineWidth = 5; c.stroke(); return; }
-      fillStroke(() => { c.beginPath(); c.ellipse(ex, ey, 19, pose === 'wow' ? 27 : 23, 0, 0, Math.PI * 2); }, '#FFFFFF');
+      if (blinkAmt > 0.72) { c.beginPath(); c.moveTo(ex - 18, ey + 2); c.quadraticCurveTo(ex, ey + 10, ex + 18, ey + 2); c.strokeStyle = ink; c.lineWidth = 5; c.stroke(); return; }
+      const eh = (pose === 'wow' ? 27 : 23) * (1 - blinkAmt * 0.8);
+      fillStroke(() => { c.beginPath(); c.ellipse(ex, ey, 19, Math.max(3, eh), 0, 0, Math.PI * 2); }, '#FFFFFF');
       c.fillStyle = ink; c.beginPath(); c.arc(ex + look[0] * 7, ey + look[1] * 7 + 2, 9.5, 0, Math.PI * 2); c.fill();
-      c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(ex + look[0] * 7 + 3, ey + look[1] * 7 - 2, 3, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(ex + look[0] * 7 + 3, ey + look[1] * 7 - 2, 3.2, 0, Math.PI * 2); c.fill();
     });
     // brows
-    const br = pose === 'wow' ? -14 : pose === 'think' ? -6 : talking ? -3 * open : 0;
+    const br = pose === 'wow' ? -14 : pose === 'think' ? -6 : talking ? -4 * open : 0;
     c.lineWidth = 6; c.strokeStyle = ink; c.lineCap = 'round';
     c.beginPath(); c.moveTo(-48, -40 + br); c.quadraticCurveTo(-32, -48 + br, -16, -40 + br); c.stroke();
     c.beginPath(); c.moveTo(16, -40 + br + (pose === 'think' ? -8 : 0)); c.quadraticCurveTo(32, -48 + br + (pose === 'think' ? -10 : 0), 48, -40 + br); c.stroke();
     // cheeks
-    c.fillStyle = 'rgba(255,110,110,0.25)'; [-1, 1].forEach((d) => { c.beginPath(); c.arc(d * 54, 28, 13, 0, Math.PI * 2); c.fill(); });
-    // mouth
+    c.fillStyle = 'rgba(255,110,110,0.28)'; [-1, 1].forEach((d) => { c.beginPath(); c.arc(d * 54, 28, 13, 0, Math.PI * 2); c.fill(); });
+    // mouth with upper teeth & tongue
     if (pose === 'wow' && !talking) { fillStroke(() => { c.beginPath(); c.ellipse(0, 44, 13, 17, 0, 0, Math.PI * 2); }, '#5A1A22'); }
     else if (talking) {
       const mh = 6 + open * 24;
       fillStroke(() => { c.beginPath(); c.ellipse(0, 42, 22, mh / 2 + 2, 0, 0, Math.PI * 2); }, '#5A1A22');
+      if (open > 0.25) { c.fillStyle = '#FFFFFF'; c.beginPath(); c.ellipse(0, 42 - mh * 0.28, 13, Math.min(4.5, mh * 0.16), 0, 0, Math.PI * 2); c.fill(); }
       if (open > 0.4) { c.fillStyle = '#FF7B8A'; c.beginPath(); c.ellipse(0, 42 + mh / 4, 12, mh / 5, 0, 0, Math.PI * 2); c.fill(); }
     } else { c.beginPath(); c.moveTo(-22, 36); c.quadraticCurveTo(0, 56, 22, 36); c.strokeStyle = ink; c.lineWidth = 6; c.stroke(); }
     c.restore(); // head
+    c.restore(); // lean
     c.restore(); // host
     // speech bubble (world space, never mirrored)
     if (h.say) {
@@ -670,6 +796,8 @@
       theme = Object.assign({ bg: '#05070D', primary: '#00D4FF', accent: '#FF6B00', good: '#3DFFA2', text: '#F4F6FB', muted: '#7C8BA6', grid: true, style: 'neon', ink: '#1D1D24' }, b.theme || {});
       ARCHIVE = theme.style === 'archive'; CARTOON = theme.style === 'cartoon' || ARCHIVE; INK = theme.ink;
       if (CARTOON) { theme.text = INK; if (!b.theme || !b.theme.muted) theme.muted = '#6B6F80'; }
+      theme.fx = Object.assign({ enabled: false, three: true, hook_punch: true, intensity: 1 }, (b.theme && b.theme.fx) || {});
+      FX = !!theme.fx.enabled && !ARCHIVE; FXS = null;
       hostLayer = document.createElement('canvas'); hostLayer.width = W; hostLayer.height = H; hctx = hostLayer.getContext('2d');
       canvas = document.getElementById('stage'); canvas.width = W; canvas.height = H; ctx = canvas.getContext('2d');
       layer = document.createElement('canvas'); layer.width = W; layer.height = H; lctx = layer.getContext('2d');
@@ -694,6 +822,11 @@
       });
       const all = [...srcs];  // batches of 16: frame sequences add hundreds of files and the local server drops some
       for (let i = 0; i < all.length; i += 16) await Promise.all(all.slice(i, i + 16).map((src) => load(src)));
+      await fxLoad3D(); // theme.fx.three: Three.js backdrop (optional)
+      // templates with heavy assets (e.g. three_hanuman loads three.js) declare `async preload(brief)`
+      for (const name of new Set(brief.scenes.map((s) => s.template))) {
+        if (templates[name] && templates[name].preload) await templates[name].preload(brief);
+      }
       return srcs.size;
     },
     durations() {
@@ -758,9 +891,11 @@
       // enter / exit transition on the whole layer
       const kin = ARCHIVE ? prog(t, 0, 0.12, E.outCubic) : CARTOON ? prog(t, 0, 0.4, E.outBack) : prog(t, 0, 0.45, E.outExpo);
       const kout = ARCHIVE ? 0 : prog(t, dur - (CARTOON ? 0.15 : 0.22), dur, E.inCubic);
-      const sc = (ARCHIVE ? lerp(1.045, 1, kin) : CARTOON ? lerp(0.92, 1, kin) : lerp(1.06, 1, kin)) * lerp(1, 0.97, kout);
+      // FX: slow push-in on every scene + opening punch; scene 1 never fades in (frame 0 is already full strength)
+      const fo = fxOpener(gt, index), drift = FX ? 1 + 0.03 * theme.fx.intensity * prog(t, 0, dur, E.linear) : 1;
+      const sc = (ARCHIVE ? lerp(1.045, 1, kin) : CARTOON ? lerp(0.92, 1, kin) : lerp(1.06, 1, kin)) * lerp(1, 0.97, kout) * drift * fo.s;
       ctx.save();
-      ctx.globalAlpha = ARCHIVE ? 1 : clamp(CARTOON ? prog(t, 0, 0.2) : kin) * (1 - kout * 0.85);
+      ctx.globalAlpha = ARCHIVE ? 1 : (FX && index === 0 ? 1 : clamp(CARTOON ? prog(t, 0, 0.2) : kin)) * (1 - kout * 0.85);
       // Jordan-style archive wipe / rope-down / center-split transitions
       const wipe = ARCHIVE && p.wipe ? String(p.wipe) : '';
       const kw = wipe ? prog(t, 0, 0.26, E.outCubic) : 1;
@@ -785,6 +920,7 @@
         ropeY = -(1 - kr) * H * 0.55;
         ctx.translate(0, ropeY);
       }
+      ctx.translate(fo.dx, fo.dy);
       ctx.translate(W / 2, H / 2); ctx.scale(sc, sc); ctx.translate(-W / 2, -H / 2);
       if (kin < 1 && !CARTOON) { ctx.filter = `blur(${(1 - kin) * 14}px)`; }
       if (shrink !== 1) {
@@ -822,6 +958,7 @@
       // light flash on cut
       const fl = 1 - prog(t, 0, 0.18, E.linear);
       if (fl > 0 && index > 0 && !CARTOON) { ctx.fillStyle = rgba(theme.text, 0.10 * fl); ctx.fillRect(0, 0, W, H); }
+      if (FX) fxOverlay(ctx, t, gt, index);
       chrome(ctx, gt);
       return true;
     },

@@ -1,0 +1,393 @@
+{
+  "id": "krishna-universe-mouth-en",
+  "channel": "krishna_tales_en",
+  "language": "en",
+  "kind": "factual",
+  "title": "What Yashoda Saw Inside Baby Krishna's Mouth! 🌌🦚 #Shorts",
+  "title_variants": [
+    "The Universe Inside Baby Krishna's Mouth | Animated Story 🌌 #Shorts",
+    "Never Underestimate Anyone Small — Krishna's Wonder Story ✨ #Shorts"
+  ],
+  "description": "When friends complained that baby Krishna ate clay, Mother Yashoda asked him to open his mouth — and saw the entire cosmos shining inside!\nAn original 3D animated story for kids and adults about wonder, love, and infinite inner potential. (Based on the Bhagavata Purana)\n\n3D Visuals: Original procedural Three.js animation. Voice: AI (Google Chirp 3 HD).\n\nSources:\nhttps://www.britannica.com/topic/Krishna-Hindu-deity\nhttps://en.wikipedia.org/wiki/Yashoda\nhttps://en.wikipedia.org/wiki/Bhagavata_Purana\n\n#Krishna #Yashoda #KrishnaStories #IndianMythology #KidsStories #Shorts",
+  "strategy": "krishna_3d_story",
+  "platform": "both",
+  "tags": [
+    "Krishna",
+    "Yashoda",
+    "Baby Krishna",
+    "Brahmanda Darshan",
+    "Krishna Stories",
+    "Moral Stories",
+    "3D Animation",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.britannica.com/topic/Krishna-Hindu-deity",
+    "https://en.wikipedia.org/wiki/Yashoda",
+    "https://en.wikipedia.org/wiki/Bhagavata_Purana"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "en-IN-Chirp3-HD-Puck",
+    "rate": "+6%",
+    "pitch": "+0Hz",
+    "lead": 0.08,
+    "tail": 0.18
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 88,
+    "key": "C major",
+    "mood": "calm",
+    "volume": 0.24,
+    "duck": true
+  },
+  "theme": {
+    "style": "neon",
+    "bg": "#0B102B",
+    "primary": "#FFB703",
+    "accent": "#00D4E0",
+    "good": "#80ED99",
+    "text": "#FFF8E7",
+    "muted": "#B8C5E0",
+    "grid": false,
+    "fx": {
+      "enabled": true,
+      "three": false,
+      "hook_punch": true,
+      "intensity": 0.9
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 22,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "template": "three_krishna",
+      "seconds": 3.0,
+      "ost": "A Universe Inside a Mouth?!",
+      "voiceover": "Mother Yashoda asked baby Krishna to open his mouth — and what she saw inside left her speechless!",
+      "voice_override": {
+        "rate": "+10%"
+      },
+      "cues": [
+        {
+          "id": "shock",
+          "word": "speechless",
+          "action": "impact",
+          "sfx": "whoosh"
+        }
+      ],
+      "params": {
+        "pose": "bless",
+        "cam": {
+          "from": [
+            -14,
+            6,
+            5.0,
+            1.5
+          ],
+          "to": [
+            14,
+            10,
+            4.3,
+            1.6
+          ]
+        },
+        "env": {
+          "sky": [
+            "#090826",
+            "#2B1E6B"
+          ],
+          "stars": true,
+          "cosmos": true,
+          "halo": true
+        },
+        "big": "THE COSMOS",
+        "credit": "3D: Original Three.js Animation"
+      }
+    },
+    {
+      "name": "PlayfulBalKrishna",
+      "template": "three_krishna",
+      "seconds": 4.6,
+      "ost": "Playful Little Krishna",
+      "voiceover": "According to the Bhagavata Purana, little Krishna loved playing with butter and clay in sunny Gokul.",
+      "cues": [
+        {
+          "id": "play",
+          "word": "butter",
+          "action": "pop",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "pose": "makhan",
+        "cam": {
+          "from": [
+            18,
+            8,
+            4.9,
+            1.3
+          ],
+          "to": [
+            -14,
+            9,
+            4.4,
+            1.35
+          ]
+        },
+        "env": {
+          "sky": [
+            "#1D356B",
+            "#F6BD60"
+          ],
+          "sun": [
+            4,
+            5,
+            -16,
+            2.2
+          ],
+          "vrindavan": true,
+          "fireflies": true
+        },
+        "credit": "3D: Original Three.js Animation"
+      }
+    },
+    {
+      "name": "Complaint",
+      "template": "three_krishna",
+      "seconds": 4.6,
+      "ost": "Did He Eat Clay?",
+      "voiceover": "But his friends ran to Yashoda saying he ate dirt! Krishna shook his head with a mischievous smile.",
+      "cues": [
+        {
+          "id": "twist",
+          "word": "smile",
+          "action": "pulse",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "pose": "dance",
+        "cam": {
+          "from": [
+            -20,
+            9,
+            5.2,
+            1.35
+          ],
+          "to": [
+            15,
+            7,
+            4.6,
+            1.4
+          ]
+        },
+        "env": {
+          "sky": [
+            "#153B6B",
+            "#8ECAE6"
+          ],
+          "clouds": true,
+          "vrindavan": true,
+          "petals": true
+        },
+        "credit": "3D: Original Three.js Animation"
+      }
+    },
+    {
+      "name": "OpenMouth",
+      "template": "three_krishna",
+      "seconds": 4.8,
+      "ost": "Wait — Look Closer!",
+      "voiceover": "Yashoda gently said, open wide and show me. Then, the moment little Krishna opened his mouth, everything changed!",
+      "cues": [
+        {
+          "id": "open",
+          "word": "changed",
+          "action": "burst",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "pose": "flute",
+        "cam": {
+          "from": [
+            16,
+            6,
+            5.0,
+            1.4
+          ],
+          "to": [
+            -10,
+            8,
+            4.0,
+            1.55
+          ]
+        },
+        "env": {
+          "sky": [
+            "#121640",
+            "#3F37C9"
+          ],
+          "stars": true,
+          "moon": [
+            -3,
+            5,
+            -15,
+            1.8
+          ],
+          "yamuna": true,
+          "notes": true
+        },
+        "credit": "3D: Original Three.js Animation"
+      }
+    },
+    {
+      "name": "CosmicVision",
+      "template": "three_krishna",
+      "seconds": 5.2,
+      "ost": "Suns, Stars & Galaxies ✨",
+      "voiceover": "No dirt — she saw swirling galaxies, suns, moons, oceans, mountains, and even herself holding little Krishna!",
+      "cues": [
+        {
+          "id": "stars",
+          "word": "galaxies",
+          "action": "glow",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "pose": "bless",
+        "cam": {
+          "from": [
+            -22,
+            10,
+            5.4,
+            1.55
+          ],
+          "to": [
+            22,
+            6,
+            4.5,
+            1.65
+          ]
+        },
+        "env": {
+          "sky": [
+            "#06051A",
+            "#24145E"
+          ],
+          "stars": true,
+          "cosmos": true,
+          "halo": true,
+          "petals": true
+        },
+        "credit": "3D: Original Three.js Animation"
+      }
+    },
+    {
+      "name": "MothersLove",
+      "template": "three_krishna",
+      "seconds": 4.6,
+      "ost": "Love Over Awe",
+      "voiceover": "Krishna softly closed his mouth so Yashoda could forget cosmic awe and simply hug her child with love.",
+      "cues": [
+        {
+          "id": "love",
+          "word": "love",
+          "action": "glow",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "pose": "teach",
+        "cam": {
+          "from": [
+            14,
+            7,
+            4.8,
+            1.4
+          ],
+          "to": [
+            -14,
+            9,
+            4.3,
+            1.45
+          ]
+        },
+        "env": {
+          "sky": [
+            "#1F1A48",
+            "#FF9E6D"
+          ],
+          "vrindavan": true,
+          "diyas": true,
+          "fireflies": true
+        },
+        "credit": "3D: Original Three.js Animation"
+      }
+    },
+    {
+      "name": "LifeLesson",
+      "template": "quote_card",
+      "seconds": 5.2,
+      "ost": "Today's Wisdom ✨",
+      "voiceover": "The secret for kids and adults — never underestimate someone small. A whole universe of potential lives inside you!",
+      "cues": [
+        {
+          "id": "wisdom",
+          "word": "universe",
+          "action": "highlight",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "text": "Never judge by small appearances — a whole universe of wonder lives inside every child and adult.",
+        "highlight": [
+          "small appearances",
+          "universe of wonder"
+        ],
+        "by": "— Brahmanda Darshan (Bhagavata Purana)"
+      }
+    },
+    {
+      "name": "OutroLoop",
+      "template": "outro_cta",
+      "seconds": 4.2,
+      "ost": "Jai Shri Krishna 🦚",
+      "voiceover": "Share this story with family — and remember the moment Yashoda looked inside baby Krishna's mouth!",
+      "cues": [
+        {
+          "id": "cta",
+          "word": "family",
+          "action": "pop",
+          "sfx": "pop"
+        }
+      ],
+      "params": {
+        "channel": "Krishna Tales",
+        "line": "Follow for animated Krishna stories & daily wisdom",
+        "button": "SUBSCRIBE",
+        "icon": "star"
+      }
+    }
+  ]
+}

@@ -54,6 +54,69 @@
         g.text(p.title, S.cx, S.y + 34, { size: 64, weight: 800, color: dark ? yellow : accent, alpha: tk });
       }
 
+      if (mode === 'orbit_3d') {
+        const cx = S.cx, cy = S.cy + 20;
+        const r = g.rng(77);
+        // subtle 3D parallax starfield
+        c.save();
+        for (let i = 0; i < 48; i++) {
+          const sx = S.x + (r() * S.w + tq * (8 + (i % 4) * 5)) % S.w;
+          const sy = S.y + 80 + r() * (S.h - 160);
+          c.fillStyle = g.rgba('#FAF6EB', 0.25 + (i % 5) * 0.14);
+          c.beginPath(); c.arc(sx, sy, 1.5 + (i % 3), 0, Math.PI * 2); c.fill();
+        }
+        c.restore();
+
+        // 3D shaded Earth sphere (bottom-left) & Moon sphere (top-right)
+        const ex = cx - 190, ey = cy + 170, er = 132;
+        const mx = cx + 220, my = cy - 195, mr = 78;
+        // orbital transfer ellipse
+        c.save(); c.strokeStyle = g.rgba(yellow, 0.55); c.lineWidth = 4; c.setLineDash([12, 10]);
+        c.beginPath(); c.moveTo(ex, ey); c.quadraticCurveTo(cx - 80, cy - 210, mx, my); c.stroke();
+        c.strokeStyle = g.rgba('#00D4FF', 0.45); c.beginPath(); c.ellipse(ex, ey, er + 58, 52, -0.35, 0, Math.PI * 2); c.stroke();
+        c.restore();
+
+        // Earth with atmosphere glow + 3D shading
+        const eg = c.createRadialGradient(ex - 42, ey - 42, 16, ex, ey, er);
+        eg.addColorStop(0, '#60A5FA'); eg.addColorStop(0.45, '#1D4ED8'); eg.addColorStop(0.88, '#0F172A'); eg.addColorStop(1, '#020617');
+        c.save(); c.shadowColor = 'rgba(56,189,248,0.55)'; c.shadowBlur = 32;
+        c.fillStyle = eg; c.beginPath(); c.arc(ex, ey, er, 0, Math.PI * 2); c.fill(); c.restore();
+        g.text(String(p.bodyA || 'EARTH'), ex, ey + er + 40, { size: 32, weight: 800, color: '#FAF6EB', family: g.MONO });
+
+        // Moon with 3D crater shading
+        const mg = c.createRadialGradient(mx - 24, my - 24, 10, mx, my, mr);
+        mg.addColorStop(0, '#F8FAFC'); mg.addColorStop(0.55, '#94A3B8'); mg.addColorStop(1, '#1E293B');
+        c.fillStyle = mg; c.beginPath(); c.arc(mx, my, mr, 0, Math.PI * 2); c.fill();
+        g.text(String(p.bodyB || 'MOON'), mx, my - mr - 32, { size: 32, weight: 800, color: yellow, family: g.MONO });
+
+        // Two 3D cartoon rockets launching & docking mid-orbit!
+        const dockK = g.prog(tq, 0.15, dur * 0.72, E.inOutCubic);
+        const dockX = g.lerp(ex + 60, mx - 85, dockK), dockY = g.lerp(ey - 80, my + 75, dockK);
+        const sep = (1 - g.prog(tq, dur * 0.45, dur * 0.75, E.outBack)) * 120;
+        const drawCraft = (x, y, ang, col, label) => {
+          c.save(); c.translate(x, y); c.rotate(ang);
+          // flame
+          const fl = 18 + Math.sin(tq * 30) * 8;
+          c.fillStyle = '#FF6B00'; c.beginPath(); c.moveTo(-36, -9); c.lineTo(-36 - fl, 0); c.lineTo(-36, 9); c.closePath(); c.fill();
+          // 3D capsule body
+          c.fillStyle = col; c.strokeStyle = '#141416'; c.lineWidth = 4;
+          c.beginPath(); c.roundRect(-34, -18, 62, 36, 12); c.fill(); c.stroke();
+          c.fillStyle = accent; c.beginPath(); c.moveTo(26, -16); c.lineTo(48, 0); c.lineTo(26, 16); c.closePath(); c.fill();
+          c.fillStyle = '#00D4FF'; c.beginPath(); c.arc(4, 0, 8, 0, Math.PI * 2); c.fill();
+          c.restore();
+          if (label) g.text(label, x, y - 46, { size: 28, weight: 800, color: '#FAF6EB', family: g.MONO });
+        };
+        drawCraft(dockX - sep * 0.6, dockY + sep * 0.3, -0.65, '#FAF6EB', 'LVM3 #1');
+        drawCraft(dockX + sep * 0.6, dockY - sep * 0.3, -0.65 + Math.PI, yellow, 'LVM3 #2');
+        if (sep < 12) {
+          c.save(); c.strokeStyle = yellow; c.lineWidth = 5;
+          c.beginPath(); c.arc(dockX, dockY, 44 + Math.sin(tq * 14) * 8, 0, Math.PI * 2); c.stroke(); c.restore();
+          g.text('SPACE DOCKED!', dockX, dockY + 68, { size: 36, weight: 800, color: yellow });
+        }
+        if (p.caption) g.text(String(p.caption), S.cx, S.y + S.h - 24, { size: 40, weight: 700, color: '#FAF6EB' });
+        return;
+      }
+
       if (mode === 'cube_core') {
         const cx = S.cx, cy = S.cy + 30;
         const rx = 0.52 + Math.sin(tq * 1.1) * 0.14;

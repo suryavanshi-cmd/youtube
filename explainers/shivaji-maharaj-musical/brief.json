@@ -1,0 +1,242 @@
+{
+  "id": "shivaji-maharaj-musical",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "fiction",
+  "title": "सह्याद्रीचा सिंह: छत्रपती शिवाजी महाराज — 3D महाकाव्य संगीत श्रद्धांजली #Shorts",
+  "title_variants": [
+    "जय भवानी जय शिवाजी! स्वराज्याचा भगवा 3D Musical Tribute #Shorts",
+    "छत्रपती शिवाजी महाराज पोवाडा स्टाईल 3D Musical Video #Marathi"
+  ],
+  "description": "सह्याद्रीच्या कड्याकपाऱ्यांत घुमणारा स्वराज्याचा नाद — छत्रपती शिवाजी महाराजांना वाहिलेली 3D महाकाव्य संगीत श्रद्धांजली!\n\nप्रत्येक बीटवर बदलणारे 3D अॅनिमेटेड दृश्य: सळसळता भगवा ध्वज, रायरेश्वराची शपथ, सह्याद्रीचे गड-किल्ले, सिंधुदुर्ग आरमार आणि रायगडाचा सुवर्ण राज्याभिषेक.\n\nया व्हिडिओतील चित्रे AI (Gemini) ने, 3D अॅनिमेशन Three.js (WebGL) ने व पार्श्वसंगीत procedural epic beat ने तयार केले आहे.\n\n#छत्रपतीशिवाजीमहाराज #ShivajiMaharaj #JayShivray #Swarajya #MarathiMusical #Powada #3DAnimation #MarathiSense #Shorts",
+  "strategy": "musical_tribute_3d_hybrid",
+  "platform": "both",
+  "tags": [
+    "छत्रपती शिवाजी महाराज",
+    "Shivaji Maharaj",
+    "Jay Shivray",
+    "Powada",
+    "Marathi Musical",
+    "Swarajya",
+    "Bhagwa",
+    "3D Animation",
+    "मराठी",
+    "Marathi Sense",
+    "Shorts"
+  ],
+  "sources": [
+    "https://www.britannica.com/biography/Shivaji"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60
+  },
+  "voice": {
+    "provider": "none",
+    "voice": "mr-IN-ManoharNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "lead": 0.1,
+    "tail": 0.1
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 120,
+    "key": "D minor",
+    "mood": "epic",
+    "volume": 0.74,
+    "duck": false
+  },
+  "theme": {
+    "style": "neon",
+    "bg": "#0D0705",
+    "ink": "#1A100B",
+    "primary": "#FF6A00",
+    "accent": "#FFD166",
+    "good": "#FF9F1C",
+    "text": "#FFF8EE",
+    "muted": "#CFAF87",
+    "grid": false,
+    "fx": {
+      "enabled": true,
+      "three": false,
+      "hook_punch": true,
+      "intensity": 1.2
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 18,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "BhagwaRise",
+      "template": "three_shivaji",
+      "seconds": 4.0,
+      "ost": "सळसळता भगवा ध्वज",
+      "voiceover": "उगवला सूर्य स्वराज्याचा, सळसळला भगवा सह्याद्रीवर!",
+      "cues": [
+        {
+          "id": "bhagwa",
+          "word": "भगवा",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "mode": "bhagwa_flag",
+        "bpm": 120,
+        "label": "स्वराज्याचा भगवा",
+        "credit": "3D: मूळ Three.js कॅरेक्टर"
+      }
+    },
+    {
+      "name": "SahyadriKing",
+      "template": "three_shivaji",
+      "seconds": 6.0,
+      "ost": "सह्याद्रीचा सिंह",
+      "voiceover": "घोड्याचा टापनाद घुमला, सह्याद्रीचा सिंह गर्जला!",
+      "cues": [
+        {
+          "id": "singh",
+          "word": "सिंह",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "mode": "horse_ride",
+        "bpm": 120,
+        "label": "छत्रपती शिवाजी महाराज",
+        "credit": "3D: मूळ Three.js कॅरेक्टर"
+      }
+    },
+    {
+      "name": "SwarajyaOath",
+      "template": "three_shivaji",
+      "seconds": 6.0,
+      "ost": "रायरेश्वराची शपथ",
+      "voiceover": "रायरेश्वरी घेतली आण, हिंदवी स्वराज्य हेच प्राण!",
+      "cues": [
+        {
+          "id": "oath",
+          "word": "स्वराज्य",
+          "action": "highlight",
+          "sfx": "ding"
+        }
+      ],
+      "params": {
+        "mode": "raireshwar_oath",
+        "bpm": 120,
+        "label": "स्वराज्याची शपथ",
+        "credit": "3D: मूळ Three.js कॅरेक्टर"
+      }
+    },
+    {
+      "name": "FortressPower",
+      "template": "three_shivaji",
+      "seconds": 6.0,
+      "ost": "गड-किल्ल्यांचा राजा",
+      "voiceover": "तोरणा, प्रतापगड, राजगड — प्रत्येक कड्यावर पराक्रमाचा धडधड!",
+      "cues": [
+        {
+          "id": "forts",
+          "word": "पराक्रमाचा",
+          "action": "highlight",
+          "sfx": "whoosh"
+        }
+      ],
+      "params": {
+        "mode": "pratapgad_battle",
+        "bpm": 120,
+        "label": "सह्याद्रीचे अभेद्य गड",
+        "credit": "3D: मूळ Three.js कॅरेक्टर"
+      }
+    },
+    {
+      "name": "OceanGuard",
+      "template": "three_shivaji",
+      "seconds": 4.0,
+      "ost": "सागराचा रक्षक",
+      "voiceover": "सिंधुदुर्गाच्या लाटांवर, मराठा आरमाराचा दरारा!",
+      "cues": [
+        {
+          "id": "sea",
+          "word": "आरमाराचा",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "mode": "maratha_navy",
+        "bpm": 120,
+        "label": "सिंधुदुर्ग · मराठा आरमार",
+        "credit": "3D: मूळ Three.js कॅरेक्टर"
+      }
+    },
+    {
+      "name": "RaigadGlory",
+      "template": "three_shivaji",
+      "seconds": 6.0,
+      "ost": "सुवर्ण शिवराज्याभिषेक",
+      "voiceover": "रायगडी सुवर्ण सिंहासन, गर्जले सारे त्रिभुवन!",
+      "cues": [
+        {
+          "id": "throne",
+          "word": "सिंहासन",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "mode": "raigad_coronation",
+        "bpm": 120,
+        "label": "रायगड · ६ जून १६७४",
+        "credit": "3D: मूळ Three.js कॅरेक्टर"
+      }
+    },
+    {
+      "name": "PowadaRefrain",
+      "template": "quote_card",
+      "seconds": 6.0,
+      "ost": "मानाचा मुजरा",
+      "voiceover": "प्रौढ प्रताप पुरंदर, क्षत्रिय कुलावतंस, छत्रपती शिवाजी महाराज की जय!",
+      "cues": [
+        {
+          "id": "jay",
+          "word": "जय",
+          "action": "highlight",
+          "sfx": "thud"
+        }
+      ],
+      "params": {
+        "text": "प्रौढ प्रताप पुरंदर · क्षत्रिय कुलावतंस · छत्रपती शिवाजी महाराज की जय!",
+        "highlight": ["छत्रपती", "शिवाजी", "महाराज", "जय!"],
+        "by": "— जय भवानी · जय शिवाजी"
+      }
+    },
+    {
+      "name": "TributeOutro",
+      "template": "outro_cta",
+      "seconds": 4.0,
+      "ost": "जय भवानी · जय शिवाजी!",
+      "voiceover": "कमेंटमध्ये लिहा — जय शिवराय! मराठी सेन्सला फॉलो करा.",
+      "params": {
+        "channel": "मराठी सेन्स",
+        "line": "जय भवानी · जय शिवाजी!",
+        "button": "FOLLOW / SUBSCRIBE",
+        "icon": "flag"
+      }
+    }
+  ]
+}

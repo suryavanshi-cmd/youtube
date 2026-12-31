@@ -12,7 +12,7 @@ class FactoryTests(unittest.TestCase):
 
     def test_disabled(self):
         self.assertFalse(self.cfg["publishing_enabled"])
-        self.assertEqual(len(self.cfg["channels"]), 11)
+        self.assertEqual(len(self.cfg["channels"]), 14)
         self.assertTrue(all(not c["enabled"] for c in self.cfg["channels"]))
 
     def test_valid(self):

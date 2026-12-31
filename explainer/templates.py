@@ -32,6 +32,10 @@ T: dict[str, dict] = {
         "use": "One big number that matters (₹, %, population, speed).",
         "params": {"value": 1400000000, "prefix": "₹", "suffix": "+", "decimals": 0, "label": "...", "sub": "...", "ring": 0.8, "indian": True},
     },
+    "html:qr_scan": {
+        "use": "QR code explainers: an animated QR-style grid (illustrative, not scannable) in modes bits / finders / sizes / repair.",
+        "params": {"mode": "plain|bits|finders|sizes|repair", "label": "...", "sub": "...", "n": 25, "loss": 0.3},
+    },
     "html:bar_chart": {
         "use": "Compare 2-7 quantities; highlight the winner.",
         "params": {"bars": [{"label": "भारत", "value": 42}], "unit": "%", "highlight": 0, "max": 100, "title": "..."},
@@ -80,6 +84,42 @@ T: dict[str, dict] = {
     "html:image_seq": {
         "use": "Play pre-rendered frames full-bleed (Codex/Blender render, AI frames). Holds the last frame. Files <dir>/0001.jpg...",
         "params": {"seq": {"dir": "explainers/<id>/assets/clip", "count": 210, "ext": "jpg", "pad": 4, "fps": 30}, "label": "...", "credit": "..."},
+    },
+    "html:three_hanuman": {
+        "use": "Real Three.js (WebGL) 3D scene: an original procedural Lord Hanuman (crown, gada, tail, rigged limbs) with orbiting/dollying camera, sky/sun/moon/ocean/Lanka/Sanjeevani mountain/diyas/embers/petals/halo. Full-bleed. Needs explainer/html/vendor/three.module.min.js.",
+        "params": {"pose": "stand_bless|anjali|leap|leap_up|carry|mace|portrait", "cam": {"from": [20, 8, 6.5, 1.5], "to": [-20, 12, 4.8, 1.6]}, "env": {"sky": ["#14103a", "#ff9a3c"], "stars": True, "sun": [0, 5, -9, 2.4], "ocean": True, "diyas": True, "embers": True, "petals": True, "halo": True}, "fly": [[-3, 1, 0], [3, 2.5, 0]], "big": "जय बजरंगबली!", "credit": "3D: मूळ Three.js मॉडेल"},
+    },
+    "html:three_parallax": {
+        "use": "Real Three.js (WebGL) 3D cinematic image-to-video animator: full-bleed depth-displaced painting with 3D perspective camera choreography (push_in, drone_glide, orbit, tilt_up, sea_track, coronation_dolly, hero_rise), shader wind/water/torch flicker, and 3D particles (embers, drifting mist, volumetric sunbeams, smoke, marigold petals).",
+        "params": {"src": "explainers/<id>/assets/image.jpg", "motion": "push_in|drone_glide|orbit|tilt_up|sea_track|coronation_dolly|hero_rise", "depth": 0.36, "wind": True, "water": False, "flicker": False, "embers": True, "mist": True, "rays": True, "petals": False, "smoke": False, "bpm": 120, "label": "...", "credit": "..."},
+    },
+    "html:three_shivaji": {
+        "use": "Real Three.js (WebGL) stylized cartoon-realistic 3D character animation for Chhatrapati Shivaji Maharaj, Rajmata Jijabai, Maratha Mavala warriors, and noble white warhorse across 7 animated 3D scenes (horse_ride, shivneri_dawn, raireswar_oath, pratapgad_battle, maratha_navy, raigad_coronation, bhagwa_flag).",
+        "params": {"mode": "horse_ride|shivneri_dawn|raireshwar_oath|pratapgad_battle|maratha_navy|raigad_coronation|bhagwa_flag", "bpm": 112, "label": "...", "credit": "..."},
+    },
+    "html:three_krishna": {
+        "use": "Real Three.js (WebGL) 3D scene: an original procedural Lord Krishna (peacock feather morpankh, bansuri flute, pitambara dhoti, vaijayanti garland, makhan matki, Govardhan hill) with Vrindavan trees, Yamuna river + lotuses, monsoon rain, fireflies, music notes, cosmos galaxy, diyas, petals, halo. Full-bleed.",
+        "params": {"pose": "flute|govardhan|makhan|bless|teach|dance", "cam": {"from": [-16, 8, 5.4, 1.35], "to": [16, 10, 4.6, 1.45]}, "env": {"sky": ["#0B102B", "#2A4D8F"], "stars": True, "moon": [2, 5, -14, 2.0], "vrindavan": True, "yamuna": True, "rain": False, "fireflies": True, "notes": True, "cosmos": False, "diyas": False, "petals": True, "halo": True}, "big": "जय श्री कृष्ण!", "credit": "3D: Original Three.js"},
+    },
+    "html:three_good_teacher": {
+        "use": "10x Stylized NPR Three.js (WebGL) 3D engine for Good Teacher (10x @littlebitbetter7 visual essays): articulated Professor Nova + porcelain Learner characters with inverted-hull ink outlines, speech-synced mouth visemes, and 8 3D visual metaphor stages (hook_paradox, treadmill_trap, leverage_scale, compound_stairs, mind_vault, iceberg_truth, chalk_holo_board, mentor_spotlight).",
+        "params": {"stage": "hook_paradox|treadmill_trap|leverage_scale|compound_stairs|mind_vault|iceberg_truth|chalk_holo_board|mentor_spotlight", "world": "obsidian|editorial", "whip": True, "dutch": 0, "cam": {"from": [-16, 10, 6.2, 1.35], "to": [12, 12, 5.2, 1.45]}, "badge": "GOOD TEACHER", "big": "THE TRAP", "sub": "optional subtitle", "board_title": "LEVERAGE CURVE", "board_metric": "37.7x"},
+    },
+    "html:gt_minimal_codist": {
+        "use": "10x Ultra-Minimalistic Codist x Kurzgesagt x coilbook luminous vector explainer for Good Teacher (#0C1115 >85% negative-space starfield, thin glowing outlines + 14% translucent fills, animated daily tile matrices, sweeping Bezier arcs, velvet amber/blue halos, 1% -> 37.78x compounding hook & deep topic breakdowns for study/gym/sleep/eating/behavior).",
+        "params": {"mode": "hook_37x|deep_example", "topic": "study|gym|sleep|eating|behavior", "example_tag": "STUDY · 20 MIN / DAY", "example_sub": "120+ HRS DEEP MASTERY / YR", "headline": "optional", "steps": []},
+    },
+    "html:gt_minimal_kurzgesagt": {
+        "use": "Version 2 10x Kurzgesagt Cosmic Minimalism x Codist Kinetic Arcs for Good Teacher: box-free luxury editorial minimalism showing ONE iconic visual per beat (365-day cosmic orbital dial + electric +1% spark -> monumental borderless 37.78x solar corona + Multi-Head luminous arcs -> volumetric isometric study book & ascending knowledge constellation).",
+        "params": {"mode": "hook_37x_v2", "topic": "study|gym|sleep|eating|behavior", "example_tag": "STUDY · 20 MIN / DAY", "example_sub": "1% DAILY  →  120+ HOURS / YEAR", "seed": 202},
+    },
+    "html:gt_viral_minimal": {
+        "use": "10x High-Retention Viral Shorts Engine for Good Teacher with 4 distinct Swiss/Cosmic art themes (palette: white = pure White BG + Black Ink Swiss Grid, black = pure Pitch-Black BG + Pure White Ink Noir, black_pop = pure Pitch-Black BG + Crisp White Writing + Bold Yellow/Red/Green/Blue Accents, cosmic = Kurzgesagt Indigo x Codist Luminous) across 6 rich educational scenes.",
+        "params": {"mode": "hook_37x_split|ice_threshold|step1_floor_cue|step2_upgrade_1pct|step3_never_miss_twice|proof_120hrs_loop", "palette": "white|black|black_pop|cosmic", "simple": False, "seed": 303},
+    },
+    "html:gt_modern_intuitive": {
+        "use": "2026 Modern Apple-Bento & Visual-Metaphor Shorts Engine for Good Teacher (scale_orb_hook, ice_thermometer, clock_habit_link, recall_bento_grid, chain_link_note, bento_121_loop) supporting 5 themes: black_pop, white_pop, white_mono, black_mono, and bw_flip (dynamic alternating White <-> Black scenes with sleek dark caption dock).",
+        "params": {"mode": "scale_orb_hook|ice_thermometer|clock_habit_link|recall_bento_grid|chain_link_note|bento_121_loop", "palette": "black_pop|white_pop|white_mono|black_mono|bw_flip", "flip_side": "dark|light"},
     },
     "html:outro_cta": {
         "use": "Last scene: channel + subscribe/follow CTA, loops nicely.",
@@ -174,6 +214,10 @@ T: dict[str, dict] = {
         "use": "Live head-to-head algorithm/inference speed simulation racing two strategies with token counters.",
         "params": {"slow": {"title": "No Cache", "sub": "O(n²)"}, "fast": {"title": "KV Cache", "sub": "O(n)"}, "tokens": 18, "badge": "10× वेगवान!"},
     },
+    "html:phone_screen": {
+        "use": "One big phone filling the stage: fake SMS thread (debit alert / scam link, optional red stamp, tap) or a dial-pad call.",
+        "params": {"mode": "sms|call", "name": "BK-ALERT", "msgs": [{"from": "BK-ALERT", "text": "...", "big": "-₹२५,०००", "kind": "debit|link|normal"}], "link": "text to tap", "tap": 1.8, "stamp": {"text": "₹२५,०००", "sub": "परत?", "at": 0.9}, "coins": True, "number": "1930", "banner": "..."},
+    },
     "html:macro_zoom": {
         "use": "Branch Education continuous macro-to-micro zoom across 3-5 nested layers.",
         "params": {"layers": [{"label": "फोन", "sub": "Prompt", "icon": "phone"}, {"label": "GPU क्लस्टर", "sub": "Weights", "icon": "chip"}]},
@@ -250,6 +294,15 @@ T: dict[str, dict] = {
     "blender:studio_pc": {
         "use": "One realistic PC motherboard for many shots: CPU (heat spreader), 2 RAM sticks, M.2 SSD, GPU card, copper buses. focus frames one part with a rim glow; 'flow' runs a data pulse SSD->RAM->CPU->GPU.",
         "params": {"focus": "all", "label": ""},
+    },
+    # ------------------------------------------- blender, Good Teacher 10x NPR 3D studio
+    "blender:gt_mentor_stage": {
+        "use": "Stylized Blender 3D NPR hero shot: articulated Professor Nova with gold spectacles, Solidify ink outlines, Fresnel rim lighting, speech lip-sync, floating 3D holo-equation board, and extruded Latin headline/metric.",
+        "params": {"world": "obsidian|editorial", "mood": "teach|warn", "label": "LEVERAGE", "metric": "37.7x", "bob_glb": ""},
+    },
+    "blender:gt_metaphor_3d": {
+        "use": "Stylized Blender 3D NPR metaphor stage for Good Teacher: golden leverage scale, exponential compounding staircase, crimson hustle treadmill, or crystalline submerged iceberg (Latin/digits params only).",
+        "params": {"mode": "scale|stairs|treadmill|iceberg", "world": "obsidian|editorial", "label": "LEVERAGE", "top_label": "10% RESULTS", "bot_label": "90% SYSTEMS"},
     },
 }
 

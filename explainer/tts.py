@@ -256,18 +256,32 @@ def map_spoken_to_display(display_text: str, spoken_text: str, spoken_words: lis
 
 
 def forced_align(wav: Path, spoken_text: str, lang: str = "mr") -> list[dict]:
-    """Optional Colab/local WhisperX forced-alignment client (set MX_ALIGNER_URL)."""
-    url = os.environ.get("MX_ALIGNER_URL", "").strip()
-    if not url:
+    """Optional local TelegramMessenger/TinyASR or remote WhisperX forced-alignment client.
+
+    Priority:
+      1. MX_ALIGNER=off -> disabled.
+      2. MX_ALIGNER=tinyasr -> local TelegramMessenger/TinyASR (`explainer.tinyasr_align`).
+      3. MX_ALIGNER_URL set -> HTTP WhisperX aligner.
+      4. Auto-detect local TinyASR if installed.
+    """
+    mode = os.environ.get("MX_ALIGNER", "").strip().lower()
+    if mode == "off":
         return []
-    body = {
-        "audio_base64": base64.b64encode(wav.read_bytes()).decode("ascii"),
-        "text": spoken_text,
-        "language": lang,
-    }
-    data = _post_json(url, body, {})
-    words = data.get("words") or []
-    return [{"text": str(w["text"]), "start": float(w["start"]), "end": float(w["end"])} for w in words]
+    if mode == "tinyasr":
+        from . import tinyasr_align
+        return tinyasr_align.align_wav(wav, spoken_text, lang)
+    url = os.environ.get("MX_ALIGNER_URL", "").strip()
+    if url:
+        body = {
+            "audio_base64": base64.b64encode(wav.read_bytes()).decode("ascii"),
+            "text": spoken_text,
+            "language": lang,
+        }
+        data = _post_json(url, body, {})
+        words = data.get("words") or []
+        return [{"text": str(w["text"]), "start": float(w["start"]), "end": float(w["end"])} for w in words]
+    from . import tinyasr_align
+    return tinyasr_align.align_wav(wav, spoken_text, lang)
 async def _edge(text: str, voice: str, rate: str, pitch: str, mp3: Path) -> list[dict]:
     import edge_tts
 
@@ -515,6 +529,7 @@ def synthesize(brief: Brief, only: set[int] | None = None, log=print) -> dict:
     fps = brief.format.fps
     lang_code = _lang_code(brief.language)
     aligner_url = os.environ.get("MX_ALIGNER_URL", "").strip()
+    aligner_mode = os.environ.get("MX_ALIGNER", "").strip().lower()
     scenes, t, acc_frames = [], 0.0, 0
     for i, s in enumerate(brief.scenes):
         ev = effective_voice(brief.voice, s)
@@ -527,7 +542,7 @@ def synthesize(brief: Brief, only: set[int] | None = None, log=print) -> dict:
                 raise RuntimeError(f"scene {i + 1}: vo_file required for provider 'file'")
             src = (ROOT / s.vo_file) if not Path(s.vo_file).is_absolute() else Path(s.vo_file)
             vo_src_hash = _file_sha256(src) if src.is_file() else None
-        key = json.dumps([ev.model_dump(), s.voiceover, spoken_text, s.vo_file, vo_src_hash, bool(aligner_url)], ensure_ascii=False)
+        key = json.dumps([ev.model_dump(), s.voiceover, spoken_text, s.vo_file, vo_src_hash, bool(aligner_url), aligner_mode], ensure_ascii=False)
         fresh = cache.get(str(i)) == key and wav.exists() and words_path.exists()
         if (only is None or i in only) and not fresh:
             log(f"  [vo] {i + 1:02d} {s.name} ({ev.provider})")

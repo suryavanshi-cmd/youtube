@@ -1,0 +1,21 @@
+# Good Teacher 3D Prop — Exponential Compounding Staircase (Bndrwe/bob .pipe DSL)
+
+base_slab = box(4.8, 2.4, 0.2)
+  | move(0, 0, 0.1)
+  | mat("slate", color="#141926", metallic=0.1, roughness=0.55)
+
+step1 = box(0.7, 1.2, 0.22) | move(-1.8, 0, 0.31) | mat("step_dim", color="#2B364F", metallic=0.1, roughness=0.45)
+step2 = box(0.7, 1.2, 0.42) | move(-1.08, 0, 0.41) | mat("step_mid", color="#3A4B6E", metallic=0.15, roughness=0.4)
+step3 = box(0.7, 1.2, 0.78) | move(-0.36, 0, 0.59) | mat("step_cyan", color="#00A8CC", metallic=0.25, roughness=0.3)
+step4 = box(0.7, 1.2, 1.42) | move(0.36, 0, 0.91) | mat("step_emerald", color="#22C55E", metallic=0.35, roughness=0.25)
+step5 = box(0.7, 1.2, 2.48) | move(1.08, 0, 1.44) | mat("step_gold", color="#FFB703", metallic=0.82, roughness=0.2, emission=1.2)
+step6 = box(0.7, 1.2, 3.85) | move(1.80, 0, 2.12) | mat("step_peak", color="#FFD166", metallic=0.9, roughness=0.18, emission=2.2)
+
+beacon = sphere(0.34)
+  | move(1.80, 0, 4.45 + 0.15 * sin(t * 2.5))
+  | mat("beacon", color="#00F5D4", metallic=0.2, roughness=0.1, emission=3.5)
+
+camera((-1.6, -8.5, 4.2), (0.1, 0.0, 1.8), fov=35)
+light("area", at=(-4.0, -5.0, 6.2), look=(0, 0, 1.6), power=1000, size=3.5)
+light("area", at=(4.2, 3.8, 4.4), look=(0, 0, 1.6), power=520, size=4.0)
+render(size=(1080, 1920), spp=48)
