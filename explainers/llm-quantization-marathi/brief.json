@@ -60,7 +60,7 @@
     "muted": "#5C5B57",
     "grid": false,
     "fx": {
-      "enabled": true,
+      "enabled": false,
       "three": true,
       "hook_punch": true,
       "intensity": 1.0
