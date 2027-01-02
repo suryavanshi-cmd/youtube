@@ -26,7 +26,7 @@ CTA = ("👉 पुढचा भाग चुकवायचा नसेल त
        "आणि ज्याला हे समजायला हवं त्या मित्राला Share करा!")
 AI_NOTE = "ℹ️ या व्हिडिओतला आवाज AI (text-to-speech) आहे आणि सगळी चित्रं code ने बनवली आहेत."
 PLACEHOLDER = re.compile(r"^\s*Chapters:.*after render.*$", re.MULTILINE)
-HASHTAG = re.compile(r"(?<!\S)#[^\s#]+")
+HASHTAG = re.compile(r"(?<!\S)#(?!\d+(?!\w))[^\s#]+")  # "#1" is numbering, not a hashtag
 
 
 def is_short(brief: dict) -> bool:

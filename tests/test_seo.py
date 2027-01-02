@@ -27,7 +27,7 @@ class SeoTests(unittest.TestCase):
                 self.assertNotRegex(m["description"], "[<>]")
                 self.assertLessEqual(sum(len(t) + (2 if " " in t else 0) + 1 for t in m["tags"]), 500)
                 tags = m["description"].rstrip().splitlines()[-1].split()
-                self.assertEqual(len(re.findall(r"(?<!\S)#[^\s#]+", m["description"])), len(tags))
+                self.assertEqual(len(seo.HASHTAG.findall(m["description"])), len(tags))
                 self.assertLessEqual(len(tags), seo.MAX_HASHTAGS)
                 self.assertEqual(tags[:3], seo.LEAD_HASHTAGS)
                 self.assertEqual(len(tags), len(set(t.lower() for t in tags)))
