@@ -188,8 +188,8 @@ T: dict[str, dict] = {
         "params": {"items": [{"name": "कॅशे", "what": "ओट्यावरचा डबा", "time": "क्षणात", "icon": "bolt"}]},
     },
     "html:binary_count": {
-        "use": "Binary place values with bulbs (count 0..15), or a letter → its number → 8 bits.",
-        "params": {"mode": "count|letter", "bits": 4, "to": 15, "letter": "A", "code": 65, "label": "दशांश संख्या"},
+        "use": "Binary place values with bulbs (count 0..15), one fixed number (mode show, value = to), or a letter → its number → 8 bits.",
+        "params": {"mode": "count|show|letter", "bits": 4, "to": 15, "letter": "A", "code": 65, "label": "दशांश संख्या"},
     },
     "html:logic_gates": {
         "use": "AND / OR / NOT / XOR gate or a half adder, switches cycle through the truth table.",
@@ -218,6 +218,10 @@ T: dict[str, dict] = {
         "params": {"bad": {"title": "O(n²) Recompute", "code": "for t in tokens: recompute_all()", "stat": "SLOW"},
                    "good": {"title": "KV Cache Reuse", "code": "cache.append(k, v)  # O(n)", "stat": "10× FAST"}, "fix_cue": "fix"},
     },
+    "html:cine_globe": {
+        "use": "Cinematic dark 3D Earth (three.js): wire shell, glowing city arcs with light pulses, slow dolly. Hooks, 'connected world', internet/data/AI scale.",
+        "params": {"seed": 7, "arcs": 14, "label": "जग जोडलेलं आहे", "sub": "Data • Network", "orbit": 0.06, "dolly": [6.4, 4.6], "color": "#5BC8FF", "accent": "#FFB547"},
+    },
     "html:pause_question": {
         "use": "Long-lesson retrieval check: question + options, viewer countdown, then the right answer glows with a reason.",
         "params": {"label": "थांबा! विचार करा", "question": "...?", "options": ["A", "B", "C"], "answer": 1, "why": "कारण ...", "think": 5},
@@ -241,6 +245,11 @@ T: dict[str, dict] = {
     "html:cheat_sheet": {
         "use": "High-contrast reference cheat-sheet card with SAVE badge engineered for Instagram Saves and DM Sends.",
         "params": {"title": "CHEAT SHEET", "badge": "SAVE 📌", "rows": [{"tag": "01", "title": "Tokens", "detail": "~0.75 words", "icon": "text"}]},
+    },
+    "html:epic_story": {
+        "use": "Full-bleed cinematic 2D illustration shot (theme.style 'epic', 16:9): parallax, camera moves, rays, embers, dip transitions. Hanuman's leap to Lanka.",
+        "params": {"shot": "hook|shore|sage|grow|takeoff|ocean|mainaka|serpent|city|landing", "title": "...", "title_at": [0.3, 4.5], "sub": "...",
+                   "in": "cut|black|white", "out": "cut|black|white", "cam": {"z0": 1.0, "z1": 1.12, "x0": -30, "x1": 30, "y0": 0, "y1": 0}, "shake": 0},
     },
     # ---------------------------------------------------- html, archive style (theme.style = "archive"; docs/styles/ARCHIVE_STYLE.md)
     "html:archive_type": {

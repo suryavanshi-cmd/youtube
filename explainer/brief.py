@@ -90,7 +90,8 @@ class Fx(BaseModel):
 
 
 class Theme(BaseModel):
-    style: Literal["neon", "cartoon", "archive"] = "neon"  # cartoon = white paper, ink outlines, hand-drawn wobble;
+    style: Literal["neon", "cartoon", "archive", "epic"] = "neon"  # cartoon = white paper, ink outlines, hand-drawn wobble;
+    # epic = full-bleed cinematic 2D illustration (template paints the frame, no chrome/transition; epic_story)
     # archive = paper/void canvases, 3 colours, 12fps boil, grain, hard cuts (docs/styles/ARCHIVE_STYLE.md)
     ink: str = "#1D1D24"  # outline / text colour in cartoon style
     bg: str = "#05070D"
@@ -125,7 +126,7 @@ class Host(BaseModel):
     pants: str = "#2B2D42"
     side: Literal["left", "right"] = "left"
     mode: Literal["corner", "half", "full", "off"] = "corner"
-    look: Literal["flat", "shaded"] = "flat"  # shaded = soft light, gradients, iris, nose (more realistic)
+    look: Literal["flat", "shaded", "video"] = "flat"  # shaded = soft light, gradients, iris, nose; video = draw nothing, keep the stage space for a composited real presenter
     backdrop: Literal["none", "circle"] = "none"  # circle = round colour badge behind the presenter
     backdrop_color: str = "#FFD43B"
 

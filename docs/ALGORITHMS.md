@@ -156,6 +156,16 @@ old; skip a format with < 4 such videos; lift = views ÷ baseline (huge ≥ 5, s
 the same function on synced metrics. `growth/keywords.py`: each seed × Marathi/English question words → YouTube
 suggestions; phrase score = Σ(10 − rank) over queries, plus how many distinct queries returned it.
 
+## Growth-skill checks (spec 007) — `growth/pacing.py`, `overlap.py`, `funnel.py`, `cadence.py`, `comments.py`
+- **Pacing**: scene spans from `timing.json` when its scene count matches, else `max(seconds, 0.15 + chars/13 + 0.4)`
+  (13 chars/s ≈ Chirp 3 HD Marathi, an estimate). Hook end = end of the Nth timed word (N = words in sentence 1) or
+  `0.15 + chars/13`. Beats = scene starts + question sentences placed proportionally inside their scene; WARN on any
+  gap > 40 s.
+- **Repeats**: all pairs, `policy.similarity` + difflib title ratio; same channel ≥ 0.80 BLOCK, ≥ 0.55 or title ≥ 0.75 WARN.
+- **Separation**: `_hits` of channel `lane` terms on title + tags; cross-channel only on specific (non-generic) terms.
+- **Cadence**: IST Mon–Sun weeks from ledger `published`; streak = consecutive hit weeks from the newest finished one.
+- **Comment triage**: spam regex → skip; owner-answered → skip; order question < negative < comment < emoji, then likes.
+
 ## 18. Manim scenes — `explainer/engines/manim_engine.py`, `explainer/manim/` (ADR 0011)
 - Subprocess like Blender: interpreter from `$MX_MANIM_PYTHON` or `.venv-manim/` in the repo or any parent.
   `render_scene.py` reads `job.json` (seconds, fps, width×height·scale, words, cues, index/total, params) and runs
@@ -201,3 +211,7 @@ Opt-in (`theme.fx.enabled`, default false; ignored for archive style). Pure func
   - `tinyasr_align.py`: local `TelegramMessenger/TinyASR` (`en` / `hi-mr-ur` INT4 Zipformer) word-timestamp alignment wired into `tts.py::forced_align` (`MX_ALIGNER=tinyasr`) + `words_to_visemes()` phonetic bucket mapping (`A`/`E`/`O`/`M`).
   - `pro_edit.py`: deterministic FFmpeg post-production filtergraph (`eq`, `colorbalance`, `unsharp`, `noise`, `vignette`) + hook/pattern-interrupt scorer.
   - `studio/orchestrator.py`: keyword + role trigger routing across 20 department skills (`studio/agents/`, auto-discovered via `.agents/skills.json`) + xQcow1 Anchor/Delta/Scope-Lock meta-prompt translation.
+
+## Cinematic three.js templates (`cine_*`)
+- `runtime.html` imports the vendored three.js r170 (`explainer/html/vendor/three.module.min.js`, MIT) into `window.THREE` before templates load.
+- A `cine_*` template builds its scene once in `init` (seeded with `g.rng`), sets every transform from `t` in `render`, renders into one shared offscreen `WebGLRenderer` (`preserveDrawingBuffer`), then `drawImage`s it full-frame onto the 2D canvas. Glow is additive sprites, not post-processing, so headless SwiftShader renders it (~6 fps at 1920×1080 on 4 CPU cores).

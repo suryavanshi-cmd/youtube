@@ -1,0 +1,9 @@
+{
+  "realistic_presenter": false,
+  "lip_sync": false,
+  "realistic_generated_footage": false,
+  "contains_synthetic_media": true,
+  "music_licence": "",
+  "third_party_assets": [],
+  "variant_of": "llm-inference-marathi"
+}

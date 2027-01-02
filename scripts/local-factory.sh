@@ -29,6 +29,8 @@ cd "$WT" || exit 1
 git rebase -q "origin/$REF" || { git rebase --abort; echo "rebase conflict in $WT; fix by hand"; exit 1; }
 for f in .env token.json; do [[ -e "$MAIN/$f" && ! -e "$WT/$f" ]] && ln -s "$MAIN/$f" "$WT/$f"; done
 for f in "$MAIN"/token_*.json; do [[ -e "$f" && ! -e "$WT/$(basename "$f")" ]] && ln -s "$f" "$WT/"; done
+# Per-channel YouTube OAuth (secrets/youtube/<channel>.json, e.g. Fakt 60 Seconds) lives only in the main checkout.
+[[ -d "$MAIN/secrets" && ! -e "$WT/secrets" ]] && ln -s "$MAIN/secrets" "$WT/secrets"
 if [[ -f "$MAIN/.env" ]]; then set -a; . "$MAIN/.env"; set +a; fi
 export PYTHONUNBUFFERED=1
 
