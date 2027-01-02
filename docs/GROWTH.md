@@ -32,6 +32,22 @@ hook/title/thumbnail rules, next-episode poll, QA phone test). It has no licence
 code and the Marathi rules are our own. Not taken from it: autopilot publishing, Instagram posting, comment posting,
 Gemini image generation and multi-channel production (they conflict with ADR 0009 or our owner-approval rule).
 
+## Growth skills (spec 007) — one per strategy
+Win the two numbers the algorithm reads on every upload: click-through and watch time.
+| Skill | Strategy | Helper command |
+|---|---|---|
+| `hook-pacing` | hook spoken by 3 s, new scene/question every 25–40 s | `growth pacing explainers/<id>` |
+| `series-funnel` | Shorts → weekly lesson, "next part" tease, series playlists | `growth funnel <dir>` / `--map` |
+| `repeat-guard` | no near-repeat videos across both channels | `growth repeats [--scope all]` |
+| `analytics-review` | CTR, retention drops, subs/1k views → fixes + topics (needs `dashboard auth`) | `growth sync`, `review`, `lift`, `report` |
+| `comment-replies` | first-hour reply drafts; Gaurav posts | `growth comments <youtube_id>` (Mac, read-only) |
+| `share-kit` | WhatsApp / Instagram / college-group texts; never auto-posted | `growth sharekit <dir> --url U` |
+| `schedule-keeper` | same days every week, 8-week streak, 2-week queue buffer | `growth cadence` |
+| `title-thumbnail-review` | "would I click?" scored per viewer, honest first | `growth package <dir>` (`click_test`) |
+| `channel-separation` | Marathi Sense = AI/tech, Fakt 60 Seconds = everyday things | `growth repeats` → `separation` |
+Lanes and per-channel cadence live in `factory/channels.json` (`lane`, `cadence`). Nothing here posts, uploads or
+changes privacy; the policy gate still decides what may go public.
+
 ## What each check enforces
 | Area | BLOCK | WARN |
 |---|---|---|
