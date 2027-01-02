@@ -9,6 +9,7 @@ the repository is public, so its workflow logs are too.
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import subprocess
@@ -61,18 +62,23 @@ def _http_json(url: str, *, form: dict | None = None, token: str = "") -> tuple[
     headers = {"Authorization": f"Bearer {token}"} if token else {}
     data = urllib.parse.urlencode(form).encode() if form else None
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=30) as r:
-            status, body = r.status, r.read()
-    except urllib.error.HTTPError as e:
-        with e:
-            status, body = e.code, e.read()
-    except OSError:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=30) as r:
+                status, body = r.status, r.read()
+        except urllib.error.HTTPError as e:
+            with e:
+                status, body = e.code, e.read()
+    except (OSError, http.client.HTTPException):
         return 0, {}
     try:
         parsed = json.loads(body)
     except ValueError:
         parsed = {}
     return status, parsed if isinstance(parsed, dict) else {}
+
+
+def _malformed(token: str) -> bool:
+    return not token.isascii() or any(c.isspace() for c in token)
 
 
 def check_youtube(raw: str) -> tuple[str, str]:
@@ -90,7 +96,7 @@ def check_youtube(raw: str) -> tuple[str, str]:
     if status == 200 and body.get("access_token"):
         left = body.get("refresh_token_expires_in")  # Google sends this only for time-limited sign-ins
         if left is not None:
-            return EXPIRING, (f"works, but the sign-in ends in {int(left) // 86400} days: "
+            return EXPIRING, (f"works, but the sign-in ends in {int(left) // 3600} hours: "
                               "publish the OAuth app in Google Cloud (not 'Testing'), then sign in again")
         scopes = sorted(s.rsplit("/", 1)[-1] for s in str(body.get("scope", "")).split())
         return OK, "renews itself; scopes: " + (", ".join(scopes) or "not reported")
@@ -102,23 +108,27 @@ def check_youtube(raw: str) -> tuple[str, str]:
     return UNKNOWN, f"Google did not give a clear answer (HTTP {status})"
 
 
-def check_instagram(token: str, user_id: str, now: float | None = None) -> tuple[str, str]:
-    if not token and not user_id:
-        return MISSING, "no token or user id saved"
+def check_instagram(token: str, user_id: str = "", now: float | None = None) -> tuple[str, str]:
+    """IG... tokens know their own account; Facebook Login tokens also need the account id."""
     if not token:
-        return MISSING, "user id saved, token missing"
-    if not user_id:
+        return MISSING, "no token saved"
+    if _malformed(token):
+        return INVALID, "the saved value is not a token (spaces or odd characters); paste it again"
+    own = token.startswith("IG")
+    if not own and not user_id:
         return MISSING, "token saved, user id missing"
-    status, body = _http_json(f"{graph_base(token)}/{urllib.parse.quote(user_id, safe='')}?fields=username", token=token)
+    target = "me" if own else urllib.parse.quote(user_id, safe="")
+    status, body = _http_json(f"{graph_base(token)}/{target}?fields=username", token=token)
     if status != 200:
-        code = (body.get("error") or {}).get("code")
+        error = body.get("error")
+        code = error.get("code") if isinstance(error, dict) else None
         if code == 190:
             return EXPIRED, "Meta says expired or revoked; make a new token"
-        if status in (400, 401, 403):
-            return INVALID, f"Meta refused this token and user id (error {code})"
-        return UNKNOWN, f"Meta did not give a clear answer (HTTP {status})"
+        if code in (10, 100, 200):
+            return INVALID, f"Meta refused this token for this account (error {code})"
+        return UNKNOWN, f"Meta did not give a clear answer (HTTP {status}, error {code})"
     if token.startswith("IG"):
-        return OK, "works; renewed weekly"
+        return OK, "works; the weekly run renews it"
     _, dbg = _http_json(f"{graph_base(token)}/debug_token?" + urllib.parse.urlencode({"input_token": token}), token=token)
     expires_at = (dbg.get("data") or {}).get("expires_at")
     if expires_at is None:
@@ -147,6 +157,8 @@ def check_all(channels: list[dict]) -> list[dict]:
 
 def refresh_instagram_token(token: str) -> tuple[str, int] | None:
     """(new token, seconds it lasts), or None when Meta did not renew it (for example, it is under 24 h old)."""
+    if _malformed(token):
+        return None
     query = urllib.parse.urlencode({"grant_type": "ig_refresh_token", "access_token": token})
     status, body = _http_json(f"https://graph.instagram.com/refresh_access_token?{query}")
     if status == 200 and body.get("access_token"):
@@ -162,7 +174,7 @@ def save_github_secret(name: str, value: str, repo: str, admin_token: str) -> bo
 
 
 def refresh_all_instagram(channels: list[dict]) -> int:
-    """Returns how many renewals failed."""
+    """Returns how many renewals failed. `check` decides whether a token is dead, so this only warns."""
     todo = []
     for ch in channels:
         name = instagram_secrets(ch)[0]
@@ -174,17 +186,17 @@ def refresh_all_instagram(channels: list[dict]) -> int:
         return 0
     admin, repo = os.environ.get("SECRETS_ADMIN_TOKEN", "").strip(), os.environ.get("GITHUB_REPOSITORY", "")
     if not admin or not repo:
-        print("Cannot save renewed tokens: the SECRETS_ADMIN_TOKEN secret is missing (see docs/SECRETS.md).")
+        print("::warning::Cannot save renewed tokens: the SECRETS_ADMIN_TOKEN secret is missing (see docs/SECRETS.md).")
         return len(todo)
     failed = 0
     for label, name, token in todo:
         new = refresh_instagram_token(token)
         if not new:
             failed += 1
-            print(f"{label}: Meta did not renew the token (expired, or less than 24 hours old).")
+            print(f"::warning::{label}: Meta did not renew the token (expired, or less than 24 hours old).")
         elif not save_github_secret(name, new[0], repo, admin):
             failed += 1
-            print(f"{label}: renewed, but GitHub refused to save {name}.")
+            print(f"::warning::{label}: renewed, but GitHub refused to save {name}.")
         else:
             print(f"{label}: renewed for {new[1] // 86400} days.")
     return failed
@@ -201,9 +213,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("check")
     sub.add_parser("refresh-instagram")
     a = p.parse_args(argv)
+    if (ROOT / ".env").is_file():  # as upload.py does on the Mac
+        from dotenv import load_dotenv
+        load_dotenv(ROOT / ".env")
     channels = load_channels()
     if a.cmd == "refresh-instagram":
-        return 1 if refresh_all_instagram(channels) else 0
+        refresh_all_instagram(channels)
+        return 0
     rows = check_all(channels)
     table = as_markdown(rows)
     print(table)

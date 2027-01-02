@@ -1,8 +1,8 @@
 """Instagram Reels Graph API container flow & pre-publish channel verification.
 
 Safe by default:
-- Never sends network publishing calls unless `publishing_enabled` and `channel.enabled`
-  are true AND `approve_publish=True` is passed explicitly.
+- Never sends network publishing calls unless `approve_publish=True` is passed explicitly: the owner's approval of that
+  one video (ADR 0014). A published Reel is public at once; Instagram has no private draft.
 - Validates public HTTPS video_url (required by Meta's Graph API Reels container flow,
   e.g. a Cloudflare R2 presigned/public URL).
 """
@@ -124,7 +124,8 @@ def publish_preflight(brief: Brief, channels_cfg_path: Path | None = None) -> di
         "qa_publishable": bool(qa_rep.get("publishable")),
         "factcheck_pass": fc_pass,
         "youtube_token_configured": bool(tokens.youtube_token_raw(channel, ROOT)),
-        "instagram_token_configured": bool(os.environ.get(ig_token_env) and os.environ.get(ig_user_env)),
+        "instagram_token_configured": bool(
+            os.environ.get(ig_token_env, "").startswith("IG") or (os.environ.get(ig_token_env) and os.environ.get(ig_user_env))),
         "ready_to_publish": len(blockers) == 0,
         "blockers": blockers,
     }

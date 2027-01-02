@@ -373,8 +373,10 @@ def run_item(
     if not skip_r2 and r2_ok:
         day_prefix = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         try:
-            mp4_res = storage.upload_to_r2(mp4_path, key=f"{entry['channel']}/{day_prefix}/{bid}.mp4", dry_run=False)
+            mp4_key = f"{entry['channel']}/{day_prefix}/{bid}.mp4"
+            mp4_res = storage.upload_to_r2(mp4_path, key=mp4_key, dry_run=False)
             entry["r2_url"] = mp4_res["url"]
+            entry["r2_key"] = mp4_key  # factory.post reads the video back from here
             if cover_path.is_file():
                 cov_res = storage.upload_to_r2(cover_path, key=f"{entry['channel']}/{day_prefix}/{bid}.jpg", dry_run=False)
                 entry["r2_cover_url"] = cov_res["url"]

@@ -35,7 +35,12 @@ class TokenTests(unittest.TestCase):
 
     def test_ac2_instagram_statuses(self):
         self.assertEqual(tokens.check_instagram("", "")[0], tokens.MISSING)
-        self.assertEqual(tokens.check_instagram("IGx", "")[0], tokens.MISSING)
+        self.assertEqual(tokens.check_instagram("EAx", "")[0], tokens.MISSING)
+        for bad in ("IG\nx", "IG…"):
+            self.assertEqual(tokens.check_instagram(bad)[0], tokens.INVALID)
+        for reply in ((400, {"error": {"code": 4}}), (403, {"error": "text"}), (500, {}), (0, {})):
+            with http(reply):
+                self.assertEqual(tokens.check_instagram("IGx")[0], tokens.UNKNOWN)
         with http((200, {"username": "a"})) as h:
             self.assertEqual(tokens.check_instagram("IGx", "1")[0], tokens.OK)
             self.assertTrue(h.call_args[0][0].startswith("https://graph.instagram.com/"))
@@ -61,6 +66,16 @@ class TokenTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("| AI Tomorrow | YouTube | expired |", out)
         self.assertNotIn("SECRET", out)
+
+    def test_ac3_network_failures_do_not_crash_the_table(self):
+        import http.client
+        for exc in (http.client.IncompleteRead(b""), TimeoutError()):
+            with mock.patch.object(tokens.urllib.request, "urlopen", side_effect=exc):
+                self.assertEqual(tokens.check_youtube(GOOD)[0], tokens.UNKNOWN)
+
+    def test_ac3_failed_renewal_alone_does_not_turn_the_run_red(self):
+        with mock.patch.object(tokens, "refresh_all_instagram", return_value=2):
+            self.assertEqual(tokens.main(["refresh-instagram"]), 0)
 
     def _refresh(self, env, reply=None, rc=0):
         out = io.StringIO()
@@ -90,6 +105,7 @@ class TokenTests(unittest.TestCase):
     def test_ac5_every_channel_is_wired_in_the_workflows(self):
         wf = {n: (ROOT / ".github/workflows" / n).read_text(encoding="utf-8")
               for n in ("token-health.yml", "daily-factory.yml", "upload.yml")}
+        post = (ROOT / ".github/workflows/post-instagram.yml").read_text(encoding="utf-8")
         for ch in tokens.load_channels():
             self.assertEqual(ch["secret_prefix"], ch["id"].upper())  # upload.py derives the name from the id
             yt = "{0}: ${{{{ secrets.{0} }}}}".format(tokens.youtube_secret(ch))
@@ -98,6 +114,48 @@ class TokenTests(unittest.TestCase):
             self.assertIn(f"- {ch['id']}\n", wf["upload.yml"])
             for secret in tokens.instagram_secrets(ch):
                 self.assertIn("{0}: ${{{{ secrets.{0} }}}}".format(secret), wf["token-health.yml"])
+                self.assertIn("{0}: ${{{{ secrets.{0} }}}}".format(secret), post)
+            self.assertIn(f"- {ch['id']}\n", post)
+
+
+class PostInstagramTests(unittest.TestCase):
+    BRIEF = "fakt-60s-ai-agents"
+    LEDGER = {"entries": [{"id": BRIEF, "channel": "fakt_60_seconds", "r2_key": "k/v.mp4"}]}
+
+    def _post(self, approve, gate="PASS", replies=(), ledger=None, channel="fakt_60_seconds"):
+        from factory import post
+        env = {"FAKT_60_SECONDS_IG_ACCESS_TOKEN": "IGsecret"}
+        with mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(post.cloud_scheduler, "load_ledger", return_value=ledger or self.LEDGER), \
+                mock.patch.object(post.cloud_scheduler, "run_policy_gate", return_value={"status": gate}), \
+                mock.patch.object(post.storage, "presign_r2_get", return_value="https://r2/v.mp4"), \
+                mock.patch.object(post.instagram.time, "sleep"), \
+                mock.patch.object(post.instagram, "_graph_request", side_effect=list(replies)) as graph:
+            try:
+                return post.post_instagram(channel, self.BRIEF, "cap", approve), graph
+            except SystemExit as e:
+                return str(e), graph
+
+    def test_ac6_dry_run_sends_nothing(self):
+        res, graph = self._post(False)
+        self.assertTrue(res["dry_run"])
+        graph.assert_not_called()
+
+    def test_ac6_approved_post_uses_that_account_once(self):
+        ok = [{"user_id": "77"}, {"data": []}, {"id": "c"}, {"status_code": "FINISHED"}, {"id": "m"}]
+        res, graph = self._post(True, replies=ok)
+        self.assertEqual(res["media_id"], "m")
+        self.assertIn("graph.instagram.com", graph.call_args_list[2][0][1])
+        self.assertTrue(graph.call_args_list[2][0][1].endswith("/77/media"))
+        res, graph = self._post(True, replies=[{"user_id": "77"}, {"data": [{"caption": "cap"}]}])
+        self.assertIn("not posting twice", res)
+
+    def test_ac6_refusals(self):
+        for kw, text in (({"gate": "BLOCK"}, "Policy gate"), ({"ledger": {"entries": [{}]}}, "Cloudflare R2"),
+                         ({"channel": "ai_tomorrow"}, "No Instagram token"), ({"channel": "x"}, "Unknown channel")):
+            res, graph = self._post(True, **kw)
+            self.assertIn(text, res)
+            graph.assert_not_called()
 
 
 if __name__ == "__main__":

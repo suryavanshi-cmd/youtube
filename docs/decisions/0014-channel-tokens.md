@@ -12,10 +12,13 @@ writes them back as GitHub secrets, then tests every token. Google refresh token
 tested. Writing secrets needs a fine-grained token (`SECRETS_ADMIN_TOKEN`, this repository, Secrets: read and write),
 because the workflow's own `GITHUB_TOKEN` cannot do it. Graph API moves from v21.0 (ends 2027-01-21) to v25.0.
 
+Instagram posting is one manual run per video and account. Ticking `approve_publish` there is the owner's approval of that
+video; the factory itself never posts to Instagram. Parallel runs share no file, so many accounts can post at once.
+
 ## Consequences
 A dead token turns the weekly run red. The repository is public, so the status table is public too: it holds channel
 names and statuses, never values. Facebook Login user tokens cannot be renewed without a login; the check warns
 14 days ahead. Spec: `specs/008-channel-tokens`.
 
 ## Confirmation
-`tests/test_tokens.py` (spec 008 AC-1…AC-5).
+`tests/test_tokens.py` (spec 008 AC-1…AC-6).
