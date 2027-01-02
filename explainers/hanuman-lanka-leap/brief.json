@@ -1,0 +1,262 @@
+{
+  "id": "hanuman-lanka-leap",
+  "channel": "marathi_sense",
+  "language": "mr",
+  "kind": "fiction",
+  "strategy": "cinematic_story",
+  "platform": "youtube",
+  "title": "हनुमानाची लंकेकडे झेप | Hanuman's Leap to Lanka (रामायण कथा)",
+  "description": "रामायणातील हनुमानाच्या लंकेकडील झेपेची कथा — मराठीत, सिनेमॅटिक २डी चित्रांसह. (वाल्मीकी रामायणावर आधारित पारंपरिक कथा; सर्व चित्रे मूळ, कोड-ने काढलेली.)\n\n#हनुमान #रामायण #मराठी #Hanuman #Ramayana",
+  "tags": [
+    "हनुमान",
+    "रामायण",
+    "मराठी",
+    "Hanuman",
+    "Ramayana",
+    "Marathi story"
+  ],
+  "sources": [],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "max_seconds": 95.0
+  },
+  "voice": {
+    "provider": "file",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 84,
+    "key": "D minor",
+    "mood": "epic",
+    "volume": 0.3
+  },
+  "theme": {
+    "style": "epic",
+    "bg": "#000000",
+    "primary": "#FF9A2A",
+    "accent": "#FFD166",
+    "text": "#FFF3D0",
+    "muted": "#C9A66B",
+    "grid": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 26,
+    "karaoke": true,
+    "ost": false
+  },
+  "scenes": [
+    {
+      "name": "hook",
+      "engine": "html",
+      "template": "epic_story",
+      "seconds": 4.0,
+      "ost": "",
+      "voiceover": "एका झेपेत संपूर्ण समुद्र पार! हे फक्त हनुमानच करू शकले. चला, ती कथा ऐकूया.",
+      "params": {
+        "shot": "hook",
+        "cam": {
+          "z0": 1.25,
+          "z1": 1.0,
+          "x0": 0,
+          "x1": 0
+        },
+        "shake": 14,
+        "title": "एका झेपेत समुद्र पार!",
+        "title_at": [
+          0.2,
+          4.2
+        ],
+        "in": "cut"
+      },
+      "vo_file": "explainers/hanuman-lanka-leap/assets/vo/01.wav"
+    },
+    {
+      "name": "shore",
+      "engine": "html",
+      "template": "epic_story",
+      "seconds": 4.0,
+      "ost": "",
+      "voiceover": "रावणाने सीतामाईंना लंकेत नेलं होतं. वानरसेना समुद्रकिनारी उभी होती. समोर शंभर योजनांचा अफाट समुद्र. पलीकडे जाणार कोण?",
+      "params": {
+        "shot": "shore",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.14,
+          "x0": -60,
+          "x1": 60
+        },
+        "in": "black"
+      },
+      "vo_file": "explainers/hanuman-lanka-leap/assets/vo/02.wav"
+    },
+    {
+      "name": "sage",
+      "engine": "html",
+      "template": "epic_story",
+      "seconds": 4.0,
+      "ost": "",
+      "voiceover": "तेव्हा जांबवान म्हणाले, हनुमाना, तू शक्तीचा सागर आहेस. स्वतःला ओळख! आणि हनुमानांना आपल्या शक्तीची आठवण झाली.",
+      "params": {
+        "shot": "sage",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.2,
+          "y0": 0,
+          "y1": -20
+        }
+      },
+      "vo_file": "explainers/hanuman-lanka-leap/assets/vo/03.wav"
+    },
+    {
+      "name": "grow",
+      "engine": "html",
+      "template": "epic_story",
+      "seconds": 4.0,
+      "ost": "",
+      "voiceover": "हनुमान महेंद्र पर्वतावर चढले. त्यांचं शरीर वाढत गेलं. पर्वत हादरला आणि झाडं थरथरू लागली.",
+      "params": {
+        "shot": "grow",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.3,
+          "y0": 60,
+          "y1": -90
+        },
+        "shake": 6
+      },
+      "vo_file": "explainers/hanuman-lanka-leap/assets/vo/04.wav"
+    },
+    {
+      "name": "takeoff",
+      "engine": "html",
+      "template": "epic_story",
+      "seconds": 4.0,
+      "ost": "",
+      "voiceover": "श्रीरामाचं नाव घेऊन त्यांनी पर्वतावर जोर दिला, आणि बाणासारखी झेप घेतली!",
+      "params": {
+        "shot": "takeoff",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.25,
+          "x0": -120,
+          "x1": 140,
+          "y0": 0,
+          "y1": -60
+        },
+        "shake": 10,
+        "out": "white"
+      },
+      "vo_file": "explainers/hanuman-lanka-leap/assets/vo/05.wav"
+    },
+    {
+      "name": "ocean",
+      "engine": "html",
+      "template": "epic_story",
+      "seconds": 4.0,
+      "ost": "",
+      "voiceover": "वाऱ्याच्या वेगाने ते सागरावरून झेपावत होते. खाली लाटा, वर आकाश, आणि मनात एकच ध्येय, सीतामाईंचा शोध.",
+      "params": {
+        "shot": "ocean",
+        "cam": {
+          "z0": 1.05,
+          "z1": 1.18,
+          "x0": -40,
+          "x1": 40
+        },
+        "in": "white"
+      },
+      "vo_file": "explainers/hanuman-lanka-leap/assets/vo/06.wav"
+    },
+    {
+      "name": "mainaka",
+      "engine": "html",
+      "template": "epic_story",
+      "seconds": 4.0,
+      "ost": "",
+      "voiceover": "तेवढ्यात समुद्रातून मैनाक पर्वत वर आला. तो म्हणाला, थोडी विश्रांती घे. हनुमानांनी त्याला नम्रपणे स्पर्श केला आणि म्हणाले, रामकार्य पूर्ण झाल्याशिवाय विश्रांती नाही.",
+      "params": {
+        "shot": "mainaka",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.15,
+          "x0": -80,
+          "x1": 80
+        }
+      },
+      "vo_file": "explainers/hanuman-lanka-leap/assets/vo/07.wav"
+    },
+    {
+      "name": "serpent",
+      "engine": "html",
+      "template": "epic_story",
+      "seconds": 4.0,
+      "ost": "",
+      "voiceover": "पुढे सुरसा राक्षसीने त्यांची परीक्षा घेतली. तिने तोंड मोठं केलं. हनुमान क्षणात लहान झाले, तिच्या तोंडातून आत गेले आणि बाहेर आले!",
+      "params": {
+        "shot": "serpent",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.22,
+          "x0": -40,
+          "x1": 60
+        },
+        "shake": 8
+      },
+      "vo_file": "explainers/hanuman-lanka-leap/assets/vo/08.wav"
+    },
+    {
+      "name": "city",
+      "engine": "html",
+      "template": "epic_story",
+      "seconds": 4.0,
+      "ost": "",
+      "voiceover": "अखेर क्षितिजावर सोन्याची लंका चमकू लागली. उंच महाल, भक्कम तटबंदी. पण हनुमानांना भीती नव्हती.",
+      "params": {
+        "shot": "city",
+        "cam": {
+          "z0": 1.0,
+          "z1": 1.35,
+          "x0": 0,
+          "x1": 30,
+          "y0": 0,
+          "y1": -40
+        },
+        "in": "white"
+      },
+      "vo_file": "explainers/hanuman-lanka-leap/assets/vo/09.wav"
+    },
+    {
+      "name": "landing",
+      "engine": "html",
+      "template": "epic_story",
+      "seconds": 4.0,
+      "ost": "",
+      "voiceover": "ते शांतपणे डोंगरावर उतरले. बलवान असूनही नम्र, हेच हनुमानांचं खरं सामर्थ्य. जय हनुमान!",
+      "params": {
+        "shot": "landing",
+        "cam": {
+          "z0": 1.12,
+          "z1": 1.0,
+          "y0": -40,
+          "y1": 30
+        },
+        "title": "जय हनुमान",
+        "title_at": [
+          4.2,
+          8.0
+        ],
+        "title_y": 300,
+        "title_size": 170
+      },
+      "vo_file": "explainers/hanuman-lanka-leap/assets/vo/10.wav"
+    }
+  ]
+}
