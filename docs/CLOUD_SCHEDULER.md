@@ -17,7 +17,7 @@ Runs **once a day** (`09:00 IST`) on the **Mac mini via launchd** (PR 7); the Gi
 | Secret | Purpose |
 |---|---|
 | `YOUTUBE_TOKEN_JSON` | OAuth token for `marathi_sense` YouTube private draft upload |
-| `FAKT_60_SECONDS_YOUTUBE_TOKEN_JSON` | Optional per-channel OAuth token for `fakt_60_seconds` |
+| `<PREFIX>_YOUTUBE_TOKEN_JSON` | OAuth token for each other channel (see `docs/SECRETS.md`) |
 | `GOOGLE_TTS_API_KEY` | Google Cloud Text-to-Speech (`mr-IN-Chirp3-HD-Charon`) |
 | `MX_R2_ACCOUNT_ID` | Cloudflare R2 Account ID |
 | `MX_R2_ACCESS_KEY_ID` | Cloudflare R2 S3 Access Key ID |

@@ -1,0 +1,97 @@
+name: Channel token health
+# Spec 008 / ADR 0014. Weekly: renew Instagram tokens, then test every channel's Google and Meta token.
+# The run turns red (GitHub emails the owner) when a saved token has stopped working. Nothing is ever uploaded.
+on:
+  schedule:
+    - cron: '30 3 * * 1'  # Monday 09:00 IST
+  workflow_dispatch:
+  pull_request:  # test changes to the checker itself; GitHub gives forks no secrets
+    paths: ['factory/tokens.py', '.github/workflows/token-health.yml']
+permissions:
+  contents: read
+concurrency:
+  group: token-health
+  cancel-in-progress: false
+jobs:
+  renew-instagram:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Renew Instagram tokens and save them
+        env:
+          SECRETS_ADMIN_TOKEN: ${{ secrets.SECRETS_ADMIN_TOKEN }}
+          MARATHI_SENSE_IG_ACCESS_TOKEN: ${{ secrets.MARATHI_SENSE_IG_ACCESS_TOKEN }}
+          AI_TOMORROW_IG_ACCESS_TOKEN: ${{ secrets.AI_TOMORROW_IG_ACCESS_TOKEN }}
+          EPIC_BHARAT_IG_ACCESS_TOKEN: ${{ secrets.EPIC_BHARAT_IG_ACCESS_TOKEN }}
+          CRICKET_DECODE_IG_ACCESS_TOKEN: ${{ secrets.CRICKET_DECODE_IG_ACCESS_TOKEN }}
+          CINEMA_LENS_IG_ACCESS_TOKEN: ${{ secrets.CINEMA_LENS_IG_ACCESS_TOKEN }}
+          MONEY_SIMPLIFIED_IG_ACCESS_TOKEN: ${{ secrets.MONEY_SIMPLIFIED_IG_ACCESS_TOKEN }}
+          CURIOUS_UNIVERSE_IG_ACCESS_TOKEN: ${{ secrets.CURIOUS_UNIVERSE_IG_ACCESS_TOKEN }}
+          TINY_TALES_STUDIO_IG_ACCESS_TOKEN: ${{ secrets.TINY_TALES_STUDIO_IG_ACCESS_TOKEN }}
+          TASTE_OF_BHARAT_IG_ACCESS_TOKEN: ${{ secrets.TASTE_OF_BHARAT_IG_ACCESS_TOKEN }}
+          DEVELOPER_MIND_IG_ACCESS_TOKEN: ${{ secrets.DEVELOPER_MIND_IG_ACCESS_TOKEN }}
+          FAKT_60_SECONDS_IG_ACCESS_TOKEN: ${{ secrets.FAKT_60_SECONDS_IG_ACCESS_TOKEN }}
+          KRISHNA_KATHA_HI_IG_ACCESS_TOKEN: ${{ secrets.KRISHNA_KATHA_HI_IG_ACCESS_TOKEN }}
+          KRISHNA_TALES_EN_IG_ACCESS_TOKEN: ${{ secrets.KRISHNA_TALES_EN_IG_ACCESS_TOKEN }}
+          GOOD_TEACHER_IG_ACCESS_TOKEN: ${{ secrets.GOOD_TEACHER_IG_ACCESS_TOKEN }}
+        run: python -m factory.tokens refresh-instagram
+  check:
+    needs: renew-instagram
+    if: ${{ !cancelled() }}  # a separate job, so it reads the secrets saved by the job above
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test every channel token
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          AI_TOMORROW_YOUTUBE_TOKEN_JSON: ${{ secrets.AI_TOMORROW_YOUTUBE_TOKEN_JSON }}
+          EPIC_BHARAT_YOUTUBE_TOKEN_JSON: ${{ secrets.EPIC_BHARAT_YOUTUBE_TOKEN_JSON }}
+          CRICKET_DECODE_YOUTUBE_TOKEN_JSON: ${{ secrets.CRICKET_DECODE_YOUTUBE_TOKEN_JSON }}
+          CINEMA_LENS_YOUTUBE_TOKEN_JSON: ${{ secrets.CINEMA_LENS_YOUTUBE_TOKEN_JSON }}
+          MONEY_SIMPLIFIED_YOUTUBE_TOKEN_JSON: ${{ secrets.MONEY_SIMPLIFIED_YOUTUBE_TOKEN_JSON }}
+          CURIOUS_UNIVERSE_YOUTUBE_TOKEN_JSON: ${{ secrets.CURIOUS_UNIVERSE_YOUTUBE_TOKEN_JSON }}
+          TINY_TALES_STUDIO_YOUTUBE_TOKEN_JSON: ${{ secrets.TINY_TALES_STUDIO_YOUTUBE_TOKEN_JSON }}
+          TASTE_OF_BHARAT_YOUTUBE_TOKEN_JSON: ${{ secrets.TASTE_OF_BHARAT_YOUTUBE_TOKEN_JSON }}
+          DEVELOPER_MIND_YOUTUBE_TOKEN_JSON: ${{ secrets.DEVELOPER_MIND_YOUTUBE_TOKEN_JSON }}
+          FAKT_60_SECONDS_YOUTUBE_TOKEN_JSON: ${{ secrets.FAKT_60_SECONDS_YOUTUBE_TOKEN_JSON }}
+          KRISHNA_KATHA_HI_YOUTUBE_TOKEN_JSON: ${{ secrets.KRISHNA_KATHA_HI_YOUTUBE_TOKEN_JSON }}
+          KRISHNA_TALES_EN_YOUTUBE_TOKEN_JSON: ${{ secrets.KRISHNA_TALES_EN_YOUTUBE_TOKEN_JSON }}
+          GOOD_TEACHER_YOUTUBE_TOKEN_JSON: ${{ secrets.GOOD_TEACHER_YOUTUBE_TOKEN_JSON }}
+          MARATHI_SENSE_IG_ACCESS_TOKEN: ${{ secrets.MARATHI_SENSE_IG_ACCESS_TOKEN }}
+          MARATHI_SENSE_IG_USER_ID: ${{ secrets.MARATHI_SENSE_IG_USER_ID }}
+          AI_TOMORROW_IG_ACCESS_TOKEN: ${{ secrets.AI_TOMORROW_IG_ACCESS_TOKEN }}
+          AI_TOMORROW_IG_USER_ID: ${{ secrets.AI_TOMORROW_IG_USER_ID }}
+          EPIC_BHARAT_IG_ACCESS_TOKEN: ${{ secrets.EPIC_BHARAT_IG_ACCESS_TOKEN }}
+          EPIC_BHARAT_IG_USER_ID: ${{ secrets.EPIC_BHARAT_IG_USER_ID }}
+          CRICKET_DECODE_IG_ACCESS_TOKEN: ${{ secrets.CRICKET_DECODE_IG_ACCESS_TOKEN }}
+          CRICKET_DECODE_IG_USER_ID: ${{ secrets.CRICKET_DECODE_IG_USER_ID }}
+          CINEMA_LENS_IG_ACCESS_TOKEN: ${{ secrets.CINEMA_LENS_IG_ACCESS_TOKEN }}
+          CINEMA_LENS_IG_USER_ID: ${{ secrets.CINEMA_LENS_IG_USER_ID }}
+          MONEY_SIMPLIFIED_IG_ACCESS_TOKEN: ${{ secrets.MONEY_SIMPLIFIED_IG_ACCESS_TOKEN }}
+          MONEY_SIMPLIFIED_IG_USER_ID: ${{ secrets.MONEY_SIMPLIFIED_IG_USER_ID }}
+          CURIOUS_UNIVERSE_IG_ACCESS_TOKEN: ${{ secrets.CURIOUS_UNIVERSE_IG_ACCESS_TOKEN }}
+          CURIOUS_UNIVERSE_IG_USER_ID: ${{ secrets.CURIOUS_UNIVERSE_IG_USER_ID }}
+          TINY_TALES_STUDIO_IG_ACCESS_TOKEN: ${{ secrets.TINY_TALES_STUDIO_IG_ACCESS_TOKEN }}
+          TINY_TALES_STUDIO_IG_USER_ID: ${{ secrets.TINY_TALES_STUDIO_IG_USER_ID }}
+          TASTE_OF_BHARAT_IG_ACCESS_TOKEN: ${{ secrets.TASTE_OF_BHARAT_IG_ACCESS_TOKEN }}
+          TASTE_OF_BHARAT_IG_USER_ID: ${{ secrets.TASTE_OF_BHARAT_IG_USER_ID }}
+          DEVELOPER_MIND_IG_ACCESS_TOKEN: ${{ secrets.DEVELOPER_MIND_IG_ACCESS_TOKEN }}
+          DEVELOPER_MIND_IG_USER_ID: ${{ secrets.DEVELOPER_MIND_IG_USER_ID }}
+          FAKT_60_SECONDS_IG_ACCESS_TOKEN: ${{ secrets.FAKT_60_SECONDS_IG_ACCESS_TOKEN }}
+          FAKT_60_SECONDS_IG_USER_ID: ${{ secrets.FAKT_60_SECONDS_IG_USER_ID }}
+          KRISHNA_KATHA_HI_IG_ACCESS_TOKEN: ${{ secrets.KRISHNA_KATHA_HI_IG_ACCESS_TOKEN }}
+          KRISHNA_KATHA_HI_IG_USER_ID: ${{ secrets.KRISHNA_KATHA_HI_IG_USER_ID }}
+          KRISHNA_TALES_EN_IG_ACCESS_TOKEN: ${{ secrets.KRISHNA_TALES_EN_IG_ACCESS_TOKEN }}
+          KRISHNA_TALES_EN_IG_USER_ID: ${{ secrets.KRISHNA_TALES_EN_IG_USER_ID }}
+          GOOD_TEACHER_IG_ACCESS_TOKEN: ${{ secrets.GOOD_TEACHER_IG_ACCESS_TOKEN }}
+          GOOD_TEACHER_IG_USER_ID: ${{ secrets.GOOD_TEACHER_IG_USER_ID }}
+        run: python -m factory.tokens check

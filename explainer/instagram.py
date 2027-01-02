@@ -16,10 +16,10 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from factory import tokens
+
 from .brief import Brief
 from .paths import ROOT, build_dir
-
-GRAPH_API_BASE = "https://graph.facebook.com/v21.0"
 
 
 def _graph_request(method: str, url: str, params: dict | None = None, token: str = "") -> dict:
@@ -73,14 +73,15 @@ def publish_reel(
     if not ig_user_id or not access_token:
         raise RuntimeError("Missing IG user ID or access token")
 
-    created = _graph_request("POST", f"{GRAPH_API_BASE}/{ig_user_id}/media", payload, access_token)
+    base = tokens.graph_base(access_token)
+    created = _graph_request("POST", f"{base}/{ig_user_id}/media", payload, access_token)
     creation_id = created.get("id")
     if not creation_id:
         raise RuntimeError(f"Container creation failed: {created}")
 
     status = "IN_PROGRESS"
     for _ in range(max_polls):
-        info = _graph_request("GET", f"{GRAPH_API_BASE}/{creation_id}", {"fields": "status_code,status"}, access_token)
+        info = _graph_request("GET", f"{base}/{creation_id}", {"fields": "status_code,status"}, access_token)
         status = info.get("status_code", "UNKNOWN")
         if status == "FINISHED":
             break
@@ -90,7 +91,7 @@ def publish_reel(
     if status != "FINISHED":
         raise RuntimeError(f"Instagram container {creation_id} timed out at status={status}")
 
-    published = _graph_request("POST", f"{GRAPH_API_BASE}/{ig_user_id}/media_publish", {"creation_id": creation_id}, access_token)
+    published = _graph_request("POST", f"{base}/{ig_user_id}/media_publish", {"creation_id": creation_id}, access_token)
     return {"dry_run": False, "creation_id": creation_id, "media_id": published.get("id")}
 
 
@@ -99,15 +100,13 @@ def publish_preflight(brief: Brief, channels_cfg_path: Path | None = None) -> di
     cfg_path = channels_cfg_path or (ROOT / "factory" / "channels.json")
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     ch = next((c for c in cfg.get("channels", []) if c["id"] == brief.channel), None)
-    prefix = ch["secret_prefix"] if ch else brief.channel.upper()
+    channel = ch or {"id": brief.channel, "secret_prefix": brief.channel.upper()}
     qa_path = build_dir(brief.id) / "qa" / "report.json"
     qa_rep = json.loads(qa_path.read_text(encoding="utf-8")) if qa_path.exists() else {}
     fc_path = ROOT / "explainers" / brief.id / "factcheck.md"
     fc_pass = fc_path.is_file() and "PASS" in fc_path.read_text(encoding="utf-8").splitlines()[-1]
 
-    yt_token_env = f"{prefix}_YOUTUBE_TOKEN_JSON"
-    ig_token_env = f"{prefix}_IG_ACCESS_TOKEN"
-    ig_user_env = f"{prefix}_IG_USER_ID"
+    ig_token_env, ig_user_env = tokens.instagram_secrets(channel)
     blockers: list[str] = []
     if not cfg.get("publishing_enabled"):
         blockers.append("global publishing_enabled is false in factory/channels.json")
@@ -124,7 +123,7 @@ def publish_preflight(brief: Brief, channels_cfg_path: Path | None = None) -> di
         "platform_target": getattr(brief, "platform", "both"),
         "qa_publishable": bool(qa_rep.get("publishable")),
         "factcheck_pass": fc_pass,
-        "youtube_token_configured": bool(os.environ.get(yt_token_env) or (brief.channel == "marathi_sense" and (ROOT / "token.json").is_file())),
+        "youtube_token_configured": bool(tokens.youtube_token_raw(channel, ROOT)),
         "instagram_token_configured": bool(os.environ.get(ig_token_env) and os.environ.get(ig_user_env)),
         "ready_to_publish": len(blockers) == 0,
         "blockers": blockers,

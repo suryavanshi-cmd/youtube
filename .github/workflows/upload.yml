@@ -4,7 +4,21 @@ on:
     inputs:
       channel:
         type: choice
-        options: [marathi_sense, fakt_60_seconds]
+        options:
+          - marathi_sense
+          - ai_tomorrow
+          - epic_bharat
+          - cricket_decode
+          - cinema_lens
+          - money_simplified
+          - curious_universe
+          - tiny_tales_studio
+          - taste_of_bharat
+          - developer_mind
+          - fakt_60_seconds
+          - krishna_katha_hi
+          - krishna_tales_en
+          - good_teacher
         default: marathi_sense
       title:
         description: Video title
@@ -44,8 +58,19 @@ jobs:
         env:
           CHANNEL: ${{ inputs.channel || 'marathi_sense' }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          AI_TOMORROW_YOUTUBE_TOKEN_JSON: ${{ secrets.AI_TOMORROW_YOUTUBE_TOKEN_JSON }}
+          EPIC_BHARAT_YOUTUBE_TOKEN_JSON: ${{ secrets.EPIC_BHARAT_YOUTUBE_TOKEN_JSON }}
+          CRICKET_DECODE_YOUTUBE_TOKEN_JSON: ${{ secrets.CRICKET_DECODE_YOUTUBE_TOKEN_JSON }}
+          CINEMA_LENS_YOUTUBE_TOKEN_JSON: ${{ secrets.CINEMA_LENS_YOUTUBE_TOKEN_JSON }}
+          MONEY_SIMPLIFIED_YOUTUBE_TOKEN_JSON: ${{ secrets.MONEY_SIMPLIFIED_YOUTUBE_TOKEN_JSON }}
+          CURIOUS_UNIVERSE_YOUTUBE_TOKEN_JSON: ${{ secrets.CURIOUS_UNIVERSE_YOUTUBE_TOKEN_JSON }}
+          TINY_TALES_STUDIO_YOUTUBE_TOKEN_JSON: ${{ secrets.TINY_TALES_STUDIO_YOUTUBE_TOKEN_JSON }}
+          TASTE_OF_BHARAT_YOUTUBE_TOKEN_JSON: ${{ secrets.TASTE_OF_BHARAT_YOUTUBE_TOKEN_JSON }}
+          DEVELOPER_MIND_YOUTUBE_TOKEN_JSON: ${{ secrets.DEVELOPER_MIND_YOUTUBE_TOKEN_JSON }}
           FAKT_60_SECONDS_YOUTUBE_TOKEN_JSON: ${{ secrets.FAKT_60_SECONDS_YOUTUBE_TOKEN_JSON }}
-          FAKT_60_SECONDS_YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.FAKT_60_SECONDS_YOUTUBE_CLIENT_SECRETS_JSON }}
+          KRISHNA_KATHA_HI_YOUTUBE_TOKEN_JSON: ${{ secrets.KRISHNA_KATHA_HI_YOUTUBE_TOKEN_JSON }}
+          KRISHNA_TALES_EN_YOUTUBE_TOKEN_JSON: ${{ secrets.KRISHNA_TALES_EN_YOUTUBE_TOKEN_JSON }}
+          GOOD_TEACHER_YOUTUBE_TOKEN_JSON: ${{ secrets.GOOD_TEACHER_YOUTUBE_TOKEN_JSON }}
           VIDEO_URL: ${{ secrets.VIDEO_URL }}
           TITLE: ${{ inputs.title }}
           DESCRIPTION: ${{ inputs.description }}
@@ -59,11 +84,9 @@ jobs:
           umask 077
           trap 'rm -f video.mp4' EXIT
           test -n "$VIDEO_URL"
-          if [[ "$CHANNEL" == "fakt_60_seconds" ]]; then
-            test -n "$FAKT_60_SECONDS_YOUTUBE_TOKEN_JSON"
-          else
-            test -n "$YOUTUBE_TOKEN_JSON"
-          fi
+          token_var=YOUTUBE_TOKEN_JSON
+          if [[ "$CHANNEL" != "marathi_sense" ]]; then token_var="${CHANNEL^^}_YOUTUBE_TOKEN_JSON"; fi
+          if [[ -z "${!token_var:-}" ]]; then echo "::error::No YouTube token saved for $CHANNEL (secret $token_var)"; exit 1; fi
           curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 900 --output video.mp4 "$VIDEO_URL"
           args=(--file video.mp4 --title "$TITLE" --description "$DESCRIPTION" --privacy "$PRIVACY")
           if [[ "$CHANNEL" != "marathi_sense" ]]; then args+=(--channel "$CHANNEL"); fi

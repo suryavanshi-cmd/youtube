@@ -33,6 +33,8 @@ from typing import Any
 from explainer import storage
 from explainer.paths import ROOT
 
+from . import tokens
+
 SCHEDULE_PATH = ROOT / "factory" / "schedule.json"
 LEDGER_PATH = ROOT / "factory" / "published_ledger.json"
 
@@ -387,8 +389,9 @@ def run_item(
 
     # 6. Upload to YouTube: scheduled public if the policy gate passes (spec 006), else a PRIVATE draft
     yt_channel = entry["channel"]
-    yt_env_key = f"{yt_channel.upper()}_YOUTUBE_TOKEN_JSON" if yt_channel != "marathi_sense" else "YOUTUBE_TOKEN_JSON"
-    has_yt_token = bool(os.environ.get(yt_env_key) or (yt_channel == "marathi_sense" and (ROOT / "token.json").is_file()))
+    channel_cfg = {"id": yt_channel, "secret_prefix": yt_channel.upper()}  # upload.py uses the same rule
+    yt_env_key = tokens.youtube_secret(channel_cfg)
+    has_yt_token = bool(tokens.youtube_token_raw(channel_cfg, ROOT))
     if not skip_youtube and has_yt_token and youtube_cap_reached(schedule, ledger):
         cap = int(schedule.get("youtube_daily_cap", DEFAULT_YOUTUBE_DAILY_CAP))
         print(f"[youtube] skipped: {cap} uploads in the last 24 h (API quota); the MP4 is in R2 and the run artifact.", flush=True)
