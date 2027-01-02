@@ -1,0 +1,90 @@
+name: Post Instagram Reel
+# Spec 008 / ADR 0014. One run posts one finished video to one account. Runs for different accounts work in parallel.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        type: choice
+        options:
+          - marathi_sense
+          - ai_tomorrow
+          - epic_bharat
+          - cricket_decode
+          - cinema_lens
+          - money_simplified
+          - curious_universe
+          - tiny_tales_studio
+          - taste_of_bharat
+          - developer_mind
+          - fakt_60_seconds
+          - krishna_katha_hi
+          - krishna_tales_en
+          - good_teacher
+      brief_id:
+        description: Video id (folder name in explainers/)
+        required: true
+      caption:
+        description: Caption (empty = title and description from the brief)
+        required: false
+      approve_publish:
+        description: Post it now. Reels are public at once. Unticked = check only
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: instagram-${{ inputs.channel }}
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pydantic numpy pillow
+      - name: Check and post
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          BRIEF_ID: ${{ inputs.brief_id }}
+          CAPTION: ${{ inputs.caption }}
+          APPROVE: ${{ inputs.approve_publish }}
+          MX_R2_ACCOUNT_ID: ${{ secrets.MX_R2_ACCOUNT_ID }}
+          MX_R2_ACCESS_KEY_ID: ${{ secrets.MX_R2_ACCESS_KEY_ID }}
+          MX_R2_SECRET_ACCESS_KEY: ${{ secrets.MX_R2_SECRET_ACCESS_KEY }}
+          MX_R2_BUCKET: ${{ secrets.MX_R2_BUCKET }}
+          MARATHI_SENSE_IG_ACCESS_TOKEN: ${{ secrets.MARATHI_SENSE_IG_ACCESS_TOKEN }}
+          MARATHI_SENSE_IG_USER_ID: ${{ secrets.MARATHI_SENSE_IG_USER_ID }}
+          AI_TOMORROW_IG_ACCESS_TOKEN: ${{ secrets.AI_TOMORROW_IG_ACCESS_TOKEN }}
+          AI_TOMORROW_IG_USER_ID: ${{ secrets.AI_TOMORROW_IG_USER_ID }}
+          EPIC_BHARAT_IG_ACCESS_TOKEN: ${{ secrets.EPIC_BHARAT_IG_ACCESS_TOKEN }}
+          EPIC_BHARAT_IG_USER_ID: ${{ secrets.EPIC_BHARAT_IG_USER_ID }}
+          CRICKET_DECODE_IG_ACCESS_TOKEN: ${{ secrets.CRICKET_DECODE_IG_ACCESS_TOKEN }}
+          CRICKET_DECODE_IG_USER_ID: ${{ secrets.CRICKET_DECODE_IG_USER_ID }}
+          CINEMA_LENS_IG_ACCESS_TOKEN: ${{ secrets.CINEMA_LENS_IG_ACCESS_TOKEN }}
+          CINEMA_LENS_IG_USER_ID: ${{ secrets.CINEMA_LENS_IG_USER_ID }}
+          MONEY_SIMPLIFIED_IG_ACCESS_TOKEN: ${{ secrets.MONEY_SIMPLIFIED_IG_ACCESS_TOKEN }}
+          MONEY_SIMPLIFIED_IG_USER_ID: ${{ secrets.MONEY_SIMPLIFIED_IG_USER_ID }}
+          CURIOUS_UNIVERSE_IG_ACCESS_TOKEN: ${{ secrets.CURIOUS_UNIVERSE_IG_ACCESS_TOKEN }}
+          CURIOUS_UNIVERSE_IG_USER_ID: ${{ secrets.CURIOUS_UNIVERSE_IG_USER_ID }}
+          TINY_TALES_STUDIO_IG_ACCESS_TOKEN: ${{ secrets.TINY_TALES_STUDIO_IG_ACCESS_TOKEN }}
+          TINY_TALES_STUDIO_IG_USER_ID: ${{ secrets.TINY_TALES_STUDIO_IG_USER_ID }}
+          TASTE_OF_BHARAT_IG_ACCESS_TOKEN: ${{ secrets.TASTE_OF_BHARAT_IG_ACCESS_TOKEN }}
+          TASTE_OF_BHARAT_IG_USER_ID: ${{ secrets.TASTE_OF_BHARAT_IG_USER_ID }}
+          DEVELOPER_MIND_IG_ACCESS_TOKEN: ${{ secrets.DEVELOPER_MIND_IG_ACCESS_TOKEN }}
+          DEVELOPER_MIND_IG_USER_ID: ${{ secrets.DEVELOPER_MIND_IG_USER_ID }}
+          FAKT_60_SECONDS_IG_ACCESS_TOKEN: ${{ secrets.FAKT_60_SECONDS_IG_ACCESS_TOKEN }}
+          FAKT_60_SECONDS_IG_USER_ID: ${{ secrets.FAKT_60_SECONDS_IG_USER_ID }}
+          KRISHNA_KATHA_HI_IG_ACCESS_TOKEN: ${{ secrets.KRISHNA_KATHA_HI_IG_ACCESS_TOKEN }}
+          KRISHNA_KATHA_HI_IG_USER_ID: ${{ secrets.KRISHNA_KATHA_HI_IG_USER_ID }}
+          KRISHNA_TALES_EN_IG_ACCESS_TOKEN: ${{ secrets.KRISHNA_TALES_EN_IG_ACCESS_TOKEN }}
+          KRISHNA_TALES_EN_IG_USER_ID: ${{ secrets.KRISHNA_TALES_EN_IG_USER_ID }}
+          GOOD_TEACHER_IG_ACCESS_TOKEN: ${{ secrets.GOOD_TEACHER_IG_ACCESS_TOKEN }}
+          GOOD_TEACHER_IG_USER_ID: ${{ secrets.GOOD_TEACHER_IG_USER_ID }}
+        run: |
+          set -euo pipefail
+          args=(instagram --channel "$CHANNEL" --brief "$BRIEF_ID" --caption "$CAPTION")
+          if [[ "$APPROVE" == true ]]; then args+=(--approve-publish); fi
+          python -m factory.post "${args[@]}"

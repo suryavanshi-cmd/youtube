@@ -12,6 +12,7 @@ Read by Claude Code (via `@AGENTS.md` in CLAUDE.md), Codex and other coding agen
   then MCP `session action=launch headless=true file=<that .blend>`. Check setup: `python -m explainer mcp-doctor`.
 - Offline draft build (no TTS network, silent): `MX_VOICE_PROVIDER=none python -m explainer build explainers/<id> --draft`
 - Real build: `python -m explainer build explainers/<id>` (TTS may cost money: ask first)
+- Which channel tokens work (never prints values): `python -m factory.tokens check`; on GitHub: Channel token health.
 - Setup: `pip install -r requirements.txt -r explainer/requirements.txt && python -m playwright install chromium && python -m explainer setup`
 - Evidence: paste the command and its last lines of output. Don't write "tests pass" without it.
 
