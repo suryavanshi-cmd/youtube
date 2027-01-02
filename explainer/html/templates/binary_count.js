@@ -1,5 +1,5 @@
 /* binary_count — bulbs count in binary (each bulb = place value), or a letter becomes a number and 8 bits.
- * params: { mode: "count"|"letter", bits?: 4..8, to?: 15, letter?: "A", code?: 65, label?: "दशांश", word?: "अक्षर" } */
+ * params: { mode: "count"|"show"|"letter", bits?: 4..8, to?: 15, letter?: "A", code?: 65, label?: "दशांश", word?: "अक्षर" } */
 MX.template('binary_count', {
   fluid: true,
   render(g, t, dur, p) {
@@ -8,6 +8,7 @@ MX.template('binary_count', {
     const bw = Math.min(110, (S.w - 40) / n), x0 = S.cx - (n * bw) / 2, by = S.y + 150;
     let value;
     if (p.mode === 'letter') value = Math.round((p.code ?? 65) * g.prog(t, 1.4, 2.6, E.inOutCubic));
+    else if (p.mode === 'show') value = p.to ?? 5;   // one fixed number, no counting through smaller values
     else { const to = p.to ?? 15; value = Math.min(to, Math.floor(Math.max(0, t - 0.6) / Math.max(0.25, (dur - 1.6) / (to + 1)))); }
     if (p.mode === 'letter' && t > 2.6) value = p.code ?? 65;
     for (let i = 0; i < n; i++) {

@@ -201,3 +201,7 @@ Opt-in (`theme.fx.enabled`, default false; ignored for archive style). Pure func
   - `tinyasr_align.py`: local `TelegramMessenger/TinyASR` (`en` / `hi-mr-ur` INT4 Zipformer) word-timestamp alignment wired into `tts.py::forced_align` (`MX_ALIGNER=tinyasr`) + `words_to_visemes()` phonetic bucket mapping (`A`/`E`/`O`/`M`).
   - `pro_edit.py`: deterministic FFmpeg post-production filtergraph (`eq`, `colorbalance`, `unsharp`, `noise`, `vignette`) + hook/pattern-interrupt scorer.
   - `studio/orchestrator.py`: keyword + role trigger routing across 20 department skills (`studio/agents/`, auto-discovered via `.agents/skills.json`) + xQcow1 Anchor/Delta/Scope-Lock meta-prompt translation.
+
+## Cinematic three.js templates (`cine_*`)
+- `runtime.html` imports the vendored three.js r170 (`explainer/html/vendor/three.module.min.js`, MIT) into `window.THREE` before templates load.
+- A `cine_*` template builds its scene once in `init` (seeded with `g.rng`), sets every transform from `t` in `render`, renders into one shared offscreen `WebGLRenderer` (`preserveDrawingBuffer`), then `drawImage`s it full-frame onto the 2D canvas. Glow is additive sprites, not post-processing, so headless SwiftShader renders it (~6 fps at 1920×1080 on 4 CPU cores).
