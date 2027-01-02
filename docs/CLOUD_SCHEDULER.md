@@ -41,6 +41,17 @@ python -m factory.cloud_scheduler add <brief_id> --channel marathi_sense
 python -m factory.cloud_scheduler run --dry-run
 ```
 
+### Per-channel cadence
+`factory/schedule.json` → `channel_cadence.<channel>` gives one channel its own weekly cadence (same keys as `cadence`).
+Each queue channel is then judged on its own ledger entries: at most one build per channel per day, and it only picks
+its own queue items. Channels without an entry (Marathi Sense) use the global `cadence`. Without any `channel_cadence`
+block the runner behaves exactly as before (one build a day in total).
+
+Fakt 60 Seconds (Gaurav, 2026-12-15): 2 Shorts a week on **Mon and Fri**, chosen so they never fall on a Marathi Sense
+day (Tue/Thu/Sat/Sun) and the Mac still builds one video a day. Its YouTube OAuth is `secrets/youtube/fakt_60_seconds.json`
+in the main checkout; `scripts/local-factory.sh` links `secrets/` into the runner worktree so uploads find it.
+`status` shows today's builds per channel under `today_builds`.
+
 ## Optional Cloudflare Worker Exact-Minute Trigger
 ```bash
 cd cloudflare/scheduler-worker

@@ -1,0 +1,441 @@
+{
+  "id": "fakt-60s-lift-safety-brake",
+  "channel": "fakt_60_seconds",
+  "language": "mr",
+  "kind": "factual",
+  "strategy": "bytebytego_arch",
+  "platform": "both",
+  "title": "Lift चा दोर तुटला तर Lift पडेल? खरं उत्तर! #Shorts",
+  "title_variants": [
+    "Lift धाडकन पडत का नाही? ४ सुरक्षा थर! #Shorts",
+    "दोर तुटला तरी Lift कशी थांबते? ६० सेकंदात #Shorts",
+    "Lift मध्ये लपलेला Brake: Governor आणि Safety gear #Shorts"
+  ],
+  "description": "Lift चा दोर तुटला तर काय? अनेक स्टील रोप, Governor, Safety gear आणि Buffer — हे चार थर Lift ला पडण्यापासून वाचवण्यासाठी बनवलेले असतात.\nमहाराष्ट्रात Lifts कायदा 2017 नुसार Lift ला licence आणि वर्षातून किमान एकदा तपासणी लागते. अडकलात तर Alarm दाबा, दार जबरदस्तीने उघडू नका.\n\nस्रोत: https://en.wikipedia.org/wiki/Elevator https://elevatorworld.com/?p=66857 https://www.tkelevator.com/us-en/tools/classroom-on-demand/governor-module.html https://www.dir.ca.gov/Title8/3036.html https://journals.northampton.ac.uk/index.php/tsib/article/download/168/113/784 https://www.asme.org/topics-resources/content/elisha-graves-otis https://www.scientificamerican.com/blog/anecdotes-from-the-archive/hold-the-elevator-how-otis-s-early-systems-worked/ https://prsindia.org/files/bills_acts/acts_states/maharashtra/2018/2018MH15.pdf https://elevatorworld.com/?p=47581 https://law.resource.org/pub/in/bis/S05/is.14665.3.1-2.2000.pdf https://www.otis.com/en/us/w/5-steps-to-take-if-your-elevator-stops https://blog.technicalsafetybc.ca/stuck-elevator-3-things-you-must-know?hsLang=en\n\nहा व्हिडिओ AI आवाज आणि ॲनिमेशन वापरून बनवला आहे.\n\n#फक्त६०सेकंद #मराठी #Shorts",
+  "tags": [
+    "फक्त ६० सेकंद",
+    "मराठी",
+    "Marathi",
+    "Lift",
+    "Elevator safety",
+    "लिफ्ट",
+    "Overspeed governor",
+    "Safety gear",
+    "Maharashtra Lifts Act",
+    "How lifts work",
+    "Shorts"
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Elevator",
+    "https://elevatorworld.com/?p=66857",
+    "https://www.tkelevator.com/us-en/tools/classroom-on-demand/governor-module.html",
+    "https://www.dir.ca.gov/Title8/3036.html",
+    "https://journals.northampton.ac.uk/index.php/tsib/article/download/168/113/784",
+    "https://www.asme.org/topics-resources/content/elisha-graves-otis",
+    "https://www.scientificamerican.com/blog/anecdotes-from-the-archive/hold-the-elevator-how-otis-s-early-systems-worked/",
+    "https://prsindia.org/files/bills_acts/acts_states/maharashtra/2018/2018MH15.pdf",
+    "https://elevatorworld.com/?p=47581",
+    "https://law.resource.org/pub/in/bis/S05/is.14665.3.1-2.2000.pdf",
+    "https://www.otis.com/en/us/w/5-steps-to-take-if-your-elevator-stops",
+    "https://blog.technicalsafetybc.ca/stuck-elevator-3-things-you-must-know?hsLang=en",
+    "https://www.scconline.com/blog/post/2026/10/28/maharashtra-lifts-escalators-moving-walks-act-2017-comes-into-force/"
+  ],
+  "rights_confirmed": true,
+  "made_for_kids": false,
+  "synthetic_media_reviewed": true,
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "max_seconds": 60.0
+  },
+  "voice": {
+    "provider": "google",
+    "voice": "mr-IN-Chirp3-HD-Charon",
+    "rate": "+4%",
+    "pitch": "+0Hz",
+    "lead": 0.15,
+    "tail": 0.35
+  },
+  "pronunciation": {
+    "Lift": "लिफ्ट",
+    "Governor": "गव्हर्नर",
+    "Safety gear": "सेफ्टी गिअर",
+    "rails": "रेल्स",
+    "brake": "ब्रेक",
+    "Buffers": "बफर्स",
+    "Buffer": "बफर",
+    "spring": "स्प्रिंग",
+    "oil": "ऑइल",
+    "trip": "ट्रिप",
+    "Elisha Otis": "एलायशा ओटिस",
+    "Platform": "प्लॅटफॉर्म",
+    "licence": "लायसन्स",
+    "Alarm": "अलार्म",
+    "Follow": "फॉलो",
+    "EN 81": "ई एन एक्याऐंशी"
+  },
+  "music": {
+    "source": "procedural",
+    "bpm": 108,
+    "key": "C major",
+    "mood": "playful",
+    "volume": 0.22
+  },
+  "theme": {
+    "style": "cartoon",
+    "bg": "#FFFFFF",
+    "ink": "#1D1D24",
+    "primary": "#2F6BFF",
+    "accent": "#FF7A1A",
+    "good": "#1FAA59",
+    "text": "#1D1D24",
+    "muted": "#6B6F80",
+    "grid": false,
+    "camera": {
+      "fill": true,
+      "zoom": 1.08,
+      "max_scale": 2.4,
+      "host_scale": 0.62
+    }
+  },
+  "host": {
+    "enabled": false
+  },
+  "captions": {
+    "enabled": true,
+    "max_chars": 15,
+    "karaoke": true,
+    "ost": true
+  },
+  "scenes": [
+    {
+      "name": "Hook",
+      "engine": "html",
+      "template": "hook_burst",
+      "seconds": 3.0,
+      "ost": "दोर तुटला तर?",
+      "voiceover": "Lift चा दोर तुटला, तर Lift धाडकन पडेल?",
+      "spoken_voiceover": "लिफ्टचा दोर तुटला, तर लिफ्ट धाडकन पडेल?",
+      "params": {
+        "big": "दोर तुटला?",
+        "sub": "Lift खाली पडेल?",
+        "icons": [
+          "question",
+          "bolt",
+          "shield",
+          "gear"
+        ]
+      },
+      "voice_override": {
+        "rate": "+10%"
+      },
+      "cues": [
+        {
+          "id": "hook_rope",
+          "word": "तुटला",
+          "occurrence": 1,
+          "action": "burst",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "FourLayers",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 5.5,
+      "ost": "४ सुरक्षा थर",
+      "voiceover": "रोज आपण Lift वापरतो. पण तिला पडण्यापासून चार मुख्य सुरक्षा थर वाचवतात.",
+      "spoken_voiceover": "रोज आपण लिफ्ट वापरतो. पण तिला पडण्यापासून — चार मुख्य सुरक्षा थर वाचवतात.",
+      "params": {
+        "title": "४ सुरक्षा थर",
+        "points": [
+          "अनेक स्टील रोप",
+          "Governor (वेग मोजणारं चाक)",
+          "Safety gear (rails ची पकड)",
+          "Buffer (तळाशी गादी)"
+        ],
+        "icons": [
+          "network",
+          "gear",
+          "lock",
+          "shield"
+        ]
+      },
+      "cues": [
+        {
+          "id": "layers4",
+          "word": "चार",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "ManyRopes",
+      "engine": "html",
+      "template": "compare_split",
+      "seconds": 6.8,
+      "ost": "एक नाही, अनेक रोप",
+      "voiceover": "Lift एका दोरावर लटकत नाही. अनेक स्टील रोप असतात; एक तुटला तरी बाकीचे वजन पेलतात.",
+      "spoken_voiceover": "लिफ्ट एका दोरावर लटकत नाही. अनेक स्टील रोप असतात; एक तुटला तरी बाकीचे वजन पेलतात.",
+      "params": {
+        "vs": "VS",
+        "left": {
+          "title": "गैरसमज",
+          "icon": "cross",
+          "good": false,
+          "items": [
+            "एकच केबल",
+            "तुटली की थेट खाली"
+          ]
+        },
+        "right": {
+          "title": "खरं",
+          "icon": "check",
+          "good": true,
+          "items": [
+            "अनेक स्टील रोप",
+            "प्रत्येकात मोठा safety margin",
+            "जसा तंबू अनेक दोऱ्यांवर"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "ropes_ok",
+          "word": "पेलतात",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "Governor",
+      "engine": "html",
+      "template": "counter_stat",
+      "seconds": 6.8,
+      "ost": "Governor: वेगावर नजर",
+      "voiceover": "दुसरा थर Governor, वेग मोजणारं चाक. वेग ठरलेल्यापेक्षा सुमारे 15% वाढला, की ते trip होतं.",
+      "spoken_voiceover": "दुसरा थर गव्हर्नर, वेग मोजणारं चाक. वेग ठरलेल्यापेक्षा सुमारे — पंधरा टक्के वाढला, की ते ट्रिप होतं.",
+      "params": {
+        "value": 115,
+        "suffix": "%",
+        "decimals": 0,
+        "label": "ठरलेल्या वेगाच्या (किमान)",
+        "sub": "EN 81 / US नियमांनुसार Governor trip",
+        "ring": 0.87,
+        "indian": true
+      },
+      "cues": [
+        {
+          "id": "gov_trip",
+          "word": "trip",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "SafetyGear",
+      "engine": "html",
+      "template": "flow_chain",
+      "seconds": 7.5,
+      "ost": "Safety gear: rails ची पकड",
+      "voiceover": "मग तिसरा थर Safety gear. त्याचे जबडे बाजूच्या स्टीलच्या rails ना घट्ट पकडतात, जसा सायकलचा brake चाकाला.",
+      "spoken_voiceover": "मग तिसरा थर सेफ्टी गिअर. त्याचे जबडे बाजूच्या स्टीलच्या रेल्सना घट्ट पकडतात, जसा सायकलचा ब्रेक चाकाला.",
+      "params": {
+        "nodes": [
+          {
+            "icon": "gear",
+            "label": "Governor trip"
+          },
+          {
+            "icon": "network",
+            "label": "Governor रोप थांबतो"
+          },
+          {
+            "icon": "lock",
+            "label": "Safety gear जबडे"
+          },
+          {
+            "icon": "check",
+            "label": "Rails पकडून Lift थांबते"
+          }
+        ],
+        "direction": "vertical"
+      },
+      "cues": [
+        {
+          "id": "gear_grip",
+          "word": "पकडतात",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "Buffers",
+      "engine": "html",
+      "template": "icon_grid",
+      "seconds": 5.5,
+      "ost": "तळाशी Buffer गादी",
+      "voiceover": "आणि शेवटचा थर, अगदी तळाशी: spring किंवा oil चे Buffers — Lift जास्त खाली गेली तर धक्का शोषणारी गादी.",
+      "spoken_voiceover": "आणि शेवटचा थर, अगदी तळाशी: स्प्रिंग किंवा ऑइलचे बफर्स — लिफ्ट जास्त खाली गेली तर धक्का शोषणारी गादी.",
+      "params": {
+        "items": [
+          {
+            "icon": "bolt",
+            "label": "Spring Buffer"
+          },
+          {
+            "icon": "drop",
+            "label": "Oil Buffer"
+          },
+          {
+            "icon": "shield",
+            "label": "जास्त खाली गेली तर धक्का शोषतो"
+          }
+        ],
+        "cols": 3
+      },
+      "cues": [
+        {
+          "id": "buffer_hit",
+          "word": "Buffers",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "pop"
+        }
+      ]
+    },
+    {
+      "name": "Otis1854",
+      "engine": "html",
+      "template": "timeline",
+      "seconds": 6.8,
+      "ost": "१८५४: दोर कापला!",
+      "voiceover": "1854 मध्ये Elisha Otis ने स्वतः उभं राहून दोर कापायला लावला. Platform काही इंचच खाली आला!",
+      "spoken_voiceover": "अठराशे चौपन्न मध्ये एलायशा ओटिसने स्वतः उभं राहून दोर कापायला लावला. प्लॅटफॉर्म — काही इंचच खाली आला!",
+      "params": {
+        "events": [
+          {
+            "year": "१८५४",
+            "label": "Otis: दोर कापला, Platform थांबला",
+            "icon": "star"
+          },
+          {
+            "year": "१९३९",
+            "label": "महाराष्ट्र Lifts कायदा",
+            "icon": "book"
+          },
+          {
+            "year": "२०१७",
+            "label": "नवा Lifts, Escalators कायदा",
+            "icon": "flag"
+          }
+        ]
+      },
+      "voice_override": {
+        "rate": "+2%"
+      },
+      "cues": [
+        {
+          "id": "otis_stop",
+          "word": "इंचच",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    },
+    {
+      "name": "MaharashtraLaw",
+      "engine": "html",
+      "template": "quote_card",
+      "seconds": 6.8,
+      "ost": "महाराष्ट्राचा नियम",
+      "voiceover": "महाराष्ट्रात Lifts कायदा 2017 नुसार प्रत्येक Lift ला licence आणि वर्षातून किमान एकदा तपासणी लागते.",
+      "spoken_voiceover": "महाराष्ट्रात लिफ्ट्स कायदा दोन हजार सतरा नुसार प्रत्येक लिफ्टला लायसन्स आणि वर्षातून किमान एकदा तपासणी लागते.",
+      "params": {
+        "text": "प्रत्येक Lift: licence + वर्षातून किमान एकदा तपासणी",
+        "highlight": [
+          "licence",
+          "तपासणी"
+        ],
+        "by": "— Maharashtra Lifts, Escalators and Moving Walks Act, 2017"
+      },
+      "cues": [
+        {
+          "id": "law_check",
+          "word": "तपासणी",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "StuckTip",
+      "engine": "html",
+      "template": "list_reveal",
+      "seconds": 6.0,
+      "ost": "अडकलात तर?",
+      "voiceover": "अडकलात तर घाबरू नका. Alarm दाबा, दार जबरदस्तीने उघडू नका, मदतीची वाट पाहा.",
+      "spoken_voiceover": "अडकलात तर घाबरू नका. अलार्म दाबा, दार जबरदस्तीने उघडू नका, मदतीची वाट पाहा.",
+      "params": {
+        "title": "अडकलात तर?",
+        "points": [
+          "शांत राहा, आत हवा येते",
+          "Alarm / Intercom दाबा",
+          "दार जबरदस्तीने उघडू नका",
+          "Technician ची वाट पाहा"
+        ],
+        "icons": [
+          "heart",
+          "phone",
+          "cross",
+          "clock"
+        ]
+      },
+      "cues": [
+        {
+          "id": "tip_alarm",
+          "word": "Alarm",
+          "occurrence": 1,
+          "action": "highlight",
+          "sfx": "tick"
+        }
+      ]
+    },
+    {
+      "name": "Outro",
+      "engine": "html",
+      "template": "outro_cta",
+      "seconds": 4.8,
+      "ost": "फक्त ६० सेकंद!",
+      "voiceover": "आता माहितीये, Lift ला चार थर सांभाळतात! पुढच्या 60 सेकंदासाठी Follow करा!",
+      "spoken_voiceover": "आता माहितीये, लिफ्टला चार थर सांभाळतात! पुढच्या साठ सेकंदासाठी फॉलो करा!",
+      "params": {
+        "channel": "फक्त ६० सेकंद",
+        "line": "पुढच्या ६० सेकंदासाठी Follow करा!",
+        "button": "SUBSCRIBE",
+        "icon": "clock"
+      },
+      "cues": [
+        {
+          "id": "cta",
+          "word": "फॉलो",
+          "occurrence": 1,
+          "action": "success",
+          "sfx": "ding"
+        }
+      ]
+    }
+  ]
+}
